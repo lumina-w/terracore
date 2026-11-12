@@ -1,0 +1,505 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useActiveFacility } from '@/context/facility-context'
+import { useWriteFacility } from './useWriteFacility'
+import { ApiError } from '@/lib/apiError'
+import { db } from '@/lib/db'
+import { offlineMutation } from '@/lib/offlineMutation'
+import { fetchWithAuth } from '@/services/auth'
+import { scopedToFacility } from '@/features/facilities/facilitiesService'
+import {
+  loteCostFromBackend,
+  lossFromBackend,
+  lossToBackend,
+  purchaseFromBackend,
+  purchaseItemsTotal,
+  purchaseToBackend,
+  statementFromBackend,
+  supplierFromBackend,
+  supplierToBackend,
+} from '@/features/finance/financeService'
+import {
+  loadCropProfitability,
+  loadLoteCosts,
+  loadRangeStatement,
+  loadStatements,
+  loadSummary,
+  type FinanceSource,
+} from '@/features/finance/localFinance'
+import type {
+  BackendLossRecord,
+  BackendPurchase,
+  BackendSupplier,
+  CropProfitabilityResponse,
+  FinanceSummary,
+  LossDraft,
+  LossRecord,
+  LoteCost,
+  Purchase,
+  PurchaseDraft,
+  Statement,
+  Supplier,
+  SupplierDraft,
+} from '@/features/finance/types'
+import {
+  cropProfitability,
+  currentStatement,
+  rangeStatement,
+  financeSummary,
+  loteCosts,
+  readSnapshot,
+} from '@/lib/localMetrics'
+import type { LocalSnapshot } from '@/lib/localMetrics'
+import { knownLevel } from '@/features/finance/localFinance'
+import { useDataSynced } from './useDataSynced'
+import { useOnlineStatus } from './useOnlineStatus'
+
+function message(e: unknown): string {
+  return e instanceof Error ? e.message : String(e)
+}
+
+/**
+ * Shared fetch/loading/error wiring of the figures the server computes (summary,
+ * history, profitability). They load again when the facility changes, and when
+ * the server accepted changes made offline (`useDataSynced`): that is what turns
+ * the figure computed on this device back into the server's.
+ */
+function useComputed<T>(load: () => Promise<{ data: T; source: FinanceSource }>) {
+  const [data, setData] = useState<T | null>(null)
+  const [source, setSource] = useState<FinanceSource>('server')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [errorStatus, setErrorStatus] = useState<number | null>(null)
+
+  const refetch = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    setErrorStatus(null)
+    try {
+      const result = await load()
+      setData(result.data)
+      setSource(result.source)
+    } catch (e) {
+      setError(message(e))
+      setErrorStatus(e instanceof ApiError ? e.status : null)
+    } finally {
+      setLoading(false)
+    }
+  }, [load])
+
+  useEffect(() => {
+    refetch()
+  }, [refetch])
+  useDataSynced(() => {
+    void refetch()
+  })
+
+  // Changes waiting to sync: what a figure computed here already counts.
+  const pending = useLiveQuery(
+    async () => (await db.outbox.count()) + (await db.pending_actions.count()),
+    [],
+    0,
+  )
+  return { data, source, loading, error, errorStatus, refetch, hasPending: (pending ?? 0) > 0 }
+}
+
+/**
+ * Without a connection the figures are recomputed from Dexie every time a row
+ * changes, so what the user just did offline shows at once (the server's own
+ * figure, loaded earlier, does not know about it). Online, the server's answer
+ * rules and is loaded again when the changes sync.
+ */
+function useOfflineSnapshot(): LocalSnapshot | undefined {
+  const online = useOnlineStatus()
+  const snapshot = useLiveQuery(() => readSnapshot(), [])
+  return online ? undefined : snapshot
+}
+
+export function useFinanceSummary() {
+  const { facilityId } = useActiveFacility()
+  const offline = useOfflineSnapshot()
+  const load = useCallback(async () => {
+    const r = await loadSummary(facilityId)
+    return { data: r.summary, source: r.source }
+  }, [facilityId])
+  const { data, source, ...rest } = useComputed<FinanceSummary>(load)
+  const level = knownLevel(data?.plan_level)
+  if (offline && level) {
+    return {
+      summary: financeSummary(offline, level, facilityId),
+      source: 'local' as FinanceSource,
+      ...rest,
+      loading: false,
+      error: null,
+    }
+  }
+  return { summary: data, source, ...rest }
+}
+
+export function useFinanceStatements() {
+  const offline = useOfflineSnapshot()
+  const load = useCallback(async () => {
+    const r = await loadStatements()
+    return { data: r.rows.map(statementFromBackend) as Statement[], source: r.source }
+  }, [])
+  const { data, source, ...rest } = useComputed<Statement[]>(load)
+  const level = knownLevel(data?.[0]?.planLevel)
+  if (offline && level) {
+    // The closed periods are the ones last loaded; this month is recomputed.
+    const current = statementFromBackend(currentStatement(offline, level, []))
+    const rows = [
+      current,
+      ...(data ?? []).filter((s) => s.periodStart !== current.periodStart),
+    ].sort((a, b) => b.periodStart.localeCompare(a.periodStart))
+    return {
+      statements: rows,
+      source: 'local' as FinanceSource,
+      ...rest,
+      loading: false,
+      error: null,
+      errorStatus: null,
+    }
+  }
+  return { statements: data ?? [], source, ...rest }
+}
+
+/**
+ * The statement of a date range (Histórico's Semana, 3 meses, 6 meses and Rango).
+ * `null` start/end loads nothing. Online the server computes it; offline it is
+ * recomputed from Dexie every time a row changes.
+ */
+export function useRangeStatement(start: string | null, end: string | null) {
+  const offline = useOfflineSnapshot()
+  const [fieldErrors, setFieldErrors] = useState<{ start?: string; end?: string } | null>(null)
+  const load = useCallback(async () => {
+    setFieldErrors(null)
+    if (!start || !end) return { data: null as Statement | null, source: 'server' as FinanceSource }
+    try {
+      const r = await loadRangeStatement(start, end)
+      return { data: statementFromBackend(r.row) as Statement | null, source: r.source }
+    } catch (e) {
+      // 400 with `errors.start` / `errors.end`: shown under the date pickers.
+      if (e instanceof ApiError && e.status === 400) setFieldErrors(rangeFieldErrors(e.body))
+      throw e
+    }
+  }, [start, end])
+  const { data, source, ...rest } = useComputed<Statement | null>(load)
+  const level = knownLevel(data?.planLevel)
+  if (offline && level && start && end) {
+    return {
+      statement: statementFromBackend(
+        rangeStatement(offline, level, start, end),
+      ) as Statement | null,
+      source: 'local' as FinanceSource,
+      ...rest,
+      loading: false,
+      error: null,
+      errorStatus: null,
+      fieldErrors: null,
+    }
+  }
+  return { statement: data, source, ...rest, fieldErrors }
+}
+
+/** `errors.start` / `errors.end` of a 400 from `statements/range/`, the first message of each. */
+export function rangeFieldErrors(body: unknown): { start?: string; end?: string } | null {
+  const errors = (body as { errors?: Record<string, unknown> } | null)?.errors
+  if (!errors || typeof errors !== 'object') return null
+  const first = (v: unknown) =>
+    (Array.isArray(v) ? v : [v]).find((m): m is string => typeof m === 'string')
+  const out = { start: first(errors.start), end: first(errors.end) }
+  return out.start || out.end ? out : null
+}
+
+export function useLoteCosts() {
+  const { facilityId } = useActiveFacility()
+  const offline = useOfflineSnapshot()
+  const load = useCallback(async () => {
+    const r = await loadLoteCosts(facilityId)
+    return { data: r.rows.map(loteCostFromBackend) as LoteCost[], source: r.source }
+  }, [facilityId])
+  const { data, source, ...rest } = useComputed<LoteCost[]>(load)
+  if (offline) {
+    return {
+      loteCosts: loteCosts(offline, facilityId).map(loteCostFromBackend),
+      source: 'local' as FinanceSource,
+      ...rest,
+      loading: false,
+      error: null,
+    }
+  }
+  return { loteCosts: data ?? [], source, ...rest }
+}
+
+export function useCropProfitability() {
+  const { facilityId } = useActiveFacility()
+  const offline = useOfflineSnapshot()
+  const load = useCallback(async () => {
+    const r = await loadCropProfitability(facilityId)
+    return { data: r.data, source: r.source }
+  }, [facilityId])
+  const { data, source, ...rest } = useComputed<CropProfitabilityResponse>(load)
+  if (offline) {
+    return {
+      profitability: cropProfitability(offline, facilityId),
+      source: 'local' as FinanceSource,
+      ...rest,
+      loading: false,
+      error: null,
+    }
+  }
+  return { profitability: data, source, ...rest }
+}
+
+// ── Records of the synced models: Dexie, offline-first ──────────────────────
+
+const BASE = '/api/v1/finance'
+const json = { 'Content-Type': 'application/json' }
+
+export function useSuppliers() {
+  const isOnline = useOnlineStatus()
+  const rows = useLiveQuery(() => db.suppliers.filter((r) => !r.deleted_at).toArray(), [])
+
+  const suppliers = useMemo<Supplier[]>(
+    () =>
+      (rows ?? [])
+        .map((r) => supplierFromBackend(r as unknown as BackendSupplier))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [rows],
+  )
+
+  const create = async (draft: SupplierDraft) => {
+    const id = crypto.randomUUID()
+    const payload = supplierToBackend(draft)
+    await offlineMutation({
+      model: 'suppliers',
+      operation: 'create',
+      record_id: id,
+      payload: { ...payload, id },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/suppliers/`, {
+          method: 'POST',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const update = async (id: string, draft: SupplierDraft) => {
+    const payload = supplierToBackend(draft)
+    await offlineMutation({
+      model: 'suppliers',
+      operation: 'update',
+      record_id: id,
+      payload: { ...payload, id },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/suppliers/${id}/`, {
+          method: 'PATCH',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const remove = async (id: string) => {
+    await offlineMutation({
+      model: 'suppliers',
+      operation: 'delete',
+      record_id: id,
+      payload: { id, deleted_at: new Date().toISOString() },
+      apiCall: () => fetchWithAuth(`${BASE}/suppliers/${id}/`, { method: 'DELETE' }),
+      isOnline,
+    })
+  }
+
+  return {
+    suppliers,
+    loading: rows === undefined,
+    error: null as string | null,
+    refetch: async () => {},
+    create,
+    update,
+    remove,
+  }
+}
+
+export function usePurchases() {
+  const isOnline = useOnlineStatus()
+  const { facilityId } = useActiveFacility()
+  const resolveFacility = useWriteFacility()
+  const rows = useLiveQuery(() => db.purchases.filter((r) => !r.deleted_at).toArray(), [])
+  const supplierRows = useLiveQuery(() => db.suppliers.toArray(), [])
+
+  const purchases = useMemo<Purchase[]>(() => {
+    const names = new Map((supplierRows ?? []).map((s) => [String(s.id), String(s.name ?? '')]))
+    return scopedToFacility((rows ?? []) as unknown as BackendPurchase[], facilityId)
+      .map((r) =>
+        purchaseFromBackend({
+          ...r,
+          supplier_name: r.supplier_name || names.get(r.supplier) || '',
+        }),
+      )
+      .sort((a, b) => b.date.localeCompare(a.date))
+  }, [rows, supplierRows, facilityId])
+
+  // Born into the facility that is on screen. Without it the purchase lands
+  // unassigned and disappears from the very list it was created in.
+  const create = async (draft: PurchaseDraft) => {
+    const id = crypto.randomUUID()
+    const payload = purchaseToBackend({
+      ...draft,
+      facility: resolveFacility(draft.facility ?? facilityId),
+    })
+    await offlineMutation({
+      model: 'purchases',
+      operation: 'create',
+      record_id: id,
+      payload: { ...payload, id, items: withLineIds(payload), ...localTotals(draft) },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/purchases/`, {
+          method: 'POST',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  /**
+   * PUT, not PATCH: the serializer replaces the whole item list, and a PATCH
+   * without `items` would leave the previous lines untouched while the rest of
+   * the purchase changed. Offline the queued entry carries the whole purchase too.
+   */
+  const update = async (id: string, draft: PurchaseDraft) => {
+    const payload = purchaseToBackend(draft)
+    await offlineMutation({
+      model: 'purchases',
+      operation: 'update',
+      record_id: id,
+      payload: { ...payload, id, items: withLineIds(payload), ...localTotals(draft) },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/purchases/${id}/`, {
+          method: 'PUT',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const remove = async (id: string) => {
+    await offlineMutation({
+      model: 'purchases',
+      operation: 'delete',
+      record_id: id,
+      payload: { id, deleted_at: new Date().toISOString() },
+      apiCall: () => fetchWithAuth(`${BASE}/purchases/${id}/`, { method: 'DELETE' }),
+      isOnline,
+    })
+  }
+
+  return {
+    purchases,
+    loading: rows === undefined,
+    error: null as string | null,
+    refetch: async () => {},
+    create,
+    update,
+    remove,
+  }
+}
+
+/**
+ * Each line of a purchase saved on this device carries its own id: the server
+ * keeps the one the client generated, so the next pull does not change the
+ * lines under the user. The REST body (`payload`) is sent without them.
+ */
+function withLineIds(payload: Record<string, unknown>): Record<string, unknown>[] {
+  return ((payload.items as Record<string, unknown>[]) ?? []).map((i) => ({
+    ...i,
+    id: crypto.randomUUID(),
+  }))
+}
+
+/** The totals the server derives, kept on the local row so the list shows them until it syncs. */
+function localTotals(draft: PurchaseDraft): Record<string, unknown> {
+  return {
+    total_amount: String(purchaseItemsTotal(draft.items.map((i) => ({ ...i, subtotal: 0 })))),
+  }
+}
+
+export function useLosses() {
+  const isOnline = useOnlineStatus()
+  const { facilityId } = useActiveFacility()
+  const resolveFacility = useWriteFacility()
+  const rows = useLiveQuery(() => db.losses.filter((r) => !r.deleted_at).toArray(), [])
+
+  const losses = useMemo<LossRecord[]>(
+    () =>
+      scopedToFacility((rows ?? []) as unknown as BackendLossRecord[], facilityId)
+        .map(lossFromBackend)
+        .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt)),
+    [rows, facilityId],
+  )
+
+  const create = async (draft: LossDraft) => {
+    const id = crypto.randomUUID()
+    const payload = lossToBackend({
+      ...draft,
+      facility: resolveFacility(draft.facility ?? facilityId),
+    })
+    await offlineMutation({
+      model: 'losses',
+      operation: 'create',
+      record_id: id,
+      payload: { ...payload, id, created_at: new Date().toISOString() },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/losses/`, {
+          method: 'POST',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const update = async (id: string, draft: LossDraft) => {
+    const payload = lossToBackend(draft)
+    await offlineMutation({
+      model: 'losses',
+      operation: 'update',
+      record_id: id,
+      payload: { ...payload, id },
+      apiCall: () =>
+        fetchWithAuth(`${BASE}/losses/${id}/`, {
+          method: 'PATCH',
+          headers: json,
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const remove = async (id: string) => {
+    await offlineMutation({
+      model: 'losses',
+      operation: 'delete',
+      record_id: id,
+      payload: { id, deleted_at: new Date().toISOString() },
+      apiCall: () => fetchWithAuth(`${BASE}/losses/${id}/`, { method: 'DELETE' }),
+      isOnline,
+    })
+  }
+
+  return {
+    losses,
+    loading: rows === undefined,
+    error: null as string | null,
+    refetch: async () => {},
+    create,
+    update,
+    remove,
+  }
+}

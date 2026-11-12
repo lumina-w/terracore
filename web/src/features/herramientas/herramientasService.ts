@@ -1,0 +1,108 @@
+import { assertRowsHaveFacility } from '@/lib/facilityGuard'
+import { importWithFallback, queueImportedRows } from '@/lib/offlineImport'
+import type { BackendTool, Herramienta } from './types'
+import { fetchWithAuth } from '@/services/auth'
+import { throwApiError } from '@/lib/apiError'
+
+const BASE = '/api/v1/inventory/tools'
+
+const COND_MAP: Record<BackendTool['condition'], Herramienta['condicion']> = {
+  bueno: 'Bueno',
+  regular: 'Regular',
+  en_mantenimiento: 'En mantenimiento',
+  fuera_de_servicio: 'Fuera de servicio',
+}
+
+const COND_MAP_INV: Record<Herramienta['condicion'], BackendTool['condition']> = {
+  Bueno: 'bueno',
+  Regular: 'regular',
+  'En mantenimiento': 'en_mantenimiento',
+  'Fuera de servicio': 'fuera_de_servicio',
+}
+
+export function fromBackend(b: BackendTool): Herramienta {
+  return {
+    _uuid: b.id,
+    id: b.code,
+    nombre: b.name,
+    condicion: COND_MAP[b.condition as BackendTool['condition']] ?? 'Bueno',
+    ultimoMantenimiento: b.last_maintenance ?? '',
+    notas: b.notes,
+    purchase_cost: b.purchase_cost != null ? Number(b.purchase_cost) : null,
+    maintenance_cost: b.maintenance_cost != null ? Number(b.maintenance_cost) : null,
+    facility: b.facility ?? null,
+    _dirty: (b as unknown as Record<string, unknown>)._dirty as boolean | undefined,
+  }
+}
+
+export function toBackend(h: Partial<Herramienta>): Record<string, unknown> {
+  return {
+    code: h.id,
+    name: h.nombre,
+    condition: h.condicion != null ? COND_MAP_INV[h.condicion] : undefined,
+    last_maintenance: h.ultimoMantenimiento || null,
+    notes: h.notas || '',
+    purchase_cost: h.purchase_cost ?? null,
+    maintenance_cost: h.maintenance_cost ?? null,
+  }
+}
+
+export async function createHerramienta(h: Herramienta): Promise<Herramienta> {
+  const res = await fetchWithAuth(`${BASE}/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(toBackend(h)),
+  })
+  if (!res.ok) await throwApiError(res)
+  return fromBackend(await res.json())
+}
+
+export async function updateHerramienta(h: Herramienta): Promise<Herramienta> {
+  const res = await fetchWithAuth(`${BASE}/${h._uuid}/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(toBackend(h)),
+  })
+  if (!res.ok) await throwApiError(res)
+  return fromBackend(await res.json())
+}
+
+export async function deleteHerramienta(uuid: string): Promise<void> {
+  const res = await fetchWithAuth(`${BASE}/${uuid}/`, {
+    method: 'DELETE',
+  })
+  if (!res.ok) await throwApiError(res)
+}
+
+/**
+ * `facilityId` stamps every imported row with the facility on screen, unless
+ * the row already carries its own (a future CSV "sede" column, resolved to an
+ * id before calling this). Without it, imported tools land unassigned and
+ * disappear from the very view the import ran from.
+ */
+export async function importHerramientas(
+  records: Herramienta[],
+  facilityId: string | null = null,
+): Promise<{ created: number; errors: { row: number; detail: string }[]; total: number }> {
+  const payloads = records.map((r) => ({
+    ...toBackend(r),
+    facility: r.facility ?? facilityId ?? undefined,
+  }))
+  // A facility is mandatory: refused before any request or outbox entry.
+  assertRowsHaveFacility(payloads)
+  return importWithFallback(
+    async () => {
+      const res = await fetchWithAuth(`${BASE}/import/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ records: payloads }),
+      })
+      if (!res.ok) await throwApiError(res)
+      return res.json()
+    },
+    async () => {
+      await queueImportedRows('tools', payloads)
+      return { created: payloads.length, errors: [], total: payloads.length }
+    },
+  )
+}

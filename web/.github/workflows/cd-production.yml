@@ -1,0 +1,57 @@
+name: CD Production
+
+# Publish pipeline: separate from ci.yml (pull_request-only) so the GHCR
+# image keeps publishing on push to main regardless of the PR-check trigger.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-build-test:
+    name: Lint, build & test (release)
+    runs-on: [self-hosted, build, lumina-w]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20.x"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+  # Logic in lumina-w/agents (shared-cd-docker-publish.yml). No environment
+  # pin here, at the caller job or the `with: environment` input, same as
+  # before this moved to the reusable workflow: the production GitHub
+  # Environment has a protection rule that rejects the job outright (fails
+  # in 0s, no runner assigned) - unlike staging, which works fine pinned.
+  # Secrets already come from the repo-level ones regardless of any
+  # environment pin (see CLAUDE.md), so build-args and the dispatch token
+  # below resolve correctly without one. Don't add environment: production
+  # here without first fixing or confirming that rule in Settings ->
+  # Environments -> production.
+  docker-publish:
+    name: Build, scan and push image to GHCR
+    needs: [lint-build-test]
+    uses: lumina-w/agents/.github/workflows/shared-cd-docker-publish.yml@v4
+    permissions:
+      contents: read
+      packages: write
+    with:
+      tag-prefix: main
+      dispatch-event: front-image-updated
+      dispatch-target-repo: lumina-w/terracore-back
+    secrets:
+      BUILD_ARGS: |
+        VITE_API_URL=${{ secrets.VITE_API_URL }}
+        VITE_GOOGLE_OAUTH_CLIENT_ID=${{ secrets.VITE_GOOGLE_OAUTH_CLIENT_ID }}
+        VITE_WOMPI_PUBLIC_KEY=${{ secrets.VITE_WOMPI_PUBLIC_KEY }}
+        VITE_WOMPI_BASE_URL=${{ secrets.VITE_WOMPI_BASE_URL }}
+      DISPATCH_TOKEN: ${{ secrets.TERRACORE_BACK_DISPATCH_TOKEN }}

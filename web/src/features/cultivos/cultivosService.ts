@@ -1,0 +1,168 @@
+import { assertRowsHaveFacility } from '@/lib/facilityGuard'
+import type { Crop, CropDraft, CropStatus, CropType } from './types'
+import { fetchWithAuth } from '@/services/auth'
+import { throwApiError } from '@/lib/apiError'
+import {
+  isNetworkError,
+  isOffline,
+  offlineImportMessage,
+  queueImportedRows,
+} from '@/lib/offlineImport'
+
+const BASE = '/api/v1/crops'
+
+/**
+ * `GET /crops/` filters supported by `backend/crops/services.py`
+ * (`get_filtered_crops`): `search` (matches `code`, `variety` and `note`),
+ * `type`, `status`, `planting_date_min/max`, `area_min/max` and `ordering`.
+ * The page only exposes `search`/`type`/`status` today, so only those are
+ * sent; add the rest here if the UI ever grows those controls.
+ */
+export interface CropListFilters {
+  search?: string
+  type?: CropType | 'all'
+  status?: CropStatus | 'all'
+}
+
+/**
+ * Applies the list filters to rows already in hand, the same way
+ * `get_filtered_crops` does on the server: `search` matches code, variety and
+ * note (case-insensitive), `type` and `status` match exactly.
+ */
+export function filterCropsLocally(crops: Crop[], filters: CropListFilters = {}): Crop[] {
+  const search = filters.search?.trim().toLowerCase()
+  return crops.filter((c) => {
+    if (filters.type && filters.type !== 'all' && c.type !== filters.type) return false
+    if (filters.status && filters.status !== 'all' && c.status !== filters.status) return false
+    if (search) {
+      const haystack = `${c.code} ${c.variety} ${c.note}`.toLowerCase()
+      if (!haystack.includes(search)) return false
+    }
+    return true
+  })
+}
+
+/**
+ * A crop as Dexie and `/sync/` carry it (the REST field names, plus the sync
+ * bookkeeping) turned into the shape the screen uses. `area_hectares` is kept
+ * as the string the server sends: it is parsed where it is used, never rounded
+ * on its way back.
+ */
+export function cropFromRow(row: Record<string, unknown>): Crop {
+  return {
+    id: String(row.id),
+    code: String(row.code ?? ''),
+    type: (row.type ?? 'otro') as Crop['type'],
+    variety: String(row.variety ?? ''),
+    area_hectares: row.area_hectares == null ? '0' : String(row.area_hectares),
+    planting_date: String(row.planting_date ?? ''),
+    planting_cost: row.planting_cost == null ? null : String(row.planting_cost),
+    maintenance_cost: row.maintenance_cost == null ? null : String(row.maintenance_cost),
+    status: (row.status ?? 'activo') as Crop['status'],
+    facility: (row.facility as string | null | undefined) ?? null,
+    note: String(row.note ?? ''),
+    // A crop saved offline has no server `created_at` yet: it sorts by when it was saved.
+    created_at:
+      typeof row.created_at === 'string'
+        ? row.created_at
+        : typeof row.updated_at === 'string'
+          ? row.updated_at
+          : undefined,
+    _dirty: row._dirty === true ? true : undefined,
+  }
+}
+
+/** The fields the server accepts for a crop (what `POST/PATCH /crops/` and `/sync/` read). */
+export function cropToPayload(draft: CropDraft): Record<string, unknown> {
+  // An empty cost is left out: the backend rejects an explicit null/'' on a field
+  // that already has a value, and a create without it is refused by the form.
+  const costs: Record<string, unknown> = {}
+  if (draft.planting_cost != null && draft.planting_cost !== '')
+    costs.planting_cost = draft.planting_cost
+  if (draft.maintenance_cost != null && draft.maintenance_cost !== '')
+    costs.maintenance_cost = draft.maintenance_cost
+  return {
+    ...costs,
+    code: draft.code,
+    type: draft.type,
+    variety: draft.variety,
+    area_hectares: draft.area_hectares,
+    planting_date: draft.planting_date,
+    status: draft.status,
+    facility: draft.facility,
+    note: draft.note,
+  }
+}
+
+export interface CropImportValidationError {
+  row: number
+  fields: Record<string, string[]>
+}
+
+/**
+ * Shape of `POST /crops/import/`, straight from `backend/crops/views.py`: a
+ * 201 carries `{status: "SUCCESS", created, message}`, and a 400 carries
+ * `{status: "VALIDATION_FAILED", total_rows, error_count, error_rows, errors,
+ * message}` with per-row field errors — not the `{created, errors, total}`
+ * shape this used to declare, which the backend never actually sends.
+ */
+export type CropImportResult =
+  | { status: 'SUCCESS'; created: number; message: string; activity_logged?: boolean }
+  | {
+      status: 'VALIDATION_FAILED'
+      total_rows: number
+      error_count: number
+      error_rows: number[]
+      errors: CropImportValidationError[]
+      message: string
+    }
+
+/**
+ * POST /crops/import/ — admin only, the backend answers 403 for anyone else.
+ * A 400 with `VALIDATION_FAILED` is a normal result (per-row errors to show),
+ * not an exception: only a genuine failure (403, 500, ...) throws.
+ */
+export async function importCrops(records: CropDraft[]): Promise<CropImportResult> {
+  // Offline the rows were already validated by the CSV parser of the page:
+  // they are saved like manual creations and `/sync/` checks them again later.
+  // A facility is mandatory: refused before any request or outbox entry.
+  assertRowsHaveFacility(records)
+  if (isOffline()) return importOffline(records)
+  let res: Response
+  try {
+    res = await fetchWithAuth(`${BASE}/import/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ records }),
+    })
+  } catch (e) {
+    if (!isNetworkError(e)) throw e
+    return importOffline(records)
+  }
+  if (res.status === 400) {
+    const data: unknown = await res
+      .clone()
+      .json()
+      .catch(() => null)
+    if (
+      data &&
+      typeof data === 'object' &&
+      (data as { status?: unknown }).status === 'VALIDATION_FAILED'
+    ) {
+      return data as CropImportResult
+    }
+  }
+  if (!res.ok) await throwApiError(res)
+  return res.json()
+}
+
+async function importOffline(records: CropDraft[]): Promise<CropImportResult> {
+  await queueImportedRows('crops', records.map(cropToPayload))
+  return {
+    status: 'SUCCESS',
+    created: records.length,
+    message: offlineImportMessage(records.length, 'cultivo', 'cultivos'),
+    // The `/sync/` push groups the rows into one activity entry.
+    activity_logged: true,
+  }
+}

@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
+import { DialogCard } from '@/components/molecules/dialog-card'
+import { fmtLongDate } from '@/lib/dates'
+import { scheduleCancellation } from '@/features/billing/billingService'
+
+interface Props {
+  /** Closes the modal. Receives whether the cancellation was actually scheduled. */
+  onClose: (scheduled: boolean) => void
+}
+
+export function CancelSubscriptionModal({ onClose }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  // The effective date is fixed by the backend, so it is only known once the
+  // request succeeds. Showing an estimate beforehand would risk being wrong.
+  const [effectiveAt, setEffectiveAt] = useState<string | null>(null)
+  const [scheduled, setScheduled] = useState(false)
+
+  const handleConfirm = async () => {
+    setError(null)
+    setLoading(true)
+    try {
+      const result = await scheduleCancellation()
+      setEffectiveAt(result.cancellation_effective_at)
+      setScheduled(true)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo programar la cancelación.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (scheduled) {
+    return (
+      <DialogCard
+        icon="calendar-clock"
+        tone="warning"
+        title="Cancelación programada"
+        description={
+          <>
+            Conservas el acceso completo hasta el{' '}
+            <span className="font-semibold text-foreground">{fmtLongDate(effectiveAt)}</span>. Hasta
+            esa fecha no se te cobra y puedes revertir la cancelación cuando quieras.
+          </>
+        }
+        ariaLabel="Cancelar suscripción"
+        footer={
+          <Button
+            variant="primary"
+            iconLeft={<Icon name="check" size={16} />}
+            onClick={() => onClose(true)}
+          >
+            Entendido
+          </Button>
+        }
+      />
+    )
+  }
+
+  return (
+    <DialogCard
+      icon="triangle-alert"
+      tone="danger"
+      title="Cancelar suscripción"
+      description="La cancelación respeta un aviso de 30 días: tu servicio sigue activo y sin cobros hasta la fecha de efecto, que te mostramos al confirmar."
+      ariaLabel="Cancelar suscripción"
+      footerEnd
+      footer={
+        <>
+          <Button
+            variant="secondary"
+            iconLeft={<Icon name="arrow-left" size={16} />}
+            onClick={() => onClose(false)}
+            disabled={loading}
+          >
+            Volver
+          </Button>
+          <Button
+            variant="danger"
+            iconLeft={<Icon name="circle-x" size={16} />}
+            onClick={handleConfirm}
+            disabled={loading}
+          >
+            {loading ? 'Programando…' : 'Confirmar cancelación'}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-md leading-normal text-muted-foreground">
+        Puedes revertirla en cualquier momento antes de esa fecha.
+      </p>
+      {error && <p className="text-xs text-destructive-900">{error}</p>}
+    </DialogCard>
+  )
+}

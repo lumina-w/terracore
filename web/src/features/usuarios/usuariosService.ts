@@ -1,0 +1,179 @@
+import type { BackendUser, Usuario, UpdateMePayload } from './types'
+import { fetchWithAuth, fetchAllPages } from '@/services/auth'
+import { throwApiError } from '@/lib/apiError'
+import { wasQueued } from '@/lib/pendingActions'
+import { normalizeEmail } from '@/lib/email'
+
+const BASE = '/api/v1/auth/users'
+
+function normalizePosition(s: string | undefined | null): string {
+  return (s ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+const ROLE_MAP: Record<BackendUser['role'], Usuario['rol']> = {
+  admin: 'Administrador',
+  operator: 'Operario',
+  readonly: 'Colaborador',
+}
+
+const ROLE_MAP_INV: Record<Usuario['rol'], BackendUser['role']> = {
+  Administrador: 'admin',
+  Operario: 'operator',
+  Colaborador: 'readonly',
+}
+
+export function fromBackend(b: BackendUser): Usuario {
+  return {
+    _uuid: b.id,
+    id: b.code,
+    nombre: b.full_name,
+    rol: ROLE_MAP[b.role],
+    // A non-admin gets a reduced directory from GET auth/users/ (no email,
+    // phone, document or dates), so every contact field may be missing.
+    correo: b.email ?? '',
+    telefono: b.phone ?? '',
+    position: normalizePosition(b.position),
+    documentoTipo: b.documento_tipo === 'CC' || b.documento_tipo === 'CE' ? b.documento_tipo : '',
+    documento: b.documento ?? '',
+    company_direction: b.company_direction ?? '',
+    farm_name: b.farm_name ?? '',
+    nit: b.nit ?? '',
+    avatar: b.avatar ?? null,
+    activo: b.is_active ?? true,
+    ultimoAcceso: b.last_login ?? '',
+    // `last_login: null` means "never signed in"; a missing key means the API does not share it.
+    ultimoAccesoVisible: 'last_login' in b,
+    ingreso: b.date_joined ? b.date_joined.slice(0, 10) : '',
+    pending: b._pending === true ? true : undefined,
+  }
+}
+
+export async function getUsuarios(): Promise<Usuario[]> {
+  const raw = await fetchAllPages<BackendUser>(`${BASE}/`)
+  return raw.map(fromBackend)
+}
+
+export async function getMe(): Promise<Usuario> {
+  const res = await fetchWithAuth(`${BASE}/me/`)
+  if (!res.ok) await throwApiError(res)
+  return fromBackend(await res.json())
+}
+
+export async function updateMe(payload: UpdateMePayload): Promise<Usuario> {
+  const body: Record<string, string> = {}
+  if (payload.full_name !== undefined) body.full_name = payload.full_name.trim()
+  if (payload.email !== undefined) body.email = normalizeEmail(payload.email)
+  if (payload.phone !== undefined) body.phone = payload.phone.trim()
+  if (payload.position !== undefined) body.position = payload.position.trim()
+  if (payload.documento !== undefined) body.documento = payload.documento.trim()
+  if (payload.documento_tipo !== undefined) body.documento_tipo = payload.documento_tipo
+  if (payload.company_direction !== undefined)
+    body.company_direction = payload.company_direction.trim()
+  if (payload.nit !== undefined) body.nit = payload.nit.trim()
+  if (payload.farm_name !== undefined) body.farm_name = payload.farm_name.trim()
+  const res = await fetchWithAuth(`${BASE}/me/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res)
+  return fromBackend(await res.json())
+}
+
+/** What POST auth/users/ answers: the invited user never gets a password here. */
+export type InvitationResult = {
+  user: Usuario
+  email: string
+  /** False when the user was created but the email with the access link failed. */
+  invitationSent: boolean
+  detail: string
+  /** True when there was no connection: the invitation is saved and the email goes out when it syncs. */
+  queued: boolean
+}
+
+export async function inviteUsuario(u: Usuario): Promise<InvitationResult> {
+  const body: Record<string, unknown> = {
+    full_name: u.nombre,
+    email: u.correo,
+    role: ROLE_MAP_INV[u.rol],
+    phone: u.telefono,
+    position: (u.position ?? '').trim(),
+    documento: u.documento ?? '',
+  }
+  if (u.documento && u.documentoTipo) body.documento_tipo = u.documentoTipo
+  // The backend accepts the joining date only on create (UserCreateSerializer).
+  if (u.ingreso) body.date_joined = u.ingreso
+  const res = await fetchWithAuth(`${BASE}/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res)
+  const data = await res.json()
+  const invitationSent = data.invitation_sent !== false
+  return {
+    user: fromBackend(data.user ?? data),
+    email: data.email ?? u.correo,
+    queued: wasQueued(res),
+    invitationSent,
+    detail:
+      typeof data.detail === 'string' && data.detail
+        ? data.detail
+        : invitationSent
+          ? `Enviamos a ${u.correo} un enlace para crear su contraseña.`
+          : 'Usuario creado, pero no pudimos enviar el correo.',
+  }
+}
+
+function getCurrentUserUuid(): string {
+  try {
+    const t = localStorage.getItem('tc_access') ?? sessionStorage.getItem('tc_access')
+    if (!t) return ''
+    return JSON.parse(atob(t.split('.')[1])).user_id ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export async function updateUsuario(u: Usuario): Promise<Usuario> {
+  const isSelf = u._uuid === getCurrentUserUuid()
+  // No company_direction: it is the company's address, edited from the admin's
+  // profile (PATCH auth/users/me/), and the user serializers never accepted it.
+  // No date_joined either: the backend only takes it on create.
+  const body: Record<string, unknown> = {
+    full_name: u.nombre,
+    email: u.correo,
+    phone: u.telefono,
+    position: (u.position ?? '').trim(),
+    documento: u.documento ?? '',
+  }
+  if (u.documento && u.documentoTipo) body.documento_tipo = u.documentoTipo
+  if (!isSelf) {
+    body.role = ROLE_MAP_INV[u.rol]
+    body.is_active = u.activo
+  }
+  const res = await fetchWithAuth(`${BASE}/${u._uuid}/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res)
+  return fromBackend(await res.json())
+}
+
+export async function deleteUsuario(uuid: string): Promise<void> {
+  const res = await fetchWithAuth(`${BASE}/${uuid}/`, {
+    method: 'DELETE',
+  })
+  if (!res.ok) await throwApiError(res)
+}
+
+export async function sendResetPassword(uuid: string): Promise<void> {
+  const res = await fetchWithAuth(`${BASE}/${uuid}/reset-password/`, {
+    method: 'POST',
+  })
+  if (!res.ok) await throwApiError(res)
+}

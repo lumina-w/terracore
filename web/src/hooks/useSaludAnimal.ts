@@ -1,0 +1,199 @@
+import { useMemo, useState, useEffect, useCallback } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import type { VacunaRecord, BackendVaccineRecord } from '@/features/salud-animal/types'
+import { fromBackend, toBackend, toBackendUpdate } from '@/features/salud-animal/saludService'
+import { fetchWithAuth } from '@/services/auth'
+import type { Usuario } from '@/features/usuarios/types'
+import { db } from '@/lib/db'
+import { offlineMutation } from '@/lib/offlineMutation'
+import { pullFromServer } from '@/lib/sync'
+import { isPendingCreation, setEffect, vaccineDiscount } from '@/lib/localEffects'
+import { useActiveFacility } from '@/context/facility-context'
+import { useOnlineStatus } from './useOnlineStatus'
+
+const VETS_CACHE_KEY = 'terracore_vets_cache'
+
+function parseVetList(raw: unknown): Usuario[] {
+  const arr: Record<string, unknown>[] = Array.isArray(raw)
+    ? (raw as Record<string, unknown>[])
+    : (((raw as Record<string, unknown>)?.results as Record<string, unknown>[] | undefined) ?? [])
+  const list = arr.filter(
+    (u) =>
+      String(u.position ?? '')
+        .trim()
+        .toLowerCase() === 'veterinario',
+  )
+  const roleMap: Record<string, Usuario['rol']> = {
+    admin: 'Administrador',
+    operator: 'Operario',
+    readonly: 'Colaborador',
+  }
+  return list.map((u) => ({
+    _uuid: String(u.id ?? ''),
+    id: String(u.code ?? ''),
+    nombre: String(u.full_name ?? ''),
+    rol: roleMap[String(u.role ?? '')] ?? 'Operario',
+    correo: String(u.email ?? ''),
+    telefono: String(u.phone ?? ''),
+    position: String(u.position ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/\b\w/g, (c) => c.toUpperCase()),
+    documento: String(u.documento ?? ''),
+    company_direction: String(u.company_direction ?? ''),
+    farm_name: String(u.farm_name ?? ''),
+    nit: String(u.nit ?? ''),
+    avatar: (u.avatar as string | null) ?? null,
+    activo: Boolean(u.is_active ?? true),
+    ultimoAcceso: String(u.last_login ?? ''),
+    ingreso: String(u.date_joined ?? ''),
+  }))
+}
+
+export function useSaludAnimal() {
+  const isOnline = useOnlineStatus()
+  const { facilityId } = useActiveFacility()
+  const [vets, setVets] = useState<Usuario[]>([])
+  const [error, setError] = useState<string | null>(null)
+
+  // The record has no facility of its own: it follows its animal, same rule the
+  // backend applies with `animal__facility` on /health/vaccines/.
+  const rawRecords = useLiveQuery(async () => {
+    const records = await db.vaccine_records.filter((r) => !r.deleted_at).toArray()
+    if (!facilityId) return records
+    const animals = await db.animals.filter((a) => !a.deleted_at).toArray()
+    const inFacility = new Set(
+      animals.filter((a) => String(a.facility ?? '') === facilityId).map((a) => a.id),
+    )
+    return records.filter((r) => inFacility.has(String(r.animal)))
+  }, [facilityId])
+
+  const vacunas = useMemo(
+    () =>
+      rawRecords
+        ? (rawRecords as unknown as BackendVaccineRecord[]).map(fromBackend)
+        : ([] as VacunaRecord[]),
+    [rawRecords],
+  )
+
+  const loading = rawRecords === undefined
+
+  const loadVets = useCallback(async () => {
+    if (isOnline) {
+      try {
+        // fetchWithAuth renews an expired access token; a bare fetch would get a
+        // 401 here and silently fall back to the cached list.
+        const raw = await fetchWithAuth('/api/v1/auth/users/?position=veterinario').then((r) =>
+          r.ok ? r.json() : null,
+        )
+        if (raw) {
+          const mapped = parseVetList(raw)
+          localStorage.setItem(VETS_CACHE_KEY, JSON.stringify(mapped))
+          setVets(mapped)
+          return
+        }
+      } catch {
+        /* fall through to cache */
+      }
+    }
+    try {
+      const cached = localStorage.getItem(VETS_CACHE_KEY)
+      if (cached) setVets(JSON.parse(cached) as Usuario[])
+    } catch {
+      /* no vets available offline */
+    }
+  }, [isOnline])
+
+  useEffect(() => {
+    loadVets().catch(() => {
+      setError('No se pudieron cargar los veterinarios')
+    })
+  }, [loadVets])
+
+  const refetch = useCallback(async () => {
+    await loadVets()
+  }, [loadVets])
+
+  // Online, the POST itself discounts `supply_used` by `quantity_used` and the
+  // response carries `supply_decreased`: callers must not discount it again.
+  // Queued offline, the record reaches the server through `/sync/` instead.
+  const create = async (v: VacunaRecord) => {
+    const record_id = v._uuid || crypto.randomUUID()
+    const payload = toBackend(v) as Record<string, unknown>
+    const result = await offlineMutation({
+      model: 'vaccine_records',
+      operation: 'create',
+      record_id,
+      payload: { ...payload, id: record_id },
+      apiCall: () =>
+        fetchWithAuth('/api/v1/health/vaccines/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+    if (result.offline) {
+      // `/sync/` discounts `supply_used` by `quantity_used` when it creates the
+      // record: show it now as a provisional effect (`lib/localEffects.ts`).
+      await setEffect(
+        'vaccine_records',
+        record_id,
+        'create',
+        await vaccineDiscount(payload.supply_used, payload.quantity_used, -1),
+      )
+    }
+    return result
+  }
+
+  const update = async (v: VacunaRecord, isAdmin = true) => {
+    const payload = toBackendUpdate(v, isAdmin) as Record<string, unknown>
+    await offlineMutation({
+      model: 'vaccine_records',
+      operation: 'update',
+      record_id: v._uuid,
+      payload: { ...payload, id: v._uuid },
+      apiCall: () =>
+        fetchWithAuth(`/api/v1/health/vaccines/${v._uuid}/`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }),
+      isOnline,
+    })
+  }
+
+  const remove = async (uuid: string) => {
+    // What the record discounted, read before the row goes: the server gives it
+    // back to the supply when it applies the delete. Nothing to give back when
+    // the record never reached the server (its creation is cancelled and its
+    // discount stops counting with it).
+    const row = (await db.vaccine_records.get(uuid)) as Record<string, unknown> | undefined
+    const toReturn = (await isPendingCreation('vaccine_records', uuid))
+      ? []
+      : await vaccineDiscount(row?.supply_used, row?.quantity_used, 1)
+    const result = await offlineMutation({
+      model: 'vaccine_records',
+      operation: 'delete',
+      record_id: uuid,
+      payload: { id: uuid, deleted_at: new Date().toISOString() },
+      apiCall: () => fetchWithAuth(`/api/v1/health/vaccines/${uuid}/`, { method: 'DELETE' }),
+      isOnline,
+    })
+    if (result.offline) await setEffect('vaccine_records', uuid, 'delete', toReturn)
+    // The DELETE gives `supply_used` back what the create took from it, but
+    // answers 204 with no stock: pull it now, or Insumos keeps the old stock
+    // until the next sync. A delete queued offline gets the same from the push
+    // and the pull that follows it.
+    if (result.success && !result.offline) {
+      try {
+        await pullFromServer(fetchWithAuth)
+      } catch (e) {
+        // The record is deleted all the same; the periodic sync brings the stock.
+        console.warn('[TerraCore] pull after deleting a vaccine record failed', e)
+      }
+    }
+  }
+
+  return { vacunas, vets, loading, error, refetch, create, update, remove }
+}
