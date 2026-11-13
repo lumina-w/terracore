@@ -1,0 +1,79 @@
+---
+import IconButton from '@atoms/IconButton.astro';
+import NavLinks from '@molecules/NavLinks.astro';
+import SearchField from '@molecules/SearchField.astro';
+import type { ResolvedGroup } from '@utils/guide';
+
+// Mobile bottom sheet (24 px top radius, 40x4 handle, scrim 36 %) holding search and the page list.
+interface Props {
+  groups: ResolvedGroup[];
+  current?: string;
+}
+const { groups, current } = Astro.props;
+---
+
+<div class="sheet-root" data-sheet hidden>
+  <div class="scrim" data-sheet-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú de la guía">
+    <span class="handle"></span>
+    <div class="bar">
+      <SearchField variant="global" placeholder="Buscar en la guía" />
+      <IconButton variant="subtle" size="touch" icon="x" label="Cerrar menú" data-sheet-close />
+    </div>
+    <div class="content"><NavLinks groups={groups} current={current} theme="light" /></div>
+  </div>
+</div>
+
+<style>
+  .sheet-root {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+  }
+  .sheet-root[hidden] {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .sheet-root {
+      display: none;
+    }
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-modal);
+  }
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 86vh;
+    background: #fff;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    padding: 10px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: tc-fade-up var(--duration-slow) var(--ease-standard) backwards;
+  }
+  .handle {
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--color-border);
+    flex-shrink: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar :global(.search) {
+    flex: 1;
+  }
+  .content {
+    overflow-y: auto;
+  }
+</style>

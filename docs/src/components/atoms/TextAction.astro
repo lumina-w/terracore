@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  icon?: string;
+  iconRight?: string;
+  size?: 'sm' | 'md';
+  class?: string;
+}
+const { href, icon, iconRight, size = 'md', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  class:list={['text-action', `s-${size}`, className]}
+  {...rest}
+>
+  {icon && <Icon name={icon} size={14} />}
+  <slot />
+  {iconRight && <Icon name={iconRight} size={14} />}
+</Tag>
+
+<style>
+  .text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--color-accent);
+    font-family: inherit;
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .text-action:hover {
+    color: var(--color-accent-hover);
+  }
+  .s-md {
+    font-size: var(--text-sm);
+  }
+  .s-sm {
+    font-size: var(--text-xs);
+  }
+</style>

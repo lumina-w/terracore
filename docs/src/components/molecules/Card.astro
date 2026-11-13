@@ -1,0 +1,30 @@
+---
+import SummaryCard from './SummaryCard.astro';
+
+// A SummaryCard used as a titled tile: label on top, short text below.
+interface Props {
+  title: string;
+  icon?: string;
+  href?: string;
+  tone?: 'default' | 'accent';
+}
+const { title, icon, href, tone = 'default' } = Astro.props;
+---
+
+<SummaryCard label={title} icon={icon} href={href} tone={tone}>
+  <div class="text"><slot /></div>
+</SummaryCard>
+
+<style>
+  .text {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-foreground);
+  }
+  .text :global(p) {
+    margin: 0;
+  }
+  .text :global(p + p) {
+    margin-top: 6px;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Previous / next page cards, as clickable cards that lift on hover.
+interface Props {
+  prev?: { id: string; title: string } | null;
+  next?: { id: string; title: string } | null;
+}
+const { prev, next } = Astro.props;
+---
+
+<nav class="pager" aria-label="Páginas anterior y siguiente">
+  {
+    prev ? (
+      <a class="card prev" href={`/${prev.id}/`} data-clickable>
+        <span class="dir">
+          <Icon name="arrow-left" size={14} />
+          Anterior
+        </span>
+        <span class="name">{prev.title}</span>
+      </a>
+    ) : (
+      <span />
+    )
+  }
+  {
+    next && (
+      <a class="card next" href={`/${next.id}/`} data-clickable>
+        <span class="dir">
+          Siguiente
+          <Icon name="arrow-right" size={14} />
+        </span>
+        <span class="name">{next.title}</span>
+      </a>
+    )
+  }
+</nav>
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+  @media (min-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-foreground);
+  }
+  .card:hover {
+    color: var(--color-foreground);
+  }
+  .next {
+    text-align: right;
+    align-items: flex-end;
+    grid-column: 2;
+  }
+  .dir {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-accent);
+  }
+  .name {
+    font-size: var(--type-card-title-size);
+    font-weight: var(--weight-semibold);
+  }
+  @media (max-width: 639px) {
+    .next {
+      grid-column: 1;
+    }
+  }
+</style>

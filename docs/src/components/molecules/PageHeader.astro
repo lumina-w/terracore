@@ -1,0 +1,76 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Module header: optional date line, 30 px title (24 mobile), subtitle, actions right.
+interface Props {
+  title: string;
+  subtitle?: string;
+  date?: string;
+}
+const { title, subtitle, date } = Astro.props;
+---
+
+<div class="head">
+  <div class="titles">
+    {
+      date && (
+        <span class="date">
+          <Icon name="calendar-days" size={14} />
+          {date}
+        </span>
+      )
+    }
+    <h1>{title}</h1>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+  <div class="actions"><slot /></div>
+</div>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--type-page-title-mobile-size);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-title);
+    line-height: 1.1;
+    color: var(--color-foreground);
+  }
+  p {
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--color-muted-foreground);
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .actions:empty {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    h1 {
+      font-size: var(--type-page-title-size);
+    }
+  }
+</style>

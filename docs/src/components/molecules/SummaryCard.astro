@@ -1,0 +1,85 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Summary tile: label + icon, 30/700 tabular value, optional footer content.
+interface Props {
+  label: string;
+  value?: string;
+  icon?: string;
+  tone?: 'default' | 'accent';
+  href?: string;
+}
+const { label, value, icon, tone = 'default', href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  data-clickable={href ? '' : undefined}
+  class:list={['tile', { accent: tone === 'accent' }]}
+>
+  <span class="top">
+    <span class="label">{label}</span>
+    {
+      icon && (
+        <span class="ic">
+          <Icon name={icon} size={20} />
+        </span>
+      )
+    }
+  </span>
+  {value != null && <span class="value">{value}</span>}
+  <slot />
+</Tag>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    text-align: left;
+  }
+  .tile:hover {
+    color: var(--color-foreground);
+  }
+  .accent {
+    border-color: var(--color-accent-100);
+    background: var(--color-accent-50);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-muted-foreground);
+  }
+  .accent .label {
+    color: var(--color-accent-700);
+  }
+  .ic {
+    display: flex;
+    color: var(--color-primary);
+  }
+  .accent .ic {
+    color: var(--color-accent-700);
+  }
+  .value {
+    font-size: var(--type-summary-size);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-kpi);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .accent .value {
+    color: #8a4a0b;
+  }
+</style>

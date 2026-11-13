@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "terracore-back": {
+      "branch": "dev",
+      "sha": "bd20a78b3bfe3d7ad5489d753d066489303f3f19"
+    },
+    "terracore-front": {
+      "branch": "dev",
+      "sha": "dbd6df4145db5b19929a0d5d3a07a267bf3641bf"
+    },
+    "terracore-page": {
+      "branch": "dev",
+      "sha": "9d304a3a0626670b25c84c85eb884c5f092362ee"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+---
+import Icon from '@atoms/Icon.astro';
+import IconButton from '@atoms/IconButton.astro';
+import SearchField from '@molecules/SearchField.astro';
+import { waLink } from '@utils/constants';
+
+// 64 px white bar: collapse toggle, breadcrumb, global search, help.
+interface Props {
+  group?: string;
+  title: string;
+}
+const { group, title } = Astro.props;
+---
+
+<header class="topbar">
+  <div class="left">
+    <span class="when-open">
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="panel-left-close"
+        iconSize={20}
+        label="Ocultar menú"
+        data-sidebar-toggle
+      />
+    </span>
+    <span class="when-collapsed">
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="panel-left-open"
+        iconSize={20}
+        label="Mostrar menú"
+        data-sidebar-toggle
+      />
+    </span>
+    <div class="crumbs">
+      <span class="crumb-muted">Guía de TerraCore</span>
+      {
+        group && (
+          <>
+            <span class="sep">
+              <Icon name="chevron-right" size={14} />
+            </span>
+            <span class="crumb-muted">{group}</span>
+          </>
+        )
+      }
+      <span class="sep"><Icon name="chevron-right" size={14} /></span>
+      <span class="crumb-current">{title}</span>
+    </div>
+  </div>
+  <div class="right">
+    <SearchField variant="global" placeholder="Buscar en la guía" shortcut="Ctrl K" />
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="circle-help"
+      iconSize={18}
+      label="Ayuda por WhatsApp"
+      href={waLink('Hola, tengo una duda sobre TerraCore')}
+    />
+  </div>
+</header>
+
+<style>
+  .topbar {
+    display: none;
+    height: var(--layout-topbar);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 28px 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  @media (min-width: 1000px) {
+    .topbar {
+      display: flex;
+    }
+  }
+  .left,
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .when-collapsed {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .when-open {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .when-collapsed {
+    display: block;
+  }
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .crumb-muted {
+    color: var(--color-muted-foreground);
+  }
+  .crumb-current {
+    font-weight: var(--weight-semibold);
+    color: var(--color-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sep {
+    display: flex;
+    color: var(--color-breadcrumb-sep);
+  }
+</style>

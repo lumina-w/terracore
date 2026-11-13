@@ -1,0 +1,96 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Mobile 56 px app bar: logo tile, page title + group, menu button.
+interface Props {
+  title: string;
+  scope?: string;
+}
+const { title, scope = 'Guía de TerraCore' } = Astro.props;
+---
+
+<div class="appbar">
+  <a href="/" class="tile" aria-label="Inicio de la guía">
+    <span class="inner"><img src="/logo.png" alt="" width="20" height="20" /></span>
+  </a>
+  <div class="titles">
+    <span class="title">{title}</span>
+    <span class="scope"><Icon name="book-open" size={14} />{scope}</span>
+  </div>
+  <button type="button" class="menu" aria-label="Abrir menú" data-sheet-open>
+    <Icon name="menu" size={20} />
+  </button>
+</div>
+
+<style>
+  .appbar {
+    height: var(--layout-appbar-mobile);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  @media (min-width: 1000px) {
+    .appbar {
+      display: none;
+    }
+  }
+  .tile {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-lg);
+    background: var(--color-sidebar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .inner {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .titles {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .title {
+    font-size: 16px;
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .scope {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-2xs);
+    color: var(--color-muted-foreground);
+  }
+  .menu {
+    width: var(--touch-min);
+    height: var(--touch-min);
+    border: none;
+    border-radius: var(--radius-chip-lg);
+    background: transparent;
+    color: var(--color-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import Icon from '@atoms/Icon.astro';
+import Brand from '@molecules/Brand.astro';
+import NavLinks from '@molecules/NavLinks.astro';
+import type { ResolvedGroup } from '@utils/guide';
+import { APP_URL, waLink } from '@utils/constants';
+
+// Dark desktop navigation: brand, plan scope, grouped pages, footer links.
+// 256 px, 76 px when collapsed (toggled from the Topbar).
+interface Props {
+  groups: ResolvedGroup[];
+  current?: string;
+}
+const { groups, current } = Astro.props;
+---
+
+<aside class="sidebar" aria-label="Navegación de la guía">
+  <div class="brand"><Brand /></div>
+  <div class="scope">
+    <span class="scope-ic"><Icon name="sprout" size={16} /></span>
+    <span class="scope-text">
+      <span class="scope-name">Plan Semilla</span>
+      <span class="scope-sub">Guía para clientes</span>
+    </span>
+  </div>
+  <div class="scroll"><NavLinks groups={groups} current={current} theme="dark" /></div>
+  <div class="foot">
+    <a class="foot-link" href={APP_URL} title="Abrir TerraCore">
+      <Icon name="log-in" size={16} />
+      <span class="foot-text">Abrir TerraCore</span>
+    </a>
+    <a class="foot-link" href={waLink('Hola, tengo una duda sobre TerraCore')} title="Escríbenos">
+      <Icon name="message-circle" size={16} />
+      <span class="foot-text">Escríbenos por WhatsApp</span>
+    </a>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    display: none;
+    width: var(--layout-sidebar);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--color-sidebar);
+    color: #fff;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width var(--duration-base) var(--ease-standard);
+  }
+  :global(.shell[data-collapsed]) .sidebar {
+    width: var(--layout-sidebar-collapsed);
+  }
+  @media (min-width: 1000px) {
+    .sidebar {
+      display: flex;
+    }
+  }
+  .brand {
+    height: var(--layout-topbar);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+  }
+  .scope {
+    margin: 4px 14px 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-chip-lg);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scope-ic {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-md);
+    background: var(--color-sidebar-active);
+    color: var(--color-accent-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .scope-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .scope-name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .scope-sub {
+    font-size: var(--text-2xs);
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .foot {
+    flex-shrink: 0;
+    padding: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .foot-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    color: var(--color-sidebar-item);
+  }
+  .foot-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  :global(.shell[data-collapsed]) .scope-text,
+  :global(.shell[data-collapsed]) .foot-text {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .scope {
+    margin: 4px 14px 8px;
+    justify-content: center;
+    padding: 10px 0;
+  }
+</style>
