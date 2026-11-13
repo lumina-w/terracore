@@ -1,0 +1,454 @@
+---
+import LegalLayout from '@layouts/LegalLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { waLink } from '@utils/constants';
+
+const email = 'contact@luminaw.co';
+const whatsapp = waLink();
+---
+
+<LegalLayout
+  title="Habeas Data y protección de datos personales · TerraCore"
+  description="Política de Habeas Data de TerraCore. Derechos del titular de datos personales conforme a la Ley 1581 de 2012. Cómo ejercerlos. Lúmina W, Colombia."
+>
+  <!-- ── Hero ── -->
+  <section class="terms-hero reveal">
+    <div class="container">
+      <span class="eyebrow"><span class="num">·</span><span class="dot"></span>Documento legal</span
+      >
+      <h1>Política de <span class="em">Habeas Data</span>.</h1>
+      <p>
+        En cumplimiento de la Ley Estatutaria 1581 de 2012 te explicamos qué derechos tienes sobre
+        tus datos personales y cómo ejercerlos. Respondemos consultas en 10 días hábiles y
+        reclamaciones en 15.
+      </p>
+      <div class="terms-meta">
+        <div class="item">
+          <div class="l">Última actualización</div>
+          <div class="v">06 de mayo de 2026</div>
+        </div>
+        <div class="item">
+          <div class="l">Marco legal</div>
+          <div class="v">Ley 1581 / Dto. 1377</div>
+        </div>
+        <div class="item">
+          <div class="l">Responsable</div>
+          <div class="v">Lúmina W</div>
+        </div>
+        <div class="item">
+          <div class="l">Consultas</div>
+          <div class="v">10 días hábiles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TL;DR ── -->
+  <section class="tldr-band reveal">
+    <div class="container">
+      <div class="tldr-head">
+        <h2>Tus derechos, en resumen.</h2>
+        <p class="hint">
+          Este resumen facilita la lectura. En caso de duda prevalece el texto completo de las
+          secciones que siguen más abajo.
+        </p>
+      </div>
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:eye" width={18} height={18} /></div>
+          <h3>Derecho de acceso</h3>
+          <p>
+            Conoce en cualquier momento qué datos personales tenemos sobre ti, cómo los usamos y a
+            quién se los hemos compartido.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:edit-3" width={18} height={18} /></div>
+          <h3>Actualización y rectificación</h3>
+          <p>
+            Corrige datos incompletos, inexactos o desactualizados. Tienes derecho a que tu
+            información esté siempre correcta.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:trash-2" width={18} height={18} /></div>
+          <h3>Supresión</h3>
+          <p>
+            Pide que eliminemos tus datos cuando no exista obligación legal de conservarlos
+            ("derecho al olvido").
+          </p>
+        </div>
+        <div class="tldr-card warn">
+          <div class="card-icon"><Icon name="lucide:x-circle" width={18} height={18} /></div>
+          <h3>Revocación del consentimiento</h3>
+          <p>
+            Retira la autorización que otorgaste en cualquier momento. Ten en cuenta que revocarla
+            puede implicar no poder continuar usando el servicio.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:clock" width={18} height={18} /></div>
+          <h3>Respondemos rápido</h3>
+          <p>
+            Consultas en 10 días hábiles. Reclamaciones en 15 días hábiles. Plazos conforme al
+            artículo 14 de la Ley 1581 de 2012.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:building-2" width={18} height={18} /></div>
+          <h3>Puedes acudir a la SIC</h3>
+          <p>
+            Si no obtienes respuesta satisfactoria, puedes presentar queja ante la Superintendencia
+            de Industria y Comercio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Cuerpo ── -->
+  <section class="terms-body reveal">
+    <div class="container">
+      <div class="terms-layout">
+        <!-- TOC -->
+        <nav class="toc" aria-label="Índice del documento">
+          <div class="toc-label">Contenido</div>
+          <ol>
+            <li><a href="#h1">Responsable del tratamiento</a></li>
+            <li><a href="#h2">Datos personales tratados</a></li>
+            <li><a href="#h3">Finalidades del tratamiento</a></li>
+            <li><a href="#h4">Derechos del titular</a></li>
+            <li><a href="#h5">Cómo ejercer tus derechos</a></li>
+            <li><a href="#h6">Plazos de respuesta</a></li>
+            <li><a href="#h7">Autorización del titular</a></li>
+            <li><a href="#h8">Seguridad de los datos</a></li>
+            <li><a href="#h9">Transferencia y transmisión</a></li>
+            <li><a href="#h10">Vigencia de la política</a></li>
+            <li><a href="#h11">Autoridad de control</a></li>
+          </ol>
+        </nav>
+
+        <!-- Document -->
+        <article class="doc">
+          <section id="h1" class="doc-section">
+            <span class="num">01 · Responsable</span>
+            <h2>Responsable del tratamiento</h2>
+            <p class="intro">
+              En cumplimiento de la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013, el
+              Responsable del tratamiento de datos personales de la plataforma TerraCore es:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Razón social <span class="doc-tag">responsable</span></dt>
+                  <dd>Lúmina W</dd>
+                </div>
+                <div>
+                  <dt>Domicilio</dt>
+                  <dd>Medellín, Antioquia, Colombia.</dd>
+                </div>
+                <div>
+                  <dt>Correo electrónico</dt>
+                  <dd><a class="tc-link" href={`mailto:${email}`}>{email}</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp / Teléfono</dt>
+                  <dd>
+                    <a class="tc-link" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                      >+57 310 828 3088</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="h2" class="doc-section">
+            <span class="num">02 · Datos tratados</span>
+            <h2>Datos personales tratados</h2>
+            <p class="intro">Lúmina W trata las siguientes categorías de datos personales:</p>
+            <ul>
+              <li>Nombre completo y razón social de la finca u organización.</li>
+              <li>Correo electrónico y número de teléfono de contacto.</li>
+              <li>Información de facturación en los planes de pago.</li>
+              <li>
+                Registros operativos ingresados voluntariamente: animales, producción, insumos,
+                salud animal y finanzas.
+              </li>
+              <li>Datos de uso del servicio (métricas anonimizadas vía GA4).</li>
+              <li>Datos técnicos: dirección IP, navegador, sistema operativo (para soporte).</li>
+            </ul>
+          </section>
+
+          <section id="h3" class="doc-section">
+            <span class="num">03 · Finalidades</span>
+            <h2>Finalidades del tratamiento</h2>
+            <p>Los datos personales son tratados exclusivamente para:</p>
+            <ol class="sub">
+              <li>Prestar, administrar y mejorar los servicios de TerraCore.</li>
+              <li>Gestionar la relación contractual con el Cliente.</li>
+              <li>
+                Enviar comunicaciones relacionadas con el servicio (actualizaciones, alertas de
+                seguridad, soporte).
+              </li>
+              <li>
+                Cumplir con obligaciones legales, regulatorias y tributarias vigentes en Colombia.
+              </li>
+            </ol>
+            <p>
+              No se utilizan los datos para publicidad de terceros ni para entrenar modelos de
+              inteligencia artificial ajenos al servicio.
+            </p>
+          </section>
+
+          <section id="h4" class="doc-section">
+            <span class="num">04 · Derechos del titular</span>
+            <h2>Derechos del titular</h2>
+            <p class="intro">
+              Conforme al artículo 8 de la Ley 1581 de 2012, como titular de datos personales tienes
+              los siguientes derechos:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Acceso <span class="doc-tag">art. 8.a</span></dt>
+                  <dd>
+                    Conocer los datos personales que tenemos sobre ti, cómo los procesamos y a
+                    quiénes los hemos transmitido.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Actualización y rectificación <span class="doc-tag">art. 8.b</span></dt>
+                  <dd>
+                    Corregir datos incompletos, inexactos o desactualizados en cualquier momento.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Supresión <span class="doc-tag">art. 8.c</span></dt>
+                  <dd>
+                    Solicitar la eliminación de tus datos cuando no exista obligación legal de
+                    conservarlos. Aplica siempre que no interfiera con el servicio contratado.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Revocación del consentimiento <span class="doc-tag">art. 8.d</span></dt>
+                  <dd>
+                    Retirar la autorización otorgada para el tratamiento de datos en cualquier
+                    momento. La revocación puede implicar la imposibilidad de continuar usando el
+                    servicio.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Prueba de autorización <span class="doc-tag">art. 8.e</span></dt>
+                  <dd>
+                    Solicitar copia de la autorización que otorgaste para el tratamiento de tus
+                    datos.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Información sobre el uso <span class="doc-tag">art. 8.f</span></dt>
+                  <dd>
+                    Ser informado sobre las finalidades del tratamiento y los terceros con quienes
+                    hemos compartido tus datos.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Queja ante la SIC <span class="doc-tag">art. 8.g</span></dt>
+                  <dd>
+                    Presentar queja ante la Superintendencia de Industria y Comercio si consideras
+                    que tus derechos han sido vulnerados.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="h5" class="doc-section">
+            <span class="num">05 · Cómo ejercer tus derechos</span>
+            <h2>Cómo ejercer tus derechos</h2>
+            <p class="intro">
+              Para ejercer cualquiera de los derechos anteriores, envíanos una solicitud a través de
+              los siguientes canales:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Correo electrónico <span class="doc-tag">recomendado</span></dt>
+                  <dd><a class="tc-link" href={`mailto:${email}`}>{email}</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp / Teléfono</dt>
+                  <dd>
+                    <a class="tc-link" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                      >+57 310 828 3088</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <h3>5.1. Información que debes incluir</h3>
+            <ul>
+              <li>Nombre completo del titular.</li>
+              <li>Correo electrónico de la cuenta registrada en TerraCore.</li>
+              <li>Descripción clara del derecho que deseas ejercer.</li>
+              <li>
+                Copia del documento de identidad (o poder notarial si actúas en nombre de un
+                tercero).
+              </li>
+            </ul>
+            <div class="doc-callout">
+              <div class="callout-icon">
+                <Icon name="lucide:alert-triangle" width={18} height={18} />
+              </div>
+              <div>
+                <div class="callout-label">Importante</div>
+                <p>
+                  La solicitud debe provenir del correo electrónico registrado en tu cuenta o ir
+                  acompañada de prueba de identidad suficiente, para proteger la seguridad de tu
+                  información.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="h6" class="doc-section">
+            <span class="num">06 · Plazos de respuesta</span>
+            <h2>Plazos de respuesta</h2>
+            <p class="intro">
+              Conforme al artículo 14 de la Ley 1581 de 2012, los plazos máximos de atención son:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Consultas <span class="doc-tag">art. 14.1</span></dt>
+                  <dd>
+                    Máximo <strong>10 días hábiles</strong> contados desde la fecha de recibo de la solicitud.
+                    Si no es posible responder dentro de ese plazo, te informaremos los motivos y la fecha
+                    estimada de respuesta, que no podrá superar los 5 días hábiles adicionales.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Reclamaciones <span class="doc-tag">art. 14.2</span></dt>
+                  <dd>
+                    Máximo <strong>15 días hábiles</strong> contados desde el día siguiente al recibo
+                    de la reclamación. Si no es posible atenderla dentro de ese término, te informaremos
+                    los motivos y la nueva fecha, que no podrá exceder los 8 días hábiles adicionales.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="h7" class="doc-section">
+            <span class="num">07 · Autorización</span>
+            <h2>Autorización del titular</h2>
+            <p>
+              Al registrarte en TerraCore y aceptar los <a class="tc-link" href="/terminos/"
+                >Términos y Condiciones</a
+              >, otorgas tu consentimiento libre, previo, expreso e informado para el tratamiento de
+              tus datos personales conforme a esta política.
+            </p>
+            <p>
+              Esta autorización puede ser revocada en cualquier momento siguiendo el procedimiento
+              descrito en la sección 5. La revocación podrá implicar la imposibilidad de continuar
+              accediendo a determinadas funcionalidades o al servicio en su conjunto.
+            </p>
+          </section>
+
+          <section id="h8" class="doc-section">
+            <span class="num">08 · Seguridad</span>
+            <h2>Seguridad de los datos</h2>
+            <p>
+              Implementamos medidas técnicas y organizativas apropiadas para proteger los datos
+              personales contra acceso no autorizado, pérdida, alteración o divulgación indebida:
+            </p>
+            <ul>
+              <li>Cifrado TLS en tránsito.</li>
+              <li>Control de acceso basado en roles con principio de mínimo privilegio.</li>
+              <li>Revisiones periódicas de seguridad.</li>
+            </ul>
+            <p>
+              Los datos se almacenan en servidores <strong>Hostinger VPS</strong> ubicados en Europa,
+              con políticas de seguridad que cumplen los estándares GDPR y equivalentes.
+            </p>
+          </section>
+
+          <section id="h9" class="doc-section">
+            <span class="num">09 · Transferencia</span>
+            <h2>Transferencia y transmisión de datos</h2>
+            <p>
+              Los datos personales no son transferidos a terceros para fines comerciales propios de
+              Lúmina W.
+            </p>
+            <p>
+              La transmisión a proveedores de infraestructura (Hostinger) se realiza bajo contratos
+              de procesamiento de datos que imponen las mismas obligaciones de protección aplicables
+              en Colombia, conforme al artículo 24 de la Ley 1581 de 2012.
+            </p>
+          </section>
+
+          <section id="h10" class="doc-section">
+            <span class="num">10 · Vigencia</span>
+            <h2>Vigencia de la política</h2>
+            <p>
+              Esta política rige a partir de su publicación. Cualquier modificación será publicada
+              en esta misma página y comunicada a los usuarios registrados por correo electrónico
+              con al menos
+              <strong>15 días de anticipación</strong> a su entrada en vigor.
+            </p>
+          </section>
+
+          <section id="h11" class="doc-section">
+            <span class="num">11 · Autoridad de control</span>
+            <h2>Autoridad de control</h2>
+            <p class="intro">
+              Si consideras que tus derechos no han sido atendidos satisfactoriamente por Lúmina W,
+              puedes presentar una queja ante la autoridad competente:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Superintendencia de Industria y Comercio <span class="doc-tag">SIC</span></dt>
+                  <dd>
+                    Delegatura para la Protección de Datos Personales. Cra. 13 # 27-00, Bogotá,
+                    Colombia.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Sitio web</dt>
+                  <dd>
+                    <a
+                      class="tc-link"
+                      href="https://www.sic.gov.co"
+                      target="_blank"
+                      rel="noopener noreferrer">www.sic.gov.co</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <p>
+              Te recomendamos intentar primero resolver la solicitud directamente con nosotros a
+              través de los canales de la sección 5, antes de acudir a la SIC.
+            </p>
+
+            <div class="doc-foot">
+              <div>
+                <div class="l">Documento vigente</div>
+                <div class="v">Publicado el 06 de mayo de 2026 · Ley 1581 de 2012</div>
+              </div>
+              <div class="links">
+                <a href="/terminos/"
+                  ><Icon name="lucide:file-text" width={14} height={14} /> Términos</a
+                >
+                <a href="/privacidad/"
+                  ><Icon name="lucide:lock" width={14} height={14} /> Privacidad</a
+                >
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+</LegalLayout>

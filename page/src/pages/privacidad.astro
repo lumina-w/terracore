@@ -1,0 +1,530 @@
+---
+import LegalLayout from '@layouts/LegalLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { waLink } from '@utils/constants';
+
+const email = 'contact@luminaw.co';
+const whatsapp = waLink();
+---
+
+<LegalLayout
+  title="Política de Privacidad y tratamiento de datos · TerraCore"
+  description="Política de privacidad y tratamiento de datos personales de TerraCore, operada por Lúmina W en Colombia, conforme a la Ley 1581 de 2012 de protección de datos."
+>
+  <!-- ── Hero ── -->
+  <section class="terms-hero reveal">
+    <div class="container">
+      <span class="eyebrow"><span class="num">·</span><span class="dot"></span>Documento legal</span
+      >
+      <h1>Política de <span class="em">Privacidad</span>.</h1>
+      <p>
+        Aquí te explicamos qué datos recopilamos, para qué los usamos y cómo los protegemos.
+        Operamos bajo la Ley 1581 de 2012 y el Decreto 1377 de 2013: tus datos están en buenas
+        manos.
+      </p>
+      <div class="terms-meta">
+        <div class="item">
+          <div class="l">Última actualización</div>
+          <div class="v">24 de septiembre de 2026</div>
+        </div>
+        <div class="item">
+          <div class="l">Marco legal</div>
+          <div class="v">Ley 1581 de 2012</div>
+        </div>
+        <div class="item">
+          <div class="l">Responsable</div>
+          <div class="v">Lúmina W</div>
+        </div>
+        <div class="item">
+          <div class="l">Contacto</div>
+          <div class="v">contact@luminaw.co</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TL;DR ── -->
+  <section class="tldr-band reveal">
+    <div class="container">
+      <div class="tldr-head">
+        <h2>Lo esencial, antes de entrar en detalle.</h2>
+        <p class="hint">
+          Este resumen facilita la lectura. En caso de duda prevalece el texto completo de las
+          secciones que siguen más abajo.
+        </p>
+      </div>
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:minimize-2" width={18} height={18} /></div>
+          <h3>Solo lo necesario</h3>
+          <p>
+            Recopilamos nombre, correo, teléfono y los datos operativos que tú mismo cargas. Nada
+            que no necesitemos para prestarte el servicio.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:shield-check" width={18} height={18} /></div>
+          <h3>No vendemos tu información</h3>
+          <p>
+            Tus datos no se ceden ni venden a terceros para fines comerciales. Solo los compartimos
+            con proveedores de infraestructura bajo contratos estrictos.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:lock" width={18} height={18} /></div>
+          <h3>Almacenamiento seguro</h3>
+          <p>
+            Cifrado TLS en tránsito, control de acceso por roles y revisiones periódicas. Servidores
+            en Europa con altos estándares de protección.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:leaf" width={18} height={18} /></div>
+          <h3>Ley 1581 de 2012</h3>
+          <p>
+            Somos Responsable del tratamiento bajo la ley colombiana de Habeas Data. Tienes plenos
+            derechos sobre tu información personal.
+          </p>
+        </div>
+        <div class="tldr-card warn">
+          <div class="card-icon"><Icon name="lucide:bar-chart-2" width={18} height={18} /></div>
+          <h3>Analítica anonimizada</h3>
+          <p>
+            Usamos Google Analytics 4 para mejorar el sitio. Los datos son anonimizados y no se
+            vinculan con tu identidad. Puedes hacer opt-out.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:download" width={18} height={18} /></div>
+          <h3>Exporta o suprime</h3>
+          <p>
+            Puedes descargar todos tus datos en cualquier momento. Al cerrar la cuenta los borramos
+            en 90 días. Tú decides.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Cuerpo ── -->
+  <section class="terms-body reveal">
+    <div class="container">
+      <div class="terms-layout">
+        <!-- TOC -->
+        <nav class="toc" aria-label="Índice del documento">
+          <div class="toc-label">Contenido</div>
+          <ol>
+            <li><a href="#p1">Responsable del tratamiento</a></li>
+            <li><a href="#p2">Datos que recopilamos</a></li>
+            <li><a href="#p3">Finalidades del tratamiento</a></li>
+            <li><a href="#p4">Base legal</a></li>
+            <li><a href="#p5">Almacenamiento y seguridad</a></li>
+            <li><a href="#p6">Compartición de datos</a></li>
+            <li><a href="#p7">Transferencias internacionales</a></li>
+            <li><a href="#p8">Retención de datos</a></li>
+            <li><a href="#p9">Tus derechos</a></li>
+            <li><a href="#p10">Cookies y analítica</a></li>
+            <li><a href="#p11">Cambios en la política</a></li>
+            <li><a href="#p12">Contacto</a></li>
+          </ol>
+        </nav>
+
+        <!-- Document -->
+        <article class="doc">
+          <section id="p1" class="doc-section">
+            <span class="num">01 · Responsable</span>
+            <h2>Responsable del tratamiento</h2>
+            <p class="intro">
+              El Responsable del tratamiento de datos personales, en los términos del artículo 3 de
+              la Ley 1581 de 2012, es <strong>Lúmina W</strong>, operadora de la plataforma
+              TerraCore.
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Razón social</dt>
+                  <dd>Lúmina W</dd>
+                </div>
+                <div>
+                  <dt>Domicilio</dt>
+                  <dd>Medellín, Antioquia, Colombia.</dd>
+                </div>
+                <div>
+                  <dt>Correo electrónico</dt>
+                  <dd><a class="tc-link" href={`mailto:${email}`}>{email}</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd>
+                    <a class="tc-link" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                      >+57 310 828 3088</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="p2" class="doc-section">
+            <span class="num">02 · Datos que recopilamos</span>
+            <h2>Datos que recopilamos</h2>
+            <p class="intro">
+              Recopilamos únicamente la información estrictamente necesaria para prestarte el
+              servicio y cumplir con nuestras obligaciones legales:
+            </p>
+            <h3>2.1. Datos de cuenta</h3>
+            <ul>
+              <li>Nombre completo o razón social.</li>
+              <li>Correo electrónico y número de teléfono de contacto.</li>
+              <li>Nombre de la finca u organización.</li>
+              <li>Información de facturación (en planes de pago).</li>
+            </ul>
+            <h3>2.2. Datos operativos</h3>
+            <p>
+              Registros de animales, producción, insumos, salud animal y finanzas que tú mismo
+              cargas en la plataforma. Estos datos son de tu propiedad; los procesamos únicamente
+              para prestarte el servicio.
+            </p>
+            <h3>2.3. Datos de uso y técnicos</h3>
+            <ul>
+              <li>Páginas visitadas y funciones utilizadas (anonimizados mediante GA4).</li>
+              <li>Dirección IP, tipo de navegador y sistema operativo (para soporte técnico).</li>
+            </ul>
+          </section>
+
+          <section id="p3" class="doc-section">
+            <span class="num">03 · Finalidades</span>
+            <h2>Finalidades del tratamiento</h2>
+            <p class="intro">Tus datos se tratan exclusivamente para los siguientes fines:</p>
+            <ol class="sub">
+              <li>Prestar, administrar y mejorar los servicios de TerraCore.</li>
+              <li>Gestionar la relación contractual y la facturación.</li>
+              <li>
+                Enviar notificaciones relacionadas con el servicio (actualizaciones, alertas,
+                soporte).
+              </li>
+              <li>Brindar atención al cliente y soporte técnico.</li>
+              <li>Cumplir con obligaciones legales y regulatorias vigentes en Colombia.</li>
+            </ol>
+            <p>
+              No utilizamos tus datos para publicidad de terceros ni los cedemos para fines
+              comerciales ajenos al servicio.
+            </p>
+          </section>
+
+          <section id="p4" class="doc-section">
+            <span class="num">04 · Base legal</span>
+            <h2>Base legal</h2>
+            <p>El tratamiento de datos se realiza con base en:</p>
+            <ul>
+              <li>
+                <strong>Ejecución del contrato:</strong> los datos necesarios para prestar el servicio
+                contratado.
+              </li>
+              <li>
+                <strong>Consentimiento informado:</strong> otorgado al momento de registrarte y aceptar
+                estos términos.
+              </li>
+              <li>
+                <strong>Obligación legal:</strong> cumplimiento de normas tributarias, contables y regulatorias
+                colombianas.
+              </li>
+            </ul>
+            <p>Todo conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+          </section>
+
+          <section id="p5" class="doc-section">
+            <span class="num">05 · Seguridad</span>
+            <h2>Almacenamiento y seguridad</h2>
+            <p>
+              Implementamos medidas técnicas y organizativas adecuadas para proteger tus datos
+              contra acceso no autorizado, pérdida, alteración o divulgación:
+            </p>
+            <ul>
+              <li>Cifrado en tránsito mediante TLS.</li>
+              <li>Control de acceso basado en roles.</li>
+              <li>Revisiones periódicas de seguridad.</li>
+              <li>Servidores Hostinger VPS ubicados en Europa.</li>
+            </ul>
+            <div class="doc-callout">
+              <div class="callout-icon">
+                <Icon name="lucide:alert-triangle" width={18} height={18} />
+              </div>
+              <div>
+                <div class="callout-label">Importante</div>
+                <p>
+                  Ningún sistema es 100% seguro. Si detectas alguna vulnerabilidad o uso no
+                  autorizado de tus datos, notifícanos de inmediato a <a
+                    class="tc-link"
+                    href={`mailto:${email}`}>{email}</a
+                  >.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="p6" class="doc-section">
+            <span class="num">06 · Compartición</span>
+            <h2>Compartición de datos</h2>
+            <p class="intro">Solo compartimos datos con terceros en los siguientes supuestos:</p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Proveedores de infraestructura <span class="doc-tag">necesario</span></dt>
+                  <dd>
+                    Hostinger VPS (alojamiento), bajo contratos de procesamiento de datos que
+                    garantizan confidencialidad e iguales niveles de protección.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Obligación legal <span class="doc-tag">requerido</span></dt>
+                  <dd>
+                    Cuando una autoridad competente lo requiera mediante orden judicial o acto
+                    administrativo debidamente ejecutoriado.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <h3>6.1. Procesadores de datos</h3>
+            <p>
+              Para prestar el servicio nos apoyamos en proveedores especializados que actúan como
+              procesadores de datos (encargados del tratamiento) conforme al GDPR y a la normativa
+              colombiana de protección de datos:
+            </p>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>Vercel <span class="doc-tag">alojamiento del sitio y formulario</span></dt>
+                  <dd>
+                    Vercel aloja este sitio y recibe la información que envías en el formulario de
+                    contacto. Consulta su <a
+                      class="tc-link"
+                      href="https://vercel.com/legal/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >política de privacidad<span class="sr-only">
+                        (abre en una pestaña nueva)</span
+                      ></a
+                    >.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Supabase <span class="doc-tag">formulario de contacto</span></dt>
+                  <dd>
+                    Almacenamos en Supabase la información que envías en el formulario de contacto.
+                    Consulta su <a
+                      class="tc-link"
+                      href="https://supabase.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >política de privacidad<span class="sr-only">
+                        (abre en una pestaña nueva)</span
+                      ></a
+                    >.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Brevo <span class="doc-tag">formulario de contacto</span></dt>
+                  <dd>
+                    Usamos Brevo para enviarnos por correo el aviso de cada mensaje del formulario
+                    de contacto, con los datos que escribiste. Consulta su <a
+                      class="tc-link"
+                      href="https://www.brevo.com/legal/privacypolicy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >política de privacidad<span class="sr-only">
+                        (abre en una pestaña nueva)</span
+                      ></a
+                    >.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Google (Gmail SMTP) <span class="doc-tag">correos transaccionales</span></dt>
+                  <dd>
+                    Utilizamos Gmail SMTP para el envío de correos transaccionales de la plataforma:
+                    confirmación de cuenta y restablecimiento de contraseña. Consulta su <a
+                      class="tc-link"
+                      href="https://policies.google.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >política de privacidad<span class="sr-only">
+                        (abre en una pestaña nueva)</span
+                      ></a
+                    >.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="p7" class="doc-section">
+            <span class="num">07 · Transferencias internacionales</span>
+            <h2>Transferencias internacionales</h2>
+            <p>Tus datos se almacenan en la infraestructura de Hostinger VPS, Vercel y Supabase.</p>
+            <p>
+              Toda transferencia internacional que esto implique se realiza conforme al artículo 24
+              de la Ley 1581 de 2012, bajo contratos que obligan al receptor a las mismas garantías
+              aplicables en Colombia.
+            </p>
+          </section>
+
+          <section id="p8" class="doc-section">
+            <span class="num">08 · Retención</span>
+            <h2>Retención de datos</h2>
+            <p>
+              Conservamos tus datos mientras tu cuenta esté activa o sea necesario para cumplir
+              obligaciones legales, contractuales o contables.
+            </p>
+            <h3>8.1. Al cancelar la cuenta</h3>
+            <p>
+              Los datos operativos permanecen disponibles para descarga durante noventa (90) días a
+              partir del cierre de la cuenta. Transcurrido ese plazo, son eliminados de forma segura
+              e irreversible de los sistemas productivos.
+            </p>
+            <h3>8.2. Obligaciones legales</h3>
+            <p>
+              Algunos datos de facturación y transaccionales pueden conservarse por el plazo que
+              exija la normativa tributaria colombiana (generalmente 10 años), con acceso
+              restringido.
+            </p>
+          </section>
+
+          <section id="p9" class="doc-section">
+            <span class="num">09 · Tus derechos</span>
+            <h2>Tus derechos</h2>
+            <p class="intro">
+              Como titular de datos personales en Colombia, conforme al artículo 8 de la Ley 1581 de
+              2012, tienes los siguientes derechos:
+            </p>
+            <ul>
+              <li>
+                <strong>Acceso:</strong> conocer qué datos personales tenemos sobre ti y cómo los usamos.
+              </li>
+              <li>
+                <strong>Actualización y rectificación:</strong> corregir datos incompletos, inexactos
+                o desactualizados.
+              </li>
+              <li>
+                <strong>Supresión:</strong> solicitar la eliminación de tus datos cuando no exista obligación
+                legal de conservarlos.
+              </li>
+              <li>
+                <strong>Revocación del consentimiento:</strong> retirar la autorización para el tratamiento
+                en cualquier momento.
+              </li>
+              <li>
+                <strong>Prueba de autorización:</strong> solicitar copia de la autorización que otorgaste.
+              </li>
+              <li>
+                <strong>Queja ante la SIC:</strong> presentar reclamación ante la Superintendencia de
+                Industria y Comercio.
+              </li>
+            </ul>
+            <p>
+              Para ejercer cualquiera de estos derechos, consulta nuestra <a
+                class="tc-link"
+                href="/habeas-data/">Política de Habeas Data</a
+              >
+              donde encontrarás el procedimiento y plazos de respuesta.
+            </p>
+          </section>
+
+          <section id="p10" class="doc-section">
+            <span class="num">10 · Cookies</span>
+            <h2>Cookies y analítica</h2>
+            <p>
+              Usamos <strong>Google Analytics 4 (GA4)</strong> para entender cómo se utiliza el sitio
+              web y mejorar la experiencia. Los datos de GA4 son anonimizados y no se vinculan con tu
+              identidad personal.
+            </p>
+            <p>
+              También usamos <strong>Vercel Web Analytics</strong> y <strong
+                >Vercel Speed Insights</strong
+              >
+              para medir visitas y el rendimiento de carga de las páginas. No usan cookies ni guardan
+              datos en tu navegador, y la información se procesa de forma agregada, sin identificarte.
+            </p>
+            <h3>10.1. Opt-out</h3>
+            <p>
+              Puedes optar por no participar instalando la extensión oficial de exclusión de Google
+              Analytics para tu navegador, o configurando las preferencias de privacidad de tu
+              browser.
+            </p>
+            <h3>10.2. Sin rastreo de terceros</h3>
+            <p>
+              No instalamos cookies de publicidad, retargeting ni seguimiento cruzado de sitios. Las
+              únicas cookies que usamos son las estrictamente funcionales para el funcionamiento del
+              servicio.
+            </p>
+          </section>
+
+          <section id="p11" class="doc-section">
+            <span class="num">11 · Cambios</span>
+            <h2>Cambios en la política</h2>
+            <p>
+              Podemos actualizar esta política en cualquier momento. Los cambios materiales serán
+              comunicados por correo electrónico con al menos <strong
+                >15 días de anticipación</strong
+              > a su entrada en vigor.
+            </p>
+            <p>
+              La versión actualizada se publicará en esta misma página con la nueva fecha de
+              vigencia. El uso continuado del servicio tras la entrada en vigor implica aceptación
+              de los cambios.
+            </p>
+          </section>
+
+          <section id="p12" class="doc-section">
+            <span class="num">12 · Contacto</span>
+            <h2>Contacto</h2>
+            <p class="intro">
+              Para cualquier consulta sobre privacidad, tratamiento de datos o ejercicio de
+              derechos, escríbenos. Respondemos en menos de un día hábil:
+            </p>
+            <dl>
+              <div>
+                <dt>Privacidad y tratamiento de datos</dt>
+                <dd><a class="tc-link" href={`mailto:${email}`}>{email}</a></dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a class="tc-link" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                    >+57 310 828 3088</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Habeas Data: ejercicio de derechos</dt>
+                <dd>
+                  Consulta el procedimiento completo en <a class="tc-link" href="/habeas-data/"
+                    >terracoreapp.co/habeas-data</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Domicilio del Responsable</dt>
+                <dd>Lúmina W · Medellín, Antioquia, Colombia.</dd>
+              </div>
+            </dl>
+
+            <div class="doc-foot">
+              <div>
+                <div class="l">Documento vigente</div>
+                <div class="v">Publicado el 23 de septiembre de 2026</div>
+              </div>
+              <div class="links">
+                <a href="/terminos/"
+                  ><Icon name="lucide:file-text" width={14} height={14} /> Términos</a
+                >
+                <a href="/habeas-data/"
+                  ><Icon name="lucide:shield-check" width={14} height={14} /> Habeas Data</a
+                >
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+</LegalLayout>

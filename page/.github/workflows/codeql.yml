@@ -1,0 +1,44 @@
+name: CodeQL
+
+# SAST con CodeQL para JavaScript/TypeScript.
+#
+# IMPORTANTE: el code scanning de CodeQL en un repositorio PRIVADO de
+# organización requiere GitHub Advanced Security (GHAS). En el plan actual
+# fallaría. Por eso este workflow está gateado a ejecución MANUAL
+# (workflow_dispatch) y no corre en cada push/PR.
+#
+# Para activarlo por completo cuando tengan GHAS (o si el repo se hace público),
+# descomenta el bloque `push` / `pull_request` / `schedule` de abajo.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # pull_request:
+  #   branches: [main]
+  # schedule:
+  #   - cron: '0 6 * * 1' # lunes 06:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    uses: lumina-w/agents/.github/workflows/shared-codeql.yml@v4
+    # Lógica en lumina-w/agents (shared-codeql.yml). security-events: write es
+    # lo único imprescindible para publicar los resultados en Code scanning;
+    # los otros dos los pide la propia action.
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    with:
+      runner-label: '["self-hosted", "build", "lumina-w"]'
+      language: javascript-typescript
+      queries: security-and-quality
+      # Bloqueante, como antes: solo corre a mano (workflow_dispatch).
+      blocking: true
+      timeout-minutes: 15
