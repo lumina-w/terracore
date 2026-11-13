@@ -1,0 +1,103 @@
+import path from 'path'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vitest/config'
+import { VitePWA } from 'vite-plugin-pwa'
+
+export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test/setup.ts'],
+    css: false,
+    // .claude holds agent worktrees: running their copy of the suite against
+    // this checkout's sources reports failures that belong to another branch.
+    exclude: ['**/node_modules/**', '**/dist/**', '**/.claude/**'],
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.ico', 'logo.png', 'apple-touch-icon.png'],
+      manifest: {
+        name: 'TerraCore',
+        short_name: 'TerraCore',
+        description: 'Gestión agropecuaria para fincas colombianas',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait-primary',
+        theme_color: '#1f2937',
+        background_color: '#ffffff',
+        lang: 'es',
+        screenshots: [
+          {
+            src: '/screenshot-mobile.png',
+            sizes: '390x844',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: 'TerraCore — Panel principal',
+          },
+          {
+            src: '/screenshot-desktop.png',
+            sizes: '1280x800',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'TerraCore — Dashboard',
+          },
+        ],
+        icons: [
+          {
+            src: '/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: '/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+          {
+            src: '/icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        // The service worker precaches the app shell and nothing else. Do not add a
+        // `runtimeCaching` route for /api/: Cache Storage is keyed by URL, not by user, so the
+        // next account on a shared device would get the previous one's answers as a normal 200.
+        // The offline copy of the API is per user and lives in Dexie (`src/lib/apiCache.ts`);
+        // `src/lib/swCache.ts` deletes the cache that older builds left behind.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+      },
+    }),
+  ],
+  resolve: {
+    alias: { "@": path.resolve(__dirname, "./src") },
+  },
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+    },
+  },
+  build: {
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('recharts')) return 'charts';
+            if (id.includes('react') || id.includes('react-router')) return 'vendor';
+          }
+        },
+      },
+    },
+  },
+});

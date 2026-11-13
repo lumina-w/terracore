@@ -1,0 +1,144 @@
+import { AlertCircle, ArrowLeft, CheckCircle2, KeyRound, Lock } from 'lucide-react'
+import { useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { InputGroup } from '@/components/molecules/input-group'
+import { Notice } from '@/components/molecules/notice'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { TextAction } from '@/components/ui/text-action'
+import {
+  CARD_BUTTON_CLASS,
+  CARD_INPUT_CLASS,
+  AuthShell,
+  PasswordToggle,
+  PwRule,
+} from '@/features/auth/password-parts'
+import { AuthError, resetPassword } from '@/services/auth'
+import { isStrongPassword, passwordChecks, PASSWORD_PLACEHOLDER } from '@/lib/password'
+
+export function ResetPasswordPage() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const token = params.get('token') ?? ''
+
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [done, setDone] = useState(false)
+
+  const isValid = isStrongPassword(password) && password === confirm
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!token) {
+      setError('Token inválido o expirado.')
+      return
+    }
+    setError(null)
+    setLoading(true)
+    try {
+      await resetPassword(token, password)
+      setDone(true)
+      setTimeout(() => {
+        sessionStorage.setItem('resetSuccess', '1')
+        navigate('/ingresar')
+      }, 2000)
+    } catch (err) {
+      setError(err instanceof AuthError ? err.message : 'Error inesperado.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <AuthShell title="Nueva contraseña" subtitle="Ingresa tu nueva contraseña para TerraCore.">
+      {done ? (
+        <div className="flex flex-col items-center gap-3 py-2 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-success-100 text-success-foreground">
+            <CheckCircle2 size={28} />
+          </span>
+          <p className="text-md font-semibold text-foreground">
+            ¡Contraseña actualizada! Redirigiendo…
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          {error && (
+            <Notice tone="error" icon={<AlertCircle size={16} className="shrink-0" />}>
+              {error}
+            </Notice>
+          )}
+
+          <div>
+            <InputGroup label="Nueva contraseña" required size="lg">
+              <Input
+                type={showPass ? 'text' : 'password'}
+                placeholder={PASSWORD_PLACEHOLDER}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
+                iconLeft={<Lock size={16} />}
+                iconRight={
+                  <PasswordToggle shown={showPass} onToggle={() => setShowPass((v) => !v)} />
+                }
+                className={CARD_INPUT_CLASS}
+              />
+            </InputGroup>
+            {password.length > 0 && (
+              <div className="mt-2 flex flex-col gap-1">
+                {passwordChecks(password).map(({ rule, ok }) => (
+                  <PwRule key={rule.key} ok={ok} label={rule.label} />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <InputGroup
+            label="Confirmar contraseña"
+            required
+            size="lg"
+            error={
+              confirm.length > 0 && password !== confirm
+                ? 'Las contraseñas no coinciden.'
+                : undefined
+            }
+          >
+            <Input
+              type={showConfirm ? 'text' : 'password'}
+              placeholder="Repite la contraseña"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              autoComplete="new-password"
+              iconLeft={<Lock size={16} />}
+              iconRight={
+                <PasswordToggle shown={showConfirm} onToggle={() => setShowConfirm((v) => !v)} />
+              }
+              className={CARD_INPUT_CLASS}
+            />
+          </InputGroup>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            fullWidth
+            loading={loading}
+            disabled={!isValid || loading}
+            iconLeft={<KeyRound size={16} />}
+            className={CARD_BUTTON_CLASS}
+          >
+            Guardar nueva contraseña
+          </Button>
+        </form>
+      )}
+      <div className="flex justify-center">
+        <TextAction onClick={() => navigate('/ingresar')} icon={<ArrowLeft size={14} />}>
+          Volver a ingresar
+        </TextAction>
+      </div>
+    </AuthShell>
+  )
+}

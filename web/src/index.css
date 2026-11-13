@@ -1,0 +1,621 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'intro.js/introjs.css';
+
+@theme {
+  /* ── Brand: forest green ── */
+  --color-primary: #1b4332;
+  --color-primary-hover: #285a44;
+  --color-primary-active: #0f3d2a;
+  --color-primary-foreground: #ffffff;
+  --color-primary-50: #eef5f1;
+  --color-primary-100: #dcebe2;
+  --color-primary-200: #bfd9cb;
+  --color-primary-300: #8fbda3;
+  --color-primary-400: #5c9a78;
+  --color-primary-500: #3a7556;
+  --color-primary-600: #285a44;
+  --color-primary-700: #1b4332;
+  --color-primary-800: #0f3d2a;
+  --color-primary-900: #0d2a1f;
+
+  /* ── Brand: amber ── */
+  --color-accent: #d97706;
+  --color-accent-hover: #b36110;
+  --color-accent-active: #92500b;
+  --color-accent-foreground: #ffffff;
+  --color-accent-50: #fef6e8;
+  --color-accent-100: #fdebd0;
+  --color-accent-500: #ed8b1f;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b36110;
+
+  /* ── Surfaces ── */
+  --color-background: #f9f7f4;
+  --color-foreground: #0f3d2a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f3d2a;
+  --color-muted: #f4f2ee;
+  --color-muted-foreground: #5a615c;
+  --color-border: #e5e7e1;
+  --color-input: #e5e7e1;
+  --color-border-strong: #cfd2cc;
+  --color-placeholder: #8a918c;
+  --color-ring: rgba(27, 67, 50, 0.12);
+  --color-ring-error: rgba(244, 67, 54, 0.12);
+
+  /* ── Sidebar ── */
+  --color-sidebar: #0d2a1f;
+  --color-sidebar-foreground: rgba(255, 255, 255, 0.92);
+  --color-sidebar-muted: rgba(255, 255, 255, 0.62);
+  --color-sidebar-active: rgba(217, 119, 6, 0.16);
+  --color-sidebar-accent: #d97706;
+
+  /* ── Semantic: success ── */
+  --color-success: #4caf50;
+  --color-success-100: #e8f5e9;
+  --color-success-300: #a5d6a7;
+  --color-success-foreground: #1b5e20;
+
+  /* ── Semantic: warning ── */
+  --color-warning: #ffc107;
+  --color-warning-100: #fff8e1;
+  --color-warning-300: #ffe082;
+  --color-warning-foreground: #7a4f01;
+  --color-warning-dot: #e0a800;
+
+  /* ── Semantic: destructive / error ── */
+  --color-destructive: #f44336;
+  --color-destructive-100: #ffebee;
+  --color-destructive-300: #ef9a9a;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-900: #7f1d1d;
+
+  /* ── Semantic: info ── */
+  --color-info: #2196f3;
+  --color-info-100: #e3f2fd;
+  --color-info-300: #90caf9;
+  --color-info-foreground: #0d47a1;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom font sizes (overrides v4 defaults) */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
+  /* ── Border radius (overrides v4 defaults) ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-pill: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(13, 42, 31, 0.06), 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 42, 31, 0.08), 0 2px 4px rgba(13, 42, 31, 0.04);
+  --shadow-lg: 0 12px 32px rgba(13, 42, 31, 0.1), 0 4px 8px rgba(13, 42, 31, 0.04);
+  --shadow-xl: 0 24px 64px rgba(13, 42, 31, 0.16);
+  --shadow-fab: 0 12px 32px rgba(13, 42, 31, 0.25);
+
+  /* ── Motion ── */
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+/* ── Hero gradients (login, marketing panels) ── */
+:root {
+  --gradient-hero: radial-gradient(120% 90% at 15% 110%, #1b4332 0%, #0d2a1f 62%);
+  --gradient-hero-glow: radial-gradient(
+    closest-side,
+    rgba(217, 119, 6, 0.22),
+    rgba(217, 119, 6, 0)
+  );
+}
+
+@keyframes tc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tc-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes tc-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tc-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@theme {
+  --animate-tc-fade-up: tc-fade-up 180ms cubic-bezier(0.2, 0, 0.1, 1) backwards;
+  --animate-tc-float: tc-float 3.6s ease-in-out infinite;
+  --animate-tc-slide-in-right: tc-slide-in-right 280ms ease-out backwards;
+  --animate-tc-slide-in-left: tc-slide-in-left 280ms ease-out backwards;
+}
+
+/* ── Global resets ── */
+html {
+  scroll-behavior: smooth;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+}
+
+/* ── Typography roles (design system) ── */
+@utility tc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+@utility tc-page-title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+@utility tc-page-title-mobile {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+@utility tc-kpi {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@utility tc-display {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+#root {
+  min-height: 100svh;
+}
+
+/* ── Global interaction transitions ── */
+button,
+a,
+[role='button'],
+label[for] {
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease,
+    transform 100ms ease;
+}
+
+button:active:not(:disabled),
+[role='button']:active {
+  transform: scale(0.97);
+}
+
+input,
+textarea,
+select {
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+/* Subtle lift on card-like clickable elements */
+[data-clickable],
+.hover\:shadow-md {
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+[data-clickable]:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Scrollbar global ───────────────────────────────── */
+
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 9999px;
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+/* Room for the bottom menu (MobileNav) under <main>. Tailwind drops the `+` of a
+   calc() arbitrary value, so it lives here. From `lg` the sidebar replaces the
+   bottom menu and there is no gap. */
+.tc-main-pad {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .tc-main-pad {
+    padding-bottom: 0;
+  }
+}
+
+/* Sidebar — scrollbar en blanco suave sobre fondo oscuro */
+aside ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+aside ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+aside {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Summary card badge area — thumb color driven by --sb-thumb CSS var */
+.badges-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb, var(--color-primary)) rgba(0, 0, 0, 0.08);
+}
+.badges-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.badges-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+}
+.badges-scroll::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb, var(--color-primary));
+  border-radius: 9999px;
+}
+
+/* ── Intro.js tour — TerraCore theme ───────────────────── */
+/* ── Tour tooltip ────────────────────────────────────────────── */
+.tc-tour-tooltip.introjs-tooltip {
+  background-color: #1b4332;
+  color: #f9f7f4;
+  border: 1px solid #285a44;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 280px;
+  max-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Header: title only (skip is moved out by JS) */
+.tc-tour-tooltip .introjs-tooltip-header {
+  padding: 20px 20px 0;
+}
+
+.tc-tour-tooltip .introjs-tooltip-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  width: 100%;
+}
+
+/* Body text */
+.tc-tour-tooltip .introjs-tooltiptext {
+  color: rgba(249, 247, 244, 0.88);
+  padding: 8px 20px 0;
+  font-size: 13.5px;
+}
+
+/* Bullets */
+.tc-tour-tooltip .introjs-bullets {
+  padding: 10px 20px 0;
+}
+
+.tc-tour-tooltip .introjs-bullets ul li a {
+  background: rgba(249, 247, 244, 0.3);
+}
+
+.tc-tour-tooltip .introjs-bullets ul li a.active,
+.tc-tour-tooltip .introjs-bullets ul li a:hover {
+  background: #d97706;
+}
+
+/* Buttons row: 3 centered */
+.tc-tour-tooltip .introjs-tooltipbuttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 20px 18px;
+  margin-top: 14px;
+  white-space: normal;
+}
+
+/* Base button — reset inline + float from introjs defaults */
+.tc-tour-tooltip .introjs-button {
+  display: block;
+  float: none;
+  box-sizing: border-box;
+  min-width: 80px;
+  background-color: #d97706;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 6px;
+  cursor: pointer;
+  text-shadow: none;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.3;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.tc-tour-tooltip .introjs-button:hover {
+  background-color: #b36110;
+  color: #ffffff;
+}
+
+/* Anterior: ghost */
+.tc-tour-tooltip .introjs-prevbutton {
+  background-color: transparent;
+  color: rgba(249, 247, 244, 0.7);
+  border: 1px solid rgba(249, 247, 244, 0.22);
+}
+
+.tc-tour-tooltip .introjs-prevbutton:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f9f7f4;
+}
+
+/* Disabled prev (first step) — keep grid slot but invisible */
+.tc-tour-tooltip .introjs-disabled,
+.tc-tour-tooltip .introjs-disabled:hover {
+  background-color: transparent;
+  border-color: transparent;
+  color: transparent;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Skip button (moved into grid by JS) — reset absolute defaults */
+.tc-tour-tooltip .introjs-tooltipbuttons .introjs-skipbutton {
+  position: static;
+  top: auto;
+  right: auto;
+  min-width: 80px;
+  height: auto;
+  line-height: 1.3;
+  display: block;
+  float: none;
+  background-color: transparent;
+  color: rgba(249, 247, 244, 0.55);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(249, 247, 244, 0.22);
+  border-radius: 6px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.tc-tour-tooltip .introjs-tooltipbuttons .introjs-skipbutton:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f9f7f4;
+}
+
+/* Hide skip while still in header (before JS moves it) */
+.tc-tour-tooltip .introjs-tooltip-header .introjs-skipbutton {
+  display: none;
+}
+
+.tc-tour-tooltip .introjs-bullets ul li a {
+  background: rgba(249, 247, 244, 0.3);
+}
+
+.tc-tour-tooltip .introjs-bullets ul li a.active,
+.tc-tour-tooltip .introjs-bullets ul li a:hover {
+  background: #d97706;
+}
+
+.introjs-overlay {
+  background-color: rgba(13, 42, 31, 0.6) !important;
+}
+
+.introjs-helperLayer {
+  border-radius: 8px;
+  box-shadow:
+    rgba(13, 42, 31, 0.7) 0 0 0 9999px,
+    0 0 0 3px #1b4332 !important;
+}
+
+/* Progress bar (replaces bullets: too many steps for one row) */
+.tc-tour-tooltip .introjs-progress {
+  height: 4px;
+  margin: 14px 20px 0;
+  background-color: rgba(249, 247, 244, 0.15);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.tc-tour-tooltip .introjs-progressbar {
+  background-color: #d97706;
+  border-radius: 9999px;
+  transition: width 200ms ease;
+}
+
+/* Offline step: highlighted as a feature */
+.tc-tour-tooltip--feature.introjs-tooltip {
+  border-color: #d97706;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(217, 119, 6, 0.35);
+}
+
+.tc-tour-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background-color: rgba(217, 119, 6, 0.18);
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tc-tour-legend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.tc-tour-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tc-tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.tc-tour-dot--ok {
+  background-color: #22c55e;
+}
+
+.tc-tour-dot--pending {
+  background-color: #f59e0b;
+}
+
+.tc-tour-dot--off {
+  background-color: #ef4444;
+}
+
+/* Outline, not box-shadow: the helper layer's shadow is the dimmed overlay */
+.introjs-helperLayer.tc-tour-highlight--feature {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+  animation: tc-tour-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tc-tour-pulse {
+  0%,
+  100% {
+    outline-color: rgba(217, 119, 6, 1);
+    outline-offset: 2px;
+  }
+  50% {
+    outline-color: rgba(217, 119, 6, 0.2);
+    outline-offset: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introjs-helperLayer.tc-tour-highlight--feature {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tc-tour-tooltip.introjs-tooltip {
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Recharts line fade transition */
+.recharts-line {
+  transition: opacity 200ms ease;
+}
