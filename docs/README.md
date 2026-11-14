@@ -17,11 +17,10 @@ Este repo tiene dos partes:
 - Ramas: `terracore-docs` tiene `dev` y `main`, y no tiene `stg` (comprobado con `git ls-remote` el 2026-11-10). Los cambios entran por PR contra `dev` (ver `CLAUDE.md`).
 - `docs/brand.md` y `docs/commercial.md` son documentos vivos, sin fecha en el nombre (la fecha va en su cabecera). No están en la lista `managed` de `docs-sync.config.yml`: el sync no los edita.
 - El workflow compartido `docs-sync.yml` (`lumina-w/agents`) busca y valida los md fechados en la raíz del repo. Mientras no soporte una carpeta de docs, el sync diario no encontrará los archivos de `docs/`.
-- Se actualiza cada día a las 06:00 (America/Bogota) con `.github/workflows/docs-daily-sync.yml`, que llama al workflow reutilizable `lumina-w/agents/.github/workflows/docs-sync.yml@v4`.
+- Se actualiza cada día (06:00 terracore, 06:20 okroot, 06:40 luminaw, America/Bogota) con `.github/workflows/docs-daily-sync.yml`, que llama al workflow reutilizable `lumina-w/agents/.github/workflows/docs-sync.yml@v4`.
 - Config del proyecto: `docs-sync.config.yml`. Estado del último sync: `.docs-sync/state.json`. Último reporte: `.docs-sync/last-report.md`.
 - `business-model` es protegido: el job nunca lo edita.
 - Los docs de toda la organización (`git-flow`, `secrets-organizacion`, `dev-agent`) viven en `lumina-w/luminaw-docs`.
-- Espejo de solo lectura en Google Drive (`terracore/terracore-docs`), actualizado tras cada merge del sync. Drive nunca se edita a mano.
 - Qué corre solo y qué hace una persona (sync, dev agent, auto-merge, limpieza, promociones): `git-flow-*.md` en `lumina-w/luminaw-docs`, sección "Automatizaciones".
 
 ## Guías escritas a mano
