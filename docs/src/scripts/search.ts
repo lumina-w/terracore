@@ -1,132 +1,321 @@
-// Client-side search over /search-index.json (built from the guide pages).
-interface Entry {
+// Global search modal replicating the app's GlobalSearch behavior.
+interface Destination {
   id: string;
-  title: string;
-  group: string;
-  summary: string;
+  pageId?: string;
+  label: string;
+  category: 'Sección' | 'Guía' | 'App';
+  icon: string;
+  primary: boolean;
+  href: string;
+  external?: boolean;
+  keywords?: string;
+}
+
+interface SearchIndexEntry {
+  id: string;
   headings: string[];
   text: string;
 }
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-let index: Promise<(Entry & { f: { title: string; heads: string; text: string } })[]> | null = null;
-
-function load() {
-  index ??= fetch('/search-index.json')
-    .then((r) => r.json() as Promise<Entry[]>)
-    .then((rows) =>
-      rows.map((e) => ({
-        ...e,
-        f: { title: fold(e.title), heads: fold(e.headings.join(' ')), text: fold(e.text) },
-      })),
-    )
-    .catch(() => []);
-  return index;
+interface IndexedDestination extends Destination {
+  f: {
+    label: string;
+    category: string;
+    keywords: string;
+    headings: string;
+    text: string;
+    all: string;
+  };
 }
 
-function score(e: Awaited<NonNullable<typeof index>>[number], tokens: string[]) {
-  let total = 0;
-  for (const t of tokens) {
-    const inTitle = e.f.title.includes(t);
-    const inHeads = e.f.heads.includes(t);
-    const inText = e.f.text.includes(t);
-    if (!inTitle && !inHeads && !inText) return 0;
-    total += (inTitle ? 10 : 0) + (inHeads ? 4 : 0) + (inText ? 1 : 0);
-  }
-  return total;
-}
+const MODAL_MS = 300;
+const MODAL_EASE = 'ease-out';
+const LAYER_FRAMES: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
+const CARD_FRAMES: Keyframe[] = [
+  { opacity: 0, transform: 'scale(0.9)' },
+  { opacity: 1, offset: 0.5 },
+  { opacity: 1, transform: 'scale(1)' },
+];
 
-function row(e: Entry, selected: boolean) {
-  const a = document.createElement('a');
-  a.className = 'res-row';
-  a.href = `/${e.id}/`;
-  a.setAttribute('role', 'option');
-  a.setAttribute('aria-selected', String(selected));
-  const t = document.createElement('span');
-  t.className = 'res-title';
-  t.textContent = e.title;
-  const m = document.createElement('span');
-  m.className = 'res-meta';
-  m.textContent = `${e.group} · ${e.summary}`;
-  a.append(t, m);
-  return a;
-}
+const fold = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 
-document.querySelectorAll<HTMLElement>('[data-search]').forEach((root) => {
-  const input = root.querySelector<HTMLInputElement>('[data-search-input]');
-  const box = root.querySelector<HTMLElement>('[data-search-results]');
-  if (!input || !box) return;
-  let current = -1;
+const canAnimate = (el: Element) =>
+  typeof el.animate === 'function' &&
+  !(
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+function initGlobalSearch() {
+  const layer = document.getElementById('global-search-modal');
+  if (!layer || layer.dataset.gsReady) return;
+  layer.dataset.gsReady = 'true';
+
+  const dialog = layer.querySelector<HTMLElement>('[data-gs-dialog]');
+  const input = layer.querySelector<HTMLInputElement>('[data-search-input]');
+  const list = layer.querySelector<HTMLUListElement>('[data-gs-list]');
+  const empty = layer.querySelector<HTMLElement>('[data-gs-empty]');
+  const emptyTitle = layer.querySelector<HTMLElement>('[data-gs-empty-title]');
+  const bank = layer.querySelector<HTMLElement>('[data-gs-icon-bank]');
+  const dataEl = layer.querySelector<HTMLScriptElement>('[data-gs-destinations]');
+
+  if (!dialog || !input || !list || !empty || !emptyTitle || !dataEl) return;
+
+  const rawDestinations: Destination[] = JSON.parse(dataEl.textContent || '[]');
+  const buildIndexed = (d: Destination, headings = '', text = ''): IndexedDestination => {
+    const fLabel = fold(d.label);
+    const fCat = fold(d.category);
+    const fKw = fold(d.keywords ?? '');
+    const fHeads = fold(headings);
+    const fText = fold(text);
+    return {
+      ...d,
+      f: {
+        label: fLabel,
+        category: fCat,
+        keywords: fKw,
+        headings: fHeads,
+        text: fText,
+        all: `${fLabel} ${fCat} ${fKw} ${fHeads} ${fText}`,
+      },
+    };
+  };
+
+  let destinations: IndexedDestination[] = rawDestinations.map((d) => buildIndexed(d));
+  let indexLoaded = false;
+  let indexPromise: Promise<void> | null = null;
+  let isOpen = false;
+  let activeIndex = 0;
+  let currentResults: IndexedDestination[] = [];
+  let closeToken = 0;
+
+  const cloneIcon = (name: string): SVGElement | null => {
+    const src =
+      bank?.querySelector(`[data-gs-icon="${name}"] svg`) ??
+      bank?.querySelector('[data-gs-icon="file-text"] svg');
+    return src ? (src.cloneNode(true) as SVGElement) : null;
+  };
+
+  const loadIndex = () => {
+    if (indexLoaded) return Promise.resolve();
+    indexPromise ??= fetch('/search-index.json')
+      .then((r) => r.json() as Promise<SearchIndexEntry[]>)
+      .then((rows) => {
+        const byId = new Map(rows.map((r) => [r.id, r]));
+        destinations = rawDestinations.map((d) => {
+          const hit = d.pageId ? byId.get(d.pageId) : undefined;
+          return buildIndexed(d, hit?.headings.join(' ') ?? '', hit?.text ?? '');
+        });
+        indexLoaded = true;
+        if (isOpen && input.value.trim()) {
+          render();
+        }
+      })
+      .catch(() => {});
+    return indexPromise;
+  };
+
+  const filterResults = (rawQuery: string): IndexedDestination[] => {
+    const q = fold(rawQuery);
+    if (!q) return destinations.filter((d) => d.primary);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const scored: { item: IndexedDestination; score: number }[] = [];
+
+    for (const item of destinations) {
+      let total = 0;
+      let matched = true;
+      for (const t of tokens) {
+        if (!item.f.all.includes(t)) {
+          matched = false;
+          break;
+        }
+        if (item.f.label.includes(t)) total += 12;
+        if (item.f.category.includes(t)) total += 4;
+        if (item.f.keywords.includes(t)) total += 4;
+        if (item.f.headings.includes(t)) total += 3;
+        if (item.f.text.includes(t)) total += 1;
+      }
+      if (matched) scored.push({ item, score: total });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((s) => s.item);
+  };
+
+  const setActive = (next: number) => {
+    const options = list.querySelectorAll<HTMLElement>('[role="option"]');
+    if (!options.length) {
+      activeIndex = 0;
+      return;
+    }
+    activeIndex = (next + options.length) % options.length;
+    options.forEach((opt, i) => {
+      opt.setAttribute('aria-selected', String(i === activeIndex));
+    });
+    options[activeIndex].scrollIntoView({ block: 'nearest' });
+  };
+
+  const render = () => {
+    currentResults = filterResults(input.value);
+    activeIndex = 0;
+    list.replaceChildren();
+
+    if (currentResults.length === 0) {
+      list.hidden = true;
+      empty.hidden = false;
+      emptyTitle.textContent = `No existe "${input.value.trim()}"`;
+      return;
+    }
+
+    empty.hidden = true;
+    list.hidden = false;
+
+    const frag = document.createDocumentFragment();
+    currentResults.forEach((item, idx) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'gs-item';
+      a.href = item.href;
+      if (item.external) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', String(idx === 0));
+
+      const main = document.createElement('span');
+      main.className = 'gs-item-main';
+      const svg = cloneIcon(item.icon);
+      if (svg) main.append(svg);
+
+      const label = document.createElement('span');
+      label.className = 'gs-item-label';
+      label.textContent = item.label;
+      main.append(label);
+
+      const badge = document.createElement('span');
+      badge.className = 'gs-badge';
+      badge.textContent = item.category;
+
+      a.append(main, badge);
+      a.addEventListener('mouseenter', () => {
+        if (activeIndex !== idx) setActive(idx);
+      });
+      a.addEventListener('click', () => close());
+
+      li.append(a);
+      frag.append(li);
+    });
+
+    list.append(frag);
+  };
+
+  const open = () => {
+    if (isOpen) return;
+    closeToken++;
+    isOpen = true;
+    input.value = '';
+    activeIndex = 0;
+    render();
+    layer.hidden = false;
+
+    if (canAnimate(layer) && canAnimate(dialog)) {
+      layer.getAnimations().forEach((a) => a.cancel());
+      dialog.getAnimations().forEach((a) => a.cancel());
+      layer.animate(LAYER_FRAMES, { duration: MODAL_MS, easing: MODAL_EASE });
+      dialog.animate(CARD_FRAMES, { duration: MODAL_MS, easing: MODAL_EASE });
+    }
+
+    requestAnimationFrame(() => input.focus());
+    void loadIndex();
+  };
 
   const close = () => {
-    box.hidden = true;
-    box.replaceChildren();
-    current = -1;
-  };
-  const rows = () => Array.from(box.querySelectorAll<HTMLElement>('.res-row'));
-  const select = (i: number) => {
-    const r = rows();
-    if (r.length === 0) return;
-    current = (i + r.length) % r.length;
-    r.forEach((el, n) => el.setAttribute('aria-selected', String(n === current)));
-    r[current].scrollIntoView({ block: 'nearest' });
-  };
+    if (!isOpen) return;
+    isOpen = false;
+    const token = ++closeToken;
+    const finish = () => {
+      if (token !== closeToken) return;
+      layer.hidden = true;
+      input.value = '';
+      activeIndex = 0;
+    };
 
-  const run = async () => {
-    const q = fold(input.value.trim());
-    if (q.length < 2) return close();
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const rowsData = await load();
-    const hits = rowsData
-      .map((e) => ({ e, s: score(e, tokens) }))
-      .filter((h) => h.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 8);
-    box.replaceChildren();
-    if (hits.length === 0) {
-      const none = document.createElement('div');
-      none.className = 'res-empty';
-      none.textContent = 'No encontramos resultados. Prueba con otras palabras.';
-      box.append(none);
+    if (canAnimate(layer) && canAnimate(dialog)) {
+      layer.getAnimations().forEach((a) => a.cancel());
+      dialog.getAnimations().forEach((a) => a.cancel());
+      const reverse: KeyframeAnimationOptions = {
+        duration: MODAL_MS,
+        easing: MODAL_EASE,
+        direction: 'reverse',
+      };
+      layer.animate(LAYER_FRAMES, reverse);
+      dialog.animate(CARD_FRAMES, reverse).finished.then(finish, finish);
     } else {
-      hits.forEach((h, i) => box.append(row(h.e, i === 0)));
-      current = 0;
+      finish();
     }
-    box.hidden = false;
   };
 
-  input.addEventListener('focus', () => void load());
-  input.addEventListener('input', () => void run());
-  input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowDown') {
+  // Trigger fields in Topbar and NavSheet.
+  document.querySelectorAll<HTMLElement>('[data-search-trigger]').forEach((trigger) => {
+    const triggerInput = trigger.querySelector<HTMLInputElement>('[data-search-trigger-input]');
+    trigger.addEventListener('pointerenter', () => void loadIndex(), { once: true });
+    trigger.addEventListener('click', (ev) => {
       ev.preventDefault();
-      select(current + 1);
+      open();
+    });
+    triggerInput?.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        open();
+      }
+    });
+  });
+
+  // Backdrop click.
+  layer.addEventListener('click', (ev) => {
+    if (ev.target === layer) close();
+  });
+
+  // Modal input & keyboard navigation.
+  input.addEventListener('input', () => render());
+  dialog.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      close();
+    } else if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      setActive(activeIndex + 1);
     } else if (ev.key === 'ArrowUp') {
       ev.preventDefault();
-      select(current - 1);
+      setActive(activeIndex - 1);
     } else if (ev.key === 'Enter') {
-      const target = rows()[Math.max(current, 0)];
-      if (target) window.location.href = (target as HTMLAnchorElement).href;
-    } else if (ev.key === 'Escape') {
-      close();
-      input.blur();
+      const target = currentResults[activeIndex];
+      if (target) {
+        ev.preventDefault();
+        close();
+        if (target.external) {
+          window.open(target.href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = target.href;
+        }
+      }
     }
   });
-  document.addEventListener('click', (ev) => {
-    if (!root.contains(ev.target as Node)) close();
-  });
-});
 
-document.addEventListener('keydown', (ev) => {
-  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
-    const visible = Array.from(
-      document.querySelectorAll<HTMLInputElement>('[data-search-input]'),
-    ).find((el) => el.offsetParent !== null);
-    if (visible) {
+  // Global Ctrl+K / Cmd+K shortcut.
+  document.addEventListener('keydown', (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
       ev.preventDefault();
-      visible.focus();
-      visible.select();
+      if (isOpen) close();
+      else open();
     }
-  }
-});
+  });
+}
+
+initGlobalSearch();

@@ -1,5 +1,4 @@
 ---
-import Icon from '@atoms/Icon.astro';
 import Button from '@atoms/Button.astro';
 import Tooltip from '@atoms/Tooltip.astro';
 import Brand from '@molecules/Brand.astro';
@@ -18,17 +17,17 @@ const { groups, current } = Astro.props;
 
 <aside class="sidebar" aria-label="Navegación de la guía" data-tour-target="nav-desktop">
   <div class="brand"><Brand /></div>
-  <div class="scope">
-    <span class="scope-ic"><Icon name="sprout" size={16} /></span>
-    <span class="scope-text">
-      <span class="scope-name">Plan Semilla</span>
-      <span class="scope-sub">Guía para clientes</span>
-    </span>
-  </div>
   <div class="scroll"><NavLinks groups={groups} current={current} theme="dark" /></div>
   <div class="foot">
     <Tooltip tip="Ir a la app de TerraCore" side="right" class="foot-tooltip">
-      <Button class="foot-link" variant="secondary" size="lg" fullWidth href={APP_URL} icon="log-in">
+      <Button
+        class="foot-link"
+        variant="secondary"
+        size="lg"
+        fullWidth
+        href={APP_URL}
+        icon="log-in"
+      >
         <span class="foot-text">Abrir TerraCore</span>
       </Button>
     </Tooltip>
@@ -64,41 +63,6 @@ const { groups, current } = Astro.props;
     align-items: center;
     padding: 0 18px;
   }
-  .scope {
-    margin: 4px 14px 8px;
-    padding: 10px 12px;
-    border-radius: var(--radius-xl);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .scope-ic {
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-md);
-    background: var(--color-sidebar-active);
-    color: var(--color-accent-500);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .scope-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .scope-name {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
-  }
-  .scope-sub {
-    font-size: var(--text-2xs);
-    color: rgba(255, 255, 255, 0.6);
-  }
   .scroll {
     flex: 1;
     overflow-y: auto;
@@ -109,21 +73,19 @@ const { groups, current } = Astro.props;
     padding: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
-  .foot-link {
+  :global(.foot-link) {
     justify-content: flex-start;
     width: 100%;
   }
-  .foot-tooltip {
+  :global(.foot-tooltip) {
     display: flex;
     width: 100%;
   }
-  :global(.shell[data-collapsed]) .scope-text,
+  :global(.shell[data-collapsed]) :global(.foot-link) {
+    justify-content: center;
+    padding: 0;
+  }
   :global(.shell[data-collapsed]) .foot-text {
     display: none;
-  }
-  :global(.shell[data-collapsed]) .scope {
-    margin: 4px 14px 8px;
-    justify-content: center;
-    padding: 10px 0;
   }
 </style>

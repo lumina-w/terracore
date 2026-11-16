@@ -1,76 +1,216 @@
 ---
 import Button from '@atoms/Button.astro';
-import TextAction from '@atoms/TextAction.astro';
+import Card from '@molecules/Card.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import SectionCard from '@molecules/SectionCard.astro';
 import ListRow from '@molecules/ListRow.astro';
-import SummaryCard from '@molecules/SummaryCard.astro';
-import type { ResolvedGroup } from '@utils/guide';
-import { APP_URL, LAST_REVIEWED, longDate } from '@utils/constants';
+import { LAST_REVIEWED, longDate } from '@utils/constants';
 
-interface Props {
-  groups: ResolvedGroup[];
-}
-const { groups } = Astro.props;
-const start = groups[0]?.pages ?? [];
-const rest = groups.slice(1);
+const PRODUCT_CAPABILITIES = [
+  {
+    icon: 'layout-dashboard',
+    title: 'Panel Central',
+    meta: 'Indicadores clave del día sobre animales, producción, insumos y alertas de tu operación.',
+    href: '/numeros/panel/',
+  },
+  {
+    icon: 'beef',
+    title: 'Animales',
+    meta: 'Fichas del hato, estado de salud, adquisiciones, ventas, bajas, búsqueda y filtros.',
+    href: '/finca/animales/',
+  },
+  {
+    icon: 'sprout',
+    title: 'Cultivos',
+    meta: 'Seguimiento de plátano, cacao, maíz, café, hortalizas y otros cultivos por hectáreas y ciclos.',
+    href: '/finca/cultivos/',
+  },
+  {
+    icon: 'package',
+    title: 'Insumos',
+    meta: 'Inventario de insumos, movimientos de entrada y salida, lotes y alertas de stock bajo o crítico.',
+    href: '/finca/insumos/',
+  },
+  {
+    icon: 'wrench',
+    title: 'Herramientas',
+    meta: 'Inventario de las herramientas y equipos de la finca, con su mantenimiento.',
+    href: '/referencia/no-incluye-semilla/',
+  },
+  {
+    icon: 'trending-up',
+    title: 'Producción',
+    meta: 'Lotes de producción, consumo de insumos asociado, ventas y seguimiento mensual.',
+    href: '/finca/produccion/',
+  },
+  {
+    icon: 'stethoscope',
+    title: 'Salud Animal',
+    meta: 'Historial de vacunación, próximas dosis, calendario, alertas y descuento automático de vacunas.',
+    href: '/finca/salud-animal/',
+  },
+  {
+    icon: 'users',
+    title: 'Equipo, usuarios y roles',
+    meta: 'Invitaciones al equipo, roles de Administrador, Operario y Colaborador, y gestión de perfil.',
+    href: '/equipo/usuarios/',
+  },
+  {
+    icon: 'map-pin',
+    title: 'Sedes y accesos',
+    meta: 'Operación multi-sede con vista consolidada o filtrada por sede y permisos de acceso por usuario.',
+    href: '/equipo/sedes/',
+  },
+  {
+    icon: 'dollar-sign',
+    title: 'Finanzas, proveedores y compras',
+    meta: 'Resumen del mes, histórico por periodo y sede, rentabilidad por cultivo y lote, proveedores, compras y pérdidas.',
+    href: '/numeros/finanzas/',
+  },
+  {
+    icon: 'bell',
+    title: 'Notificaciones',
+    meta: 'Avisos oportunos en la app sobre stock, vacunas, actividad del equipo y cuenta.',
+    href: '/numeros/notificaciones/',
+  },
+  {
+    icon: 'file-spreadsheet',
+    title: 'Importación y exportación',
+    meta: 'Carga masiva desde CSV y Excel con vista previa, y exportación CSV con solicitud y aprobación.',
+    href: '/datos/importar-csv/',
+  },
+  {
+    icon: 'credit-card',
+    title: 'Gestión de cuenta',
+    meta: 'Consulta el estado de la cuenta, los pagos y las opciones para mantener el acceso.',
+    href: '/suscripcion/',
+  },
+  {
+    icon: 'wifi-off',
+    title: 'Sin conexión e instalación',
+    meta: 'App instalable en celular o computador para trabajar en campo sin señal y sincronizar después.',
+    href: '/datos/sin-conexion/',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Instalación en dispositivos',
+    meta: 'Instala TerraCore en tu celular o computador para abrirlo como una aplicación.',
+    href: '/datos/instalar-app/',
+  },
+];
 ---
 
 <div class="home">
   <PageHeader
-    title="Aprende a usar TerraCore"
-    description="Guía paso a paso del plan Semilla: desde crear tu cuenta hasta llevar tu finca al día."
-    eyebrow={`Revisada el ${longDate(LAST_REVIEWED)}`}
+    title="TerraCore, gestión agropecuaria en un solo lugar"
+    description="Organiza el trabajo de operaciones ganaderas, agrícolas o mixtas: desde los registros de campo y la producción hasta el inventario, las finanzas y el seguimiento diario."
+    eyebrow={`Actualizada el ${longDate(LAST_REVIEWED)}`}
     eyebrowIcon="calendar-days"
   >
+    <Button href="/referencia/" variant="outline" icon="book-open" size="md">Referencia</Button>
     <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="md">
       Empezar
     </Button>
   </PageHeader>
 
-  <section class="tiles" aria-label="Semilla en cifras">
-    <SummaryCard label="Prueba gratuita" value="14 días" icon="calendar-days" tone="success">
-      <TextAction href={APP_URL} icon="arrow-up-right" size="xs">Iniciar prueba</TextAction>
-    </SummaryCard>
-    <SummaryCard label="Usuarios incluidos" value="5" icon="users" />
-    <SummaryCard label="Sedes" value="1" icon="map-pin" />
-    <SummaryCard label="Roles" value="2" icon="shield-check" tone="accent">
-      <span class="note">Administrador y Operario</span>
-    </SummaryCard>
-  </section>
+  <SectionCard
+    title="Una visión completa de tu operación"
+    subtitle="Herramientas conectadas para el trabajo diario del campo y la administración"
+    bodyPadding={true}
+  >
+    <div class="product-intro">
+      <p class="lead">
+        TerraCore es una plataforma de gestión para empresas y fincas ganaderas, agrícolas o mixtas.
+        Reúne la información de animales, cultivos, producción, inventario, salud animal y finanzas
+        para ayudar a entender qué ocurre en la operación y mantener sus registros organizados.
+      </p>
+      <div class="tiles" aria-label="Pilares del producto">
+        <Card title="Campo y producción" icon="tractor">
+          <p>
+            Controla animales, cultivos, salud animal, insumos, herramientas y lotes de producción
+            en un solo lugar.
+          </p>
+        </Card>
+        <Card title="Finanzas y rentabilidad" icon="chart-column">
+          <p>
+            Revisa tu Panel Central, ingresos, gastos, proveedores, compras, pérdidas y rentabilidad
+            por cultivo o por lote.
+          </p>
+        </Card>
+        <Card title="Seguimiento y organización" icon="clipboard-list">
+          <p>
+            Consulta indicadores, alertas, movimientos y registros para dar seguimiento a las
+            actividades de la operación.
+          </p>
+        </Card>
+        <Card title="Trabajo desde el campo" icon="wifi-off" tone="accent">
+          <p>
+            Instala la app en tu celular o computador, registra sin señal, importa desde CSV o Excel
+            y exporta con aprobación.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </SectionCard>
 
-  <div class="stack">
+  <div class="capabilities">
     <SectionCard
-      title="Empieza por aquí"
-      subtitle="Cuatro páginas para dejar tu cuenta lista"
+      title="Módulos y funcionalidades del producto"
+      subtitle="Conoce las herramientas que reúne TerraCore para gestionar tu operación agropecuaria"
       bodyLayout="responsive-grid"
-      tone="accent"
     >
       {
-        start.map((p) => (
-          <ListRow
-            icon={p.icon}
-            iconTone="accent"
-            title={p.title}
-            meta={p.summary}
-            href={`/${p.id}/`}
-          />
+        PRODUCT_CAPABILITIES.map((cap) => (
+          <ListRow icon={cap.icon} title={cap.title} meta={cap.meta} href={cap.href} />
         ))
       }
     </SectionCard>
-
-    <div class="bento" aria-label="Todas las guías">
-      {
-        rest.map((g) => (
-          <SectionCard title={g.label} groupId={g.id} bodyLayout="responsive-grid">
-            {g.pages.map((p) => (
-              <ListRow icon={p.icon} title={p.title} meta={p.summary} href={`/${p.id}/`} />
-            ))}
-          </SectionCard>
-        ))
-      }
-    </div>
   </div>
+
+  <section class="plans" aria-labelledby="planes-title">
+    <div class="plans-head">
+      <h2 id="planes-title">Qué incluye cada plan</h2>
+      <p>Los módulos, límites y accesos disponibles según el plan de tu operación.</p>
+    </div>
+    <div class="plan-cards">
+      <Card title="Plan Semilla" icon="sprout">
+        <ul class="plan-list">
+          <li>1 sede y hasta 5 usuarios</li>
+          <li>Roles Administrador y Operario</li>
+          <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
+          <li>Finanzas: ingresos, gastos por categoría, utilidad y rentabilidad por cultivo</li>
+          <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
+          <li>Se instala en celular o computador para abrirla como una app</li>
+          <li>Importación por CSV y Excel, y notificaciones</li>
+        </ul>
+      </Card>
+      <Card title="Plan Profesional" icon="users" tone="accent">
+        <ul class="plan-list">
+          <li>Hasta 5 sedes y hasta 10 usuarios</li>
+          <li>Roles Administrador, Operario y Colaborador de solo consulta</li>
+          <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
+          <li>Herramientas, Proveedores y Compras</li>
+          <li>Finanzas: ingresos, gastos, utilidad, rentabilidad por cultivo y por lote, y gasto de herramientas</li>
+          <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
+          <li>Se instala en celular o computador para abrirla como una app</li>
+          <li>Importación por CSV y Excel, notificaciones y exportación CSV con aprobación</li>
+        </ul>
+      </Card>
+      <Card title="Plan Enterprise" icon="chart-column" tone="primary">
+        <ul class="plan-list">
+          <li>Sedes y usuarios ilimitados</li>
+          <li>Roles Administrador, Operario y Colaborador de solo consulta</li>
+          <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
+          <li>Herramientas, Proveedores y Compras</li>
+          <li>Finanzas: ingresos, gastos, utilidad, rentabilidad por cultivo y por lote, gasto de herramientas y registro de pérdidas</li>
+            <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
+            <li>Se instala en celular o computador para abrirla como una app</li>
+            <li>Importación por CSV y Excel, notificaciones y exportación CSV con aprobación</li>
+        </ul>
+      </Card>
+    </div>
+  </section>
+
 </div>
 
 <style>
@@ -79,50 +219,89 @@ const rest = groups.slice(1);
     flex-direction: column;
     gap: 24px;
   }
+  .product-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lead {
+    margin: 0;
+    max-width: 860px;
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--color-foreground);
+  }
+  .plans {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .plans-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .plans-head h2,
+  .plans-head p {
+    margin: 0;
+  }
+  .plans-head h2 {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+  .plans-head p {
+    color: var(--color-muted-foreground);
+    font-size: var(--text-sm);
+  }
+  .plan-cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 18px;
+  }
+  .plan-list li {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  @media (min-width: 900px) {
+    .plan-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   .tiles {
     display: grid;
     gap: 16px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (min-width: 1000px) {
     .tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .note {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    color: var(--color-accent-700);
+  .capabilities :global(.body.list-grid) {
+    gap: 8px 0;
   }
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  @container (min-width: 680px) and (max-width: 1049px) {
+    .capabilities :global(.body.list-grid) {
+      grid-template-rows: repeat(8, auto);
+      grid-auto-flow: column;
+    }
   }
-  .bento {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  @media (min-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: start;
-    }
-    .bento > :global(section[data-group='equipo']),
-    .bento > :global(section[data-group='suscripcion']) {
-      grid-column: span 5;
-    }
-    .bento > :global(section[data-group='finca']),
-    .bento > :global(section[data-group='numeros']),
-    .bento > :global(section[data-group='flujos']) {
-      grid-column: span 7;
-    }
-    .bento > :global(section[data-group='datos']) {
-      grid-column: span 5;
-    }
-    .bento > :global(section[data-group='referencia']) {
-      grid-column: 1 / -1;
+  @container (min-width: 1050px) {
+    .capabilities :global(.body.list-grid) {
+      grid-template-rows: repeat(5, auto);
+      grid-auto-flow: column;
     }
   }
 </style>

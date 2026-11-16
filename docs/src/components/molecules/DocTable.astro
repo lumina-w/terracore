@@ -1,17 +1,49 @@
 ---
-// Table in the design system DataTable look: white card, uppercase muted headers,
+// Table in the design system DataTable look: optional title bar, uppercase muted headers,
 // 13 px cells, row hover. Wraps markdown tables from MDX.
+interface Props {
+  title?: string;
+  tone?: 'default' | 'accent';
+}
+const { title, tone = 'default' } = Astro.props;
 ---
 
-<div class="wrap"><table><slot /></table></div>
+<section class:list={['table-card', `tone-${tone}`]}>
+  {
+    title && (
+      <div class="head">
+        <span class="title">{title}</span>
+      </div>
+    )
+  }
+  <div class="wrap"><table><slot /></table></div>
+</section>
 
 <style>
-  .wrap {
+  .table-card {
     margin: 16px 0;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     background: var(--color-card);
+    overflow: hidden;
+  }
+  .head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .title {
+    font-size: var(--type-card-title-size);
+    font-weight: var(--weight-semibold);
+  }
+  .wrap {
     overflow-x: auto;
+  }
+  .tone-accent .head {
+    background: var(--color-accent-100);
+    border-bottom-color: var(--color-accent-300);
+  }
+  .tone-accent .title {
+    color: var(--color-accent-900);
   }
   table {
     width: 100%;

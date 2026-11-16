@@ -1,7 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import Eyebrow from '@atoms/Eyebrow.astro';
-import Badge from '@atoms/Badge.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import Prose from '@organisms/Prose.astro';
 import TocPanel from '@organisms/TocPanel.astro';
@@ -26,11 +25,9 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
     <PageHeader
       title={title}
       description={summary}
-      eyebrow={`Revisada el ${longDate(LAST_REVIEWED)}`}
+      eyebrow={`Actualizada el ${longDate(LAST_REVIEWED)}`}
       eyebrowIcon="calendar-days"
-    >
-      <Badge tone="brand" dot={false}>Plan Semilla</Badge>
-    </PageHeader>
+    />
     <div class="toc-inline"><TocPanel headings={headings} /></div>
     <div class="body">
       <Prose><slot /></Prose>

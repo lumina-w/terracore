@@ -6,7 +6,7 @@ interface Props {
   title: string;
   icon?: string;
   href?: string;
-  tone?: 'default' | 'accent';
+  tone?: 'default' | 'accent' | 'success' | 'primary';
 }
 const { title, icon, href, tone = 'default' } = Astro.props;
 ---
@@ -19,7 +19,7 @@ const { title, icon, href, tone = 'default' } = Astro.props;
   .text {
     font-size: var(--text-sm);
     line-height: 1.5;
-    color: var(--color-foreground);
+    color: inherit;
   }
   .text :global(p) {
     margin: 0;

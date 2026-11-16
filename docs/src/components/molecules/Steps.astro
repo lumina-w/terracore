@@ -4,11 +4,12 @@
 interface Props {
   title?: string;
   subtitle?: string;
+  tone?: 'default' | 'accent';
 }
-const { title, subtitle } = Astro.props;
+const { title, subtitle, tone = 'default' } = Astro.props;
 ---
 
-<section class="steps">
+<section class:list={['steps', `tone-${tone}`]}>
   {
     title && (
       <div class="head">
@@ -42,6 +43,16 @@ const { title, subtitle } = Astro.props;
   .subtitle {
     font-size: var(--text-xs);
     color: var(--color-muted-foreground);
+  }
+  .tone-accent .head {
+    background: var(--color-accent-100);
+    border-bottom-color: var(--color-accent-300);
+  }
+  .tone-accent .title {
+    color: var(--color-accent-900);
+  }
+  .tone-accent .subtitle {
+    color: var(--color-accent-800);
   }
   .list {
     list-style: none;

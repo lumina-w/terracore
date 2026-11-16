@@ -37,20 +37,11 @@ if (source) {
         !isDesktop && template.dataset.introMobile
           ? template.dataset.introMobile
           : (template.dataset.intro ?? '');
-      const position =
-        index === 1
-          ? isDesktop
-            ? 'right'
-            : 'top'
-          : index === 2
-            ? 'bottom'
-            : index === 4
-              ? isDesktop
-                ? 'left'
-                : 'top'
-              : index === 5
-                ? 'top'
-                : undefined;
+      const rawPosition =
+        !isDesktop && template.dataset.positionMobile
+          ? template.dataset.positionMobile
+          : template.dataset.position;
+      const position = rawPosition as TourStep['position'] | undefined;
       return [
         {
           ...(element ? { element } : {}),

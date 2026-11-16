@@ -19,6 +19,8 @@ export const LAST_REVIEWED = '2026-11-13';
 export interface NavGroup {
   id: string;
   label: string;
+  /** Short welcome summary shown on the section's landing page. */
+  summary: string;
   /** Lucide icon name without the `lucide:` prefix. */
   icon: string;
   /** Page ids (`<group>/<slug>`), in reading order. */
@@ -29,23 +31,16 @@ export const GROUPS: NavGroup[] = [
   {
     id: 'empezar',
     label: 'Empezar',
+    summary:
+      'Guías esenciales para crear y preparar tu cuenta, ubicarte en la plataforma y comenzar a trabajar.',
     icon: 'rocket',
-    pages: [
-      'empezar/que-es-terracore',
-      'empezar/prueba-gratuita',
-      'empezar/crear-cuenta',
-      'empezar/recorrido',
-    ],
-  },
-  {
-    id: 'equipo',
-    label: 'Tu equipo',
-    icon: 'users',
-    pages: ['equipo/usuarios', 'equipo/roles-permisos', 'equipo/perfil', 'equipo/sedes'],
+    pages: ['empezar/crear-cuenta', 'empezar/recorrido', 'empezar/que-es-terracore'],
   },
   {
     id: 'finca',
     label: 'Tu finca',
+    summary:
+      'Lleva el registro diario de tus animales, cultivos, salud animal, insumos, herramientas y producción en un solo lugar.',
     icon: 'tractor',
     pages: [
       'finca/animales',
@@ -58,24 +53,32 @@ export const GROUPS: NavGroup[] = [
   {
     id: 'numeros',
     label: 'Tus números',
+    summary:
+      'Consulta el Panel Central, revisa finanzas, rentabilidad, proveedores y compras, y gestiona notificaciones en la app y WhatsApp.',
     icon: 'chart-column',
     pages: ['numeros/panel', 'numeros/finanzas', 'numeros/notificaciones'],
   },
   {
+    id: 'equipo',
+    label: 'Tu equipo',
+    summary:
+      'Administra los usuarios de tu finca, sus roles y permisos, tu perfil personal y la operación por sedes.',
+    icon: 'users',
+    pages: ['equipo/usuarios', 'equipo/roles-permisos', 'equipo/perfil', 'equipo/sedes'],
+  },
+  {
     id: 'datos',
     label: 'Datos y conexión',
+    summary:
+      'Importa y exporta tus registros, trabaja sin conexión a internet en campo e instala la app en tu dispositivo.',
     icon: 'wifi-off',
     pages: ['datos/importar-csv', 'datos/sin-conexion', 'datos/instalar-app'],
   },
   {
-    id: 'suscripcion',
-    label: 'Tu suscripción',
-    icon: 'credit-card',
-    pages: ['suscripcion/estado-cuenta', 'suscripcion/tarjeta-pagos', 'suscripcion/cancelar'],
-  },
-  {
     id: 'flujos',
     label: 'Flujos de la app',
+    summary:
+      'Guías rápidas para resolver situaciones puntuales como recuperar tu contraseña, aceptar una invitación o gestionar accesos y exportaciones.',
     icon: 'workflow',
     pages: [
       'flujos/recuperar-contrasena',
@@ -89,14 +92,29 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: 'suscripcion',
+    label: 'Tu suscripción',
+    summary:
+      'Revisa el estado de tu cuenta, actualiza tu tarjeta o método de pago y conoce cómo gestionar tu suscripción.',
+    icon: 'credit-card',
+    pages: [
+      'suscripcion/estado-cuenta',
+      'suscripcion/tarjeta-pagos',
+      'suscripcion/prueba-gratuita',
+      'suscripcion/cancelar',
+    ],
+  },
+  {
     id: 'referencia',
     label: 'Referencia',
+    summary:
+      'Consulta guías completas de punta a punta, preguntas frecuentes, mensajes comunes del sistema y detalles de alcance.',
     icon: 'book-open',
     pages: [
-      'referencia/no-incluye-semilla',
       'referencia/guias',
       'referencia/preguntas-frecuentes',
       'referencia/mensajes-comunes',
+      'referencia/no-incluye-semilla',
     ],
   },
 ];

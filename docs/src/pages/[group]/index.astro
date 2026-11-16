@@ -1,0 +1,19 @@
+---
+import DocsLayout from '@layouts/DocsLayout.astro';
+import SectionTemplate from '@templates/SectionTemplate.astro';
+import { getNav } from '@utils/guide';
+
+export async function getStaticPaths() {
+  const groups = await getNav();
+  return groups.map((group) => ({
+    params: { group: group.id },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+---
+
+<DocsLayout title={group.label} description={group.summary} current={group.id}>
+  <SectionTemplate group={group} />
+</DocsLayout>
