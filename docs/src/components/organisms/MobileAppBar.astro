@@ -1,6 +1,7 @@
 ---
 import Icon from '@atoms/Icon.astro';
 import IconButton from '@atoms/IconButton.astro';
+import Tooltip from '@atoms/Tooltip.astro';
 
 // Mobile 56 px app bar: logo tile, page title + group, menu button.
 interface Props {
@@ -18,13 +19,26 @@ const { title, scope = 'Guía de TerraCore' } = Astro.props;
     <span class="title">{title}</span>
     <span class="scope"><Icon name="book-open" size={14} />{scope}</span>
   </div>
-  <IconButton
-    variant="ghost"
-    size="lg"
-    icon="circle-help"
-    label="Recorrido guiado de la documentación"
-    data-tour-open
-  />
+  <Tooltip tip="Buscar en la guía" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="search"
+      iconSize={18}
+      label="Buscar en la guía"
+      data-search-trigger
+    />
+  </Tooltip>
+  <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="circle-help"
+      label="Iniciar tour"
+      data-tour-open
+      data-tour-target="tour-help-mobile"
+    />
+  </Tooltip>
   <IconButton
     variant="ghost"
     size="lg"

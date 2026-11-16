@@ -6,13 +6,19 @@
 interface Props {
   tip: string;
   hoverOnly?: boolean;
-  side?: 'right' | 'top';
+  always?: boolean;
+  side?: 'right' | 'left' | 'top' | 'bottom';
   class?: string;
 }
-const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
+const { tip, hoverOnly = false, always = false, side = 'top', class: className } = Astro.props;
 ---
 
-<span class:list={['tooltip', `side-${side}`, className]} data-tooltip data-hover-only={hoverOnly || undefined}>
+<span
+  class:list={['tooltip', `side-${side}`, className]}
+  data-tooltip
+  data-hover-only={hoverOnly || undefined}
+  data-always={always || undefined}
+>
   <slot />
   <span class="content" role="tooltip" data-tooltip-content>{tip}</span>
 </span>
@@ -23,8 +29,12 @@ const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
     trigger.dataset.tooltipReady = 'true';
 
     const hoverOnly = trigger.hasAttribute('data-hover-only');
+    const always = trigger.hasAttribute('data-always');
     const content = trigger.querySelector<HTMLElement>('[data-tooltip-content]');
     if (!content) return;
+
+    // Suppress native browser `title` tooltips when a custom Tooltip wraps the trigger.
+    trigger.querySelectorAll('[title]').forEach((el) => el.removeAttribute('title'));
 
     // The app renders Popover outside the sidebar. Do the same here so the
     // sidebar's overflow never clips a right-side tooltip.
@@ -37,6 +47,17 @@ const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
         content.style.left = `${rect.right + 8}px`;
         content.style.top = `${rect.top + rect.height / 2}px`;
         content.style.transform = 'translateY(-50%)';
+      } else if (trigger.classList.contains('side-left')) {
+        content.style.left = `${rect.left - 8}px`;
+        content.style.top = `${rect.top + rect.height / 2}px`;
+        content.style.transform = 'translate(-100%, -50%)';
+      } else if (trigger.classList.contains('side-bottom')) {
+        const pad = 12;
+        const width = content.offsetWidth;
+        const idealLeft = rect.left + rect.width / 2 - width / 2;
+        content.style.left = `${Math.max(pad, Math.min(window.innerWidth - pad - width, idealLeft))}px`;
+        content.style.top = `${rect.bottom + 8}px`;
+        content.style.transform = 'none';
       } else {
         content.style.left = `${rect.left + rect.width / 2}px`;
         content.style.top = `${rect.top - 8}px`;
@@ -44,9 +65,9 @@ const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
       }
     };
     const open = () => {
-      if (!isCollapsedSidebar()) return;
-      place();
+      if (!always && !isCollapsedSidebar()) return;
       content.setAttribute('data-open', '');
+      place();
     };
     const close = () => content.removeAttribute('data-open');
 
@@ -64,14 +85,21 @@ const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
     window.addEventListener('resize', () => {
       if (content.hasAttribute('data-open')) place();
     });
-    window.addEventListener('scroll', () => {
-      if (content.hasAttribute('data-open')) place();
-    }, true);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (content.hasAttribute('data-open')) place();
+      },
+      true,
+    );
   });
 </script>
 
 <style>
-  .tooltip { position: relative; display: inline-flex; }
+  .tooltip {
+    position: relative;
+    display: inline-flex;
+  }
   .content {
     display: none;
     position: fixed;
@@ -88,5 +116,7 @@ const { tip, hoverOnly = false, side = 'top', class: className } = Astro.props;
     line-height: 1.625;
     pointer-events: none;
   }
-  :global([data-tooltip-content][data-open]) { display: block; }
+  :global([data-tooltip-content][data-open]) {
+    display: block;
+  }
 </style>

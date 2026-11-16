@@ -1,7 +1,7 @@
 ---
 import IconButton from '@atoms/IconButton.astro';
+import Tooltip from '@atoms/Tooltip.astro';
 import NavLinks from '@molecules/NavLinks.astro';
-import SearchField from '@molecules/SearchField.astro';
 import type { ResolvedGroup } from '@utils/guide';
 
 // Mobile top navigation panel with a scrim, search and the page list.
@@ -16,7 +16,17 @@ const { groups, current } = Astro.props;
   <div class="scrim" data-sheet-close></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú de la guía">
     <div class="bar">
-      <SearchField variant="global" placeholder="Buscar en la guía" />
+      <Tooltip tip="Buscar en la guía" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="search"
+          iconSize={18}
+          label="Buscar en la guía"
+          data-search-trigger
+          data-tour-target="search-mobile"
+        />
+      </Tooltip>
       <IconButton variant="subtle" size="lg" icon="x" label="Cerrar menú" data-sheet-close />
     </div>
     <div class="content"><NavLinks groups={groups} current={current} theme="light" /></div>
@@ -60,16 +70,20 @@ const { groups, current } = Astro.props;
   .bar {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-  }
-  .bar :global(.search) {
-    flex: 1;
   }
   .content {
     overflow-y: auto;
   }
   @keyframes tc-fade-down {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 </style>

@@ -9,21 +9,38 @@ interface Props {
   title: string;
   /** What the capture must show. */
   hint?: string;
+  src?: string;
+  alt?: string;
 }
-const { title, hint } = Astro.props;
+const { title, hint, src, alt = title } = Astro.props;
 ---
 
 <figure class="shot" data-shot={title}>
-  <EmptyState icon="image" framed>
-    <Badge tone="neutral" size="sm" dot={false}>Captura pendiente</Badge>
-    <p class="name">{title}</p>
-    {hint && <p class="hint">{hint}</p>}
-  </EmptyState>
+  {
+    src ? (
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <EmptyState icon="image" framed>
+        <Badge tone="neutral" size="sm" dot={false}>
+          Captura pendiente
+        </Badge>
+        <p class="name">{title}</p>
+        {hint && <p class="hint">{hint}</p>}
+      </EmptyState>
+    )
+  }
 </figure>
 
 <style>
   .shot {
     margin: 16px 0;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
   }
   .shot :global(.empty) {
     min-height: 200px;

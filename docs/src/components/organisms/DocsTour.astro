@@ -1,6 +1,7 @@
 ---
 import Button from '@atoms/Button.astro';
 import Icon from '@atoms/Icon.astro';
+import WhatsappIcon from '@atoms/WhatsappIcon.astro';
 ---
 
 <div class="tour-data" data-docs-tour hidden>
@@ -18,8 +19,19 @@ import Icon from '@atoms/Icon.astro';
     data-title="Navega por los temas"
     data-target-desktop="nav-desktop"
     data-target-mobile="nav-mobile"
+    data-position="right"
+    data-position-mobile="top"
     data-intro="La navegación agrupa las guías por tema. Abre cada grupo para ver sus páginas."
     data-intro-mobile="Abre el menú para ver los temas de la guía. Desde allí también puedes buscar una página."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="chevrons-right"
+    data-title="Navega por la ruta"
+    data-target-desktop="breadcrumbs"
+    data-target-mobile=""
+    data-position="bottom"
+    data-intro="Usa la ruta superior para volver al inicio de la guía o ir al primer tema de la sección actual."
   ></template>
   <template
     data-tour-step
@@ -28,6 +40,7 @@ import Icon from '@atoms/Icon.astro';
     data-target-desktop="search-desktop"
     data-target-mobile="search-mobile"
     data-sheet-mobile="true"
+    data-position="bottom"
     data-intro="Busca por el nombre de un módulo o una palabra de la guía. Usa Ctrl+K, o ⌘K en Mac, para enfocar el buscador."
     data-intro-mobile="Escribe el módulo o tema que necesitas y elige un resultado para abrir esa guía."
   ></template>
@@ -45,6 +58,8 @@ import Icon from '@atoms/Icon.astro';
     data-title="Ve directo a una sección"
     data-target-desktop="contents"
     data-target-mobile="contents"
+    data-position="left"
+    data-position-mobile="top"
     data-intro="El índice de la página te lleva directamente a cada sección. En pantallas grandes aparece al lado del contenido."
   ></template>
   <template
@@ -53,7 +68,36 @@ import Icon from '@atoms/Icon.astro';
     data-title="Continúa con el siguiente tema"
     data-target-desktop="pager"
     data-target-mobile="pager"
+    data-position="top"
     data-intro="Al final de la guía puedes avanzar a la página siguiente o volver a la anterior."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="scale"
+    data-title="Información legal"
+    data-target-desktop="legal-links"
+    data-target-mobile="legal-links"
+    data-position="top"
+    data-intro="En el pie de página puedes consultar los enlaces de Términos, Privacidad y Habeas data de TerraCore."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="whatsapp"
+    data-title="Escríbenos por WhatsApp"
+    data-target-desktop="whatsapp"
+    data-target-mobile="whatsapp"
+    data-position="left"
+    data-position-mobile="top"
+    data-intro="Si necesitas ayuda directa, toca este botón en cualquier página para escribirle al equipo por WhatsApp."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="circle-help"
+    data-title="Iniciar tour"
+    data-target-desktop="tour-help-desktop"
+    data-target-mobile="tour-help-mobile"
+    data-position="bottom"
+    data-intro="Puedes volver a iniciar este recorrido guiado cuando quieras desde este botón."
   ></template>
   <template
     data-tour-step
@@ -70,10 +114,14 @@ import Icon from '@atoms/Icon.astro';
     ><img src="/logo.png" alt="" /></span
   >
   <span data-tour-bank-icon="panel-left"><Icon name="panel-left" size={20} /></span>
+  <span data-tour-bank-icon="chevrons-right"><Icon name="chevrons-right" size={20} /></span>
   <span data-tour-bank-icon="search"><Icon name="search" size={20} /></span>
   <span data-tour-bank-icon="book-open"><Icon name="book-open" size={20} /></span>
   <span data-tour-bank-icon="list"><Icon name="list" size={20} /></span>
   <span data-tour-bank-icon="arrow-right"><Icon name="arrow-right" size={20} /></span>
+  <span data-tour-bank-icon="scale"><Icon name="scale" size={20} /></span>
+  <span data-tour-bank-icon="whatsapp"><WhatsappIcon size={20} /></span>
+  <span data-tour-bank-icon="circle-help"><Icon name="circle-help" size={20} /></span>
   <span data-tour-bank-icon="circle-check"><Icon name="circle-check" size={20} /></span>
   <div data-tour-button-bank>
     <Button variant="tertiary" size="md" icon="x" data-tour-control="close">Cerrar</Button>

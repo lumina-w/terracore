@@ -1,0 +1,96 @@
+---
+import ListRow from '@molecules/ListRow.astro';
+import PageHeader from '@molecules/PageHeader.astro';
+import SectionCard from '@molecules/SectionCard.astro';
+import type { ResolvedGroup } from '@utils/guide';
+
+interface Props {
+  group: ResolvedGroup;
+}
+const { group } = Astro.props;
+const countLabel = `${group.pages.length} ${group.pages.length === 1 ? 'guía' : 'guías'}`;
+const isGettingStarted = group.id === 'empezar';
+---
+
+<div class="section-welcome" data-dense={group.pages.length > 6 ? '' : undefined}>
+  <PageHeader
+    title={group.label}
+    description={group.summary}
+    eyebrow={`${isGettingStarted ? 'Primeros pasos' : 'Módulo'} · ${countLabel}`}
+    eyebrowIcon={group.icon}
+  />
+
+  {
+    isGettingStarted && (
+      <div class="getting-started">
+        <SectionCard
+          title="Antes de comenzar"
+          subtitle="Lo que necesitas para preparar tu cuenta."
+          groupId={group.id}
+          bodyLayout="responsive-grid"
+          tone="default"
+        >
+          <ListRow
+            icon="wifi"
+            iconTone="primary"
+            title="Conexión inicial"
+            meta="Necesitas internet para crear tu cuenta e ingresar por primera vez."
+          />
+          <ListRow
+            icon="clipboard-list"
+            iconTone="primary"
+            title="Datos a la mano"
+            meta="Ten tu correo, documento, teléfono y los datos de tu empresa o finca."
+          />
+          <ListRow
+            icon="settings"
+            iconTone="primary"
+            title="Preparación de la cuenta"
+            meta="Después del primer ingreso, completa tu perfil, crea la sede principal e invita a tu equipo si aplica."
+            divider={false}
+          />
+        </SectionCard>
+      </div>
+    )
+  }
+
+  <SectionCard
+    title={isGettingStarted ? 'Guías para comenzar' : `Resumen de ${group.label}`}
+    subtitle={isGettingStarted
+      ? 'Crea tu cuenta, conoce el recorrido de la plataforma y entiende cómo TerraCore se adapta al trabajo de tu finca.'
+      : `Explora las ${group.pages.length} opciones que componen este módulo`}
+    groupId={group.id}
+    bodyLayout="responsive-grid"
+    tone="accent"
+  >
+    {
+      group.pages.map((p) => (
+        <ListRow
+          icon={p.icon}
+          iconTone="accent"
+          title={p.title}
+          meta={p.summary}
+          href={`/${p.id}/`}
+        />
+      ))
+    }
+  </SectionCard>
+</div>
+
+<style>
+  .section-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  @media (min-width: 1000px) {
+    .getting-started :global(.body.list-grid) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .section-welcome[data-dense] :global(.body.list-grid) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

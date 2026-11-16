@@ -2,66 +2,90 @@
 import Icon from '@atoms/Icon.astro';
 import IconButton from '@atoms/IconButton.astro';
 import Button from '@atoms/Button.astro';
-import SearchField from '@molecules/SearchField.astro';
+import Tooltip from '@atoms/Tooltip.astro';
 import { APP_URL } from '@utils/constants';
 
 // 64 px white bar: collapse toggle, breadcrumb, global search, help.
 interface Props {
   group?: string;
+  groupHref?: string;
   title: string;
 }
-const { group, title } = Astro.props;
+const { group, groupHref, title } = Astro.props;
 ---
 
 <header class="topbar">
   <div class="left">
     <span class="when-open">
-      <IconButton
-        variant="ghost"
-        size="lg"
-        icon="panel-left-close"
-        iconSize={20}
-        label="Ocultar menú"
-        data-sidebar-toggle
-      />
+      <Tooltip tip="Ocultar menú" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="panel-left-close"
+          iconSize={20}
+          label="Ocultar menú"
+          data-sidebar-toggle
+        />
+      </Tooltip>
     </span>
     <span class="when-collapsed">
-      <IconButton
-        variant="ghost"
-        size="lg"
-        icon="panel-left-open"
-        iconSize={20}
-        label="Mostrar menú"
-        data-sidebar-toggle
-      />
+      <Tooltip tip="Mostrar menú" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="panel-left-open"
+          iconSize={20}
+          label="Mostrar menú"
+          data-sidebar-toggle
+        />
+      </Tooltip>
     </span>
-    <div class="crumbs">
-      <span class="crumb-muted">Guía de TerraCore</span>
+    <nav class="crumbs" aria-label="Ruta de navegación" data-tour-target="breadcrumbs">
+      <a class="crumb-link" href="/">Guía de TerraCore</a>
       {
         group && (
           <>
             <span class="sep">
               <Icon name="chevron-right" size={14} />
             </span>
-            <span class="crumb-muted">{group}</span>
+            {groupHref ? (
+              <a class="crumb-link" href={groupHref}>
+                {group}
+              </a>
+            ) : (
+              <span class="crumb-muted">{group}</span>
+            )}
           </>
         )
       }
       <span class="sep"><Icon name="chevron-right" size={14} /></span>
-      <span class="crumb-current">{title}</span>
-    </div>
+      <span class="crumb-current" aria-current="page">{title}</span>
+    </nav>
   </div>
   <div class="right">
-    <SearchField variant="global" placeholder="Buscar en la guía" shortcut />
+    <Tooltip tip="Buscar en la guía (Ctrl+K / ⌘K)" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="search"
+        iconSize={18}
+        label="Buscar en la guía"
+        data-search-trigger
+        data-tour-target="search-desktop"
+      />
+    </Tooltip>
+    <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="circle-help"
+        iconSize={18}
+        label="Iniciar tour"
+        data-tour-open
+        data-tour-target="tour-help-desktop"
+      />
+    </Tooltip>
     <Button href={APP_URL} icon="log-in" size="md">Abrir TerraCore</Button>
-    <IconButton
-      variant="ghost"
-      size="lg"
-      icon="circle-help"
-      iconSize={18}
-      label="Recorrido guiado de la documentación"
-      data-tour-open
-    />
   </div>
 </header>
 
@@ -109,8 +133,18 @@ const { group, title } = Astro.props;
     white-space: nowrap;
     min-width: 0;
   }
-  .crumb-muted {
+  .crumb-muted,
+  .crumb-link {
     color: var(--color-muted-foreground);
+  }
+  .crumb-link {
+    text-decoration: none;
+    transition: color 120ms var(--ease-standard);
+  }
+  .crumb-link:hover {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .crumb-current {
     font-weight: var(--weight-semibold);

@@ -6,7 +6,7 @@ interface Props {
   label: string;
   value?: string;
   icon?: string;
-  tone?: 'default' | 'accent' | 'success';
+  tone?: 'default' | 'accent' | 'success' | 'primary';
   href?: string;
 }
 const { label, value, icon, tone = 'default', href } = Astro.props;
@@ -17,7 +17,12 @@ const Tag = href ? 'a' : 'div';
   href={href}
   class:list={[
     'summary-card',
-    { accent: tone === 'accent', success: tone === 'success', clickable: !!href },
+    {
+      accent: tone === 'accent',
+      success: tone === 'success',
+      primary: tone === 'primary',
+      clickable: !!href,
+    },
   ]}
 >
   <span class="top">
@@ -47,6 +52,13 @@ const Tag = href ? 'a' : 'div';
   .summary-card.success {
     border-color: var(--color-success-300);
     background: var(--color-success-100);
+  }
+  .summary-card.primary {
+    --bg: var(--color-primary);
+    --fg: #fff;
+    border-color: var(--bg);
+    background: var(--bg);
+    color: var(--fg);
   }
   .summary-card.clickable:hover {
     box-shadow: var(--shadow-md);
@@ -93,6 +105,11 @@ const Tag = href ? 'a' : 'div';
   }
   .success .detail {
     color: var(--color-success-foreground);
+  }
+  .primary .label,
+  .primary .top :global(svg),
+  .primary .detail {
+    color: var(--fg);
   }
   .value {
     font-size: var(--type-summary-size);

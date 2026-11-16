@@ -3,8 +3,56 @@ import { expect, test } from '@playwright/test';
 test('home lists the guide groups and links to the first page', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aprende a usar TerraCore');
-  await page.getByRole('link', { name: 'Empezar', exact: true }).first().click();
-  await expect(page).toHaveURL(/\/empezar\/que-es-terracore\/$/);
+  await page.locator('main').getByRole('link', { name: 'Empezar', exact: true }).click();
+  await expect(page).toHaveURL(/\/empezar\/crear-cuenta\/$/);
+});
+
+test('sidebar parent text navigates to section welcome page and arrow only toggles collapse', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const sidebar = page.locator('aside.sidebar');
+
+  // Clicking the arrow button toggles collapse/expand without navigating.
+  const equipoGroup = sidebar.locator('[data-group="equipo"]');
+  await expect(equipoGroup).not.toHaveAttribute('data-open', '');
+  await sidebar.getByRole('button', { name: 'Desplegar Tu equipo' }).click();
+  await expect(equipoGroup).toHaveAttribute('data-open', '');
+  await expect(page).toHaveURL(/\/$/);
+
+  await sidebar.getByRole('button', { name: 'Desplegar Tu equipo' }).click();
+  await expect(equipoGroup).not.toHaveAttribute('data-open', '');
+  await expect(page).toHaveURL(/\/$/);
+
+  // Clicking the parent text navigates to the section welcome page.
+  await sidebar.getByRole('link', { name: 'Tu equipo' }).click();
+  await expect(page).toHaveURL(/\/equipo\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tu equipo');
+});
+
+test('every section welcome page fits without vertical scroll on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const sections = [
+    { id: 'empezar', title: 'Empezar', count: 3 },
+    { id: 'equipo', title: 'Tu equipo', count: 4 },
+    { id: 'finca', title: 'Tu finca', count: 5 },
+    { id: 'numeros', title: 'Tus números', count: 3 },
+    { id: 'datos', title: 'Datos y conexión', count: 3 },
+    { id: 'suscripcion', title: 'Tu suscripción', count: 4 },
+    { id: 'flujos', title: 'Flujos de la app', count: 8 },
+    { id: 'referencia', title: 'Referencia', count: 4 },
+  ];
+
+  for (const s of sections) {
+    await page.goto(`/${s.id}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(s.title);
+    await expect(page.locator('.section-welcome .list-grid > a')).toHaveCount(s.count);
+    const hasScroll = await page.evaluate(() => {
+      const main = document.querySelector('main.main');
+      return main ? main.scrollHeight > main.clientHeight : true;
+    });
+    expect(hasScroll, `Expected no vertical scroll on /${s.id}/`).toBe(false);
+  }
 });
 
 test('a guide page shows its title, table of contents and pager', async ({ page }) => {
@@ -20,17 +68,38 @@ test('a guide page shows its title, table of contents and pager', async ({ page 
   ).toHaveAttribute('href', '/finca/cultivos/');
 });
 
-test('search finds a page by its content', async ({ page }) => {
+test('search modal shows sidebar sections and finds pages by title or content', async ({
+  page,
+}) => {
   await page.goto('/');
-  const input = page.locator('.topbar [data-search-input]');
+  const modal = page.locator('#global-search-modal');
+  const modalInput = modal.locator('[data-search-input]');
+
   await page.keyboard.press('Control+k');
-  await expect(input).toBeFocused();
+  await expect(modal).toBeVisible();
+  await expect(modalInput).toBeFocused();
+  await expect(modal.locator('.gs-item').filter({ hasText: 'Empezar' }).first()).toBeVisible();
+  await expect(modal.locator('.gs-item').filter({ hasText: 'Tu equipo' }).first()).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+
   await page.keyboard.press('Meta+k');
-  await expect(input).toBeFocused();
-  await input.fill('vacuna');
+  await expect(modal).toBeVisible();
+  await expect(modalInput).toBeFocused();
+
+  await modalInput.fill('usuarios');
   await expect(
-    page.locator('.topbar .res-row').filter({ hasText: 'Salud Animal' }).first(),
+    modal.locator('.gs-item').filter({ hasText: 'Tu equipo > Usuarios e invitaciones' }).first(),
   ).toBeVisible();
+
+  await modalInput.fill('vacuna');
+  await expect(
+    modal.locator('.gs-item').filter({ hasText: 'Tu finca > Salud Animal' }).first(),
+  ).toBeVisible();
+
+  await modalInput.fill('noexiste123');
+  await expect(modal.getByText('No existe "noexiste123"')).toBeVisible();
 });
 
 test('sidebar collapses and expands', async ({ page }) => {

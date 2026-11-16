@@ -1,6 +1,6 @@
 ---
 import Icon from '@atoms/Icon.astro';
-import Button from '@atoms/Button.astro';
+import IconButton from '@atoms/IconButton.astro';
 import Tooltip from '@atoms/Tooltip.astro';
 import type { ResolvedGroup } from '@utils/guide';
 
@@ -13,35 +13,50 @@ interface Props {
   theme?: 'dark' | 'light';
 }
 const { groups, current, theme = 'dark' } = Astro.props;
-const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?.id ?? 'empezar';
+const initiallyOpen =
+  groups.find((g) => g.id === current || g.pages.some((p) => p.id === current))?.id ?? 'empezar';
 ---
 
 <nav class={`nav ${theme}`} aria-label="Contenido de la guía" data-nav>
+  <Tooltip tip="Inicio" hoverOnly={true} side="right" class="group-tooltip">
+    <a
+      href="/"
+      class:list={['root-link', { on: !current }]}
+      aria-current={!current ? 'page' : undefined}
+    >
+      <Icon name="home" size={16} />
+      <span class="text">Inicio</span>
+    </a>
+  </Tooltip>
   {
     groups.map((g) => {
       const open = g.id === initiallyOpen;
+      const isGroupCurrent = current === g.id;
+      const holds = isGroupCurrent || g.pages.some((p) => p.id === current);
       return (
-        <div
-          class:list={['group', { holds: open }]}
-          data-group={g.id}
-          data-open={open ? '' : undefined}
-        >
+        <div class:list={['group', { holds }]} data-group={g.id} data-open={open ? '' : undefined}>
           <Tooltip tip={g.label} hoverOnly={true} side="right" class="group-tooltip">
-            <Button
-              variant="ghost"
-              size="sm"
-              class="head"
-              aria-expanded={open ? 'true' : 'false'}
-              aria-controls={`panel-${theme}-${g.id}`}
-              data-group-toggle
-              title={g.label}
-            >
-              <Icon name={g.icon} size={16} />
-              <span class="label">{g.label}</span>
-              <span class="chev">
-                <Icon name="chevron-down" size={14} />
-              </span>
-            </Button>
+            <div class="head">
+              <a
+                href={`/${g.id}/`}
+                class:list={['head-link', { on: isGroupCurrent }]}
+                aria-current={isGroupCurrent ? 'page' : undefined}
+              >
+                <Icon name={g.icon} size={16} />
+                <span class="label">{g.label}</span>
+              </a>
+              <IconButton
+                variant={theme === 'dark' ? 'inverse' : 'ghost'}
+                size="sm"
+                icon="chevron-down"
+                iconSize={14}
+                label={`Desplegar ${g.label}`}
+                class="chev"
+                aria-expanded={open ? 'true' : 'false'}
+                aria-controls={`panel-${theme}-${g.id}`}
+                data-group-toggle
+              />
+            </div>
           </Tooltip>
           <div class="panel" id={`panel-${theme}-${g.id}`}>
             <div class="inner">
@@ -80,30 +95,41 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
   .head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     width: 100%;
-    min-height: 24px;
-    padding: 0 12px 6px;
-    border: none;
-    background: transparent;
+    min-height: 28px;
+    padding: 0 4px 4px 0;
+  }
+  .head-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    border-radius: var(--radius-lg);
     font-family: inherit;
     font-size: 10.5px;
     font-weight: var(--weight-semibold);
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;
-    cursor: pointer;
+    text-decoration: none;
   }
   .label {
     flex: 1;
     min-width: 0;
   }
   .chev {
-    display: flex;
-    margin-left: auto;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-md);
+  }
+  .chev :global(svg) {
     transition: transform var(--duration-base) var(--ease-standard);
   }
-  .group[data-open] .head .chev {
+  .group[data-open] .head .chev :global(svg) {
     transform: rotate(180deg);
   }
 
@@ -144,7 +170,8 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
     margin-left: 18px;
     border-left: 1px solid var(--rule);
   }
-  .item {
+  .item,
+  .root-link {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -153,6 +180,9 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
     border-radius: var(--radius-lg);
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
+  }
+  .root-link {
+    width: 100%;
   }
   .text {
     min-width: 0;
@@ -164,18 +194,42 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
     --rule: rgba(255, 255, 255, 0.1);
   }
   .dark .head {
-    --bg: transparent;
-    --hover-bg: rgba(255, 255, 255, 0.05);
-    --fg: rgba(255, 255, 255, 0.42);
-    --hover-fg: rgba(255, 255, 255, 0.68);
+    min-height: 40px;
+    padding: 0 4px 0 0;
   }
-  .dark .item {
-    color: var(--color-sidebar-item);
+  .dark .head-link {
+    min-height: 40px;
+    padding: 0 8px 0 12px;
+    color: var(--color-sidebar-label);
+    transition:
+      background-color 120ms var(--ease-standard),
+      color 120ms var(--ease-standard);
   }
-  .dark .item:hover {
+  .dark .head-link:not(.on):hover {
     color: #fff;
   }
-  .dark .item.on {
+  .dark .head-link.on {
+    background: var(--color-sidebar-active);
+    color: var(--color-sidebar-active-fg);
+  }
+  .dark .chev {
+    --fg: var(--color-sidebar-label);
+    --hover-fg: #fff;
+    --hover-bg: rgba(255, 255, 255, 0.08);
+  }
+  .dark .item,
+  .dark .root-link {
+    color: var(--color-sidebar-item);
+    transition:
+      background-color 120ms var(--ease-standard),
+      color 120ms var(--ease-standard);
+  }
+  .dark .item:not(.on):hover,
+  .dark .root-link:not(.on):hover {
+    color: #fff;
+  }
+  .dark .item.on,
+  .dark .root-link.on {
     background: var(--color-sidebar-active);
     color: var(--color-sidebar-active-fg);
     font-weight: var(--weight-semibold);
@@ -184,20 +238,28 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
   .light {
     --rule: var(--color-border);
   }
-  .light .head {
+  .light .head-link {
     color: var(--color-foreground);
   }
-  .light .head:hover {
-    background: var(--color-muted);
-  }
-  .light .item {
-    color: var(--color-foreground);
-  }
-  .light .item:hover {
+  .light .head-link:not(.on):hover {
     background: var(--color-muted);
     color: var(--color-foreground);
   }
-  .light .item.on {
+  .light .head-link.on {
+    background: var(--color-primary-50);
+    color: var(--color-primary);
+  }
+  .light .item,
+  .light .root-link {
+    color: var(--color-foreground);
+  }
+  .light .item:hover,
+  .light .root-link:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+  .light .item.on,
+  .light .root-link.on {
     background: var(--color-primary-50);
     color: var(--color-primary);
     font-weight: var(--weight-semibold);
@@ -208,20 +270,35 @@ const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?
     gap: 8px;
   }
   :global(.shell[data-collapsed]) .nav.dark .head {
+    padding: 0;
+    gap: 0;
+  }
+  :global(.shell[data-collapsed]) .nav.dark .head-link,
+  :global(.shell[data-collapsed]) .nav.dark .root-link {
     justify-content: center;
     width: 100%;
     height: 40px;
     min-height: 40px;
     padding: 0;
     border-radius: var(--radius-lg);
+    color: var(--color-sidebar-item);
   }
-  :global(.shell[data-collapsed]) .nav.dark .group-tooltip {
+  :global(.shell[data-collapsed]) .nav.dark .root-link.on {
+    background: var(--color-sidebar-active);
+    color: var(--color-sidebar-active-fg);
+  }
+  :global(.shell[data-collapsed]) .nav.dark .group.holds .head-link {
+    background: var(--color-sidebar-active);
+    color: var(--color-sidebar-active-fg);
+  }
+  :global(.shell[data-collapsed]) .nav.dark :global(.group-tooltip) {
     display: flex;
     width: 100%;
   }
   :global(.shell[data-collapsed]) .nav.dark .label,
   :global(.shell[data-collapsed]) .nav.dark .chev,
-  :global(.shell[data-collapsed]) .nav.dark .panel {
+  :global(.shell[data-collapsed]) .nav.dark .panel,
+  :global(.shell[data-collapsed]) .nav.dark .root-link .text {
     display: none;
   }
 </style>

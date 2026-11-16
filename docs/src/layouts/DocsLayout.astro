@@ -5,8 +5,10 @@ import Topbar from '@organisms/Topbar.astro';
 import MobileAppBar from '@organisms/MobileAppBar.astro';
 import NavSheet from '@organisms/NavSheet.astro';
 import DocsTour from '@organisms/DocsTour.astro';
+import GlobalSearchModal from '@organisms/GlobalSearchModal.astro';
 import StatusBanner from '@organisms/StatusBanner.astro';
 import TextAction from '@atoms/TextAction.astro';
+import Tooltip from '@atoms/Tooltip.astro';
 import WhatsappIcon from '@atoms/WhatsappIcon.astro';
 import { getNav } from '@utils/guide';
 import { LAST_REVIEWED, longDate, waLink } from '@utils/constants';
@@ -21,6 +23,8 @@ interface Props {
 }
 const { title, description, current, group } = Astro.props;
 const groups = await getNav();
+const groupEntry = group ? groups.find((g) => g.label === group) : undefined;
+const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -28,7 +32,7 @@ const groups = await getNav();
   <div class="shell">
     <Sidebar groups={groups} current={current} />
     <div class="col">
-      <Topbar group={group} title={title} />
+      <Topbar group={group} groupHref={groupHref} title={title} />
       <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} />
       <StatusBanner
         tone="brand"
@@ -36,6 +40,7 @@ const groups = await getNav();
         actions={[
           {
             label: 'Escríbenos por WhatsApp',
+            icon: 'whatsapp',
             href: waLink('Hola, tengo una duda sobre TerraCore'),
           },
         ]}
@@ -47,8 +52,8 @@ const groups = await getNav();
       </main>
       <footer class="foot">
         <div class="foot-meta">
-          <span>Guía del plan Semilla. Revisada el {longDate(LAST_REVIEWED)}.</span>
-          <span class="links">
+          <span>Guía de TerraCore. Actualizada el {longDate(LAST_REVIEWED)}.</span>
+          <span class="links" data-tour-target="legal-links">
             <TextAction href="https://terracoreapp.co/terminos/" size="xs" icon="scale"
               >Términos</TextAction
             >
@@ -64,16 +69,20 @@ const groups = await getNav();
     </div>
   </div>
   <NavSheet groups={groups} current={current} />
+  <GlobalSearchModal groups={groups} />
   <DocsTour />
-  <a
-    class="whatsapp-button"
-    href={waLink('Hola, me gustaría probar TerraCore.')}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Escribir por WhatsApp"
-  >
-    <WhatsappIcon size={20} />
-  </a>
+  <Tooltip tip="Soporte por WhatsApp" side="left" always hoverOnly class="whatsapp-fab">
+    <a
+      class="whatsapp-button"
+      href={waLink('Hola, me gustaría probar TerraCore.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Soporte por WhatsApp"
+      data-tour-target="whatsapp"
+    >
+      <WhatsappIcon size={20} />
+    </a>
+  </Tooltip>
 </BaseLayout>
 
 <script>
@@ -161,23 +170,27 @@ const groups = await getNav();
     display: flex;
     gap: 16px;
   }
-  .whatsapp-button {
+  :global(.tooltip.whatsapp-fab) {
     position: fixed;
     right: 20px;
     bottom: 20px;
     z-index: 30;
+  }
+  .whatsapp-button {
     display: inline-flex;
     align-items: center;
     width: 48px;
     height: 48px;
     justify-content: center;
     padding: 0;
-    border-radius: var(--radius-fab);
+    border-radius: 100%;
     background: #25d366;
     color: #fff;
     box-shadow: var(--shadow-fab);
     text-decoration: none;
-    transition: background-color 120ms var(--ease-standard), transform 120ms var(--ease-standard);
+    transition:
+      background-color 120ms var(--ease-standard),
+      transform 120ms var(--ease-standard);
   }
   .whatsapp-button:hover {
     background: #1fb957;
@@ -190,7 +203,7 @@ const groups = await getNav();
     transform: translateY(1px) scale(0.97);
   }
   @media (max-width: 999px) {
-    .whatsapp-button {
+    :global(.tooltip.whatsapp-fab) {
       right: 16px;
       bottom: 16px;
     }
