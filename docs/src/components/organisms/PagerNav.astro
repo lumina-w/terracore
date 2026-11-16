@@ -9,7 +9,7 @@ interface Props {
 const { prev, next } = Astro.props;
 ---
 
-<nav class="pager" aria-label="Páginas anterior y siguiente">
+<nav class="pager" aria-label="Páginas anterior y siguiente" data-tour-target="pager">
   {
     prev ? (
       <a class="card prev" href={`/${prev.id}/`} data-clickable>

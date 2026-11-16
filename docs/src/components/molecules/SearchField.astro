@@ -5,12 +5,20 @@ import Icon from '@atoms/Icon.astro';
 interface Props {
   variant?: 'global' | 'list';
   placeholder?: string;
-  shortcut?: string;
+  shortcut?: boolean;
 }
-const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro.props;
+const { variant = 'list', placeholder = 'Buscar en la guía', shortcut = false } = Astro.props;
 ---
 
-<div class="search" data-search>
+<div
+  class="search"
+  data-search
+  data-tour-target={variant === 'global'
+    ? shortcut
+      ? 'search-desktop'
+      : 'search-mobile'
+    : undefined}
+>
   <label class:list={['field', variant]}>
     <Icon name="search" size={16} />
     <input
@@ -20,7 +28,14 @@ const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro
       autocomplete="off"
       data-search-input
     />
-    {shortcut && <span class="kbd">{shortcut}</span>}
+    {
+      shortcut && (
+        <span class="shortcuts" aria-hidden="true">
+          <kbd class="shortcut-ctrl">Ctrl K</kbd>
+          <kbd class="shortcut-mac">⌘ K</kbd>
+        </span>
+      )
+    }
   </label>
   <div class="results" data-search-results hidden></div>
 </div>
@@ -48,10 +63,14 @@ const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro
   }
   .global {
     width: 280px;
-    height: 38px;
-    gap: 10px;
-    border: none;
-    background: var(--color-muted);
+    height: 40px;
+    gap: 8px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+  }
+  .global:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
   }
   input {
     flex: 1;
@@ -64,13 +83,21 @@ const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro
     font-size: var(--text-sm);
     color: var(--color-foreground);
   }
-  .kbd {
+  .shortcuts {
+    display: flex;
+    align-items: center;
+  }
+  kbd {
     font-size: var(--text-2xs);
     font-weight: var(--weight-semibold);
     padding: 2px 6px;
-    border-radius: 5px;
-    background: #fff;
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
     border: 1px solid var(--color-border);
+    font-family: inherit;
+  }
+  .shortcut-mac {
+    display: none;
   }
   .results {
     position: absolute;
@@ -127,4 +154,23 @@ const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro
       min-width: 0;
     }
   }
+  @media (max-width: 767px) {
+    .shortcuts {
+      display: none;
+    }
+  }
+  @media (min-width: 768px) {
+    :global(html[data-platform='mac']) .shortcut-ctrl {
+      display: none;
+    }
+    :global(html[data-platform='mac']) .shortcut-mac {
+      display: inline;
+    }
+  }
 </style>
+
+<script is:inline>
+  if (navigator.platform?.toLowerCase().includes('mac')) {
+    document.documentElement.dataset.platform = 'mac';
+  }
+</script>

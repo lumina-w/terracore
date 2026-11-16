@@ -1,14 +1,15 @@
 ---
 import Icon from './Icon.astro';
 
+/** Astro port of TerraCore App's icon-only button. */
 interface Props {
   icon: string;
-  /** Mandatory accessible name. */
   label: string;
-  variant?: 'subtle' | 'ghost' | 'sidebar';
-  size?: 'sm' | 'md' | 'lg' | 'touch';
+  variant?: 'subtle' | 'ghost' | 'outline' | 'inverse';
+  size?: 'sm' | 'md' | 'lg';
   iconSize?: number;
   href?: string;
+  disabled?: boolean;
   class?: string;
 }
 const {
@@ -18,75 +19,40 @@ const {
   size = 'md',
   iconSize,
   href,
+  disabled = false,
   class: className,
   ...rest
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
-const IC = { sm: 14, md: 16, lg: 16, touch: 16 }[size];
+const iconSizes = { sm: 14, md: 16, lg: 16 };
+const external = href && /^https?:/.test(href);
 ---
 
 <Tag
   href={href}
   type={href ? undefined : 'button'}
+  disabled={href ? undefined : disabled}
+  aria-disabled={href && disabled ? 'true' : undefined}
   aria-label={label}
   title={label}
-  class:list={['icon-btn', `v-${variant}`, `s-${size}`, className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['icon-btn', `v-${variant}`, `s-${size}`, { disabled }, className]}
   {...rest}
 >
-  <Icon name={icon} size={iconSize ?? IC} />
+  <Icon name={icon} size={iconSize ?? iconSizes[size]} />
 </Tag>
 
 <style>
-  .icon-btn {
-    width: var(--d);
-    height: var(--d);
-    flex-shrink: 0;
-    border: none;
-    border-radius: var(--r);
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    color: var(--fg);
-    cursor: pointer;
-  }
-  .icon-btn:hover {
-    background: var(--hbg);
-    color: var(--hfg);
-  }
-  .s-sm {
-    --d: 32px;
-    --r: var(--radius-md);
-  }
-  .s-md {
-    --d: 36px;
-    --r: var(--radius-icon-btn);
-  }
-  .s-lg {
-    --d: 38px;
-    --r: var(--radius-lg);
-  }
-  .s-touch {
-    --d: 44px;
-    --r: var(--radius-chip-lg);
-  }
-  .v-subtle {
-    --bg: var(--color-muted);
-    --hbg: var(--color-primary-100);
-    --fg: var(--color-foreground);
-    --hfg: var(--color-foreground);
-  }
-  .v-ghost {
-    --bg: transparent;
-    --hbg: var(--color-muted);
-    --fg: var(--color-muted-foreground);
-    --hfg: var(--color-foreground);
-  }
-  .v-sidebar {
-    --bg: transparent;
-    --hbg: rgba(255, 255, 255, 0.06);
-    --fg: rgba(255, 255, 255, 0.6);
-    --hfg: #fff;
-  }
+  .icon-btn { display: inline-flex; width: var(--size); height: var(--size); flex-shrink: 0; align-items: center; justify-content: center; border: var(--border, 0); border-radius: var(--radius); background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; transition: background-color 120ms var(--ease-standard), color 120ms var(--ease-standard); }
+  .icon-btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .icon-btn:not(.disabled):hover { background: var(--hover-bg); color: var(--hover-fg, var(--fg)); }
+  .icon-btn.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .s-sm { --size: 32px; --radius: var(--radius-md); }
+  .s-md { --size: 36px; --radius: 9px; }
+  .s-lg { --size: 38px; --radius: var(--radius-lg); }
+  .v-subtle { --bg: var(--color-muted); --hover-bg: var(--color-primary-100); --fg: var(--color-foreground); }
+  .v-ghost { --bg: transparent; --hover-bg: var(--color-muted); --fg: var(--color-muted-foreground); --hover-fg: var(--color-foreground); }
+  .v-outline { --bg: #fff; --hover-bg: var(--color-muted); --fg: var(--color-foreground); --border: 1px solid var(--color-border); }
+  .v-inverse { --bg: transparent; --hover-bg: rgba(255, 255, 255, 0.06); --fg: rgba(255, 255, 255, 0.6); --hover-fg: #fff; }
 </style>

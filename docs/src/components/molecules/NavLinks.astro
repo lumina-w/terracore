@@ -1,5 +1,7 @@
 ---
 import Icon from '@atoms/Icon.astro';
+import Button from '@atoms/Button.astro';
+import Tooltip from '@atoms/Tooltip.astro';
 import type { ResolvedGroup } from '@utils/guide';
 
 // Grouped page links with a drop menu per group. `dark` = sidebar styling,
@@ -11,32 +13,36 @@ interface Props {
   theme?: 'dark' | 'light';
 }
 const { groups, current, theme = 'dark' } = Astro.props;
+const initiallyOpen = groups.find((g) => g.pages.some((p) => p.id === current))?.id ?? 'empezar';
 ---
 
 <nav class={`nav ${theme}`} aria-label="Contenido de la guía" data-nav>
   {
     groups.map((g) => {
-      const open = g.pages.some((p) => p.id === current);
+      const open = g.id === initiallyOpen;
       return (
         <div
           class:list={['group', { holds: open }]}
           data-group={g.id}
           data-open={open ? '' : undefined}
         >
-          <button
-            type="button"
-            class="head"
-            aria-expanded={open ? 'true' : 'false'}
-            aria-controls={`panel-${theme}-${g.id}`}
-            data-group-toggle
-            title={g.label}
-          >
-            <Icon name={g.icon} size={16} />
-            <span class="label">{g.label}</span>
-            <span class="chev">
-              <Icon name="chevron-down" size={14} />
-            </span>
-          </button>
+          <Tooltip tip={g.label} hoverOnly={true} side="right" class="group-tooltip">
+            <Button
+              variant="ghost"
+              size="sm"
+              class="head"
+              aria-expanded={open ? 'true' : 'false'}
+              aria-controls={`panel-${theme}-${g.id}`}
+              data-group-toggle
+              title={g.label}
+            >
+              <Icon name={g.icon} size={16} />
+              <span class="label">{g.label}</span>
+              <span class="chev">
+                <Icon name="chevron-down" size={14} />
+              </span>
+            </Button>
+          </Tooltip>
           <div class="panel" id={`panel-${theme}-${g.id}`}>
             <div class="inner">
               <div class="items">
@@ -64,7 +70,7 @@ const { groups, current, theme = 'dark' } = Astro.props;
   .nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 18px;
   }
   .group {
     display: flex;
@@ -74,30 +80,30 @@ const { groups, current, theme = 'dark' } = Astro.props;
   .head {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    min-height: 40px;
-    padding: 0 12px;
+    min-height: 24px;
+    padding: 0 12px 6px;
     border: none;
-    border-radius: var(--radius-lg);
     background: transparent;
     font-family: inherit;
-    font-size: var(--text-md);
+    font-size: 10.5px;
     font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
     text-align: left;
+    text-transform: uppercase;
     cursor: pointer;
   }
   .label {
     flex: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
   }
   .chev {
     display: flex;
+    margin-left: auto;
     transition: transform var(--duration-base) var(--ease-standard);
   }
-  .group[data-open] > .head .chev {
+  .group[data-open] .head .chev {
     transform: rotate(180deg);
   }
 
@@ -143,29 +149,25 @@ const { groups, current, theme = 'dark' } = Astro.props;
     align-items: center;
     gap: 12px;
     min-height: 40px;
-    padding: 0 12px;
+    padding: 9px 12px;
     border-radius: var(--radius-lg);
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
   }
   .text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
 
   .dark {
     --rule: rgba(255, 255, 255, 0.1);
   }
   .dark .head {
-    color: var(--color-sidebar-item);
-  }
-  .dark .head:hover,
-  .dark .holds > .head {
-    color: #fff;
-  }
-  .dark .head:hover {
-    background: rgba(255, 255, 255, 0.06);
+    --bg: transparent;
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    --fg: rgba(255, 255, 255, 0.42);
+    --hover-fg: rgba(255, 255, 255, 0.68);
   }
   .dark .item {
     color: var(--color-sidebar-item);
@@ -188,9 +190,6 @@ const { groups, current, theme = 'dark' } = Astro.props;
   .light .head:hover {
     background: var(--color-muted);
   }
-  .light .holds > .head {
-    color: var(--color-primary);
-  }
   .light .item {
     color: var(--color-foreground);
   }
@@ -204,23 +203,25 @@ const { groups, current, theme = 'dark' } = Astro.props;
     font-weight: var(--weight-semibold);
   }
 
-  /* Collapsed desktop sidebar: icons only, every group shown, no group headers. */
-  :global(.shell[data-collapsed]) .head {
-    display: none;
+  /* Collapsed desktop sidebar: only the primary section icons remain. */
+  :global(.shell[data-collapsed]) .nav.dark {
+    gap: 8px;
   }
-  :global(.shell[data-collapsed]) .panel {
-    grid-template-rows: 1fr;
-    opacity: 1;
+  :global(.shell[data-collapsed]) .nav.dark .head {
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: var(--radius-lg);
   }
-  :global(.shell[data-collapsed]) .inner {
-    visibility: visible;
+  :global(.shell[data-collapsed]) .nav.dark .group-tooltip {
+    display: flex;
+    width: 100%;
   }
-  :global(.shell[data-collapsed]) .items {
-    margin-left: 0;
-    padding: 0 0 8px;
-    border-left: none;
-  }
-  :global(.shell[data-collapsed]) .text {
+  :global(.shell[data-collapsed]) .nav.dark .label,
+  :global(.shell[data-collapsed]) .nav.dark .chev,
+  :global(.shell[data-collapsed]) .nav.dark .panel {
     display: none;
   }
 </style>

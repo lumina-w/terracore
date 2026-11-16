@@ -1,12 +1,12 @@
 ---
 import Button from '@atoms/Button.astro';
-import Notice from '@molecules/Notice.astro';
+import TextAction from '@atoms/TextAction.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import SectionCard from '@molecules/SectionCard.astro';
 import ListRow from '@molecules/ListRow.astro';
 import SummaryCard from '@molecules/SummaryCard.astro';
 import type { ResolvedGroup } from '@utils/guide';
-import { APP_URL, LAST_REVIEWED, longDate, waLink } from '@utils/constants';
+import { APP_URL, LAST_REVIEWED, longDate } from '@utils/constants';
 
 interface Props {
   groups: ResolvedGroup[];
@@ -19,17 +19,19 @@ const rest = groups.slice(1);
 <div class="home">
   <PageHeader
     title="Aprende a usar TerraCore"
-    subtitle="Guía paso a paso del plan Semilla: desde crear tu cuenta hasta llevar tu finca al día."
-    date={`Revisada el ${longDate(LAST_REVIEWED)}`}
+    description="Guía paso a paso del plan Semilla: desde crear tu cuenta hasta llevar tu finca al día."
+    eyebrow={`Revisada el ${longDate(LAST_REVIEWED)}`}
+    eyebrowIcon="calendar-days"
   >
-    <Button href={APP_URL} icon="log-in" size="toolbar">Abrir TerraCore</Button>
-    <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="toolbar">
+    <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="md">
       Empezar
     </Button>
   </PageHeader>
 
   <section class="tiles" aria-label="Semilla en cifras">
-    <SummaryCard label="Prueba gratuita" value="14 días" icon="calendar-days" />
+    <SummaryCard label="Prueba gratuita" value="14 días" icon="calendar-days" tone="success">
+      <TextAction href={APP_URL} icon="arrow-up-right" size="xs">Iniciar prueba</TextAction>
+    </SummaryCard>
     <SummaryCard label="Usuarios incluidos" value="5" icon="users" />
     <SummaryCard label="Sedes" value="1" icon="map-pin" />
     <SummaryCard label="Roles" value="2" icon="shield-check" tone="accent">
@@ -38,18 +40,29 @@ const rest = groups.slice(1);
   </section>
 
   <div class="stack">
-    <SectionCard title="Empieza por aquí" subtitle="Cuatro páginas para dejar tu cuenta lista">
+    <SectionCard
+      title="Empieza por aquí"
+      subtitle="Cuatro páginas para dejar tu cuenta lista"
+      bodyLayout="responsive-grid"
+      tone="accent"
+    >
       {
         start.map((p) => (
-          <ListRow icon={p.icon} title={p.title} meta={p.summary} href={`/${p.id}/`} />
+          <ListRow
+            icon={p.icon}
+            iconTone="accent"
+            title={p.title}
+            meta={p.summary}
+            href={`/${p.id}/`}
+          />
         ))
       }
     </SectionCard>
 
-    <div class="grid">
+    <div class="bento" aria-label="Todas las guías">
       {
         rest.map((g) => (
-          <SectionCard title={g.label}>
+          <SectionCard title={g.label} groupId={g.id} bodyLayout="responsive-grid">
             {g.pages.map((p) => (
               <ListRow icon={p.icon} title={p.title} meta={p.summary} href={`/${p.id}/`} />
             ))}
@@ -57,21 +70,11 @@ const rest = groups.slice(1);
         ))
       }
     </div>
-
-    <Notice tone="brand" icon="message-circle">
-      <p>
-        <strong>¿Necesitas ayuda?</strong> Escríbenos por <a
-          href={waLink('Hola, tengo una duda sobre TerraCore')}>WhatsApp</a
-        > y te respondemos.
-      </p>
-    </Notice>
   </div>
 </div>
 
 <style>
   .home {
-    max-width: 1120px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -96,14 +99,30 @@ const rest = groups.slice(1);
     flex-direction: column;
     gap: 16px;
   }
-  .grid {
+  .bento {
     display: grid;
     gap: 16px;
     grid-template-columns: minmax(0, 1fr);
   }
-  @media (min-width: 1100px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 700px) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .bento > :global(section[data-group='equipo']),
+    .bento > :global(section[data-group='suscripcion']) {
+      grid-column: span 5;
+    }
+    .bento > :global(section[data-group='finca']),
+    .bento > :global(section[data-group='numeros']),
+    .bento > :global(section[data-group='flujos']) {
+      grid-column: span 7;
+    }
+    .bento > :global(section[data-group='datos']) {
+      grid-column: span 5;
+    }
+    .bento > :global(section[data-group='referencia']) {
+      grid-column: 1 / -1;
     }
   }
 </style>

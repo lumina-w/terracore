@@ -1,0 +1,227 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+---
+
+<div class="tour-data" data-docs-tour hidden>
+  <template
+    data-tour-step
+    data-icon="terracore"
+    data-title="¡Bienvenid@!"
+    data-target-desktop=""
+    data-target-mobile=""
+    data-intro="<span class='tc-tour-tagline'>TerraCore | Campo inteligente</span>Esta guía reúne el recorrido del plan Semilla para ayudarte a configurar TerraCore y llevar al día la información de tu finca."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="panel-left"
+    data-title="Navega por los temas"
+    data-target-desktop="nav-desktop"
+    data-target-mobile="nav-mobile"
+    data-intro="La navegación agrupa las guías por tema. Abre cada grupo para ver sus páginas."
+    data-intro-mobile="Abre el menú para ver los temas de la guía. Desde allí también puedes buscar una página."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="search"
+    data-title="Busca una respuesta"
+    data-target-desktop="search-desktop"
+    data-target-mobile="search-mobile"
+    data-sheet-mobile="true"
+    data-intro="Busca por el nombre de un módulo o una palabra de la guía. Usa Ctrl+K, o ⌘K en Mac, para enfocar el buscador."
+    data-intro-mobile="Escribe el módulo o tema que necesitas y elige un resultado para abrir esa guía."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="book-open"
+    data-title="Ubícate en la guía"
+    data-target-desktop="page-header"
+    data-target-mobile="page-header"
+    data-intro="El título y el resumen te indican qué aprenderás en esta página. Sigue las instrucciones para completar cada tarea en TerraCore."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="list"
+    data-title="Ve directo a una sección"
+    data-target-desktop="contents"
+    data-target-mobile="contents"
+    data-intro="El índice de la página te lleva directamente a cada sección. En pantallas grandes aparece al lado del contenido."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="arrow-right"
+    data-title="Continúa con el siguiente tema"
+    data-target-desktop="pager"
+    data-target-mobile="pager"
+    data-intro="Al final de la guía puedes avanzar a la página siguiente o volver a la anterior."
+  ></template>
+  <template
+    data-tour-step
+    data-icon="circle-check"
+    data-title="¡Todo listo!"
+    data-target-desktop=""
+    data-target-mobile=""
+    data-intro="Empieza por el tema que más necesitas. Puedes volver a abrir este recorrido cuando quieras desde el botón de ayuda del encabezado."
+  ></template>
+</div>
+
+<div class="tour-banks" aria-hidden="true" hidden>
+  <span data-tour-bank-icon="terracore" class="tc-tour-icon--logo"
+    ><img src="/logo.png" alt="" /></span
+  >
+  <span data-tour-bank-icon="panel-left"><Icon name="panel-left" size={20} /></span>
+  <span data-tour-bank-icon="search"><Icon name="search" size={20} /></span>
+  <span data-tour-bank-icon="book-open"><Icon name="book-open" size={20} /></span>
+  <span data-tour-bank-icon="list"><Icon name="list" size={20} /></span>
+  <span data-tour-bank-icon="arrow-right"><Icon name="arrow-right" size={20} /></span>
+  <span data-tour-bank-icon="circle-check"><Icon name="circle-check" size={20} /></span>
+  <div data-tour-button-bank>
+    <Button variant="tertiary" size="md" icon="x" data-tour-control="close">Cerrar</Button>
+    <Button variant="outline" size="md" icon="arrow-left" data-tour-control="previous"
+      >Anterior</Button
+    >
+    <Button size="md" icon="arrow-right" data-tour-control="next">Siguiente</Button>
+    <Button size="md" icon="check" data-tour-control="finish">¡Empezar!</Button>
+  </div>
+</div>
+
+<style>
+  .tour-data[hidden],
+  .tour-banks[hidden] {
+    display: none;
+  }
+
+  :global(.tc-tour-tooltip.introjs-tooltip) {
+    min-width: 380px;
+    max-width: 480px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: none;
+  }
+  :global(.tc-tour-tooltip .introjs-tooltip-header) {
+    min-height: 0;
+    padding: 28px 28px 0;
+  }
+  :global(.tc-tour-tooltip .introjs-tooltip-title) {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-foreground);
+    font-size: 20px;
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  :global(.tc-tour-tooltip.tc-tour-welcome .introjs-tooltip-title) {
+    font-size: 24px;
+  }
+  :global(.tc-tour-icon) {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--color-primary-50);
+    color: var(--color-primary);
+  }
+  :global(.tc-tour-icon--logo) {
+    padding: 6px;
+  }
+  :global(.tc-tour-icon--logo img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  :global(.tc-tour-tagline) {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    font-size: 15px;
+    font-weight: var(--weight-semibold);
+  }
+  :global(.tc-tour-tooltip .introjs-tooltiptext) {
+    padding: 16px 28px 0;
+    color: var(--color-muted-foreground);
+    font-size: 15px;
+  }
+  :global(.tc-tour-tooltip .introjs-tooltiptext strong) {
+    color: var(--color-foreground);
+  }
+  :global(.tc-tour-tooltip .introjs-progress) {
+    height: 4px;
+    margin: 24px 28px 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--color-muted);
+  }
+  :global(.tc-tour-tooltip .introjs-progressbar) {
+    border-radius: 9999px;
+    background: var(--color-primary);
+    transition: width 200ms ease;
+  }
+  :global(.tc-tour-tooltip .introjs-tooltipbuttons) {
+    display: block;
+    margin-top: 24px;
+    padding: 18px 28px 22px;
+    border-top: 1px solid var(--color-border);
+    white-space: normal;
+  }
+  :global(.tc-tour-tooltip .introjs-tooltipbuttons > .introjs-button),
+  :global(.tc-tour-tooltip .introjs-skipbutton) {
+    display: none;
+  }
+  :global(.tc-tour-footer) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  :global(.tc-tour-footer [data-tour-control='close']) {
+    margin-right: auto;
+  }
+  :global(.tc-tour-footer [hidden]) {
+    display: none;
+  }
+  :global(.introjs-overlay) {
+    background-color: rgba(13, 42, 31, 0.55) !important;
+  }
+  :global(.introjs-helperLayer) {
+    border-radius: 10px;
+    box-shadow:
+      rgba(13, 42, 31, 0.55) 0 0 0 9999px,
+      0 0 0 3px var(--color-primary-300) !important;
+  }
+  @media (max-width: 480px) {
+    :global(.tc-tour-tooltip.introjs-tooltip) {
+      min-width: 0;
+      max-width: calc(100vw - 32px);
+    }
+    :global(.tc-tour-tooltip .introjs-tooltip-header) {
+      padding: 20px 16px 0;
+    }
+    :global(.tc-tour-tooltip .introjs-tooltiptext) {
+      padding: 12px 16px 0;
+    }
+    :global(.tc-tour-tooltip .introjs-progress) {
+      margin: 16px 16px 0;
+    }
+    :global(.tc-tour-tooltip .introjs-tooltipbuttons) {
+      padding: 14px 16px 18px;
+    }
+    :global(.tc-tour-footer > button) {
+      flex: 1 1 auto;
+    }
+  }
+</style>
