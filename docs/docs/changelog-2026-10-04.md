@@ -1,8 +1,97 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-09-29
+> Última actualización: 2026-11-13
+> Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
-> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta hoy. Fecha = fecha del commit en `dev`.
+> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06, 2026-10-09, 2026-10-19, 2026-11-09, 2026-11-12 y 2026-11-13 se agregaron a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-11-13
+
+Entrada manual. Integrado en `dev` el 2026-11-13 y todavía no promovido a `stg` ni a `main`; back y front se promueven juntos. Los asuntos son el título de squash de cada PR.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #283 | fix(core): close the medium priority findings of the code review |
+| terracore-front | #250 | fix(core): close the medium priority findings of the code review |
+
+Los dos PR cierran los 15 hallazgos de prioridad media de la revisión de código del 2026-11-10. Back #283 agrupa cinco commits (dosis de la vacuna descontada por el servidor y avisos de próxima dosis; alerta de stock bajo una sola vez y alcance por sede en el pull de `/sync/`; histórico financiero también por sede; cierre de sesiones al cambiar la contraseña y constancia de la aceptación de los Términos; tarjeta y pagos solo para el administrador, exportación en solo lectura y contrato de errores) y front #250 otros cinco (la app deja de descontar la dosis de la vacuna; alcance por sede, almacenamiento persistente y coma decimal en el importe de Animales; Histórico por sede; sesiones y aceptación de los Términos; aviso de cobro vencido y exportación). El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-11-13)".
+
+## 2026-11-12
+
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main` (la promoción diaria `dev -> stg` no había corrido al escribirla). Asuntos tomados de `git log origin/dev` de cada repo.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #282 | fix(security): close the high priority findings of the code review |
+| terracore-back | #281 | fix(security): keep a restricted user scoped after last facility removal |
+| terracore-front | #249 | fix(security): close the high priority findings of the code review |
+
+Back #282 agrupa cinco correcciones (contadores de límite de intentos en Redis, notificaciones por sede, stock de un lote al editarlo o borrarlo, alta de insumo reenviada por `/sync/` y cobro con Wompi por fuente de pago) y front #249 tres (service worker sin caché del API, tokens de aceptación de Wompi al guardar la tarjeta y stock de un lote). El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-11-12)".
+
+## 2026-11-09
+
+Entrada manual. Integrado en `dev` y promovido a `stg` el 2026-11-10 (back #280, front #248, page #149); no está en `main`. Asuntos tomados de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #279 | fix(deps): bump djangorestframework and pillow for audit advisories |
+| terracore-back | #278 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| terracore-front | #246 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| terracore-page | #147 | fix(deps): patch high severity audit advisories |
+| terracore-page | #146 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+
+## 2026-10-19
+
+Entrada manual. Asunto tomado de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-front | #243 | docs(docs): date the roadmap file and add 3 Later items |
+
+## 2026-10-09
+
+Entrada manual. Integrado en `dev`; al escribirla no estaba promovido a `stg` ni a `main` (la promoción `dev -> stg` de back, #273, se mergeó el 2026-10-10). PR y asuntos tomados de `git log origin/dev` de cada repo.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #272 | feat(api): admin-only phone and position, own email editable |
+| terracore-front | #237 | feat(ui): let any role edit own email in the profile modal |
+
+## 2026-10-06
+
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main`. Solo lleva los PR que aún no estaban registrados: back #263 a #266 y front #226 a #229 están en `roadmap-2026-10-19.md` ("Hecho en `dev` el 2026-10-06"). Asuntos tomados de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #267 | fix(auth): make user invite atomic and hide Google placeholder farm name |
+| terracore-back | #270 | fix(auth): let accounts without a password set the first one |
+| terracore-back | #269 | feat(api): add basic finance for the semilla plan |
+| terracore-front | #231 | fix(ui): show profile document type and number in two columns |
+| terracore-front | #232 | fix(auth): let google accounts create their first password |
+| terracore-front | #233 | fix(ui): keep invite form open with the server error on failure |
+| terracore-front | #234 | fix(ui): drop sample placeholder from company name field |
+| terracore-front | #235 | feat(ui): semilla basic finance, required fields and decimal quantities |
+
+El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-10-06 a 2026-10-09)".
+
+## 2026-10-04
+
+Entrada manual. Integrado en `dev` entre el 2026-10-03 y el 2026-10-04 y todavía no promovido a `stg` ni a `main`. Los números de PR y los asuntos exactos de los commits no estaban disponibles al escribirla (columna PR con `-`): la columna Cambio resume lo implementado, no copia el asunto del commit. El job diario puede reemplazarla con el `git log` real.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | - | admin accounts: refuse changing the role, the state or deleting another admin (`accounts/services.py`) |
+| terracore-front | - | admin accounts: hide the role, state and delete actions on another admin |
+| terracore-back | - | facility required on create for animals, crops, batches, supplies, tools, purchases and losses (REST, import and `/sync/`, 400 `facility_required`); imports accept `facility` at body root |
+| terracore-front | - | facility required on create (`useWriteFacility`, `FacilityRequiredModal`) and first-login `OnboardingGuide` for admins on the Panel |
+| terracore-front | - | import Excel `.xlsx` beside CSV in every import (`readImportFile`, `read-excel-file`) |
+| terracore-back | - | import Excel `.xlsx` in multipart `file` (`core/spreadsheet.py`, `openpyxl`) |
+| terracore-back | - | add the Hortalizas crop type (prefix `HOR`, migration) |
+| terracore-front | - | add the Hortalizas crop type |
+| terracore-front | - | hide the CSV export button on the Semilla plan in every module |
+| terracore-front | - | offline production batch: discount supplies on the device with a local provisional overlay (`local_effects`), replacing the manual-adjust notice |
+| terracore-back | - | WhatsApp notifications through the Meta Cloud API: opt-in preferences (`GET`/`PATCH /api/v1/notifications/preferences/`), Celery task with retries, fails closed |
+| terracore-front | - | WhatsApp notification preferences page (`/actividad/preferencias`) |
 
 ## 2026-09-29
 
@@ -182,4 +271,4 @@
 Entre 2026-08-05 y 2026-09-13 no hubo cambios funcionales en `dev` más allá de bumps de Dependabot. Bumps de Dependabot no listados individualmente.
 
 ---
-*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*
+*Sincronizado: 2026-10-09 (actualización manual con lo integrado en `dev` hasta el 2026-10-09, sin nuevo snapshot de commits) | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*

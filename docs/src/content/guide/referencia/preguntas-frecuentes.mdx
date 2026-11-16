@@ -30,11 +30,11 @@ En el ingreso toca **¿Olvidaste tu contraseña?**, escribe tu correo y toca **E
 
 ### ¿Puedo cambiar mi contraseña estando adentro?
 
-Sí. En tu perfil, en la pestaña de contraseña, escribe la actual y la nueva. Necesita internet: sin conexión verás **Necesitas conexión para cambiar tu contraseña**.
+Sí. En tu perfil, en la pestaña de contraseña, escribe la actual y la nueva. Necesita internet: sin conexión verás **Necesitas conexión para cambiar tu contraseña**. Al cambiarla, tu sesión se cierra en los demás dispositivos; en el que hiciste el cambio sigues dentro.
 
 ### Entré con Google. ¿Cómo uso una contraseña?
 
-Las cuentas creadas con Google no traen contraseña. Si quieres una, usa **¿Olvidaste tu contraseña?** con tu correo de Google (ver [Recuperar tu contraseña](/flujos/recuperar-contrasena/)).
+Las cuentas creadas con Google no traen contraseña. Si quieres una, abre tu perfil y entra a la pestaña **Contraseña**: te dice que entraste con Google, no te pide contraseña actual y el botón es **Crear contraseña**. Con ella podrás ingresar también con tu correo. Mira [Mi perfil](/equipo/perfil/).
 
 ### ¿Por qué me dice "Credenciales inválidas."?
 
@@ -50,7 +50,7 @@ No. Ingresar, registrarte, iniciar sesión con Google y cambiar o recuperar la c
 
 ### ¿Cuánto tiempo se mantiene abierta mi sesión?
 
-Permanece iniciada en ese dispositivo y se renueva sola mientras la usas, así que no tienes que ingresar cada día. Tendrás que ingresar de nuevo si cierras sesión, si un Administrador te desactiva o si pasan más de 180 días (unos 6 meses) sin abrir TerraCore en ese dispositivo. Ver [Cómo está pensado TerraCore](/empezar/que-es-terracore/).
+Permanece iniciada en ese dispositivo y se renueva sola mientras la usas, así que no tienes que ingresar cada día. Tendrás que ingresar de nuevo si cierras sesión, si un Administrador te desactiva, si cambias o restableces tu contraseña (en los demás dispositivos) o si pasan más de 180 días (unos 6 meses) sin abrir TerraCore en ese dispositivo. Ver [Cómo está pensado TerraCore](/empezar/que-es-terracore/).
 
 ## Prueba y pagos
 
@@ -96,7 +96,7 @@ No se borran. Al llegar la fecha tu cuenta queda cancelada y puedes seguir viend
 
 ### ¿Quién puede agregar la tarjeta o cancelar?
 
-Solo los Administradores. Un Operario ve el aviso **Solo un administrador puede agregar un método de pago.**
+Solo los Administradores. La tarjeta y el historial de pagos también son solo del Administrador: las demás personas del equipo no los ven.
 
 ### ¿Qué es el código de referido?
 
@@ -128,6 +128,10 @@ En **Usuarios**, **Invitar usuario**. A la persona le llega un correo con un enl
 
 Pídele que revise spam. Si no está o el enlace venció, usa **Restablecer contraseña** en su fila (ver [Aceptar una invitación](/flujos/aceptar-invitacion/)).
 
+### Al invitar me dice "No pudimos enviar el correo de invitación".
+
+El correo no salió, así que no se creó el usuario ni se gastó ningún cupo, y el formulario se queda abierto con tus datos. Revisa que el correo esté bien escrito y toca **Enviar invitación** otra vez. Si se repite con un correo correcto, escríbenos por WhatsApp. Mira [Usuarios](/equipo/usuarios/#si-el-correo-no-sale).
+
 ### ¿Desactivar y eliminar son lo mismo?
 
 No. Desactivar bloquea el ingreso pero conserva sus datos y sigue ocupando un cupo; puedes reactivarlo. Eliminar es definitivo y libera el cupo.
@@ -150,17 +154,25 @@ Necesitas tener tu sede creada. Mira [Tu sede es obligatoria](/equipo/sedes/#tu-
 
 Depende del **Tipo de operación** que tengas en **Suscripción**: Ganadera oculta Cultivos; Agrícola oculta Animales y Salud Animal. Un Administrador puede cambiarlo.
 
+### Vendí un animal. ¿Cómo lo registro?
+
+Usa **Dar de baja** en la fila del animal, con motivo **Venta** y el valor de la venta. El animal sale del hato activo, conserva su historial y la venta cuenta como ingreso del mes en Finanzas. No lo elimines. Mira [Dar de baja un animal](/finca/animales/#dar-de-baja-un-animal).
+
+### Me dice que un campo es obligatorio. ¿Por qué?
+
+Al crear un registro nuevo en Animales, Cultivos, Insumos, Producción o Salud Animal se piden todos los campos menos **Notas**. Si algo no tuvo costo, escribe 0: el 0 es un valor válido y un campo vacío no. Al editar un registro antiguo, la app solo te exige lo que ya tenía lleno.
+
 ### ¿Puedo cambiar el código de un animal?
 
 No. Lo propone la app (por ejemplo `BOV-001`) y es de solo lectura. No se repite y, aunque borres el registro, ese código no se vuelve a usar. Mira [Animales](/finca/animales/).
 
 ### ¿Mi vacuna me recuerda la siguiente dosis?
 
-Sí, a partir de la **Próxima dosis** que escribes: aparece en el calendario y en **Alertas** (vencidas y próximas en 30 días). La app no programa el refuerzo ni cambia el estado de salud del animal. Mira [Salud Animal](/finca/salud-animal/).
+Sí, a partir de la **Próxima dosis** que escribes: aparece en el calendario y en **Alertas** (vencidas y próximas en 30 días), y además te llega un aviso a la campana la víspera y, si se vence sin marcarla como aplicada, uno cada día hasta que la atiendas. La app no programa el refuerzo ni cambia el estado de salud del animal. Mira [Salud Animal](/finca/salud-animal/).
 
 ### ¿Por qué no me sale la vacuna en la lista de Alertas?
 
-La pestaña **Alertas** incluye los registros cuyo resultado no es **Exitoso**. Un registro **Exitoso** aparece en el historial y en el calendario.
+La pestaña **Alertas** incluye las próximas dosis que siguen sin aplicar y están vencidas o caen en los próximos 30 días. Si ya marcaste **Próxima dosis aplicada** en **Sí**, el registro sigue en el historial y en el calendario, pero deja de avisar. Mira [Salud Animal](/finca/salud-animal/#dos-fechas-dos-estados).
 
 ### No me deja elegir veterinario.
 
@@ -180,11 +192,11 @@ Sí. En los movimientos del insumo puedes **invertir** o **eliminar** el movimie
 
 ### ¿El lote descuenta insumos?
 
-Sí: al guardar un lote se descuenta lo que registraste en **Insumos consumidos**, también si lo guardas sin conexión (el valor definitivo se refleja en Insumos al sincronizar, así que no ajustes el stock a mano). Si borras el lote no se devuelve y los lotes importados con CSV no descuentan. Mira [Producción](/finca/produccion/).
+Sí: al guardar un lote se descuenta lo que registraste en **Insumos consumidos**, también si lo guardas sin conexión (el valor definitivo se refleja en Insumos al sincronizar, así que no ajustes el stock a mano). Si editas el lote, el stock se ajusta solo por la diferencia, y si lo borras, los insumos que consumió vuelven al inventario: no tienes que corregir nada en Insumos. Los lotes importados con CSV no descuentan. Mira [Producción](/finca/produccion/).
 
 ### ¿Cómo se calcula la utilidad en Finanzas?
 
-En Semilla, ingresos del mes menos gastos de salud animal. El costo de producción y de insumos no se resta. Cada tarjeta trae **¿Cómo se calcula?**. Mira [Finanzas](/numeros/finanzas/).
+Ingresos del mes (ventas de producción y de animales) menos el total de gastos del mes (animales, insumos, salud animal, cultivos y producción). Cada tarjeta trae **¿Cómo se calcula?**. Mira [Finanzas](/numeros/finanzas/).
 
 ### ¿Puedo modificar números en Finanzas?
 
@@ -262,7 +274,7 @@ Cierra sesión al terminar. Eso borra los datos de ese dispositivo. Si hay cambi
 
 ### ¿Qué incluye Semilla?
 
-Panel Central, Animales, Cultivos, Insumos, Producción, Salud Animal, Finanzas (Resumen e Histórico), Sedes (1) y Usuarios (hasta 5), con importación CSV y trabajo sin conexión.
+Panel Central, Animales, Cultivos, Insumos, Producción, Salud Animal, Finanzas (Resumen, Histórico y Rentabilidad), Sedes (1) y Usuarios (hasta 5), con importación CSV y trabajo sin conexión.
 
 ### ¿Qué me falta respecto a Profesional?
 

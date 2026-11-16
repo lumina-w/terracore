@@ -4,8 +4,12 @@ import Sidebar from '@organisms/Sidebar.astro';
 import Topbar from '@organisms/Topbar.astro';
 import MobileAppBar from '@organisms/MobileAppBar.astro';
 import NavSheet from '@organisms/NavSheet.astro';
+import DocsTour from '@organisms/DocsTour.astro';
+import StatusBanner from '@organisms/StatusBanner.astro';
+import TextAction from '@atoms/TextAction.astro';
+import WhatsappIcon from '@atoms/WhatsappIcon.astro';
 import { getNav } from '@utils/guide';
-import { LAST_REVIEWED, longDate } from '@utils/constants';
+import { LAST_REVIEWED, longDate, waLink } from '@utils/constants';
 
 interface Props {
   title: string;
@@ -26,24 +30,58 @@ const groups = await getNav();
     <div class="col">
       <Topbar group={group} title={title} />
       <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} />
-      <main id="contenido" class="main"><slot /></main>
+      <StatusBanner
+        tone="brand"
+        icon="whatsapp"
+        actions={[
+          {
+            label: 'Escríbenos por WhatsApp',
+            href: waLink('Hola, tengo una duda sobre TerraCore'),
+          },
+        ]}
+      >
+        ¿Necesitas ayuda? Nuestro equipo puede orientarte con la guía.
+      </StatusBanner>
+      <main id="contenido" class="main">
+        <div class="content"><slot /></div>
+      </main>
       <footer class="foot">
-        <span>Guía del plan Semilla. Revisada el {longDate(LAST_REVIEWED)}.</span>
-        <span class="links">
-          <a href="https://terracoreapp.co/terminos/">Términos</a>
-          <a href="https://terracoreapp.co/privacidad/">Privacidad</a>
-          <a href="https://terracoreapp.co/habeas-data/">Habeas data</a>
-        </span>
+        <div class="foot-meta">
+          <span>Guía del plan Semilla. Revisada el {longDate(LAST_REVIEWED)}.</span>
+          <span class="links">
+            <TextAction href="https://terracoreapp.co/terminos/" size="xs" icon="scale"
+              >Términos</TextAction
+            >
+            <TextAction href="https://terracoreapp.co/privacidad/" size="xs" icon="shield-check"
+              >Privacidad</TextAction
+            >
+            <TextAction href="https://terracoreapp.co/habeas-data/" size="xs" icon="database"
+              >Habeas data</TextAction
+            >
+          </span>
+        </div>
       </footer>
     </div>
   </div>
   <NavSheet groups={groups} current={current} />
+  <DocsTour />
+  <a
+    class="whatsapp-button"
+    href={waLink('Hola, me gustaría probar TerraCore.')}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp"
+  >
+    <WhatsappIcon size={20} />
+  </a>
 </BaseLayout>
 
 <script>
   import '../scripts/sidebar';
   import '../scripts/search';
   import '../scripts/toc';
+  import '../scripts/tour';
+  import '../scripts/statusBanner';
 </script>
 
 <style>
@@ -65,22 +103,35 @@ const groups = await getNav();
   }
   .shell {
     display: flex;
-    min-height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--color-background);
   }
   .col {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
   .main {
     flex: 1;
+    overflow-y: auto;
     width: 100%;
-    max-width: var(--layout-content-max);
-    margin: 0 auto;
     padding: var(--layout-page-pad-mobile);
   }
+  .content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
   @media (min-width: 1000px) {
+    .col {
+      margin: 8px 8px 8px 0;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl);
+      background: var(--color-background);
+    }
     .main {
       padding: var(--layout-page-pad);
     }
@@ -88,13 +139,18 @@ const groups = await getNav();
   .foot {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     gap: 8px 24px;
     padding: 20px var(--layout-page-pad-mobile) 28px;
     border-top: 1px solid var(--color-border);
-    background: #fff;
+    background: var(--color-card);
     font-size: var(--text-xs);
     color: var(--color-muted-foreground);
+  }
+  .foot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
   }
   @media (min-width: 1000px) {
     .foot {
@@ -104,5 +160,39 @@ const groups = await getNav();
   .links {
     display: flex;
     gap: 16px;
+  }
+  .whatsapp-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    border-radius: var(--radius-fab);
+    background: #25d366;
+    color: #fff;
+    box-shadow: var(--shadow-fab);
+    text-decoration: none;
+    transition: background-color 120ms var(--ease-standard), transform 120ms var(--ease-standard);
+  }
+  .whatsapp-button:hover {
+    background: #1fb957;
+  }
+  .whatsapp-button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+  .whatsapp-button:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  @media (max-width: 999px) {
+    .whatsapp-button {
+      right: 16px;
+      bottom: 16px;
+    }
   }
 </style>

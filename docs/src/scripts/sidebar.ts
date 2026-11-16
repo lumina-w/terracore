@@ -1,4 +1,4 @@
-// Desktop sidebar collapse (remembered per browser) and mobile bottom sheet.
+// Desktop sidebar collapse (remembered per browser) and mobile top navigation panel.
 const KEY = 'tc-docs-sidebar';
 const shell = document.querySelector<HTMLElement>('.shell');
 
@@ -70,28 +70,20 @@ const navs = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'));
 const groupsOf = (nav: HTMLElement) =>
   Array.from(nav.querySelectorAll<HTMLElement>('[data-group]'));
 
-function setGroup(id: string, open: boolean) {
+function setOpenGroup(id: string | null) {
   for (const nav of navs) {
-    for (const g of groupsOf(nav)) {
-      if (g.dataset.group !== id) continue;
-      if (open) g.setAttribute('data-open', '');
-      else g.removeAttribute('data-open');
-      g.querySelector('[data-group-toggle]')?.setAttribute('aria-expanded', String(open));
+    for (const group of groupsOf(nav)) {
+      const open = id !== null && group.dataset.group === id;
+      if (open) group.setAttribute('data-open', '');
+      else group.removeAttribute('data-open');
+      group.querySelector('[data-group-toggle]')?.setAttribute('aria-expanded', String(open));
     }
   }
 }
-function openIds(): string[] {
-  const first = navs[0];
-  return first
-    ? groupsOf(first)
-        .filter((g) => g.hasAttribute('data-open'))
-        .map((g) => g.dataset.group ?? '')
-    : [];
-}
 
-// Restore what the visitor had open; the group of the current page always stays open.
+// Restore one open group only: the sidebar is an exclusive accordion.
 const remembered = readOpen();
-if (remembered) remembered.forEach((id) => setGroup(id, true));
+if (remembered?.[0]) setOpenGroup(remembered[0]);
 // Enable the transitions only after the initial state is applied, so nothing animates on load.
 requestAnimationFrame(() => navs.forEach((n) => n.setAttribute('data-ready', '')));
 
@@ -100,8 +92,9 @@ navs.forEach((nav) => {
     btn.addEventListener('click', () => {
       const g = btn.closest<HTMLElement>('[data-group]');
       if (!g?.dataset.group) return;
-      setGroup(g.dataset.group, !g.hasAttribute('data-open'));
-      saveOpen(openIds());
+      const next = g.hasAttribute('data-open') ? null : g.dataset.group;
+      setOpenGroup(next);
+      saveOpen(next ? [next] : []);
     });
   });
 });

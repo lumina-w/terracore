@@ -4,23 +4,28 @@ import Icon from './Icon.astro';
 interface Props {
   href?: string;
   icon?: string;
-  iconRight?: string;
-  size?: 'sm' | 'md';
+  tone?: 'accent' | 'inverse';
+  size?: 'xs' | 'sm';
+  disabled?: boolean;
   class?: string;
 }
-const { href, icon, iconRight, size = 'md', class: className, ...rest } = Astro.props;
+const { href, icon, tone = 'accent', size = 'sm', disabled = false, class: className, ...rest } = Astro.props;
 const Tag = href ? 'a' : 'button';
+const external = href && /^https?:/.test(href);
 ---
 
 <Tag
   href={href}
   type={href ? undefined : 'button'}
-  class:list={['text-action', `s-${size}`, className]}
+  disabled={href ? undefined : disabled}
+  aria-disabled={href && disabled ? 'true' : undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['text-action', `tone-${tone}`, `s-${size}`, { disabled }, className]}
   {...rest}
 >
-  {icon && <Icon name={icon} size={14} />}
+  {icon && <Icon name={icon} size={size === 'xs' ? 12 : 14} />}
   <slot />
-  {iconRight && <Icon name={iconRight} size={14} />}
 </Tag>
 
 <style>
@@ -28,22 +33,32 @@ const Tag = href ? 'a' : 'button';
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border: none;
+    border: 0;
     background: transparent;
     padding: 0;
-    color: var(--color-accent);
     font-family: inherit;
     font-weight: var(--weight-semibold);
     cursor: pointer;
     text-decoration: none;
+    transition: color 120ms var(--ease-standard);
   }
-  .text-action:hover {
+  .tone-accent {
+    color: var(--color-accent);
+  }
+  .tone-accent:hover {
     color: var(--color-accent-hover);
   }
-  .s-md {
-    font-size: var(--text-sm);
+  .tone-inverse {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .tone-inverse:hover {
+    color: #fff;
   }
   .s-sm {
+    font-size: var(--text-sm);
+  }
+  .s-xs {
     font-size: var(--text-xs);
   }
+  .disabled { cursor: wait; opacity: 0.6; pointer-events: none; }
 </style>

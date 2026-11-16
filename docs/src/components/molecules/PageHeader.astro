@@ -1,27 +1,28 @@
 ---
 import Icon from '@atoms/Icon.astro';
 
-// Module header: optional date line, 30 px title (24 mobile), subtitle, actions right.
+// Astro port of the dashboard PageHeader: eyebrow, title, description and actions.
 interface Props {
   title: string;
-  subtitle?: string;
-  date?: string;
+  description?: string;
+  eyebrow?: string;
+  eyebrowIcon?: string;
 }
-const { title, subtitle, date } = Astro.props;
+const { title, description, eyebrow, eyebrowIcon } = Astro.props;
 ---
 
-<div class="head">
+<div class="head" data-tour-target="page-header">
   <div class="titles">
+    <h1>{title}</h1>
+    {description && <p class="description">{description}</p>}
     {
-      date && (
-        <span class="date">
-          <Icon name="calendar-days" size={14} />
-          {date}
+      eyebrow && (
+        <span class="eyebrow">
+          {eyebrowIcon && <Icon name={eyebrowIcon} size={14} />}
+          {eyebrow}
         </span>
       )
     }
-    <h1>{title}</h1>
-    {subtitle && <p>{subtitle}</p>}
   </div>
   <div class="actions"><slot /></div>
 </div>
@@ -39,8 +40,9 @@ const { title, subtitle, date } = Astro.props;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
+    flex: 1;
   }
-  .date {
+  .eyebrow {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -52,11 +54,12 @@ const { title, subtitle, date } = Astro.props;
     font-size: var(--type-page-title-mobile-size);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-title);
-    line-height: 1.1;
+    line-height: var(--type-page-title-leading);
     color: var(--color-foreground);
   }
-  p {
+  .description {
     margin: 0;
+    max-width: 768px;
     font-size: var(--text-md);
     color: var(--color-muted-foreground);
   }

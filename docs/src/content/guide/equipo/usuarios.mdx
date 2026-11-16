@@ -24,7 +24,7 @@ Debajo del encabezado encuentras:
 - **Buscador:** encuentra a alguien por nombre, correo o rol.
 - **Tabla de usuarios**, con estas columnas: ID, Nombre completo, Cargo, Correo, Teléfono, Rol, Estado, Fecha de ingreso y Último acceso.
 
-La columna **Último acceso** te dice si la persona ya entró alguna vez. Mientras alguien no haya aceptado su invitación y creado su contraseña, verás **Nunca**. La persona invitada aparece con estado Activo desde el primer momento, así que **Nunca** es tu señal de que aún no ha entrado.
+La columna **Último acceso** te dice cuándo entró la persona por última vez, con la fecha y la hora y, entre paréntesis, hace cuánto fue (por ejemplo, "hace 5 min" o "hace 3 d"). Se actualiza cada vez que la persona inicia sesión y, mientras usa la app, a lo sumo cada 15 minutos. Mientras alguien no haya aceptado su invitación y creado su contraseña, verás **Sin accesos**. La persona invitada aparece con estado Activo desde el primer momento, así que **Sin accesos** es tu señal de que aún no ha entrado.
 
 ## Cuántos usuarios puedes tener
 
@@ -121,7 +121,7 @@ La persona recibe un correo con el asunto **Te invitaron a TerraCore** y un enla
 
 ### Si el correo no sale
 
-A veces el usuario queda creado pero el correo no alcanza a salir. En ese caso la ventana dice **No se pudo enviar la invitación**, explica que "El usuario quedó creado, pero el correo no salió" y te ofrece el botón **Reintentar envío**. Tócalo para volver a intentarlo. Ese usuario ya ocupa un cupo aunque el correo no haya salido. Si el reintento falla, revisa que el correo esté bien escrito: la app te lo recuerda con un mensaje que menciona la dirección.
+La invitación se crea y se envía como una sola acción. Si el correo no alcanza a salir, no se crea el usuario y no se gasta ningún cupo. El formulario **Invitar usuario** se queda abierto, con tus datos, y muestra el mensaje "No pudimos enviar el correo de invitación, así que no creamos el usuario. Revisa que el correo sea correcto e inténtalo de nuevo." Revisa que el correo esté bien escrito y toca **Enviar invitación** otra vez. Si el mensaje se repite aunque el correo sea correcto, escríbenos por WhatsApp para que lo revisemos.
 
 ## Reenviar una invitación o restablecer una contraseña
 
@@ -130,7 +130,7 @@ En la fila de cada usuario hay un icono **Restablecer contraseña**. Sirve para 
 - La persona nunca recibió o perdió el correo de invitación, o su enlace venció.
 - Alguien olvidó su contraseña y quieres ayudarle.
 
-Al tocarlo, TerraCore envía a esa persona el mismo correo ("Te invitaron a TerraCore") con un enlace nuevo, válido por 7 días, y te muestra el aviso "Enlace enviado a" con el correo. Esto no cambia la contraseña actual de la persona ni la saca de su sesión: solo le da la opción de crear una contraseña nueva cuando use el enlace. Con tu propia cuenta no se puede: para cambiar tu contraseña usa tu [perfil](/equipo/perfil/).
+Al tocarlo, TerraCore envía a esa persona el mismo correo ("Te invitaron a TerraCore") con un enlace nuevo, válido por 7 días, y te muestra el aviso "Enlace enviado a" con el correo. Esto no cambia la contraseña actual de la persona ni la saca de su sesión: solo le da la opción de crear una contraseña nueva cuando use el enlace. Cuando lo use y guarde su contraseña nueva, su sesión se cierra en todos sus dispositivos y entra de nuevo con ella. Si el correo no sale, la app te avisa "No pudimos enviar el correo a" seguido de la dirección, y puedes intentarlo de nuevo. Con tu propia cuenta no se puede: para cambiar tu contraseña usa tu [perfil](/equipo/perfil/).
 
 ## Editar a un usuario
 
@@ -182,8 +182,9 @@ Gracias a esto, no puedes quedarte sin acceso por error.
 Cada usuario se relaciona con tus sedes a través de los **Accesos por sede**, y cada registro (animales, cultivos, lotes, insumos) pertenece a una sede. En el primer ingreso, la app te pide agregar a tu equipo y después crear tu sede; sin sede no se pueden crear registros (mira [Tu primer ingreso](/empezar/crear-cuenta/#tu-primer-ingreso) y [Sedes](/equipo/sedes/#tu-sede-es-obligatoria)).
 
 - **Administrador:** siempre ve todas las sedes, aunque le asignes accesos, y también las que crees después.
-- **Operario sin accesos asignados:** ve todo lo de la finca.
+- **Operario al que nunca le asignaste accesos:** ve todo lo de la finca.
 - **Operario con accesos asignados:** ve solo los registros de las sedes a las que tiene acceso.
+- **Operario al que le quitaste todos sus accesos:** no ve registros hasta que le des acceso a una sede.
 
 Ejemplo: invitas a Carlos como Operario y quieres que trabaje solo en **Finca Santa Rosa**. Primero lo invitas desde esta pantalla. Después, en la fila de Carlos, usas **Accesos por sede** y le das acceso a esa sede. Carlos sigue siendo Operario, pero solo ve lo de Finca Santa Rosa.
 

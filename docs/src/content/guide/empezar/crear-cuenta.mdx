@@ -85,7 +85,7 @@ Este paso crea el espacio de tu empresa. Se ve como "Paso 3 de 3".
   </Field>
   <Field name="Acepto los Términos y la Política de privacidad" tag="Obligatorio">
     Casilla de aceptación. Sin marcarla, el botón **Crear mi cuenta** no se habilita. Los enlaces
-    abren los documentos completos.
+    abren los documentos completos. TerraCore guarda la fecha en que la aceptaste.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
     Código de referido.
@@ -166,7 +166,9 @@ Si te equivocaste de correo al registrarte, toca **Volver al registro**.
 El botón **Google** aparece en la pantalla de ingreso y en el paso 1 del registro. Abre una ventana de Google en la que eliges tu cuenta y aceptas los permisos (nombre, correo y teléfono). Si no aceptas compartir el teléfono, el ingreso funciona igual.
 
 - Si ya tienes cuenta en TerraCore con ese correo, entras directo al **Panel Central**.
-- Si es tu primera vez, TerraCore crea tu cuenta como Administrador, con 14 días de prueba, y abre la pantalla **Completa tu perfil**.
+- Si es tu primera vez, antes de crear la cuenta se abre la ventana **Antes de crear tu cuenta**: "Tu correo de Google aún no tiene cuenta en TerraCore. Para crearla necesitamos que aceptes los Términos y la Política de privacidad." Marca la casilla **Acepto los Términos y la Política de privacidad** (los enlaces abren los documentos) y toca **Continuar**. Si tocas **Cancelar**, no se crea ninguna cuenta.
+- Al continuar, TerraCore crea tu cuenta como Administrador, con 14 días de prueba, y abre la pantalla **Completa tu perfil**.
+- Si dejas esa ventana abierta mucho rato, puedes ver "Tu sesión de Google venció y no creamos la cuenta. Vuelve a entrar con Google." Toca **Google** otra vez.
 - Con Google no hay paso de confirmar correo ni contraseña propia.
 - Si cierras la ventana de Google ves "Google canceló la autenticación." y puedes volver a intentarlo.
 
@@ -204,7 +206,7 @@ Son dos pasos. Si Google te entregó tu nombre y tu teléfono, vienen escritos d
   </Field>
 </Fields>
 
-Toca **Empezar** para guardar. En esta ruta no hay casilla de Términos. Si el código de referido falla, la app te dice que guardó tus datos pero no pudo aplicar el código, y te pide corregirlo o dejarlo vacío para continuar.
+Toca **Empezar** para guardar. Aquí no hay casilla de Términos: ya los aceptaste en la ventana **Antes de crear tu cuenta**. Si el código de referido falla, la app te dice que guardó tus datos pero no pudo aplicar el código, y te pide corregirlo o dejarlo vacío para continuar.
 
 <Shot
   title="Completa tu perfil"
@@ -217,7 +219,7 @@ Toca **Empezar** para guardar. En esta ruta no hay casilla de Términos. Si el c
   tus datos entonces en tu perfil (ver [Perfil](/equipo/perfil/)).
 </Notice>
 
-Una cuenta creada con Google no tiene contraseña. Si más adelante quieres ingresar con correo y contraseña, usa **¿Olvidaste tu contraseña?** para crear una.
+Una cuenta creada con Google no tiene contraseña. Si más adelante quieres ingresar con correo y contraseña, abre tu perfil, entra a la pestaña **Contraseña** y toca **Crear contraseña** (no te pide la actual). También puedes usar **¿Olvidaste tu contraseña?**. Mira [Mi perfil](/equipo/perfil/).
 
 ## Ingresar
 
@@ -238,6 +240,37 @@ Una cuenta creada con Google no tiene contraseña. Si más adelante quieres ingr
 - La app mantiene tu sesión iniciada en ese dispositivo. No tienes que volver a entrar cada día.
 - Si una persona de tu equipo te desactivó, tu sesión se cierra y la app te lleva a la pantalla de ingreso.
 - Si te invitaron a una cuenta, no te registras: usa el enlace del correo "Te invitaron a TerraCore" (ver [Aceptar una invitación](/flujos/aceptar-invitacion/)).
+
+### Aceptar los Términos al entrar
+
+Toda cuenta de TerraCore acepta los Términos y la Política de privacidad. Si creaste tu cuenta tú mismo, lo haces al registrarte (con correo o con Google). En dos casos la app te lo pide una sola vez, al entrar:
+
+- Tu cuenta la creó un Administrador con una invitación.
+- Tu cuenta es anterior a esta regla y todavía no tenía la aceptación guardada.
+
+Verás la pantalla **Términos y Política de privacidad**, con el texto "Para seguir usando TerraCore necesitamos que los aceptes. Solo te lo pedimos una vez."
+
+<Steps title="Aceptar y seguir" subtitle="Toma unos segundos">
+  <Step title="Lee los documentos">
+    Los enlaces **Términos** y **Política de privacidad** de la casilla abren cada documento en una
+    pestaña nueva.
+  </Step>
+  <Step title="Marca la casilla">
+    Marca **Acepto los Términos y la Política de privacidad**. Hasta entonces el botón **Continuar**
+    está apagado.
+  </Step>
+  <Step title="Toca Continuar">La app te lleva al **Panel Central** y no vuelve a pedírtelo.</Step>
+</Steps>
+
+- Mientras no aceptes, la app no abre ningún módulo. Si prefieres no aceptar ahora, usa **Cerrar sesión**.
+- Si entraste con una contraseña temporal, primero la cambias y después aceptas (ver [Contraseña temporal](/flujos/contrasena-temporal/)).
+- Funciona sin internet: verás "Sin conexión. Puedes aceptar ahora y seguir trabajando: lo registramos cuando vuelva internet."
+- Si más adelante los documentos cambian, la app no te vuelve a mostrar esta pantalla.
+
+<Shot
+  title="Términos y Política de privacidad"
+  hint="Pantalla Términos y Política de privacidad con el texto 'Para seguir usando TerraCore necesitamos que los aceptes. Solo te lo pedimos una vez.', la casilla Acepto los Términos y la Política de privacidad y los botones Continuar y Cerrar sesión."
+/>
 
 ## Tu primer ingreso
 

@@ -11,6 +11,9 @@ import Field from '@molecules/Field.astro';
 import Shot from '@molecules/Shot.astro';
 import Cards from '@molecules/Cards.astro';
 import Card from '@molecules/Card.astro';
+import SectionCard from '@molecules/SectionCard.astro';
+import KpiCard from '@molecules/KpiCard.astro';
+import SummaryCard from '@molecules/SummaryCard.astro';
 import Badge from '@atoms/Badge.astro';
 import DocTable from '@molecules/DocTable.astro';
 
@@ -47,7 +50,21 @@ const groupLabel = groupOf(entry.id)?.label ?? '';
     next={next}
   >
     <Content
-      components={{ Notice, Steps, Step, Fields, Field, Shot, Cards, Card, Badge, table: DocTable }}
+      components={{
+        Notice,
+        Steps,
+        Step,
+        Fields,
+        Field,
+        Shot,
+        Cards,
+        Card,
+        SectionCard,
+        KpiCard,
+        SummaryCard,
+        Badge,
+        table: DocTable,
+      }}
     />
   </GuideTemplate>
 </DocsLayout>

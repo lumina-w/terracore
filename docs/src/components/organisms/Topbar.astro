@@ -1,8 +1,9 @@
 ---
 import Icon from '@atoms/Icon.astro';
 import IconButton from '@atoms/IconButton.astro';
+import Button from '@atoms/Button.astro';
 import SearchField from '@molecules/SearchField.astro';
-import { waLink } from '@utils/constants';
+import { APP_URL } from '@utils/constants';
 
 // 64 px white bar: collapse toggle, breadcrumb, global search, help.
 interface Props {
@@ -51,14 +52,15 @@ const { group, title } = Astro.props;
     </div>
   </div>
   <div class="right">
-    <SearchField variant="global" placeholder="Buscar en la guía" shortcut="Ctrl K" />
+    <SearchField variant="global" placeholder="Buscar en la guía" shortcut />
+    <Button href={APP_URL} icon="log-in" size="md">Abrir TerraCore</Button>
     <IconButton
       variant="ghost"
       size="lg"
       icon="circle-help"
       iconSize={18}
-      label="Ayuda por WhatsApp"
-      href={waLink('Hola, tengo una duda sobre TerraCore')}
+      label="Recorrido guiado de la documentación"
+      data-tour-open
     />
   </div>
 </header>
@@ -72,7 +74,7 @@ const { group, title } = Astro.props;
     justify-content: space-between;
     gap: 16px;
     padding: 0 28px 0 16px;
-    background: #fff;
+    background: var(--color-card);
     border-bottom: 1px solid var(--color-border);
     position: sticky;
     top: 0;

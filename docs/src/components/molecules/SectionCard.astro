@@ -5,15 +5,35 @@ interface Props {
   subtitle?: string;
   footerNote?: string;
   bodyPadding?: boolean;
+  divided?: boolean;
+  groupId?: string;
+  bodyLayout?: 'default' | 'responsive-grid';
+  tone?: 'default' | 'accent';
 }
-const { title, subtitle, footerNote, bodyPadding = false } = Astro.props;
+const {
+  title,
+  subtitle,
+  footerNote,
+  bodyPadding = false,
+  divided = true,
+  groupId,
+  bodyLayout = 'default',
+  tone = 'default',
+} = Astro.props;
 const hasAction = Astro.slots.has('action');
 ---
 
-<section class="card">
+<section
+  class:list={[
+    'card',
+    `tone-${tone}`,
+    { 'responsive-grid-container': bodyLayout === 'responsive-grid' },
+  ]}
+  data-group={groupId}
+>
   {
     (title || hasAction) && (
-      <div class="head">
+      <div class:list={['head', { divided }]}>
         <span class="titles">
           <span class="title">{title}</span>
           {subtitle && <span class="subtitle">{subtitle}</span>}
@@ -22,7 +42,11 @@ const hasAction = Astro.slots.has('action');
       </div>
     )
   }
-  <div class:list={['body', { padded: bodyPadding }]}><slot /></div>
+  <div
+    class:list={['body', { padded: bodyPadding, 'list-grid': bodyLayout === 'responsive-grid' }]}
+  >
+    <slot />
+  </div>
   {footerNote && <div class="foot">{footerNote}</div>}
 </section>
 
@@ -33,7 +57,32 @@ const hasAction = Astro.slots.has('action');
     border-radius: var(--radius-xl);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+  }
+  .card.tone-accent {
+    background: var(--color-accent-50);
+    border-color: var(--color-accent-200);
+    color: var(--color-accent-900);
+  }
+  .tone-accent .head.divided {
+    border-color: var(--color-accent-200);
+  }
+  .tone-accent .title {
+    color: var(--color-accent-900);
+  }
+  .tone-accent .subtitle {
+    color: var(--color-accent-800);
+  }
+  .tone-accent .body :global(.row.divider) {
+    border-bottom-color: var(--color-accent-200);
+  }
+  .tone-accent .body :global(.row.link:hover) {
+    background: var(--color-accent-100);
+  }
+  .tone-accent .body :global(.chip) {
+    border: 1px solid var(--color-accent-300);
+  }
+  .responsive-grid-container {
+    container-type: inline-size;
   }
   .head {
     display: flex;
@@ -41,6 +90,8 @@ const hasAction = Astro.slots.has('action');
     justify-content: space-between;
     gap: 8px;
     padding: 16px 20px;
+  }
+  .head.divided {
     border-bottom: 1px solid var(--color-border);
   }
   .titles {
@@ -50,7 +101,7 @@ const hasAction = Astro.slots.has('action');
     min-width: 0;
   }
   .title {
-    font-size: var(--type-card-title-size);
+    font-size: var(--text-base);
     font-weight: var(--weight-semibold);
   }
   .subtitle {
@@ -59,6 +110,20 @@ const hasAction = Astro.slots.has('action');
   }
   .padded {
     padding: 16px 20px;
+  }
+  .body.list-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container (min-width: 680px) {
+    .body.list-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 1050px) {
+    .body.list-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   .foot {
     padding: 10px 20px;

@@ -1,0 +1,129 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+interface Props {
+  label: string;
+  value?: string;
+  icon: string;
+  tone?: 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  href?: string;
+}
+const { label, value, icon, tone = 'primary', href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag href={href} class:list={['kpi', `tone-${tone}`, { clickable: !!href }]}>
+  <span class="top">
+    <span class="label">{label}</span>
+    <span class="icon"><Icon name={icon} size={20} /></span>
+  </span>
+  {value != null && <span class="value">{value}</span>}
+  <div class="detail"><slot /></div>
+</Tag>
+
+<style>
+  .kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    background: var(--surface);
+    color: var(--color-foreground);
+    text-align: left;
+    transition:
+      border-color 150ms var(--ease-standard),
+      box-shadow 150ms var(--ease-standard);
+  }
+  .kpi.clickable:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+    color: var(--color-foreground);
+  }
+  .kpi.clickable:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--label);
+  }
+  .icon {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    background: var(--icon-bg);
+    color: var(--icon-fg);
+  }
+  .value {
+    font-size: var(--type-kpi-size);
+    line-height: 1;
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-kpi);
+    font-variant-numeric: tabular-nums;
+    color: var(--value);
+  }
+  .detail {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    color: var(--detail);
+  }
+  .detail:empty {
+    display: none;
+  }
+  .kpi {
+    --surface: var(--color-card);
+    --border: var(--color-border);
+    --label: var(--color-muted-foreground);
+    --value: var(--color-foreground);
+    --detail: var(--color-muted-foreground);
+  }
+  .tone-primary {
+    --icon-bg: var(--color-primary-50);
+    --icon-fg: var(--color-primary);
+  }
+  .tone-accent {
+    --icon-bg: var(--color-accent-50);
+    --icon-fg: var(--color-accent-700);
+  }
+  .tone-success {
+    --icon-bg: var(--color-success-100);
+    --icon-fg: var(--color-success-foreground);
+    --detail: var(--color-success-foreground);
+  }
+  .tone-info {
+    --icon-bg: var(--color-info-100);
+    --icon-fg: var(--color-info-foreground);
+  }
+  .tone-warning {
+    --surface: var(--color-warning-100);
+    --border: var(--color-warning-300);
+    --label: var(--color-muted-foreground);
+    --icon-bg: #fff;
+    --icon-fg: var(--color-warning-foreground);
+    --value: var(--color-warning-foreground);
+    --detail: var(--color-warning-foreground);
+  }
+  .tone-danger {
+    --surface: var(--color-destructive-100);
+    --border: var(--color-destructive-300);
+    --label: var(--color-muted-foreground);
+    --icon-bg: #fff;
+    --icon-fg: var(--color-destructive-900);
+    --value: var(--color-destructive-900);
+    --detail: var(--color-destructive-900);
+  }
+  .tone-neutral { --icon-bg: var(--color-muted); --icon-fg: var(--color-primary); }
+</style>

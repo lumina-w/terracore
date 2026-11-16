@@ -11,7 +11,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
 {
   items.length > 1 && (
     <SectionCard title="En esta página">
-      <nav class="toc" aria-label="En esta página">
+      <nav class="toc" aria-label="En esta página" data-tour-target="contents">
         {items.map((h) => (
           <a href={`#${h.slug}`} data-toc-link={h.slug}>
             {h.text}

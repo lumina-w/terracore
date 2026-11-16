@@ -97,7 +97,7 @@ Cada sede aparece como una tarjeta con su nombre, su tipo, su dirección (o "Sin
 
 - **Editar:** en la tarjeta, toca el lápiz. Se abre el formulario con los datos actuales y el texto "Modifica los datos de la sede y guarda los cambios." Puedes dejar el mismo nombre sin problema. Al guardar verás el aviso de que la sede fue actualizada.
 - **Activar o desactivar:** usa el interruptor de la tarjeta. Verás el aviso de sede activada o desactivada. Una sede inactiva se ve atenuada. Es solo una marca para tu organización: **una sede inactiva sigue contando para el límite de 1 sede**.
-- **Eliminar:** toca el icono de eliminar. Se abre **Eliminar sede** con "Esta acción no se puede deshacer." y "¿Seguro que quieres eliminar" el nombre "del registro?", con los botones **Cancelar** y **Eliminar**. Al confirmar, el cupo y el nombre quedan libres para crear otra sede.
+- **Eliminar:** toca el icono de eliminar. Se abre **Eliminar sede** con "Esta acción no se puede deshacer." y "¿Seguro que quieres eliminar" el nombre "del registro?", con los botones **Cancelar** y **Eliminar**. Al confirmar, el cupo y el nombre quedan libres para crear otra sede. Los accesos que habías dado a esa sede se retiran con ella: una persona que solo tenía ese acceso deja de ver registros hasta que le des acceso a otra sede.
 
 <Notice tone="warning">
   Eliminar una sede no borra tus animales, cultivos, insumos ni lotes. Se conservan, pero mientras
@@ -125,11 +125,12 @@ Por defecto, todas las personas de tu equipo ven todo lo de la finca. Los **Acce
 
 La regla es esta:
 
-| Situación de la persona         | Qué ve                                                |
-| ------------------------------- | ----------------------------------------------------- |
-| No tiene ningún acceso asignado | Todo: el consolidado de tu finca                      |
-| Tiene acceso a una o más sedes  | Solo los registros de esas sedes                      |
-| Es Administrador                | Siempre todas las sedes, aunque se le asignen accesos |
+| Situación de la persona                                       | Qué ve                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| Nunca le asignaste un acceso                                  | Todo: el consolidado de tu finca                      |
+| Tiene acceso a una o más sedes                                | Solo los registros de esas sedes                      |
+| Le quitaste todos sus accesos, o eliminaste la sede que tenía | Ningún registro, hasta que le des acceso a una sede   |
+| Es Administrador                                              | Siempre todas las sedes, aunque se le asignen accesos |
 
 El rol de la persona no cambia: sigue siendo Administrador u Operario en todas las sedes. Los accesos solo recortan **qué registros ve** (animales, cultivos, lotes, insumos y movimientos, vacunas y el Panel Central).
 
@@ -158,9 +159,9 @@ La pantalla explica: "Elige a qué sedes entra cada usuario. Los administradores
   hint="Pantalla Accesos por sede con un chip de sede seleccionado, el buscador, una lista de usuarios con botones Dar acceso y Quitar acceso y el administrador con la etiqueta Todas las sedes."
 />
 
-<Notice tone="info">
-  Una persona con acceso restringido ve solo los registros de las sedes que le diste. Si quitas el
-  último acceso de una persona, vuelve a ver todo.
+<Notice tone="warning">
+  Una persona con acceso restringido ve solo los registros de las sedes que le diste. Si le quitas
+  su último acceso, no vuelve a ver todo: deja de ver registros hasta que le des acceso a una sede.
 </Notice>
 
 ## Cómo se relacionan usuarios y sedes
@@ -168,16 +169,17 @@ La pantalla explica: "Elige a qué sedes entra cada usuario. Los administradores
 Las sedes y los usuarios se cruzan en tres puntos. Aquí está el detalle completo; en [Usuarios](/equipo/usuarios/) encuentras un resumen con enlace a esta sección.
 
 - **Cada registro pertenece a una sede.** Un animal, un cultivo, un lote de producción o un insumo se asocia a la sede donde está. Una vacuna toma la sede del animal al que se aplicó.
-- **Cada persona del equipo tiene sus accesos por sede.** Con ellos decides qué sede ve cada Operario. Si no le asignas ninguno, ve todo.
+- **Cada persona del equipo tiene sus accesos por sede.** Con ellos decides qué sede ve cada Operario. Si nunca le asignas uno, ve todo.
 - **El Administrador siempre ve todas las sedes**, aunque le asignes accesos, y también las sedes que crees después.
 
 La regla de los accesos, resumida (el paso a paso está en "Accesos por sede", más abajo):
 
-| Quién es la persona                   | Qué ve                            |
-| ------------------------------------- | --------------------------------- |
-| Administrador                         | Todas las sedes, siempre.         |
-| Operario sin accesos asignados        | Todo lo de la finca.              |
-| Operario con acceso a una o más sedes | Solo los registros de esas sedes. |
+| Quién es la persona                           | Qué ve                                               |
+| --------------------------------------------- | ---------------------------------------------------- |
+| Administrador                                 | Todas las sedes, siempre.                            |
+| Operario al que nunca le asignaste accesos    | Todo lo de la finca.                                 |
+| Operario con acceso a una o más sedes         | Solo los registros de esas sedes.                    |
+| Operario al que le quitaste todos sus accesos | Ningún registro, hasta que le des acceso a una sede. |
 
 ### Ejemplo
 
@@ -186,8 +188,8 @@ Tienes la sede **Finca Santa Rosa** y dos Operarios: Carlos, que trabaja en la f
 1. Creas la sede **Finca Santa Rosa**. Tus registros quedan en ella.
 2. En **Accesos por sede** eliges **Finca Santa Rosa** y tocas **Dar acceso** en la fila de Carlos.
 3. Desde ese momento Carlos ve solo los registros de Finca Santa Rosa.
-4. Marcela no tiene accesos asignados, así que sigue viendo todo. Tú, como Administrador, también ves todo.
-5. Si más adelante le quitas a Carlos su único acceso, vuelve a ver todo, como Marcela.
+4. A Marcela nunca le asignaste accesos, así que sigue viendo todo. Tú, como Administrador, también ves todo.
+5. Si más adelante le quitas a Carlos su único acceso, no vuelve a ver todo como Marcela: deja de ver registros hasta que le des acceso a una sede.
 
 Los accesos por sede no cambian el rol de nadie: Carlos sigue siendo Operario.
 

@@ -10,21 +10,21 @@ El plan Semilla cubre la operación diaria de una finca: animales, cultivos, ins
 
 Esta tabla resume lo que cambia entre un plan y otro. Todo lo que no aparece aquí funciona igual en los dos.
 
-| Función                                                              | Semilla                                      | Profesional                                           |
-| -------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
-| Panel Central, Animales, Cultivos, Insumos, Producción, Salud Animal | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
-| Importar datos con CSV (solo Administrador)                          | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
-| Funcionamiento sin conexión en los módulos                           | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
-| Herramientas (inventario de equipos y su mantenimiento)              | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
-| Exportar datos a CSV                                                 | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
-| Finanzas: Resumen e Histórico (solo lectura)                         | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
-| Finanzas: Rentabilidad por lote                                      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
-| Finanzas: Proveedores y Compras                                      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
-| Roles                                                                | Administrador y Operario                     | Administrador, Operario y Colaborador (solo consulta) |
-| Usuarios                                                             | Hasta 5                                      | Hasta 10                                              |
-| Sedes                                                                | 1                                            | Hasta 5                                               |
-| Selector de sede en el encabezado                                    | No aparece (siempre ves todo junto)          | Aparece cuando tienes 2 o más sedes activas           |
-| Accesos por sede para tu equipo                                      | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
+| Función                                                                | Semilla                                      | Profesional                                           |
+| ---------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
+| Panel Central, Animales, Cultivos, Insumos, Producción, Salud Animal   | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Importar datos con CSV (solo Administrador)                            | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Funcionamiento sin conexión en los módulos                             | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Herramientas (inventario de equipos y su mantenimiento)                | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Exportar datos a CSV                                                   | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Resumen, Histórico y Rentabilidad por cultivo (solo lectura) | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Rentabilidad por lote                                        | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Proveedores y Compras                                        | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Roles                                                                  | Administrador y Operario                     | Administrador, Operario y Colaborador (solo consulta) |
+| Usuarios                                                               | Hasta 5                                      | Hasta 10                                              |
+| Sedes                                                                  | 1                                            | Hasta 5                                               |
+| Selector de sede en el encabezado                                      | No aparece (siempre ves todo junto)          | Aparece cuando tienes 2 o más sedes activas           |
+| Accesos por sede para tu equipo                                        | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
 
 <Notice tone="brand">
   Accesos por sede sí está en Semilla. Puedes limitar a un Operario a una sede aunque tu plan tenga
@@ -48,9 +48,9 @@ La exportación de datos a un archivo solo aplica al plan Profesional. En Semill
 
 ### Finanzas ampliada
 
-En Semilla ves dos pestañas, **Resumen** e **Histórico**, de solo lectura. Con Profesional se suman:
+En Semilla ves tres pestañas, **Resumen**, **Histórico** y **Rentabilidad** (por cultivo), de solo lectura. Con Profesional se suman:
 
-- **Rentabilidad:** el costo y el margen de cada lote de producción.
+- **Rentabilidad por lote:** el costo y el margen de cada lote de producción, dentro de la pestaña Rentabilidad.
 - **Proveedores:** el catálogo de a quién le compras.
 - **Compras:** el registro de lo que compras y a quién.
 

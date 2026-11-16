@@ -4,7 +4,7 @@ import NavLinks from '@molecules/NavLinks.astro';
 import SearchField from '@molecules/SearchField.astro';
 import type { ResolvedGroup } from '@utils/guide';
 
-// Mobile bottom sheet (24 px top radius, 40x4 handle, scrim 36 %) holding search and the page list.
+// Mobile top navigation panel with a scrim, search and the page list.
 interface Props {
   groups: ResolvedGroup[];
   current?: string;
@@ -15,10 +15,9 @@ const { groups, current } = Astro.props;
 <div class="sheet-root" data-sheet hidden>
   <div class="scrim" data-sheet-close></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú de la guía">
-    <span class="handle"></span>
     <div class="bar">
       <SearchField variant="global" placeholder="Buscar en la guía" />
-      <IconButton variant="subtle" size="touch" icon="x" label="Cerrar menú" data-sheet-close />
+      <IconButton variant="subtle" size="lg" icon="x" label="Cerrar menú" data-sheet-close />
     </div>
     <div class="content"><NavLinks groups={groups} current={current} theme="light" /></div>
   </div>
@@ -47,23 +46,16 @@ const { groups, current } = Astro.props;
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    max-height: 86vh;
+    top: 0;
+    max-height: 86dvh;
     background: #fff;
-    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-    padding: 10px 16px 24px;
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    padding: 16px 16px 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    animation: tc-fade-up var(--duration-slow) var(--ease-standard) backwards;
-  }
-  .handle {
-    align-self: center;
-    width: 40px;
-    height: 4px;
-    border-radius: var(--radius-pill);
-    background: var(--color-border);
-    flex-shrink: 0;
+    box-shadow: var(--shadow-lg);
+    animation: tc-fade-down var(--duration-slow) var(--ease-standard) backwards;
   }
   .bar {
     display: flex;
@@ -75,5 +67,9 @@ const { groups, current } = Astro.props;
   }
   .content {
     overflow-y: auto;
+  }
+  @keyframes tc-fade-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 </style>

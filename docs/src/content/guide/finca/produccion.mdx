@@ -6,7 +6,7 @@ icon: 'factory'
 
 Producción es el cuaderno de resultados de tu finca. Cada vez que ordeñas, recoges huevos, cosechas o procesas algo, lo registras como un lote: cuánto salió, cuánto trabajo costó, qué insumos gastaste y, si quieres, a qué precio lo vendes. Con esos lotes TerraCore te muestra cuánto produces cada mes, cómo cambia frente al mes anterior y cuánto ingresa por ventas.
 
-Un lote también conecta tres cosas de tu finca: descuenta del inventario los insumos que consumiste (por ejemplo el concentrado), alimenta los ingresos de Finanzas (con el precio de venta) y deja constancia de quién lo registró.
+Un lote también conecta tres cosas de tu finca: descuenta del inventario los insumos que consumiste (por ejemplo el concentrado), alimenta los ingresos y gastos de Finanzas (con el precio de venta y el costo) y deja constancia de quién lo registró.
 
 ## Qué ves en la pantalla
 
@@ -172,8 +172,8 @@ Registra un lote al terminar la jornada o la cosecha, mientras tienes frescos lo
     otro).
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
-    Cuánto produjiste. Debe ser mayor que 0. Ejemplos: 180 (litros de leche), 412 (kilos de café),
-    1.500,5. Máximo 99.999.999,99.
+    Cuánto produjiste. Debe ser mayor que 0 y admite hasta tres decimales. Ejemplos: 180 (litros de
+    leche), 412 (kilos de café), 0,125. Máximo 99.999.999,999.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
     L, kg, unidades, saco, caja, g o ml. TerraCore propone una según el producto: por ejemplo L para
@@ -192,17 +192,26 @@ Registra un lote al terminar la jornada o la cosecha, mientras tienes frescos lo
     Cada línea muestra "Stock disponible" y avisa "Supera el stock disponible" si pides más de lo
     que hay. La unidad se toma del insumo, así que no hay que escogerla.
   </Field>
+  <Field name="Costo de producción (COP)" tag="Obligatorio">
+    El costo extra del lote, sin contar los insumos que ya descontaste (jornales, transporte,
+    empaque). Ejemplo: $ 80.000. Escribe 0 si no tuvo costo: el 0 es un valor válido, un campo vacío
+    no.
+  </Field>
+  <Field name="Precio de venta por unidad (COP)" tag="Obligatorio">
+    Cuánto vendes cada unidad del lote. Ejemplo: $ 2.500 por litro. Escribe 0 si el lote no se
+    vende. Es el que alimenta los ingresos de Finanzas.
+  </Field>
   <Field name="Campos opcionales" tag="Opcional">
     Cultivo (solo aparece con Cultivo, Frutas, Hortalizas, Café u Otro, con la opción "Sin
-    cultivo"), Costo de producción (COP), Precio de venta por unidad (COP), Notas.
+    cultivo"), Notas.
   </Field>
 </Fields>
 
 Ejemplo completo: producto Leche, fecha de hoy, cantidad 180 L, horas 4,5, responsable el Administrador, insumo Concentrado 18% con 44 kg, y precio de venta por unidad $ 2.500. TerraCore calcula que esos 180 L valen $ 450.000 en ingresos.
 
-El botón **Guardar** se habilita cuando están completos fecha, producto, cantidad mayor que 0, unidad, horas, responsable e insumos válidos. Si cambias el producto a uno que no es de cultivos, el campo Cultivo se limpia solo.
+El botón **Guardar** se habilita cuando están completos fecha, producto, cantidad mayor que 0, unidad, horas, responsable, insumos válidos, costo y precio de venta (0 vale en los dos). Al editar un lote antiguo, la app solo te exige lo que ya tenía lleno. Si cambias el producto a uno que no es de cultivos, el campo Cultivo se limpia solo.
 
-Sobre cómo escribir los números: acepta 1500, 1,5, 1.5, 1.500.000 y 1.500,5. Un 1.500 suelto no se acepta porque no queda claro si son mil quinientos o uno con cinco: la app avisa "Escribe un número con máximo 2 decimales, por ejemplo 1500 o 1,5." Escríbelo como 1500.
+Sobre cómo escribir los números: acepta 1500, 1,5, 1.5, 1.500.000 y 1.500,5. Un 1.500 suelto no se acepta porque no queda claro si son mil quinientos o uno con cinco: la app avisa "Escribe un número con máximo 3 decimales, por ejemplo 1500 o 0,5." Escríbelo como 1500.
 
 <Steps title="Registrar un lote" subtitle="Toma 2 minutos">
   <Step title="Abre Producción">En el menú lateral, toca **Producción**.</Step>
@@ -216,8 +225,9 @@ Sobre cómo escribir los números: acepta 1500, 1,5, 1.5, 1.500.000 y 1.500,5. U
     línea por insumo. Debajo verás el aviso "Al guardar se descuenta del stock de cada insumo lo que
     registres aquí."
   </Step>
-  <Step title="Si quieres, agrega costo y precio">
-    El **Precio de venta por unidad (COP)** es el que alimenta los ingresos de Finanzas.
+  <Step title="Escribe costo y precio">
+    Completa el **Costo de producción (COP)** y el **Precio de venta por unidad (COP)**; escribe 0
+    si no aplican. El precio de venta alimenta los ingresos de Finanzas y el costo, sus gastos.
   </Step>
   <Step title="Guarda">
     Toca **Guardar**. Verás un aviso como "Lote LCH-2026-10-03-001 creado. Se descontó del stock:
@@ -227,7 +237,7 @@ Sobre cómo escribir los números: acepta 1500, 1,5, 1.5, 1.500.000 y 1.500,5. U
 
 ### Qué pasa con los insumos
 
-Al guardar el lote, TerraCore descuenta del inventario cada insumo que registraste y deja en [Insumos](/finca/insumos/) un movimiento de salida con la razón **Producción registrada** y la nota con el código del lote. No tienes que hacer el descuento a mano.
+Al guardar el lote, TerraCore descuenta del inventario cada insumo que registraste y deja en [Insumos](/finca/insumos/) un movimiento de salida con la razón **Producción registrada** y la nota con el código del lote. No tienes que hacer el descuento a mano. TerraCore sigue llevando ese stock mientras el lote exista: lo ajusta si editas el lote y lo devuelve si lo borras (ver [Editar un lote](#editar-un-lote) y [Borrar un lote](#borrar-un-lote)).
 
 Si un insumo no alcanza, el lote no se guarda y no se descuenta nada. Verás un mensaje como "Stock insuficiente: Concentrado 18% (hay 40, pides 44)." Si repites el mismo insumo en dos líneas, TerraCore suma las cantidades antes de comparar con el stock. Repón el insumo con una entrada en Insumos y vuelve a guardar el lote.
 
@@ -240,32 +250,45 @@ Si un insumo no alcanza, el lote no se guarda y no se descuenta nada. Verás un 
 
 Edita un lote cuando te equivocaste en un dato o cuando quieres agregar el precio de venta. Toca **Editar** en la fila del lote y cambia lo que necesites. El código y la fecha de creación no cambian.
 
-Si cambias la cantidad de un insumo consumido, TerraCore corrige el stock por la diferencia, después de guardar el lote:
+Si cambias los insumos consumidos, TerraCore ajusta el stock por ti, en el mismo momento en que guarda el lote. Solo mueve la diferencia entre lo que el lote ya tenía y lo que dejas ahora. El formulario te lo recuerda con el aviso "Al guardar, el stock de cada insumo se ajusta por la diferencia con lo que el lote ya tenía."
 
-| Cambio en el insumo      | Qué hace con el stock    | Cómo queda en Movimientos                                                      |
-| ------------------------ | ------------------------ | ------------------------------------------------------------------------------ |
-| Consumes más que antes   | Descuenta la diferencia. | Salida con razón **Producción registrada**.                                    |
-| Consumes menos que antes | Devuelve la diferencia.  | Entrada con razón **Ajuste manual** y la nota "Corrección lote" más el código. |
+| Cambio en el insumo                          | Qué hace con el stock    | Cómo queda en Movimientos                                                                              |
+| -------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Consumes más que antes, o agregas un insumo  | Descuenta la diferencia. | Salida con razón **Producción registrada** y la nota "Lote" más el código.                             |
+| Consumes menos que antes, o quitas un insumo | Devuelve la diferencia.  | Entrada con razón **Producción registrada** y la nota "Devolución por edición del lote" más el código. |
+| Dejas los insumos igual                      | No mueve nada.           | No queda ningún movimiento.                                                                            |
 
-Ejemplo: el lote tenía 44 kg de concentrado y lo cambias a 50 kg. El stock baja 6 kg más. Si lo cambias a 40 kg, el stock sube 10 kg.
+Ejemplo: el lote tenía 44 kg de concentrado. Si lo cambias a 50 kg, el stock baja 6 kg más. Si en cambio lo bajas a 40 kg, el stock sube 4 kg.
 
-Si el ajuste del stock no se puede aplicar (por ejemplo, ya no hay suficiente insumo), el lote queda guardado con tus cambios y la app te avisa con un mensaje como "Error stock Concentrado 18%". En ese caso corrige el stock en Insumos con un ajuste. Si cambias una línea a un insumo que ya no existe en tu inventario, verás un aviso de que no se encontró.
+No tienes que corregir nada en Insumos después de editar un lote. Si haces un ajuste a mano, ese consumo queda contado dos veces.
+
+Otras reglas del ajuste:
+
+- **Si no alcanza el stock para lo que agregas**, el lote no se guarda y no cambia nada, ni en el lote ni en el inventario. Verás un mensaje como "Stock insuficiente: Concentrado 18% (hay 4, el cambio necesita 6 más)." Repón el insumo con una entrada en Insumos y vuelve a guardar.
+- **Una línea que solo tiene el nombre del insumo**, sin vínculo con tu inventario (por ejemplo, la de un lote importado desde CSV), aparece en el formulario como "Concentrado (sin vínculo al inventario)". Esa línea nunca descontó stock, así que editar el lote no mueve nada por ella. Si la cambias por un insumo de tu inventario, para el stock es como agregar ese insumo: se descuenta completo.
+- **Si quitas del lote un insumo que ya eliminaste de tu inventario**, no hay a dónde devolverlo y no queda ningún movimiento.
 
 Solo el Administrador puede cambiar el responsable de un lote. Un Operario que edita un lote no ve ese campo habilitado.
 
 ## Borrar un lote
 
-Solo el Administrador borra lotes. Toca **Eliminar** en la fila y confirma. También puedes marcar varios y borrarlos juntos, y verás "3 lotes eliminados". Tu equipo recibe un aviso crítico de eliminación.
+Solo el Administrador borra lotes. Toca **Eliminar** en la fila y confirma en la ventana **Eliminar lote**, que te avisa "Esta acción no se puede deshacer." y "Los insumos que consumió vuelven al stock." También puedes marcar varios y borrarlos juntos, y verás "3 lotes eliminados". Tu equipo recibe un aviso crítico de eliminación.
 
-Qué pasa con el stock: **borrar un lote no devuelve los insumos al inventario**. El stock se descontó cuando registraste el lote y se queda así. Si el lote nunca debió existir y quieres recuperar los insumos, registra una **Entrada** con **Ajustar stock** en [Insumos](/finca/insumos/), con una nota que lo explique. Un lote borrado deja de contar en las tarjetas, gráficos y en los ingresos de Finanzas.
+Qué pasa con el stock: **al borrar un lote, TerraCore devuelve al inventario los insumos que ese lote había consumido**. En [Insumos](/finca/insumos/) queda, por cada insumo, una entrada con la razón **Producción registrada** y la nota "Devolución por borrado del lote" más el código. Un lote borrado deja de contar en las tarjetas, gráficos y en los ingresos de Finanzas.
+
+- Se devuelve lo que el lote tenía registrado al momento de borrarlo. Si lo habías editado, cuenta lo que dejó la última edición.
+- Una línea que solo tiene el nombre del insumo, sin vínculo con tu inventario, no devuelve nada, porque nunca descontó.
+- Si un insumo del lote ya no existe en tu inventario, no se devuelve.
+- La devolución no es una compra: no suma al gasto de insumos en [Finanzas](/numeros/finanzas/).
 
 <Notice tone="warning">
-  Antes de eliminar un lote, decide si debes devolver los insumos. TerraCore no lo hace solo.
+  No registres una entrada en Insumos después de borrar un lote, ni un ajuste después de editarlo.
+  TerraCore ya movió ese stock, y hacerlo a mano lo contaría dos veces.
 </Notice>
 
 ## Importar lotes desde CSV
 
-Sirve para cargar de una vez lotes que llevabas en una hoja de cálculo. Solo el **Administrador** ve el botón de importación. Funciona igual que en Insumos: descargas la plantilla, la llenas, revisas la vista previa (25 filas por página, con la casilla **Solo errores**) y tocas **Importar N filas**. Solo se importan las filas válidas.
+Sirve para cargar de una vez lotes que llevabas en una hoja de cálculo. Solo el **Administrador** ve el botón de importación. Funciona igual que en Insumos: descargas la plantilla, la llenas (la ventana marca con un asterisco rojo las columnas obligatorias), revisas la vista previa (25 filas por página, con la casilla **Solo errores**) y tocas **Importar N filas**. Solo se importan las filas válidas.
 
 <Shot
   title="Importar lotes desde CSV"
@@ -282,13 +305,19 @@ Sirve para cargar de una vez lotes que llevabas en una hoja de cálculo. Solo el
     válidos.
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
-    Número, por ejemplo 180 o 1,5.
+    Número con hasta tres decimales, por ejemplo 180 o 1,5.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
     Por ejemplo L, kg o unidades.
   </Field>
   <Field name="Horas" tag="Obligatorio">
     Horas de trabajo, por ejemplo 4,5. Mensaje si falta: "Horas vacías".
+  </Field>
+  <Field name="Costo" tag="Obligatorio">
+    El costo extra del lote en pesos, mayor o igual a 0. Escribe 0 si no tuvo costo.
+  </Field>
+  <Field name="PrecioVenta" tag="Obligatorio">
+    El precio de venta por unidad en pesos, mayor o igual a 0. Escribe 0 si no se vende.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
     Insumos, Responsable, Notas, Sede.
@@ -297,9 +326,9 @@ Sirve para cargar de una vez lotes que llevabas en una hoja de cálculo. Solo el
 
 Reglas que conviene saber:
 
-- **Insumos** se escribe como `Concentrado 44 kg; Sal mineralizada 1,5 kg` (nombre, cantidad y unidad, separados por punto y coma). Es solo descriptivo: **importar un lote nunca descuenta stock**.
+- **Insumos** se escribe como `Concentrado 44 kg; Sal mineralizada 1,5 kg` (nombre, cantidad y unidad, separados por punto y coma). Es solo descriptivo: **importar un lote nunca descuenta stock**. Por eso, editar o borrar después un lote importado tampoco mueve el stock de esas líneas.
 - **Responsable** acepta el correo o el nombre exacto de un usuario de tu cuenta. Si no coincide, la fila marca error.
-- La importación no trae costo, precio de venta ni cultivo. Como Finanzas solo suma ingresos de lotes con precio de venta, los lotes importados no generan ingresos hasta que los edites y agregues el precio.
+- Los lotes importados traen su **Costo** y su **PrecioVenta**, así que entran en los ingresos y gastos de [Finanzas](/numeros/finanzas/) como cualquier otro lote. La importación no asigna cultivo.
 - Una fecha futura la rechaza el servidor aunque pase la vista previa.
 - Como en Insumos, el archivo debe ir separado por comas y por ahora no se importa Excel (.xlsx).
 - La exportación solo aplica al plan Profesional. Consulta [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
@@ -315,7 +344,7 @@ Reglas que conviene saber:
 | Eliminar lotes (uno o varios)   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             |
 | Importar CSV                    | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             |
 
-Si un Operario intenta cambiar el responsable, la app responde "Solo Admin puede cambiar el responsable." Si tu cuenta está en solo lectura, las acciones de escritura abren la ventana **Plan requerido**: "Esta acción requiere un plan activo. Compra un plan para continuar."
+Si un Operario intenta cambiar el responsable, la app responde "Solo Admin puede cambiar el responsable." Si tu cuenta está en solo lectura, las acciones de escritura abren una ventana en lugar de guardar: **Plan requerido** ("Esta acción requiere un plan activo. Compra un plan para continuar.") con la prueba vencida o la cuenta cancelada, y **Acceso de solo lectura** con un pago pendiente (ver [Modo solo lectura](/flujos/solo-lectura/)).
 
 ## Sin conexión
 
@@ -324,6 +353,7 @@ Producción funciona sin internet, siempre que ya hayas abierto TerraCore con co
 - Puedes consultar lotes, tarjetas y gráficos, y también crear, editar, borrar e importar. Lo que hagas se guarda en el dispositivo y se envía al volver la señal. Verás un aviso como "Lote guardado sin conexión. Se enviará al reconectar."
 - El **código del lote** se asigna al sincronizar. Mientras tanto verás "Pendiente de sincronizar".
 - Si el lote usa insumos, el stock de esos insumos **sí se descuenta en tu dispositivo** al guardar el lote. El valor real y definitivo se refleja en [Insumos](/finca/insumos/) cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. Por eso no debes volver a ajustar el stock a mano.
+- Si editas o borras sin conexión un lote que usa insumos, el ajuste o la devolución del stock también se ve de inmediato en tu dispositivo y se confirma al sincronizar. Tampoco lo ajustes a mano.
 - Si al sincronizar ya no alcanza el stock (por ejemplo, otro dispositivo gastó el insumo antes), el lote se rechaza, desaparece de tu dispositivo y lo ves en **Cambios rechazados**, en el encabezado. Repón el insumo y registra el lote otra vez.
 - El selector de responsable necesita que hayas abierto la pantalla con conexión alguna vez.
 
@@ -331,15 +361,15 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 
 ## Cómo se conecta con otros módulos
 
-- **Insumos:** cada lote descuenta lo que consumió. Ver [Insumos](/finca/insumos/).
+- **Insumos:** cada lote descuenta lo que consumió. Si editas el lote, el stock se ajusta por la diferencia, y si lo borras, los insumos vuelven al inventario. Ver [Insumos](/finca/insumos/).
 - **Cultivos:** un lote de la familia de cultivos puede apuntar a un cultivo registrado. Ver [Cultivos](/finca/cultivos/).
-- **Finanzas:** los **Ingresos del mes** son la cantidad por el precio de venta de cada lote del mes que tenga precio. El campo **Costo de producción (COP)** es informativo: en Semilla no se resta de la utilidad. Ver [Finanzas](/numeros/finanzas/).
+- **Finanzas:** los **Ingresos del mes** incluyen la cantidad por el precio de venta de cada lote del mes. El **Costo de producción (COP)** de cada lote cuenta como gasto de Producción del mes. Ver [Finanzas](/numeros/finanzas/).
 - **Panel Central:** la tarjeta **Producción mensual** y el gráfico de 6 meses salen de tus lotes. Ver [Panel Central](/numeros/panel/).
 - **Notificaciones:** crear, editar o borrar un lote avisa a tu equipo. Ver [Notificaciones y actividad](/numeros/notificaciones/).
 
 ## Lo que no hace
 
-- No devuelve insumos al borrar un lote.
+- No recupera un lote borrado: borrarlo no se puede deshacer.
 - No convierte unidades entre insumos (kg y g, L y ml).
 - No relaciona un lote con un animal o grupo de animales.
 - No calcula rendimiento por animal, por hectárea o por cultivo.
@@ -349,7 +379,7 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 
 - Registra el lote el mismo día. Tus tarjetas y los ingresos de Finanzas se mantienen al día.
 - Usa siempre la misma unidad para un mismo producto (por ejemplo, leche siempre en L). Así las tarjetas y el gráfico son comparables.
-- Agrega el precio de venta por unidad si quieres que el lote cuente como ingreso en Finanzas.
+- Escribe el precio de venta por unidad real si quieres que el lote cuente bien como ingreso en Finanzas; con 0 el lote no suma ingresos.
 - Antes de registrar un lote con insumos, revisa en Insumos que haya suficiente stock.
 
 ## Siguientes pasos

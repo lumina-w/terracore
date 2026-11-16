@@ -17,18 +17,24 @@ Además hay alertas especiales:
 | Alerta                | Cuándo llega                                                                                                                        | Prioridad                                  |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | **Animal enfermo**    | Cuando un animal pasa al estado Enfermo.                                                                                            | Crítica                                    |
-| **Stock bajo**        | Cuando un movimiento deja un insumo por debajo de su mínimo. Ejemplo: "Stock bajo: Concentrado (INS-001) tiene 20 kg (mínimo: 25)". | Crítica                                    |
+| **Stock bajo**        | Una sola vez, cuando un insumo baja por debajo de su mínimo. Ejemplo: "Stock bajo: Concentrado (INS-001) tiene 20 kg (mínimo: 25)". | Crítica                                    |
 | **Stock crítico**     | Un resumen diario, a las 8:00 (hora de Colombia), de los insumos que siguen por debajo del mínimo.                                  | Crítica                                    |
+| **Vacuna mañana**     | La noche anterior (10:00 p. m., hora de Colombia) a una **Próxima dosis** que todavía no está marcada como aplicada.                | Operacional                                |
+| **Vacuna vencida**    | Cada madrugada, mientras una **Próxima dosis** siga vencida y sin marcarse como aplicada.                                           | Crítica                                    |
 | **Prueba por vencer** | Cuando faltan 10 días, 5 días y cuando termina tu prueba gratuita.                                                                  | Informativa, y crítica al vencer           |
 | **Pagos**             | Cuando se aprueba o se rechaza un cobro, se actualiza tu método de pago o cambia tu plan.                                           | Informativa; crítica si el pago se rechaza |
 
 Toda eliminación de un registro es un aviso de prioridad crítica, para que tu equipo se entere.
 
-Las vacunas por vencer no llegan como aviso en la campana. Las ves en la pestaña **Alertas** de [Salud Animal](/finca/salud-animal/), en su calendario y en el [Panel Central](/numeros/panel/).
+El aviso de **Stock bajo** no se repite con cada movimiento mientras el insumo siga por debajo del mínimo: vuelve a llegar solo si lo repones y baja otra vez. Para lo que sigue bajo está el resumen diario de **Stock crítico**.
+
+Los dos avisos de vacunas salen de la **Próxima dosis** que escribes en cada vacunación. Cómo detenerlos y qué más te recuerda el refuerzo (la pestaña **Alertas**, el calendario y el Panel Central) está en [Recordatorios de la próxima dosis](/finca/salud-animal/#recordatorios-de-la-próxima-dosis).
 
 ### A quién le llegan
 
 Los avisos de actividad llegan a todos los Administradores y Operarios activos de tu cuenta. La persona que hizo la acción recibe su propia copia, que ya aparece como leída. Si alguien edita un registro, tú te enteras sin tener que preguntar.
+
+Si limitaste a un Operario con **Accesos por sede** (ver [Sedes](/equipo/sedes/#accesos-por-sede)), sus avisos siguen la misma regla que sus registros: solo le llegan los avisos y las alertas de los registros de sus sedes. Los avisos que no son de un registro con sede, como los de usuarios o el resumen de una importación, le siguen llegando. El Administrador recibe todos.
 
 Un detalle útil: cada persona tiene su propia copia de cada aviso. Lo que marcas como leído o borras no cambia lo que ven los demás.
 
@@ -50,11 +56,11 @@ La campana está en la parte superior de la pantalla. El número rojo te dice cu
 
 Las prioridades son tres:
 
-| Prioridad         | Qué incluye                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------------ |
-| **Críticas**      | Eliminaciones, animal enfermo, stock bajo, stock crítico, pago rechazado y prueba vencida. |
-| **Operacionales** | Altas y ediciones de registros.                                                            |
-| **Informativas**  | Pagos aprobados, avisos de la prueba gratuita y otras confirmaciones.                      |
+| Prioridad         | Qué incluye                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Críticas**      | Eliminaciones, animal enfermo, stock bajo, stock crítico, vacuna vencida, pago rechazado y prueba vencida. |
+| **Operacionales** | Altas y ediciones de registros, y el aviso de vacuna para mañana.                                          |
+| **Informativas**  | Pagos aprobados, avisos de la prueba gratuita y otras confirmaciones.                                      |
 
 ## La página de Actividad
 
@@ -126,7 +132,6 @@ Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida), puedes 
 
 - No envía correos de alerta: el único correo que recibes de TerraCore es el de tu cuenta (confirmación, recuperación de contraseña e invitaciones).
 - Por ahora no envía avisos por WhatsApp (está en camino, ver [Recibir tus avisos](#recibir-tus-avisos)).
-- No te avisa de vacunas por vencer en la campana: consulta Salud Animal y el Panel Central.
 - No avisa del mantenimiento de herramientas: Herramientas es parte del plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos

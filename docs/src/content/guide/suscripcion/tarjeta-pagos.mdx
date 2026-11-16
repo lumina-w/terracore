@@ -8,7 +8,7 @@ La pantalla **Suscripción** es donde el Administrador gestiona todo lo relacion
 
 ## Qué ves en Suscripción
 
-Solo el Administrador ve **Suscripción** en el menú. El encabezado dice "Gestiona tu plan, método de pago e historial de facturación." y las secciones están en este orden:
+Solo el Administrador ve **Suscripción** en el menú. La tarjeta y los pagos son del Administrador: nadie más del equipo ve la marca ni los últimos dígitos de la tarjeta, ni el historial de pagos. El encabezado dice "Gestiona tu plan, método de pago e historial de facturación." y las secciones están en este orden:
 
 1. **Estado del plan**: tu plan, tu estado y la fecha de fin de prueba o de próximo cobro.
 2. **Tipo de operación**: decide qué módulos ve tu equipo (ver [Recorrido por la app](/empezar/recorrido/)).
@@ -38,7 +38,8 @@ TerraCore cobra con tarjeta a través de Wompi. Solo hay una tarjeta guardada a 
 
 - Sin tarjeta, ves "No tienes un método de pago registrado." y el botón **Agregar tarjeta**.
 - Con tarjeta, ves la marca y los últimos cuatro dígitos (por ejemplo, "•••• •••• •••• 1234"), y los botones **Actualizar tarjeta** y **Quitar**.
-- Si no eres Administrador, ves "Solo un administrador puede agregar un método de pago." o "Solo un administrador puede actualizar la tarjeta."
+- Si la app te pide ingresar la tarjeta otra vez, ves el aviso "Vuelve a ingresar tu tarjeta." y los botones **Ingresar tarjeta de nuevo** y **Quitar** (ver [Si la app te pide ingresar tu tarjeta de nuevo](#si-la-app-te-pide-ingresar-tu-tarjeta-de-nuevo)).
+- Si no eres Administrador, la pantalla no te muestra esta sección ni la de **Historial de pagos**.
 
 ### Datos de la tarjeta
 
@@ -63,30 +64,66 @@ TerraCore cobra con tarjeta a través de Wompi. Solo hay una tarjeta guardada a 
 
 Al pie del formulario dice que los datos se tokenizan con la pasarela de pago y que TerraCore no guarda el número de tu tarjeta.
 
+### Documentos de Wompi
+
+Wompi es la empresa que procesa tus pagos, y para guardar una tarjeta te pide aceptar dos documentos suyos. Por eso, debajo de los datos de la tarjeta está el bloque **Documentos de Wompi**, con el texto "Wompi procesa tus pagos. Para guardar la tarjeta debes leer y aceptar sus dos documentos." y dos casillas. Las dos son obligatorias y aparecen sin marcar:
+
+- "He leído y acepto los términos y condiciones de Wompi."
+- "He leído y acepto la autorización para el tratamiento de mis datos personales."
+
+El nombre de cada documento es un enlace que lo abre en una pestaña nueva para que lo leas con calma. Abrir el documento no marca la casilla: la marcas tú. El botón **Guardar tarjeta** queda apagado hasta que marques las dos.
+
+- Mientras se cargan, ves "Cargando los documentos...".
+- Si no cargan, ves "No pudimos cargar los documentos de Wompi. Sin ellos no puedes guardar la tarjeta." y el botón **Reintentar**.
+- Si Wompi cambió sus documentos mientras tenías el formulario abierto, las casillas se desmarcan y ves "Wompi actualizó sus documentos. Revísalos y acéptalos de nuevo para continuar."
+
 <Steps title="Agregar o actualizar tu tarjeta" subtitle="Solo el Administrador, con internet">
   <Step title="Abre Suscripción">En el menú toca **Suscripción** y baja a **Método de pago**.</Step>
   <Step title="Toca Agregar tarjeta o Actualizar tarjeta">Se abre el formulario.</Step>
   <Step title="Completa los datos">Escribe número, titular, vencimiento y CVV.</Step>
+  <Step title="Acepta los documentos de Wompi">
+    Abre cada documento con su enlace, léelo y marca las dos casillas. Hasta que marques las dos, el
+    botón **Guardar tarjeta** está apagado.
+  </Step>
 <Step title="Toca Guardar tarjeta">
 
-El botón muestra "Verificando tarjeta..." y luego "Guardando...".
+El botón muestra "Verificando tarjeta..." y luego "Guardando...". Si el formulario llevaba mucho rato abierto, antes puede mostrar "Actualizando documentos...".
 
 - Si todo sale bien, la tarjeta aparece en **Método de pago** con sus últimos cuatro dígitos.
 - Si la pasarela no acepta los datos, ves su mensaje o "Error al procesar la tarjeta. Verifica los datos."
+- Si tu banco no acepta la tarjeta, ves "Tu banco no aceptó la tarjeta. Revisa los datos o usa otra tarjeta."
+- Si tu banco pide una verificación adicional, ves "Tu banco pide una verificación adicional (3-D Secure) que todavía no podemos hacer aquí. Usa otra tarjeta o escríbenos."
+- Si la tarjeta no se pudo registrar por otro motivo, ves "No pudimos registrar tu tarjeta. Revisa los datos e inténtalo de nuevo." o "No pudimos comunicarnos con la pasarela de pagos. Inténtalo de nuevo en unos minutos."
 - Si no hay internet, ves "Sin conexión. Verifica tu red."
+
+Si el intento falla, no se guarda nada: la tarjeta que ya tenías, si había una, sigue siendo la de tu cuenta.
 
 </Step>
 </Steps>
 
 <Shot
   title="Formulario de tarjeta"
-  hint="Ventana Agregar tarjeta con los campos Número de tarjeta, Nombre del titular, Vencimiento MM/AA y CVV, el texto de tokenización al pie y el botón Guardar tarjeta."
+  hint="Ventana Método de pago con los campos Número de tarjeta, Nombre del titular, Vencimiento MM/AA y CVV, el bloque Documentos de Wompi con sus dos casillas marcadas, el texto de tokenización al pie y el botón Guardar tarjeta."
 />
 
 <Notice tone="info">
-  Guardar la tarjeta no cobra nada. Si la tarjeta no tiene fondos o el banco la rechaza, solo lo
-  sabrás cuando se haga un cobro.
+  Guardar la tarjeta no cobra nada. Al guardarla, tu banco puede no aceptarla y la app te lo dice en
+  ese momento. Si la tarjeta no tiene fondos, solo lo sabrás cuando se haga un cobro.
 </Notice>
+
+### Si la app te pide ingresar tu tarjeta de nuevo
+
+TerraCore cambió la forma de guardar las tarjetas. Si guardaste la tuya antes de ese cambio, en **Método de pago** ves este aviso, con la marca y los últimos cuatro dígitos de tu tarjeta: "Vuelve a ingresar tu tarjeta. Cambiamos la forma de guardar las tarjetas y la que tenías (VISA terminada en 1234) ya no se puede cobrar. Hasta que la ingreses de nuevo no podemos cobrar tu plan."
+
+- Toca **Ingresar tarjeta de nuevo**. Se abre el mismo formulario: escribe los datos, acepta los dos documentos de Wompi y toca **Guardar tarjeta**. La tarjeta nueva reemplaza a la anterior.
+- Puede ser la misma tarjeta. Lo que hace falta es guardarla otra vez.
+- Mientras no la ingreses, para el cobro es como si no tuvieras tarjeta. Si llega la fecha de tu cobro, la cuenta pasa a **Pago pendiente** y queda en solo lectura; si lo que termina es tu prueba, queda en solo lectura. Todo vuelve a la normalidad cuando ingresas la tarjeta y el cobro se aprueba (ver [Si un cobro falla](#si-un-cobro-falla)).
+- Hazlo con internet: ingresar la tarjeta siempre necesita conexión.
+
+<Shot
+  title="Aviso para ingresar la tarjeta de nuevo"
+  hint="Sección Método de pago con el aviso 'Vuelve a ingresar tu tarjeta.' que muestra la marca y los últimos cuatro dígitos, y los botones Ingresar tarjeta de nuevo y Quitar."
+/>
 
 ### Quitar la tarjeta
 
@@ -97,7 +134,7 @@ Toca **Quitar**. La app abre la ventana "Quitar tarjeta" con este aviso: "Se eli
 
 ### Sin conexión
 
-Agregar, actualizar o quitar la tarjeta siempre necesita internet. Sin señal, al tocar esos botones se abre "Necesitas conexión para pagar": "Los pagos y medios de pago se procesan con Wompi y requieren internet. Tus demás datos siguen guardándose y se sincronizan al volver la conexión."
+Agregar, actualizar, ingresar de nuevo o quitar la tarjeta siempre necesita internet. Sin señal, al tocar esos botones se abre "Necesitas conexión para pagar": "Los pagos y medios de pago se procesan con Wompi y requieren internet. Tus demás datos siguen guardándose y se sincronizan al volver la conexión."
 
 ## Cuándo se cobra
 
@@ -110,9 +147,9 @@ Cuando un pago se aprueba o se rechaza, recibes una notificación en la campana 
 
 ### Si un cobro falla
 
-1. La cuenta pasa a **Pago pendiente** y queda en solo lectura.
+1. La cuenta pasa a **Pago pendiente** y queda en solo lectura. El Administrador ve una franja roja arriba y, si alguien intenta crear, editar o borrar, se abre la ventana **Acceso de solo lectura**, con el botón **Actualizar pago** (ver [Modo solo lectura](/flujos/solo-lectura/)).
 2. TerraCore vuelve a intentar el cobro cada día, en la madrugada, y cada intento aparece como un pago nuevo en el historial.
-3. Para acelerar la solución, el Administrador actualiza la tarjeta con **Actualizar tarjeta**. Actualizarla no cobra en ese momento: el nuevo cobro se hace en la siguiente madrugada.
+3. Para acelerar la solución, el Administrador actualiza la tarjeta con **Actualizar tarjeta** (o con **Ingresar tarjeta de nuevo**, si la app se lo pide). Actualizarla no cobra en ese momento: el nuevo cobro se hace en la siguiente madrugada.
 4. Cuando un cobro se aprueba, la cuenta vuelve a **Activo** y el siguiente cobro se programa a 30 días.
 5. Si un cobro queda pendiente varios días sin respuesta del banco, se da por fallido y se intenta de nuevo.
 
@@ -150,12 +187,13 @@ El código de referido sirve para que la persona que te recomendó TerraCore rec
 
 ## Quién puede qué
 
-| Acción                               | Administrador                    | Operario                                     |
-| ------------------------------------ | -------------------------------- | -------------------------------------------- |
-| Ver Suscripción en el menú           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Agregar, actualizar o quitar tarjeta | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Guardar código de referido           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Cancelar o revertir la cancelación   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Acción                                                  | Administrador                    | Operario                                     |
+| ------------------------------------------------------- | -------------------------------- | -------------------------------------------- |
+| Ver Suscripción en el menú                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Ver la tarjeta guardada y el historial de pagos         | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Agregar, actualizar, ingresar de nuevo o quitar tarjeta | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Guardar código de referido                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Cancelar o revertir la cancelación                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 ## Siguientes pasos
 

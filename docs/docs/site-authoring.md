@@ -1,5 +1,8 @@
 # Guía de redacción de la guía para clientes (plan Semilla)
 
+> Última actualización: 2026-11-13
+> Varias reglas de abajo (sede obligatoria, Producción sin conexión, Excel) describen comportamiento integrado en `dev` y en `stg`, pendiente de promoción a `main` (`product-2026-10-04.md`). Las del 2026-11-12 (stock de un lote, tarjeta, accesos por sede) y las del 2026-11-13 (dosis de una vacuna, recordatorios de próxima dosis, alerta de stock bajo, contraseña y sesiones, aceptación de los Términos, tarjeta y pagos del administrador, peso en la importación de Animales) están solo en `dev`. La guía se publica para clientes en producción: publica cada una cuando la función llegue a producción.
+
 Reglas para escribir y mantener las páginas de `src/content/guide/` del sitio docs.terracoreapp.co.
 
 Cada página es un archivo `src/content/guide/<grupo>/<slug>.mdx` con frontmatter (`title`, `summary`, `icon`).
@@ -29,8 +32,11 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
     `/referencia/no-incluye-semilla/`.
   - Salud Animal SÍ genera recordatorios automáticos: cuando el usuario registra la fecha de la próxima dosis, la
     vacuna aparece en Alertas y en el calendario (alertas de vencidas y próximas a 30 días). La app NO programa el
-    refuerzo por ti ni cambia el estado de salud del animal.
-  - Importar: hoy solo CSV (se está trabajando Excel; no prometas Excel).
+    refuerzo por ti ni cambia el estado de salud del animal. En `dev` desde el 2026-11-13 llega además un aviso a
+    la campana la víspera y uno cada día mientras la próxima dosis siga vencida y sin marcarse como aplicada
+    (decisión de la dueña, 2026-11-12). Vive en `finca/salud-animal.mdx` ("Recordatorios de la próxima dosis");
+    `numeros/notificaciones.mdx` lo resume y enlaza. Nunca escribas que las vacunas no avisan en la campana.
+  - Importar: en producción hoy solo CSV. La importación de Excel (`.xlsx`) ya está hecha en `dev` y pendiente de promoción: no prometas Excel hasta que esté en producción; entonces se documenta en las páginas de importación (solo `.xlsx`, hasta 5 MB y 5.000 filas, las fórmulas no se calculan).
   - Implementación en 24 horas es una promesa comercial vigente de Semilla; no la contradigas.
   - Todo funciona sin conexión en los módulos de Semilla (Animales, Cultivos, Insumos, Producción, Salud Animal,
     Sedes, Panel Central y Finanzas). Registrarse, ingresar, ingresar con Google, cambiar contraseña, recuperar contraseña
@@ -62,6 +68,36 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
   - Producción sin conexión: el stock de los insumos usados SÍ se descuenta en el dispositivo; el valor definitivo
     se refleja en Insumos al sincronizar. No se ajusta a mano (se descontaría dos veces). No cites el aviso viejo
     "ajústalo en Insumos".
+  - Stock de un lote (en `dev` desde el 2026-11-12): al editar un lote TerraCore ajusta el stock por la diferencia y al
+    borrarlo devuelve los insumos al inventario, con conexión y sin ella. Nunca escribas que borrar un lote no
+    devuelve insumos ni que hay que corregir el stock en Insumos. Una línea que solo tiene el nombre del insumo,
+    sin vínculo con el inventario, no mueve stock. La regla vive en `finca/produccion.mdx` ("Editar un lote" y
+    "Borrar un lote").
+  - Tarjeta (en `dev` desde el 2026-11-12): para guardarla hay que marcar las dos casillas de **Documentos de
+    Wompi** (términos y condiciones, y autorización de datos personales); una tarjeta guardada antes se ingresa
+    de nuevo cuando la app lo pide. Todo en `suscripcion/tarjeta-pagos.mdx`.
+  - Accesos por sede (en `dev` desde el 2026-11-12): quitarle a una persona su último acceso no le devuelve la vista
+    completa; no ve registros hasta que se le dé acceso a una sede. Sus notificaciones siguen la misma regla. La
+    regla vive en `equipo/sedes.mdx` ("Accesos por sede") y en `numeros/notificaciones.mdx` ("A quién le llegan").
+  - Dosis de una vacuna (en `dev` desde el 2026-11-13): TerraCore descuenta la dosis del insumo de categoría Vacuna
+    que se llama igual que la vacuna y la devuelve al eliminar el registro; si no alcanza, la vacunación se guarda
+    y la app avisa. No escribas que el stock de una vacunación se ajusta a mano, salvo en ese aviso. La próxima
+    dosis no puede ser anterior a la fecha de aplicación. Vive en `finca/salud-animal.mdx` ("La dosis se descuenta
+    de tu insumo Vacuna").
+  - Stock bajo (en `dev` desde el 2026-11-13): el aviso llega una sola vez, cuando el insumo pasa a estar por
+    debajo del mínimo, no con cada movimiento. Vive en `finca/insumos.mdx` ("Alertas de stock").
+  - Contraseña y sesiones (en `dev` desde el 2026-11-13): cambiar o restablecer la contraseña cierra la sesión en
+    los demás dispositivos; en el que la cambió desde el perfil sigue dentro. Nunca escribas que no las cierra.
+    Vive en `flujos/restablecer-contrasena.mdx` ("Qué cambia y qué no") y en `equipo/perfil.mdx`.
+  - Términos (en `dev` desde el 2026-11-13): se aceptan al registrarse (con correo o con Google) y, una sola vez
+    al entrar, en las cuentas invitadas o anteriores a la regla. Vive en `empezar/crear-cuenta.mdx` ("Aceptar los
+    Términos al entrar"). No cites versiones ni fechas de los documentos.
+  - Tarjeta y pagos (en `dev` desde el 2026-11-13): solo el Administrador ve la tarjeta y el historial de pagos; a
+    los demás la pantalla no les muestra esas secciones. No cites los avisos "Solo un administrador puede agregar
+    un método de pago." ni sus variantes. Una cuenta con pago pendiente ve la ventana **Acceso de solo lectura**,
+    no **Plan requerido** (`flujos/solo-lectura.mdx`).
+  - Importar Animales (en `dev` desde el 2026-11-13): el Peso admite coma o punto decimal (445,5), con hasta 2
+    decimales y sin unidad. Vive en `datos/importar-csv.mdx`.
   - Prueba gratuita de 14 días: es un beneficio temporal (sin fecha de retiro).
   - Profesional está en preventa, con lista de espera: formulario de https://terracoreapp.co/#demo o WhatsApp
     +57 310 828 3088 (https://wa.me/573108283088). Vive en `referencia/no-incluye-semilla.mdx`; no prometas que el

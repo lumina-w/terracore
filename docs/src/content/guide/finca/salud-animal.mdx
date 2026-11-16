@@ -26,14 +26,14 @@ Al entrar ves el título **Salud Animal** y la frase "Gestiona vacunaciones y se
 
 ### Tarjetas de resumen
 
-| Tarjeta                | Qué cuenta                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| **Vacunas vencidas**   | Vacunas cuya próxima dosis ya pasó y siguen sin cumplirse.                            |
-| **Vencen en 5 días**   | Vacunas por cumplirse entre hoy y los próximos 5 días.                                |
-| **Próximos 30 días**   | Vacunas por cumplirse entre hoy y los próximos 30 días (el día 30 cuenta; el 31 no).  |
-| **Aplicadas este mes** | Todas las vacunas aplicadas en el mes calendario actual, cualquiera sea su resultado. |
+| Tarjeta                | Qué cuenta                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **Vacunas vencidas**   | Registros cuya próxima dosis ya pasó y todavía no está marcada como aplicada.               |
+| **Vencen en 5 días**   | Próximas dosis por cumplirse entre hoy y los próximos 5 días.                               |
+| **Próximos 30 días**   | Próximas dosis por cumplirse entre hoy y los próximos 30 días (el día 30 cuenta; el 31 no). |
+| **Aplicadas este mes** | Todas las vacunas aplicadas en el mes calendario actual, cualquiera sea su resultado.       |
 
-Las tres primeras tarjetas cuentan solo vacunas cuyo resultado no es **Exitoso** (ver "Resultados y alertas" más abajo). El Panel Central muestra las mismas cifras en su sección **Próximas vacunas**.
+Las tres primeras tarjetas salen solo de la fecha de la **Próxima dosis** y de si esa dosis ya se aplicó (ver "Dos fechas, dos estados" más abajo): el resultado de la primera dosis no cambia esas cifras. El Panel Central muestra las mismas cifras en su sección **Próximas vacunas**.
 
 ### Las tres pestañas y el calendario
 
@@ -66,26 +66,37 @@ Cada una se explica en su propia sección más abajo: [Pestaña Alertas](#pesta�
   </Field>
   <Field name="Dosis y unidad" tag="Obligatorio">
     La cantidad aplicada, mayor que 0, y su unidad: ml, cc, ui o g. Ejemplos: 5 ml (el valor
-    inicial), 2 cc. Admite hasta dos decimales.
+    inicial), 0,125 ml. Admite hasta tres decimales.
   </Field>
   <Field name="Fecha y hora aplicada" tag="Obligatorio">
-    Cuándo se aplicó. Ejemplo: 3 de octubre de 2026, 8:30 a. m. Por defecto trae la fecha y hora de
-    ahora. No puede ser futura.
+    Cuándo se aplicó la dosis. Ejemplo: 3 de octubre de 2026, 8:30 a. m. Por defecto trae la fecha y
+    hora de ahora. No puede ser futura: la dosis aplicada ya ocurrió.
   </Field>
   <Field name="Próxima dosis" tag="Obligatorio">
     La fecha en que toca el refuerzo o el siguiente control. Ejemplo: 3 de abril de 2027 para un
-    refuerzo a los seis meses. Es la fecha que usan las alertas y el calendario.
+    refuerzo a los seis meses. Es la fecha que usan las alertas, los recordatorios y el calendario.
+    No puede ser anterior al día en que aplicaste la dosis (el mismo día sí vale).
   </Field>
-  <Field name="Resultado" tag="Obligatorio">
-    Cómo salió la aplicación: Exitoso (el valor inicial), Reacción adversa o Pendiente. Importa
-    porque decide si la vacuna genera alertas (ver más abajo).
+  <Field name="Próxima dosis aplicada" tag="Opcional">
+    **No** (el valor inicial) o **Sí**. Cámbialo a **Sí** cuando ya cumpliste esa próxima dosis:
+    deja de contar como vencida o por vencer. Solo se puede cambiar si hay una fecha de próxima
+    dosis.
+  </Field>
+  <Field name="Costo del tratamiento (COP)" tag="Obligatorio">
+    Lo que costó la vacuna o el tratamiento. Ejemplo: $ 25.000. Escribe 0 si no tuvo costo: el 0 es
+    un valor válido, un campo vacío no. Este costo suma en los gastos de salud de
+    [Finanzas](/numeros/finanzas/).
+  </Field>
+  <Field name="Resultado de la dosis aplicada" tag="Obligatorio">
+    Cómo salió la dosis que aplicaste: Exitoso (el valor inicial) o Reacción adversa. Es solo un
+    dato de seguimiento: no decide si hay alertas.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
     Insumo usado, Cantidad a descontar.
   </Field>
 </Fields>
 
-Hasta que completes los obligatorios, el botón **Registrar** queda apagado. Si no tienes animales registrados, el formulario no te deja continuar: primero crea al menos un animal en [Animales](/finca/animales/).
+Todos los campos del formulario son obligatorios menos **Próxima dosis aplicada**, **Insumo usado** y **Cantidad a descontar**. Al editar un registro antiguo, la app solo te exige lo que ya tenía lleno. Hasta que completes los obligatorios, el botón **Registrar** queda apagado. Si no tienes animales registrados, el formulario no te deja continuar: primero crea al menos un animal en [Animales](/finca/animales/).
 
 ### De dónde sale la lista de vacunas
 
@@ -94,12 +105,24 @@ Hasta que completes los obligatorios, el botón **Registrar** queda apagado. Si 
 
 En el formulario no se escribe un nombre nuevo. Si necesitas un nombre que no está, la forma de cargarlo es importar el historial por CSV (ver más abajo).
 
+### La dosis se descuenta de tu insumo Vacuna
+
+Si la vacuna que eliges es uno de tus insumos de categoría **Vacuna** (se llama exactamente igual), TerraCore descuenta de ese insumo la **Dosis** que aplicaste, en el mismo momento en que registras la vacunación. No tienes que hacer nada más. Ejemplo: tienes 10 ml de "Aftosa" en Insumos y registras una dosis de 2 ml; el insumo queda en 8 ml, con un movimiento "Vacuna registrada".
+
+- Debajo del campo **Vacuna** el formulario te muestra lo que tienes, por ejemplo "Stock disponible: 10 ml". Si la dosis es mayor, dice "Dosis supera stock disponible (10 ml)" y el botón **Registrar** queda apagado: corrige la dosis o repón el insumo.
+- Si al guardar el insumo ya no alcanza (por ejemplo, otra persona lo gastó antes), la vacunación no se pierde: queda registrada, de ese insumo no se descuenta nada y la app te avisa, por ejemplo: "Vacunación de Lola registrada, pero la dosis no se descontó de Aftosa: tienes 1 ml y la dosis usa 2 ml. Ajusta el stock en Insumos." Solo en ese caso corriges tú el stock en [Insumos](/finca/insumos/).
+- TerraCore descuenta el número de la dosis tal cual, sin convertir unidades. Lleva el insumo en la misma unidad en que aplicas la dosis.
+- Cambiar después la vacuna o la dosis del registro no mueve el stock: lo descontado se fija al registrar.
+- Si eliminas el registro (solo Administrador), la dosis descontada vuelve al insumo.
+- Si elegiste un nombre de la lista de uso común, sin un insumo que se llame igual, no se descuenta ninguna dosis.
+
+No ajustes tú el stock por una vacunación que la app ya descontó: quedaría descontado dos veces.
+
 ### Insumo usado y Cantidad a descontar
 
-Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para que TerraCore descuente de tu inventario lo que gastaste. La lista de **Insumo usado** muestra tus insumos de categoría **Medicamento**. Ejemplo: elige "Ivermectina" y descuenta 3 L (o la unidad de ese insumo).
+Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para que TerraCore descuente de tu inventario algo más que gastaste en la vacunación, aparte de la dosis. La lista de **Insumo usado** muestra tus insumos de categoría **Medicamento**. Ejemplo: elige "Ivermectina" y descuenta 3 L (o la unidad de ese insumo).
 
 - Si el insumo no tiene suficiente stock, no se guarda y verás un aviso como: "Stock insuficiente de 'Ivermectina': tienes 10 L y la vacunación usa 100 L." (el nombre, las cantidades y la unidad cambian según tu caso). Ajusta la cantidad o primero repón el stock en [Insumos](/finca/insumos/).
-- Si el formulario te dice "Dosis supera stock disponible", la dosis que escribiste es mayor que lo que tienes de ese insumo: corrígela.
 - Al editar el registro, el insumo y la cantidad se muestran bloqueados: se descontaron al registrar la vacunación y no cambian al editarla. Si necesitas corregir el stock, hazlo desde [Insumos](/finca/insumos/).
 - Si eliminas el registro (solo Administrador), la cantidad descontada vuelve al insumo.
 
@@ -120,21 +143,24 @@ Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para qu
     Escoge la **Vacuna** de la lista y revisa la **Dosis** y su unidad.
   </Step>
   <Step title="Pon las fechas">
-    Confirma la **Fecha y hora aplicada** y escribe la **Próxima dosis**.
+    Confirma la **Fecha y hora aplicada** y escribe la **Próxima dosis**. Deja **Próxima dosis
+    aplicada** en **No**, porque esa dosis todavía no se cumple.
   </Step>
-  <Step title="Indica el resultado y el insumo">
-    Deja el **Resultado** como Exitoso, o cámbialo (ver "Resultados y alertas"). Si quieres
-    descontar inventario, elige el **Insumo usado** y la **Cantidad a descontar**.
+  <Step title="Indica el costo, el resultado y el insumo">
+    Escribe el **Costo del tratamiento** (0 si no tuvo costo) y deja el **Resultado de la dosis
+    aplicada** como Exitoso, o cámbialo a Reacción adversa. Si quieres descontar inventario, elige
+    el **Insumo usado** y la **Cantidad a descontar**.
   </Step>
   <Step title="Toca Registrar">
-    Verás "Vacunación de (animal) registrada". Si descontaste un insumo, el aviso agrega cuánto se
-    descontó y cuánto queda.
+    Verás "Vacunación de (animal) registrada". Si descontaste un insumo usado, el aviso agrega
+    cuánto se descontó y cuánto queda. La dosis se descuenta sola de tu insumo Vacuna, si tienes uno
+    con ese nombre.
   </Step>
 </Steps>
 
 <Shot
   title="Formulario Registrar vacuna"
-  hint="Ventana Registrar vacuna con Animal, Veterinario, Vacuna, Dosis con unidad, Fecha y hora aplicada, Próxima dosis, Insumo usado, Cantidad a descontar y Resultado, con el botón Registrar."
+  hint="Ventana Registrar vacuna con Animal, Veterinario, Vacuna, Dosis con unidad, Fecha y hora aplicada, Próxima dosis, Próxima dosis aplicada, Costo del tratamiento, Insumo usado, Cantidad a descontar y Resultado de la dosis aplicada, con el botón Registrar."
 />
 
 <Shot
@@ -152,27 +178,34 @@ El campo **Veterinario** es obligatorio y solo ofrece a los usuarios cuyo cargo 
   cuéntanos](#si-como-administrador-quieres-poder-registrar-vacunas-cuéntanos).
 </Notice>
 
-## Resultados y alertas
+## Dos fechas, dos estados
 
-El **Resultado** define qué hace TerraCore con la próxima dosis:
+Cada registro guarda dos momentos distintos, y cada uno tiene su propio estado:
 
-| Resultado            | Qué significa                                        | Genera alertas |
-| -------------------- | ---------------------------------------------------- | -------------- |
-| **Exitoso**          | La vacuna se aplicó bien y el trabajo está cumplido. | No             |
-| **Reacción adversa** | El animal reaccionó mal y requiere seguimiento.      | Sí             |
-| **Pendiente**        | La vacuna está por cumplirse o falta confirmar.      | Sí             |
+- **La dosis aplicada**: la fecha y hora en que vacunaste. Nunca es futura. Su **Resultado** (Exitoso o Reacción adversa) es solo un dato de seguimiento.
+- **La próxima dosis**: la fecha del siguiente refuerzo. Su estado depende de la fecha y de si marcaste **Próxima dosis aplicada**.
 
-Para vacunas con Reacción adversa o Pendiente:
+El estado de la próxima dosis aparece en la columna **Estado próxima dosis** del **Historial**:
 
-- Cuando la **Próxima dosis** ya pasó, la vacuna aparece como **vencida** en la pestaña **Alertas** y en la tarjeta **Vacunas vencidas**.
-- Cuando la **Próxima dosis** cae entre hoy y los próximos 30 días, aparece en **Próximas vacunaciones** y cuenta en **Próximos 30 días**. Si cae en los próximos 5 días, también cuenta en **Vencen en 5 días**.
+| Estado         | Cuándo aparece                                                                 | ¿Genera alerta? |
+| -------------- | ------------------------------------------------------------------------------ | --------------- |
+| **Vencida**    | La fecha de la próxima dosis ya pasó y no está marcada como aplicada.          | Sí              |
+| **Por vencer** | La fecha cae entre hoy y los próximos 30 días y no está marcada como aplicada. | Sí              |
+| **Aplicada**   | Marcaste **Próxima dosis aplicada** en **Sí**.                                 | No              |
+| **Pendiente**  | La fecha es posterior a 30 días y todavía no se cumple.                        | No              |
+
+Para vacunas con la próxima dosis **Vencida** o **Por vencer**:
+
+- Una dosis vencida aparece en la pestaña **Alertas** y en la tarjeta **Vacunas vencidas**.
+- Una dosis que cae entre hoy y los próximos 30 días aparece en **Próximas vacunaciones** y cuenta en **Próximos 30 días**. Si cae en los próximos 5 días, también cuenta en **Vencen en 5 días**.
 - Esas cifras se reflejan en el Panel Central, en **Próximas vacunas**.
 
-Las vacunas con resultado Exitoso no generan alerta, pero su próxima dosis sí aparece en el [calendario](#calendario-de-vacunaciones).
+Una vacuna cuya próxima dosis ya marcaste como aplicada no genera alerta, pero su fecha sigue en el [calendario](#calendario-de-vacunaciones).
 
 <Notice tone="brand">
-  Para que una próxima dosis te avise en **Alertas**, el registro debe tener resultado Pendiente o
-  Reacción adversa. El formulario propone Exitoso por defecto, así que cámbialo si quieres el aviso.
+  Ya no tienes que cambiar el resultado para que una vacuna te avise: la alerta sale de la fecha de
+  la **Próxima dosis**. Cuando cumplas ese refuerzo, edita el registro y marca **Próxima dosis
+  aplicada** en **Sí**.
 </Notice>
 
 ## Las vistas de Salud Animal
@@ -194,9 +227,9 @@ La pestaña tiene dos listas:
 Cada fila muestra la vacuna, el animal, su código, la fecha del refuerzo y una insignia de tiempo: "Venció hace N días", "Hoy", "Mañana" o "En N días". Los botones son:
 
 - **Ver animal**: abre la ficha del animal.
-- **Marcar como aplicada** (en las vencidas, para Administrador y Operario): abre el formulario de edición. Para que la alerta desaparezca, cambia el **Resultado** a Exitoso y guarda.
+- **Marcar como aplicada** (en las vencidas, para Administrador y Operario): abre el formulario de edición. Para que la alerta desaparezca, cambia **Próxima dosis aplicada** a **Sí** y guarda.
 
-Si no hay nada pendiente verás "Sin alertas activas" y el texto "No hay vacunas vencidas ni próximas en los próximos 30 días." Solo entran a estas listas las vacunas con resultado Pendiente o Reacción adversa (ver "Resultados y alertas").
+Si no hay nada pendiente verás "Sin alertas activas" y el texto "No hay vacunas vencidas ni próximas en los próximos 30 días." Solo entran a estas listas las próximas dosis que siguen sin aplicar (ver "Dos fechas, dos estados").
 
 ### Pestaña Por animal
 
@@ -218,7 +251,7 @@ Es el archivo de todas las vacunaciones registradas. Úsalo para buscar una vacu
   hint="Pestaña Historial con la caja Buscar animal o vacuna, el botón Importar CSV (solo Administrador) y la tabla con Animal, Vacuna, Aplicada, Próxima dosis, Dosis, Resultado, Veterinario y Acciones."
 />
 
-Es la tabla de todos los registros, del más reciente al más antiguo según la fecha de aplicación. Busca en "Buscar animal o vacuna…". Las columnas son **Animal**, **Vacuna**, **Aplicada**, **Próxima dosis**, **Dosis**, **Resultado**, **Veterinario** y **Acciones**. Con filtros activos verás "N de M registros" y el botón **Limpiar**; sin coincidencias, "Sin resultados". Si aún no hay registros: "No hay vacunas registradas" y "Registra la primera vacunación para verla aquí." con el botón **Registrar vacuna**. Desde **Acciones** editas o eliminas un registro (ver "Editar y eliminar"). El Administrador también ve aquí el botón **Importar CSV**.
+Es la tabla de todos los registros, del más reciente al más antiguo según la fecha de aplicación. Busca en "Buscar animal o vacuna…". Las columnas son **Animal**, **Vacuna**, **Aplicada**, **Próxima dosis**, **Dosis aplicada**, **Resultado**, **Estado próxima dosis** (Vencida, Por vencer, Aplicada o Pendiente), **Veterinario** y **Acciones**. Con filtros activos verás "N de M registros" y el botón **Limpiar**; sin coincidencias, "Sin resultados". Si aún no hay registros: "No hay vacunas registradas" y "Registra la primera vacunación para verla aquí." con el botón **Registrar vacuna**. Desde **Acciones** editas o eliminas un registro (ver "Editar y eliminar"). El Administrador también ve aquí el botón **Importar CSV**.
 
 La exportación solo aplica al plan Profesional (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
@@ -236,7 +269,7 @@ El **Calendario de Vacunaciones** está en la pestaña **Alertas**, debajo de la
 - Las fechas en que se **aplicaron** vacunas (la **Fecha y hora aplicada** de cada registro).
 - Las fechas de **próxima dosis** (el campo **Próxima dosis** de cada registro).
 
-Cada día muestra los eventos que caen en esa fecha. Los registros con resultado Exitoso también aparecen: su próxima dosis se ve en el calendario aunque no genere una alerta. Por eso el calendario te sirve para planificar incluso cuando la pestaña **Alertas** está vacía.
+Cada día muestra los eventos que caen en esa fecha. Los registros con la próxima dosis ya aplicada también aparecen: su fecha se ve en el calendario aunque no genere una alerta. Por eso el calendario te sirve para planificar incluso cuando la pestaña **Alertas** está vacía.
 
 ### Vista semanal y vista mensual
 
@@ -258,7 +291,7 @@ Al tocar un evento del calendario, la app te lleva al animal al que pertenece la
 
 ### Cómo se relaciona con los recordatorios
 
-La **Próxima dosis** que escribes al registrar una vacuna aparece automáticamente en el calendario y, si el resultado es Pendiente o Reacción adversa, también en **Alertas** (vencidas y próximas a 30 días). El calendario es de consulta: no crea ni mueve fechas. Para cambiar una próxima dosis, edita el registro.
+La **Próxima dosis** que escribes al registrar una vacuna aparece automáticamente en el calendario y, mientras esa dosis no esté marcada como aplicada, también en **Alertas** (vencidas y próximas a 30 días). El calendario es de consulta: no crea ni mueve fechas. Para cambiar una próxima dosis, edita el registro.
 
 El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacuna registrada sin conexión aparece cuando se sincroniza.
 
@@ -269,8 +302,10 @@ El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacu
     En **Historial**, toca editar en la fila (o **Marcar como aplicada** desde Alertas).
   </Step>
   <Step title="Cambia lo que necesites">
-    Puedes cambiar fechas, dosis, resultado y animal. El **Veterinario** solo lo cambia el
-    Administrador. El insumo y la cantidad no se pueden cambiar.
+    Puedes cambiar fechas, dosis, costo, resultado, **Próxima dosis aplicada** y animal. El
+    **Veterinario** solo lo cambia el Administrador. El insumo y la cantidad no se pueden cambiar, y
+    cambiar la vacuna o la dosis no mueve el stock. Si cambias una fecha, la próxima dosis no puede
+    quedar antes de la fecha de aplicación.
   </Step>
   <Step title="Guarda">
     Toca **Guardar cambios** (se activa cuando algo cambió). Verás "Registro actualizado".
@@ -286,8 +321,8 @@ El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacu
 </Steps>
 
 <Notice tone="error">
-  Eliminar no se puede deshacer. Si la vacuna descontó un insumo, esa cantidad vuelve a tu
-  inventario; si el insumo ya fue eliminado, no hay a dónde devolverla.
+  Eliminar no se puede deshacer. Lo que la vacunación descontó (la dosis y el insumo usado) vuelve a
+  tu inventario; si el insumo ya fue eliminado, no hay a dónde devolverlo.
 </Notice>
 
 ## Importar historiales desde un CSV
@@ -295,14 +330,14 @@ El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacu
 Si llevas el historial de vacunas en una hoja de cálculo, el **Administrador** puede cargarlo con **Importar CSV** en la pestaña **Historial** (ventana "Importar historiales sanitarios desde CSV"). El procedimiento general está en [Importar datos desde CSV](/datos/importar-csv/). Lo esencial:
 
 - Descarga la plantilla "plantilla_historiales_sanitarios.csv" desde la ventana. Tiene una fila de ejemplo.
-- Columnas obligatorias: **Animal** (el código del animal, por ejemplo `BOV-001`), **Vacuna**, **Fecha_aplicacion** y **Fecha_vencimiento** (la próxima dosis).
-- Columnas opcionales: **Dosis**, **Unidad**, **Resultado** y **Costo**.
-- **Resultado** admite exitoso, reaccion (o reacción adversa) y pendiente. Si lo dejas vacío se toma como pendiente, y si la fecha de vencimiento ya pasó, la vacuna contará de inmediato como vencida.
-- Las fechas van como año-mes-día (2025-03-14) y la aplicación no puede ser futura. **Dosis** y **Costo** se escriben con punto decimal (2.5).
+- La ventana marca con un asterisco rojo las columnas obligatorias: **Animal** (el código del animal, por ejemplo `BOV-001`), **Vacuna**, **Fecha_aplicacion**, **Fecha_vencimiento** (la próxima dosis), **Dosis**, **Unidad**, **Resultado** y **Costo**.
+- La única columna opcional es **Proxima_aplicada**: escribe Sí si la próxima dosis ya se aplicó; vacía o No significa que todavía no.
+- **Resultado** admite exitoso, reaccion (o reacción adversa) y pendiente. Si la fecha de vencimiento ya pasó y **Proxima_aplicada** no es Sí, la vacuna contará de inmediato como vencida y recibirás su recordatorio diario (ver [Recordatorios de la próxima dosis](#recordatorios-de-la-próxima-dosis)): escribe Sí en las que ya cumpliste.
+- Las fechas van como año-mes-día (2025-03-14) y la aplicación no puede ser futura. **Fecha_vencimiento** no puede ser anterior a **Fecha_aplicacion**: si lo es, la fila queda con el error "La fecha de la próxima dosis no puede ser anterior a la fecha de aplicación." **Dosis** admite hasta tres decimales y **Costo** va en pesos (escribe 0 si no tuvo costo); usa punto o coma decimal.
 - Aquí sí puedes usar nombres de vacuna que no están en la lista del formulario.
 - El animal debe existir en tu finca: si no, verás "Campo 'Animal': 'X' no existe en tu finca".
 - Es todo o nada: si el servidor encuentra un error, no se importa ninguna fila y puedes descargar un archivo con los errores.
-- La importación no descuenta insumos.
+- La importación no descuenta insumos ni dosis: es historial, y moverlo hoy cambiaría tu inventario actual.
 - El **Costo** que importes suma en los gastos de salud de Finanzas, según el mes de aplicación.
 
 <Notice tone="warning">
@@ -320,11 +355,21 @@ Al terminar verás "N registros importados" y el equipo recibe una sola notifica
 ## Qué cifras y avisos alimenta
 
 - **Panel Central**: la sección **Próximas vacunas** (con "N vencida(s)" y "N por vencer") y el botón **Ir a Salud Animal**.
-- **Finanzas**: el costo de tratamiento que cargues por CSV suma en **Gastos salud animal** del mes, que es el único gasto que Semilla descuenta de la utilidad. Mira [Finanzas](/numeros/finanzas/).
-- **Insumos**: al registrar con insumo, el stock baja y queda un movimiento con motivo "Vacuna registrada".
-- **Notificaciones**: "Vacuna registrada", "Vacuna actualizada" y "Vacuna eliminada" llegan al resto del equipo. Mira [Notificaciones y actividad](/numeros/notificaciones/).
+- **Finanzas**: el costo de tratamiento de cada registro suma en el gasto **Salud animal** del mes de aplicación. Mira [Finanzas](/numeros/finanzas/).
+- **Insumos**: la dosis baja del insumo **Vacuna** del mismo nombre y, si elegiste un insumo usado, también ese. Cada descuento deja un movimiento con motivo "Vacuna registrada", y eliminar el registro lo devuelve.
+- **Notificaciones**: "Vacuna registrada", "Vacuna actualizada" y "Vacuna eliminada" llegan al resto del equipo, además de los recordatorios de la próxima dosis. Mira [Notificaciones y actividad](/numeros/notificaciones/).
 
-Los recordatorios de una próxima dosis los ves dentro de la app, en **Alertas**, en el calendario y en el Panel Central. TerraCore no te envía correo por una próxima dosis. Si instalas la app puedes recibir notificaciones del dispositivo y, en camino, por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)).
+### Recordatorios de la próxima dosis
+
+Con la **Próxima dosis** que escribes, TerraCore te recuerda el refuerzo de tres maneras, todas dentro de la app:
+
+- **En Salud Animal y el Panel Central:** la pestaña **Alertas**, el calendario y la sección **Próximas vacunas**.
+- **La víspera:** la noche anterior (10:00 p. m., hora de Colombia) llega a la campana el aviso "Vacuna mañana", por ejemplo "Vacuna mañana: Aftosa", con el texto "Mañana (15/11/2026) toca la próxima dosis de Aftosa de Lola (BOV-001)." Llega una vez por cada fecha; si cambias la fecha, te avisa de nuevo la víspera de la nueva.
+- **Cuando se vence:** si la fecha pasó y no marcaste la dosis como aplicada, cada madrugada llega el aviso "Vacuna vencida", por ejemplo "Vacuna vencida: Aftosa", con el texto "La próxima dosis de Aftosa de Lola (BOV-001) venció el 10/11/2026 y no está marcada como aplicada. Aplícala o márcala como aplicada en Salud Animal." Se repite cada día hasta que la atiendas.
+
+Para que un recordatorio de vencida deje de llegar, edita ese registro y marca **Próxima dosis aplicada** en **Sí** (o cambia la fecha, si reprogramaste el refuerzo). Registrar la vacunación nueva no lo detiene por sí solo: marca también el registro anterior. Al tocar el aviso, la app te lleva a Salud Animal.
+
+Los recordatorios les llegan a los Administradores y Operarios activos; a un Operario limitado con Accesos por sede, solo los de los animales de sus sedes. No llegan por un registro eliminado ni por un animal eliminado, dado de baja o fallecido. TerraCore no te envía correo por una próxima dosis. Si instalas la app puedes recibir notificaciones del dispositivo y, en camino, por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)).
 
 ## Quién puede hacer qué
 
@@ -345,23 +390,28 @@ Salud Animal funciona sin internet:
 - Ves el historial, las tarjetas y el calendario con lo guardado en el dispositivo.
 - Registrar, editar, eliminar e importar se guardan en el dispositivo y se envían al volver la conexión. Al registrar verás "Vacunación de (animal) guardada sin conexión. Se enviará al reconectar."
 - Una vacuna registrada sin conexión empieza a contar en las tarjetas y alertas cuando se sincroniza.
-- Si al sincronizar el insumo no tiene stock suficiente, el registro se rechaza y se deshace en tu dispositivo; lo ves en **Cambios rechazados**.
+- La dosis y el insumo usado se descuentan de inmediato en tu dispositivo, y el valor definitivo se confirma en Insumos al sincronizar. No lo ajustes a mano.
+- Si al sincronizar el **insumo usado** no tiene stock suficiente, el registro se rechaza y se deshace en tu dispositivo; lo ves en **Cambios rechazados**.
+- Si al sincronizar lo que no alcanza es el insumo **Vacuna** de la dosis, la vacunación queda registrada, la dosis no se descuenta y en **Cambios rechazados** aparece un aviso como: "La vacunación se registró, pero la dosis no se descontó de 'Aftosa': tienes 1 ml y la dosis usa 2 ml. Ajusta el stock en Insumos."
 - La lista de veterinarios sale de una copia guardada: ábrela al menos una vez con internet.
 
 Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
 ## Avisos que puedes ver
 
-| Aviso                                                                      | Cuándo aparece                                               |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| "Vacunación de (animal) registrada"                                        | Al registrar una vacuna.                                     |
-| "Registro actualizado" / "Registro eliminado"                              | Al editar o eliminar.                                        |
-| "N registros importados"                                                   | Al terminar la importación.                                  |
-| "Stock insuficiente de ..."                                                | El insumo no alcanza para la cantidad indicada.              |
-| "La fecha de aplicación no puede ser una fecha futura."                    | La fecha aplicada es posterior a ahora.                      |
-| "Sin alertas activas"                                                      | No hay vacunas vencidas ni próximas.                         |
-| "Plan requerido" / "Acceso de solo lectura"                                | Prueba terminada o cobro vencido; no puedes crear ni editar. |
-| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." | Entraste con una operación de tipo Agrícola.                 |
+| Aviso                                                                          | Cuándo aparece                                               |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| "Vacunación de (animal) registrada"                                            | Al registrar una vacuna.                                     |
+| "Registro actualizado" / "Registro eliminado"                                  | Al editar o eliminar.                                        |
+| "N registros importados"                                                       | Al terminar la importación.                                  |
+| "Stock insuficiente de ..."                                                    | El insumo usado no alcanza para la cantidad indicada.        |
+| "Dosis supera stock disponible (...)"                                          | La dosis es mayor que lo que tienes de ese insumo Vacuna.    |
+| "Vacunación de (animal) registrada, pero la dosis no se descontó de ..."       | Se guardó, pero el insumo Vacuna ya no alcanzaba.            |
+| "La fecha de aplicación no puede ser una fecha futura."                        | La fecha aplicada es posterior a ahora.                      |
+| "La fecha de la próxima dosis no puede ser anterior a la fecha de aplicación." | La próxima dosis quedó antes del día de la aplicación.       |
+| "Sin alertas activas"                                                          | No hay vacunas vencidas ni próximas.                         |
+| "Plan requerido" / "Acceso de solo lectura"                                    | Prueba terminada o cobro vencido; no puedes crear ni editar. |
+| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."     | Entraste con una operación de tipo Agrícola.                 |
 
 ## Lo que Salud Animal no hace
 
@@ -369,14 +419,14 @@ Más en [Trabajar sin conexión](/datos/sin-conexion/).
 - No cambia el estado de salud del animal. Si un animal enferma, cámbialo en [Animales](/finca/animales/).
 - No tiene módulo de tratamientos: solo registra vacunaciones.
 - No permite escribir una vacuna nueva en el formulario (solo elegirla de la lista).
-- No tiene campo de costo en el formulario; el costo entra solo por importación.
 - No exporta: la exportación solo aplica al plan Profesional (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos
 
 - Registra la vacuna el mismo día que la aplicas, con la próxima dosis, para que el calendario te sirva.
-- Usa **Pendiente** en las vacunas cuyo refuerzo quieras que te alerte, y cámbialas a **Exitoso** cuando las cumplas.
+- Escribe siempre la **Próxima dosis** para que la alerta funcione, y marca **Próxima dosis aplicada** en **Sí** cuando cumplas el refuerzo.
 - Revisa la pestaña **Alertas** al empezar la semana.
+- Registra tus vacunas en [Insumos](/finca/insumos/) con categoría **Vacuna** y el mismo nombre que usas al vacunar: así la dosis se descuenta sola.
 
 ## Si como Administrador quieres poder registrar vacunas, cuéntanos
 

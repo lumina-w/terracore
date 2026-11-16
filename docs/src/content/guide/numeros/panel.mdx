@@ -24,9 +24,9 @@ El encabezado dice "Panel Central de" seguido del nombre de tu finca. Debajo hay
   subtitle="Cada una es un acceso directo al módulo correspondiente"
 >
   <Field name="Animales activos" tag="Automático">
-    Cuántos animales tienes sin contar los fallecidos. Ejemplo: 3 animales registrados, uno
-    Fallecido, muestran 2. El texto de abajo, como "+3 este mes", cuenta los animales que
-    registraste desde el primer día del mes. Al tocarla vas a Animales.
+    Cuántos animales tienes sin contar los fallecidos ni los dados de baja. Ejemplo: 3 animales
+    registrados, uno Fallecido, muestran 2. El texto de abajo, como "+3 este mes", cuenta los
+    animales que registraste desde el primer día del mes. Al tocarla vas a Animales.
   </Field>
   <Field name="Producción mensual" tag="Automático">
     La suma de la cantidad de todos tus lotes del mes en curso. Ejemplo: 180 L de leche y 20 kg de
@@ -55,7 +55,7 @@ Un aviso sobre las unidades: la **Producción mensual** suma las cantidades sin 
 
 ### Listas
 
-- **Próximas vacunas:** hasta 6 vacunas que vencen en los próximos 30 días, con insignias de cuántas están **vencidas** y cuántas **por vencer**. Solo aparecen las que tienen resultado distinto de Exitoso y una fecha de próxima dosis que tú registraste. El botón **Ir a Salud Animal** te lleva a [Salud Animal](/finca/salud-animal/).
+- **Próximas vacunas:** hasta 6 vacunas que vencen en los próximos 30 días, con insignias de cuántas están **vencidas** y cuántas **por vencer**. Solo aparecen las próximas dosis que siguen sin aplicar (no marcadas como **Próxima dosis aplicada**), con la fecha que tú registraste. El resultado de la primera dosis no cambia esta lista. El botón **Ir a Salud Animal** te lleva a [Salud Animal](/finca/salud-animal/).
 - **Stock bajo:** hasta 5 insumos cuya cantidad todavía está por encima del mínimo, pero ya cerca (hasta 1,5 veces el mínimo). Muestra el mínimo ("Mín: 20 kg") y la cantidad actual. Los que ya están por debajo del mínimo no salen aquí porque están contados en la tarjeta **Alertas stock crítico**. El botón **Ver** abre Insumos filtrado por **Bajo**.
 - **Actividad reciente:** las últimas 5 acciones de tu equipo (quién registró, editó o eliminó algo). Lo que hiciste sin conexión y aún no se envió aparece primero con la marca **Pendiente**. El botón **Historial** abre la página de Actividad. Si eres Administrador ves la actividad de todo el equipo; si eres Operario, los avisos que te llegan a ti.
 

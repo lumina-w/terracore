@@ -1,9 +1,9 @@
 # TerraCore - Modelo de negocio
 
-> Última actualización: 2026-10-03
-> Reemplaza a `business-model-jul-16.md` (mismo documento, renombrado y actualizado con las decisiones de la dueña del 2026-10-03).
+> Última actualización: 2026-10-04
+> Reemplaza a `business-model-2026-10-03.md` (que a su vez reemplazó a `business-model-jul-16.md`). El 2026-10-04 solo se renombró y se actualizaron los enlaces a los documentos renombrados; el contenido comercial no cambió.
 > Documento comercial interno, protegido: el sync diario no lo edita, solo reporta inconsistencias (`docs-sync.config.yml` lo declara con el tipo `business-model`).
-> Aquí viven la oferta comercial y los precios de lista. Las funcionalidades, los límites y el cobro en el producto viven en `product-2026-10-03.md`; las reglas editoriales, los claims y la formulación canónica de Profesional, en `commercial.md`. Este documento los enlaza y no los repite.
+> Aquí viven la oferta comercial y los precios de lista. Las funcionalidades, los límites y el cobro en el producto viven en `product-2026-10-04.md`; las reglas editoriales, los claims y la formulación canónica de Profesional, en `commercial.md`. Este documento los enlaza y no los repite.
 > Los precios son de uso interno: solo pueden vivir aquí y en `commercial.md`. El primer cobro de fin de prueba es el precio de lista de Semilla que se publica en la landing.
 > Las cifras de "Hipótesis internas" son hipótesis de julio de 2026 sin reconfirmar. Son información interna (ver `commercial.md`, "Información interna").
 
@@ -16,12 +16,12 @@ Solo se ofrecen dos planes. Qué se comunica de cada uno y la formulación canó
 | Semilla | Disponible | Operación pequeña (2 a 3 personas) que quiere probar antes de invertir y salir de Excel y WhatsApp | $2.500.000 |
 | Profesional | En desarrollo; preventa con lista de espera | Operación mixta compleja (ganadería y agricultura), equipo de 5 a 10 con roles especializados (veterinario, agrónomo, capataz) | $5.000.000 |
 
-Qué incluye cada plan (módulos, topes de sedes y usuarios, roles, importación y exportación, Finanzas por plan): `product-2026-10-03.md`, "Módulos por plan" e "Importación y exportación". Ese documento manda sobre lo que está disponible.
+Qué incluye cada plan (módulos, topes de sedes y usuarios, roles, importación y exportación, Finanzas por plan): `product-2026-10-04.md`, "Módulos por plan" e "Importación y exportación". Ese documento manda sobre lo que está disponible.
 
 ## Condiciones comerciales
 
-- **Prueba gratuita:** 14 días sin tarjeta, solo en Semilla, de autoservicio. Es un beneficio temporal, sin fecha de retiro (decisión de retiro pendiente: `roadmap-2026-10-03.md`). Qué pasa al vencer: `product-2026-10-03.md`, "Trial".
-- **Cancelación:** 30 días de aviso en todos los planes. Mecánica: `product-2026-10-03.md`, "Cobro, planes y suscripción".
+- **Prueba gratuita:** 14 días sin tarjeta, solo en Semilla, de autoservicio. Es un beneficio temporal, sin fecha de retiro (decisión de retiro pendiente: `roadmap-2026-10-04.md`). Qué pasa al vencer: `product-2026-10-04.md`, "Trial".
+- **Cancelación:** 30 días de aviso en todos los planes. Mecánica: `product-2026-10-04.md`, "Cobro, planes y suscripción".
 - **Contrato:** sin mínimo de contrato.
 - **Implementación:** Semilla en 24 horas (configuración básica, invitación de usuarios y capacitación mínima); Profesional en 3 a 5 días (módulos adicionales y validación de flujos). Son procesos humanos, no verificables por código.
 - **Contacto:** canales y formulación de la preventa de Profesional: `commercial.md`, "Oferta" y "CTAs y URLs".
@@ -43,10 +43,10 @@ Estrategia de salida al mercado: Semilla en autoservicio con la prueba gratuita;
 
 ## Fases
 
-1. Validación de Semilla en Urabá con la prueba gratuita (mecanismo único de acceso, sin tarjeta). Meta de la fase: 3 a 5 clientes de Semilla pagando al cierre de la prueba. La confirmación del estado actual está pendiente (`status-2026-10-03.md`).
+1. Validación de Semilla en Urabá con la prueba gratuita (mecanismo único de acceso, sin tarjeta). Meta de la fase: 3 a 5 clientes de Semilla pagando al cierre de la prueba. La confirmación del estado actual está pendiente (`status-2026-10-04.md`).
 2. Apertura de Profesional a quienes estén en la lista de espera. Fecha por definir.
 
-El trabajo de producto pendiente y lo que queda fuera de alcance: `roadmap-2026-10-03.md`.
+El trabajo de producto pendiente y lo que queda fuera de alcance: `roadmap-2026-10-04.md`.
 
 ## Decisiones comerciales vigentes
 
@@ -59,4 +59,4 @@ El trabajo de producto pendiente y lo que queda fuera de alcance: `roadmap-2026-
 | Acceso por sede | Es el acceso de un usuario a una sede, no un rol distinto por sede (decisión del 2026-07-26; vocabulario en `brand.md`) |
 | Trato al cliente | De tú a tú en toda la comunicación (decisión de la dueña, 2026-10-03; ver `brand.md`, "Voz y tono") |
 
-Las decisiones anteriores sobre la cifra de impacto y sobre Finanzas por plan quedaron sustituidas: la cifra de impacto no está autorizada (`commercial.md`, regla 5) y Finanzas por plan se rige por `product-2026-10-03.md`.
+Las decisiones anteriores sobre la cifra de impacto y sobre Finanzas por plan quedaron sustituidas: la cifra de impacto no está autorizada (`commercial.md`, regla 5) y Finanzas por plan se rige por `product-2026-10-04.md`.

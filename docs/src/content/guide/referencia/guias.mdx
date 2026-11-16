@@ -48,7 +48,7 @@ La primera vez que inicias sesión, la app te indica tres pasos en este orden: c
 
 <Step title="Invita a tu equipo">
 
-Ve a **Usuarios** y toca **Invitar usuario**. Completa **Nombre completo**, **Correo electrónico**, la **Fecha de ingreso** y el **Rol** (**Administrador** u **Operario**); el teléfono y el cargo son opcionales. Toca **Enviar invitación**. La persona recibe un correo con asunto **Te invitaron a TerraCore** y un enlace, que dura 7 días, para crear su propia contraseña. Tú nunca ves ni mandas contraseñas.
+Ve a **Usuarios** y toca **Invitar usuario**. Completa **Nombre completo**, **Correo electrónico**, la **Fecha de ingreso** y el **Rol** (**Administrador** u **Operario**); el teléfono y el cargo son opcionales. Toca **Enviar invitación**. La persona recibe un correo con asunto **Te invitaron a TerraCore** y un enlace, que dura 7 días, para crear su propia contraseña. Tú nunca ves ni mandas contraseñas. Si el correo no puede salir, el formulario te lo dice y no se crea el usuario: revisa el correo y vuelve a tocar **Enviar invitación**.
 
 Tu plan permite hasta 5 usuarios en total, contándote a ti y a las invitaciones que aún no aceptan. Para dar los permisos correctos mira [Roles y permisos](/equipo/roles-permisos/) y [Usuarios](/equipo/usuarios/).
 
@@ -92,7 +92,7 @@ Ve a **Insumos** y toca **Nuevo insumo**. Llena **Nombre**, **Categoría**, **Ca
 
 ## 2. Registrar una vacunación y que te avise la próxima dosis
 
-Para qué sirve: dejar el historial sanitario de cada animal y que la app te recuerde cuándo toca la siguiente dosis, sin que dependas de tu memoria o de un cuaderno. Necesitas que el animal ya esté registrado y, si quieres descontar la vacuna del inventario, que exista como insumo.
+Para qué sirve: dejar el historial sanitario de cada animal y que la app te recuerde cuándo toca la siguiente dosis, sin que dependas de tu memoria o de un cuaderno. Necesitas que el animal ya esté registrado y, si quieres que la vacuna se descuente del inventario, que exista como insumo de categoría **Vacuna**.
 
 <Steps title="Registrar la vacuna" subtitle="Toma 2 minutos">
 
@@ -111,12 +111,13 @@ Para qué sirve: dejar el historial sanitario de cada animal y que la app te rec
 
 - **Animal:** el que recibió la vacuna.
 - **Veterinario:** la persona que aplicó. La lista muestra a los usuarios de tu cuenta cuyo cargo es Veterinario. Si eres Operario, el campo queda fijo con tu propio nombre.
-- **Vacuna:** se elige de una lista. Si tienes insumos de categoría **Vacuna** con stock, aparecen esos; si no, la app te ofrece nombres comunes.
-- **Dosis** y unidad (**ml**, **cc**, **ui** o **g**).
+- **Vacuna:** se elige de una lista. Si tienes insumos de categoría **Vacuna** con stock, aparecen esos; si no, la app te ofrece nombres comunes. Si eliges uno de tus insumos, la dosis que apliques se descuenta sola de él.
+- **Dosis** (hasta 3 decimales) y unidad (**ml**, **cc**, **ui** o **g**).
 - **Fecha y hora aplicada:** no puede ser futura.
-- **Próxima dosis:** la fecha en que debe repetirse. Es la que genera el recordatorio.
-- **Insumo usado** y **Cantidad a descontar** (opcionales): si eliges el medicamento del inventario, se descuenta lo que indiques. Si pones uno, pon el otro.
-- **Resultado:** **Exitoso**, **Reacción adversa** o **Pendiente**.
+- **Próxima dosis:** la fecha en que debe repetirse; no puede ser anterior a la fecha de aplicación. Es la que genera el recordatorio. Deja **Próxima dosis aplicada** en **No** hasta que la cumplas.
+- **Costo del tratamiento (COP):** obligatorio; escribe 0 si no tuvo costo.
+- **Insumo usado** y **Cantidad a descontar** (opcionales): si además gastaste un medicamento del inventario, elígelo y se descuenta lo que indiques. Si pones uno, pon el otro.
+- **Resultado de la dosis aplicada:** **Exitoso** o **Reacción adversa**.
 
 </Step>
 
@@ -130,15 +131,16 @@ Para qué sirve: dejar el historial sanitario de cada animal y que la app te rec
 
 La próxima dosis aparece en el **Calendario de Vacunaciones** (vista semanal y mensual) al final de la pestaña **Alertas**. En la pestaña **Alertas** se listan las vacunas **vencidas** y las **próximas en 30 días**, con textos como **Venció hace 3 días**, **Hoy**, **Mañana** o **En 12 días**. También ves el bloque **Próximas vacunas** en el Panel Central.
 
-Las alertas incluyen los registros cuyo resultado no es **Exitoso**. Un registro **Exitoso** queda en el historial y en el calendario.
+Las alertas salen de la fecha de la próxima dosis: incluyen las que siguen sin aplicar y están vencidas o caen en 30 días. Además te llega un aviso a la campana la víspera de la fecha y, si la dosis se vence sin marcarla como aplicada, uno cada día (ver [Recordatorios de la próxima dosis](/finca/salud-animal/#recordatorios-de-la-próxima-dosis)). Cuando marcas **Próxima dosis aplicada** en **Sí**, el registro queda en el historial y en el calendario, pero ya no avisa.
 
 </Step>
 
 <Step title="Cuando llegue la dosis, registra la nueva">
-  En una alerta vencida ves el botón **Marcar como aplicada**: abre el formulario para que lo
-  completes. La app no programa el refuerzo por ti ni cambia el estado de salud del animal: cuando
-  apliques la siguiente dosis, registra una nueva vacunación con su nueva fecha de próxima dosis. Si
-  el animal queda enfermo o en tratamiento, cámbialo tú en [Animales](/finca/animales/).
+  En una alerta vencida ves el botón **Marcar como aplicada**: abre el formulario para que cambies
+  **Próxima dosis aplicada** a **Sí**. La app no programa el refuerzo por ti ni cambia el estado de
+  salud del animal: cuando apliques la siguiente dosis, registra una nueva vacunación con su nueva
+  fecha de próxima dosis. Si el animal queda enfermo o en tratamiento, cámbialo tú en
+  [Animales](/finca/animales/).
 </Step>
 
 </Steps>
@@ -165,11 +167,12 @@ Para qué sirve: dejar constancia de lo que produjiste (leche, huevos, café y m
 
 - **Fecha:** hoy o una anterior, no futura.
 - **Producto:** **Leche**, **Huevos**, **Cultivo**, **Carne**, **Queso**, **Miel**, **Lana**, **Frutas**, **Hortalizas**, **Café** u **Otro**.
-- **Cantidad** y **Unidad** (por ejemplo, 180 L).
+- **Cantidad** (hasta 3 decimales) y **Unidad** (por ejemplo, 180 L).
 - **Horas de trabajo:** obligatorias (por ejemplo, 4,5).
 - **Responsable:** solo el Administrador lo elige; si eres Operario, queda fijo con tu nombre.
 - **Insumos consumidos:** agrega al menos una línea con el insumo y la cantidad. La app te muestra **Stock disponible** y avisa **Supera el stock disponible** si te pasas.
-- Opcionales: **Cultivo** (solo si el producto es de cultivos), **Costo de producción**, **Precio de venta por unidad** y **Notas**. El precio de venta es el que usa Finanzas para calcular tus ingresos: si no lo pones, ese lote no suma ingresos.
+- **Costo de producción** y **Precio de venta por unidad:** obligatorios; escribe 0 si no aplican. El precio de venta es el que usa Finanzas para calcular tus ingresos, y el costo entra a sus gastos.
+- Opcionales: **Cultivo** (solo si el producto es de cultivos) y **Notas**.
 
 </Step>
 
@@ -188,9 +191,9 @@ Para qué sirve: dejar constancia de lo que produjiste (leche, huevos, café y m
 </Steps>
 
 <Notice tone="warning">
-  Si borras un lote, el stock que descontó no se devuelve. Si te equivocaste, corrige el stock en
-  **Insumos** con **Ajustar stock**. Los lotes que traes con **Importar CSV** nunca descuentan
-  insumos.
+  Si te equivocaste, corrige el lote y no el stock: al editar un lote, TerraCore ajusta el stock por
+  la diferencia, y al borrarlo devuelve los insumos que consumió. No hagas además un ajuste en
+  **Insumos**. Los lotes que traes con **Importar CSV** nunca descuentan insumos.
 </Notice>
 
 Más en [Producción](/finca/produccion/) y [Insumos](/finca/insumos/).
@@ -215,27 +218,28 @@ Para qué sirve: tener, en 5 minutos, una foto de tu finca: qué produjiste, qu�
 </Step>
 
 <Step title="Abre Finanzas">
-  Ve a **Finanzas**. En el plan Semilla tienes las pestañas **Resumen** e **Histórico**, de solo
-  lectura. En **Resumen** ves los números del mes calendario: ingresos, gastos de salud, utilidad,
-  valor del inventario, valor del hato y patrimonio. Cada tarjeta trae **¿Cómo se calcula?**, que te
-  explica la fórmula y de dónde viene el dato.
+  Ve a **Finanzas**. En el plan Semilla tienes las pestañas **Resumen**, **Histórico** y
+  **Rentabilidad**, de solo lectura. En **Resumen** ves los números del mes calendario: ingresos,
+  gastos, utilidad, valor del inventario, valor del hato y patrimonio. Cada tarjeta trae **¿Cómo se
+  calcula?**, que te explica la fórmula y de dónde viene el dato.
 </Step>
 
 <Step title="Lee los números con contexto">
 
 Para que las cifras tengan sentido:
 
-- **Ingresos:** suman cantidad por precio de venta de los lotes del mes que tienen precio.
-- **Gastos:** en Semilla son solo los de salud animal (el costo de tratamiento de las vacunas del mes).
-- **Utilidad:** ingresos menos gastos de salud. El costo de producción y de los insumos no se restan en Semilla.
+- **Ingresos:** las ventas de producción (cantidad por precio de venta de los lotes del mes) más las ventas de animales que diste de baja por venta.
+- **Gastos:** por categoría: animales, insumos (lo que pagas cuando entra stock), salud animal, cultivos y producción.
+- **Utilidad:** ingresos menos total de gastos.
 - **Patrimonio:** inventario de insumos más el valor del hato (el precio de compra de tus animales).
 
 </Step>
 
 <Step title="Compara con meses anteriores">
-  En **Histórico** eliges el **Período** y ves el **Resultado del período**, los **Ingresos por tipo
-  de producto**, los **Gastos del período** y el **Patrimonio al cierre del período**. Cada período
-  queda con las cifras del momento en que se abrió.
+  En **Histórico** eliges un mes guardado (**Mensual**) o miras la **Semana**, **3 meses**, **6
+  meses** o un **Rango** de fechas, y ves el **Resultado del período**, los ingresos, los **Gastos
+  detallados** y el patrimonio. Cada mes guardado queda con las cifras del momento en que se abrió.
+  En **Rentabilidad** ves cuánto te deja cada cultivo.
 </Step>
 
 </Steps>
@@ -315,7 +319,7 @@ Para qué sirve: darle a una persona acceso a tu finca con permisos de trabajo (
 
 <Step title="Elige la sede y da el acceso">Toca el chip de la sede y, en la fila del operario, **Dar acceso**. Verás **Acceso otorgado a \{nombre\}**. Desde ese momento, esa persona queda limitada a esa sede.</Step>
 
-<Step title="Para devolverle la vista completa, quita el acceso">Toca **Quitar acceso**. Verás **Acceso retirado a \{nombre\}**.</Step>
+<Step title="Si le quitas el acceso, deja de ver registros">Al tocar **Quitar acceso** verás **Acceso retirado a \{nombre\}**. Si era su único acceso, la persona no vuelve a ver todo: deja de ver registros hasta que le des acceso a una sede.</Step>
 
 </Steps>
 
@@ -323,13 +327,13 @@ Para qué sirve: darle a una persona acceso a tu finca con permisos de trabajo (
 
 Entenderla evita sorpresas. La regla es esta:
 
-| Situación del usuario (no administrador) | Qué ve                                        |
-| ---------------------------------------- | --------------------------------------------- |
-| No tiene ninguna sede asignada           | Ve todo lo de la empresa, de todas las sedes. |
-| Tiene una o más sedes asignadas          | Ve solo lo de esas sedes.                     |
-| Le quitas su última sede asignada        | Vuelve a ver todo, como al principio.         |
+| Situación del usuario (no administrador) | Qué ve                                                               |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| Nunca se le asignó una sede              | Ve todo lo de la empresa, de todas las sedes.                        |
+| Tiene una o más sedes asignadas          | Ve solo lo de esas sedes.                                            |
+| Le quitas su última sede asignada        | No ve registros hasta que le asignes una sede. No vuelve a ver todo. |
 
-La limitación recorta animales, cultivos, lotes de producción, insumos (con sus movimientos), vacunas (según la sede del animal), Finanzas y el Panel Central. Su rol no cambia: sigue siendo Operario en todas partes. Tampoco se recortan la lista de sedes ni las notificaciones de actividad del equipo. Además, quien está limitado no puede abrir el **Histórico** de Finanzas, porque reúne a toda la empresa.
+La limitación recorta animales, cultivos, lotes de producción, insumos (con sus movimientos), vacunas (según la sede del animal), Finanzas y el Panel Central. Su rol no cambia: sigue siendo Operario en todas partes. Tampoco se recorta la lista de sedes. Las notificaciones sí siguen la misma regla: a esa persona solo le llegan los avisos de los registros de sus sedes (ver [Notificaciones y actividad](/numeros/notificaciones/#a-quién-le-llegan)). Además, quien está limitado no puede abrir el **Histórico** de Finanzas, porque reúne a toda la empresa.
 
 <Notice tone="info">
   Todos los registros quedan en tu sede. Una persona limitada ve solo los de las sedes que le diste.
@@ -358,7 +362,14 @@ Para qué sirve: decidir qué pasa cuando se acaben tus 14 días de prueba. Si a
 
 <Step title="Completa los datos">
   Número de tarjeta (16 dígitos), nombre del titular, vencimiento en formato MM/AA y CVV (3 o 4
-  dígitos). Toca **Guardar tarjeta**. Verás **Verificando tarjeta...** y luego **Guardando...**.
+  dígitos).
+</Step>
+
+<Step title="Acepta los documentos de Wompi y guarda">
+  En el bloque **Documentos de Wompi**, abre cada documento con su enlace y marca las dos casillas:
+  **He leído y acepto los términos y condiciones de Wompi.** y **He leído y acepto la autorización
+  para el tratamiento de mis datos personales.** Hasta que marques las dos, **Guardar tarjeta** está
+  apagado. Tócalo: verás **Verificando tarjeta...** y luego **Guardando...**.
 </Step>
 
 <Step title="Confirma que quedó guardada">

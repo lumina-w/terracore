@@ -30,9 +30,3 @@ docs:
   # Nunca se editan automáticamente; solo se reportan inconsistencias.
   protected:
     - business-model
-
-# Espejo de solo lectura en Google Drive (carpeta terracore/terracore-docs).
-# Requiere el secret GOOGLE_SERVICE_ACCOUNT_KEY a nivel de organización; la
-# carpeta ya está compartida como editor con projects-docs-sync@lumina-w.iam.gserviceaccount.com.
-mirror:
-  drive_folder_id: 1J7VpsNdRogjbvw63BhE89-G2zxpAPJmz

@@ -1,11 +1,11 @@
 # TerraCore - Marca
 
-> Última actualización: 2026-10-03
+> Última actualización: 2026-10-04
 > Documento vivo, sin fecha en el nombre. La fecha de modificación va en esta cabecera.
 > Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento contradecía al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
-> Fuentes: `product-2026-10-03.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-03.md` (oferta comercial y precios), `design-2026-09-23.md`, `context-2026-10-03.md`, `data-model-2026-10-03.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
+> Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `design-2026-10-04.md`, `context-2026-10-04.md`, `data-model-2026-10-04.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
-> Este documento cubre lo propio de la marca (audiencias de marca, posicionamiento, voz, pilares de contenido, vocabulario y relación entre marcas). Las reglas editoriales y los claims comerciales están en `commercial.md`; la identidad visual en `design-2026-09-23.md`; las funcionalidades en `product-2026-10-03.md`.
+> Este documento cubre lo propio de la marca (audiencias de marca, posicionamiento, voz, pilares de contenido, vocabulario y relación entre marcas). Las reglas editoriales y los claims comerciales están en `commercial.md`; la identidad visual en `design-2026-10-04.md`; las funcionalidades en `product-2026-10-04.md`.
 
 ## Reglas editoriales vigentes
 
@@ -15,7 +15,7 @@ Rigen las de `commercial.md` (Reglas editoriales vigentes, 1 a 7) también para 
 
 Documentado:
 
-- Cliente objetivo (empresas y fincas medianas del sector agropecuario colombiano, foco en Urabá, tipo de operación): ver `product-2026-10-03.md` (Cliente objetivo; Tipo de operación).
+- Cliente objetivo (empresas y fincas medianas del sector agropecuario colombiano, foco en Urabá, tipo de operación): ver `product-2026-10-04.md` (Cliente objetivo; Tipo de operación).
 - Segmentos por plan y comprador (decisión 2026-09-29): ver `commercial.md` (Cliente ideal).
 - La expansión a Antioquia y Cundinamarca es plan interno y no se comunica como hecho.
 
@@ -31,7 +31,7 @@ Audiencias de marca:
 
 Documentado:
 
-- Definición y lo que TerraCore reemplaza: ver `product-2026-10-03.md` (Qué es TerraCore). Al comunicar hoy, se habla solo de los módulos disponibles en Semilla (ver `product-2026-10-03.md`, Módulos por plan).
+- Definición y lo que TerraCore reemplaza: ver `product-2026-10-04.md` (Qué es TerraCore). Al comunicar hoy, se habla solo de los módulos disponibles en Semilla (ver `product-2026-10-04.md`, Módulos por plan).
 
 Declaración de posicionamiento (decisión 2026-09-29): software de gestión agroindustrial que centraliza la operación y la trazabilidad de empresas y fincas agropecuarias, y reemplaza la fragmentación entre Excel, cuadernos, WhatsApp y conocimiento disperso.
 
@@ -48,7 +48,7 @@ Documentado:
 - Voz de TerraCore (decisión 2026-09-29): profesional, experta, clara y cercana.
 - Tratamiento: de tú a tú en toda la comunicación comercial de TerraCore, nunca "usted" (decisión de la dueña, 2026-10-03; reemplaza el "usted" del 2026-09-29). Ejemplo: "Registra tus animales", no "Registre sus animales".
 - Afirmaciones de impacto: "honesto, defendible, genera confianza sin fanfarronería" (criterio de la decisión comercial del 16 de julio de 2026). Hoy además rige la regla del "-42%" (ver `commercial.md`).
-- Reglas de copy visible y de URLs de la UI: ver `design-2026-09-23.md` (Reglas de contenido). Idioma de la landing: español (la app, en `product-2026-10-03.md`, Qué es TerraCore; la API, en `context-2026-10-03.md`, Arquitectura).
+- Reglas de copy visible y de URLs de la UI: ver `design-2026-10-04.md` (Reglas de contenido). Idioma de la landing: español (la app, en `product-2026-10-04.md`, Qué es TerraCore; la API, en `context-2026-10-04.md`, Arquitectura).
 
 [PENDIENTE] Descripción de la voz de wavival y su tratamiento al lector.
 [PENDIENTE] Diferencias de tono entre app, landing, correo y redes.
@@ -86,7 +86,7 @@ Permitidos:
 Restringidos: lo no autorizado está en `commercial.md` (Claims no autorizados y Contradicciones abiertas) y aplica igual a wavival y al build in public. Restricciones propias de marca:
 
 - No usar información interna (CAC, LTV, churn, MRR, metas comerciales, rentabilidad, proyecciones y métricas equivalentes) en wavival ni en build in public.
-- `business-model-2026-10-03.md` es un documento protegido; el sync nunca lo edita (`README`).
+- `business-model-2026-10-04.md` es un documento protegido; el sync nunca lo edita (`README`).
 
 [PENDIENTE] Qué información técnica, de infraestructura y de seguridad se puede publicar en build in public (por ejemplo host del servidor, estado de secrets, hallazgos de seguridad). Los docs del proyecto contienen ese tipo de datos y no están clasificados.
 [PENDIENTE] Lista de temas prohibidos generales (política, competidores nombrados, etc.).
@@ -104,7 +104,7 @@ Términos oficiales, tal como aparecen en la UI y en `product`:
 | Rol `admin` | Administrador |
 | Rol `operator` | Operario |
 | Rol `readonly` | Colaborador |
-| Módulos | Los nombres de la UI; la lista por plan está en `product-2026-10-03.md` (Módulos por plan) |
+| Módulos | Los nombres de la UI; la lista por plan está en `product-2026-10-04.md` (Módulos por plan) |
 | Sede | Sede en UI, `Facility` en código |
 | Acceso por sede | "acceso de un usuario a una sede", no "rol distinto por sede" (decisión del 26 de julio de 2026) |
 | Prueba gratuita | Trial de 14 días sin tarjeta (beneficio temporal; ver `commercial.md`) |
@@ -122,7 +122,7 @@ Notas:
 
 ## Identidad visual
 
-Fuente única: `design-2026-09-23.md` (colores de marca, neutros, estados, tipografía, tokens de la landing, componentes, inconsistencias visuales conocidas y reglas de contenido). Verde profundo como primario y ámbar como acento sobre neutros cálidos; app y landing comparten paleta y tipografía.
+Fuente única: `design-2026-10-04.md` (colores de marca, neutros, estados, tipografía, tokens de la landing, componentes, inconsistencias visuales conocidas y reglas de contenido). Verde profundo como primario y ámbar como acento sobre neutros cálidos; app y landing comparten paleta y tipografía.
 
 [PENDIENTE] Logo (archivos, versiones, área de respeto, tamaños mínimos, usos incorrectos).
 [PENDIENTE] Identidad visual de wavival y su diferencia con la de TerraCore.
@@ -138,7 +138,7 @@ Arquitectura de marca (decisión 2026-09-29):
 - wavival representa la perspectiva personal y técnica de Valentina.
 - Valentina Ramírez es la fundadora y desarrolladora detrás de TerraCore.
 
-Documentado en el proyecto: la organización de GitHub (`lumina-w`), los repos de otros productos y el dominio propio `terracoreapp.co` están en `context-2026-10-03.md` (Repositorios, Ambientes); el correo comercial de Lúmina W en `commercial.md` (CTAs y URLs); los leads compartidos de TerraCore, OKroot y Lúmina W en `data-model-2026-10-03.md`. Los docs de la organización viven en `lumina-w/luminaw-docs` (`README`).
+Documentado en el proyecto: la organización de GitHub (`lumina-w`), los repos de otros productos y el dominio propio `terracoreapp.co` están en `context-2026-10-04.md` (Repositorios, Ambientes); el correo comercial de Lúmina W en `commercial.md` (CTAs y URLs); los leads compartidos de TerraCore, OKroot y Lúmina W en `data-model-2026-10-04.md`. Los docs de la organización viven en `lumina-w/luminaw-docs` (`README`).
 
 Reparto de roles entre marcas (decisión 2026-09-29):
 

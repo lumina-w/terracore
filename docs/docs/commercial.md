@@ -1,18 +1,19 @@
 # TerraCore - Comercial
 
-> Última actualización: 2026-10-03
+> Última actualización: 2026-10-04
 > Documento vivo, sin fecha en el nombre. La fecha de modificación va en esta cabecera.
-> Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento o `business-model-2026-10-03.md` contradecían al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
-> Fuentes: `product-2026-10-03.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-03.md` (oferta comercial y precios), `context-2026-10-03.md`, `status-2026-10-03.md`, `roadmap-2026-10-03.md`, `data-model-2026-10-03.md`, y las decisiones editoriales del 2026-09-29.
+> Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento o `business-model-2026-10-04.md` contradecían al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
+> Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `context-2026-10-04.md`, `status-2026-10-04.md`, `roadmap-2026-10-19.md`, `data-model-2026-10-04.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
-> Este documento es el canónico de las reglas editoriales, de los claims comerciales y de la formulación de la oferta de Profesional; `brand.md` las referencia en vez de repetirlas. Las funcionalidades, los planes, los límites y el flujo de trial y cobro viven en `product-2026-10-03.md`, y los precios de lista en `business-model-2026-10-03.md`; aquí solo se referencian.
+> Este documento es el canónico de las reglas editoriales, de los claims comerciales y de la formulación de la oferta de Profesional; `brand.md` las referencia en vez de repetirlas. Las funcionalidades, los planes, los límites y el flujo de trial y cobro viven en `product-2026-10-04.md`, y los precios de lista en `business-model-2026-10-04.md`; aquí solo se referencian.
 > Trato al cliente: de tú a tú (decisión de la dueña, 2026-10-03).
+> Actualización del 2026-10-04: se ajustaron los claims de Excel, WhatsApp, notificaciones del dispositivo y exportación según lo integrado en `dev` (pendiente de promoción). Ninguno de esos claims se autoriza hasta que la función esté en producción.
 
 ## Reglas editoriales vigentes (decisión 2026-09-29)
 
-1. `product` manda sobre las funcionalidades realmente disponibles. `business-model-2026-10-03.md` define la oferta comercial, pero no se usa para afirmar que una funcionalidad existe si `product` no la documenta como disponible.
+1. `product` manda sobre las funcionalidades realmente disponibles. `business-model-2026-10-04.md` define la oferta comercial, pero no se usa para afirmar que una funcionalidad existe si `product` no la documenta como disponible.
 2. Ante un conflicto entre documentos no se publica el claim hasta resolverlo. No se elige la versión más conveniente comercialmente.
-3. Oferta al cliente (decisión de la dueña, 2026-10-03): solo se ofrecen Semilla (disponible) y Profesional (preventa con lista de espera; formulación canónica en "Oferta"). El trial es solo de Semilla (ver `product-2026-10-03.md`, Trial).
+3. Oferta al cliente (decisión de la dueña, 2026-10-03): solo se ofrecen Semilla (disponible) y Profesional (preventa con lista de espera; formulación canónica en "Oferta"). El trial es solo de Semilla (ver `product-2026-10-04.md`, Trial).
 4. Una funcionalidad no desarrollada nunca se comunica como disponible. Puede mencionarse como futura solo con autorización pública explícita. Hoy no hay ninguna autorizada (ver "Roadmap").
 5. "-42%": claim no autorizado para cualquier contenido, comercial o de marca, hasta que se documenten metodología, fuente y evidencia verificable.
 6. Información interna privada por defecto (ver "Información interna"). No se reproduce aquí.
@@ -26,7 +27,7 @@ Ver `brand.md` (Posicionamiento, Voz y tono, Pilares de contenido): declaración
 
 Documentado:
 
-- Validar el plan Semilla mediante el trial de 14 días sin tarjeta (`business-model-2026-10-03.md`, Fases).
+- Validar el plan Semilla mediante el trial de 14 días sin tarjeta (`business-model-2026-10-04.md`, Fases).
 
 Las metas numéricas (clientes, MRR, fechas de fases) son información interna y no se reproducen en este documento.
 
@@ -38,27 +39,27 @@ Las metas numéricas (clientes, MRR, fechas de fases) son información interna y
 
 | Plan | Estado | Trial | Comunicación |
 |---|---|---|---|
-| Semilla | Disponible | Sí, 14 días sin tarjeta. Es un beneficio temporal, aún sin fecha de retiro (ver `roadmap-2026-10-03.md`) | Se comunica |
+| Semilla | Disponible | Sí, 14 días sin tarjeta. Es un beneficio temporal, aún sin fecha de retiro (ver `roadmap-2026-10-19.md`) | Se comunica |
 | Profesional | En desarrollo. Preventa con lista de espera (formulación canónica abajo) | No | Solo como preventa con lista de espera; qué incluye lo documenta `product` |
 
 **Formulación canónica de Profesional (decisión de la dueña, 2026-10-03):** Profesional está en desarrollo y se comunica como preventa con lista de espera. Para entrar a la lista, el cliente escribe por el formulario `#demo` de https://terracoreapp.co o por WhatsApp al +57 310 828 3088. No hay compra ni prueba gratuita de Profesional. Cualquier otro documento o pieza debe usar esta formulación o enlazarla, sin reescribirla.
 
-### Semilla (`product` para funcionalidades, `business-model-2026-10-03.md` para condiciones y precio)
+### Semilla (`product` para funcionalidades, `business-model-2026-10-04.md` para condiciones y precio)
 
-Funcionalidades, límites, trial, cancelación y qué pasa al vencer el trial: ver `product-2026-10-03.md` (Módulos por plan; Trial; Cobro, planes y suscripción). Precio de lista: `business-model-2026-10-03.md` (Planes); el primer cobro de fin de prueba es el precio de lista que se publica en la landing.
+Funcionalidades, límites, trial, cancelación y qué pasa al vencer el trial: ver `product-2026-10-04.md` (Módulos por plan; Trial; Cobro, planes y suscripción). Precio de lista: `business-model-2026-10-04.md` (Planes); el primer cobro de fin de prueba es el precio de lista que se publica en la landing.
 
-Condiciones comerciales (`business-model-2026-10-03.md`, Condiciones comerciales):
+Condiciones comerciales (`business-model-2026-10-04.md`, Condiciones comerciales):
 
 - Implementación en 24 horas (setup básico, invitación de usuarios, capacitación mínima). Es un proceso humano, no verificable por código.
-- Soporte: el producto no tiene canal ni tiempos de respuesta (ver `product-2026-10-03.md`, Soporte y respaldos) y la landing promete WhatsApp en menos de 24 horas hábiles. [PENDIENTE] decisión comercial: canal y tiempos por plan; no se comunica ningún tiempo hasta definirlo.
+- Soporte: el producto no tiene canal ni tiempos de respuesta (ver `product-2026-10-04.md`, Soporte y respaldos) y la landing promete WhatsApp en menos de 24 horas hábiles. [PENDIENTE] decisión comercial: canal y tiempos por plan; no se comunica ningún tiempo hasta definirlo.
 - Sin mínimo de contrato.
-- Cancelación con 30 días de aviso y trial de 14 días sin tarjeta: ver `product-2026-10-03.md` (Cobro; Trial).
+- Cancelación con 30 días de aviso y trial de 14 días sin tarjeta: ver `product-2026-10-04.md` (Cobro; Trial).
 
 ### Profesional (preventa con lista de espera)
 
-Estado y contacto: ver la formulación canónica arriba. Precio de lista: `business-model-2026-10-03.md` (Planes). Qué hay implementado por plan: `product`. Lo que se prometía y `product` no documenta queda en "Claims no autorizados".
+Estado y contacto: ver la formulación canónica arriba. Precio de lista: `business-model-2026-10-04.md` (Planes). Qué hay implementado por plan: `product`. Lo que se prometía y `product` no documenta queda en "Claims no autorizados".
 
-Decisiones abiertas del audit que afectan la oferta (IVA y factura, facturación anual y descuentos, cómo se compra o se cambia de plan, si se muestra el monto del cobro de fin de trial): ver `open-findings-2026-10-03.md`, "Product decisions". Lo que dicen la landing y los Términos al respecto está en "Claims no autorizados".
+Decisiones abiertas del audit que afectan la oferta (IVA y factura, facturación anual y descuentos, cómo se compra o se cambia de plan, si se muestra el monto del cobro de fin de trial): ver `open-findings-2026-10-04.md`, "Product decisions". Lo que dicen la landing y los Términos al respecto está en "Claims no autorizados".
 
 [PENDIENTE] Términos del programa de referidos y comisiones (existe `Tenant.referral_code`; el modelo de negocio los menciona sin condiciones).
 [PENDIENTE] Fecha de apertura de Profesional y cómo se contratará y cobrará cuando abra.
@@ -67,8 +68,8 @@ Decisiones abiertas del audit que afectan la oferta (IVA y factura, facturación
 
 Documentado:
 
-- Cliente objetivo (empresa o finca del sector agropecuario colombiano, foco en Urabá, tipo de operación ganadera, agrícola o mixta): ver `product-2026-10-03.md` (Cliente objetivo; Tipo de operación).
-- Semilla: operación pequeña de 2 a 3 personas que quiere probar antes de invertir y salir de Excel y WhatsApp (`business-model-2026-10-03.md`, Planes).
+- Cliente objetivo (empresa o finca del sector agropecuario colombiano, foco en Urabá, tipo de operación ganadera, agrícola o mixta): ver `product-2026-10-04.md` (Cliente objetivo; Tipo de operación).
+- Semilla: operación pequeña de 2 a 3 personas que quiere probar antes de invertir y salir de Excel y WhatsApp (`business-model-2026-10-04.md`, Planes).
 - Profesional (operación mixta compleja, equipo de 5 a 10): preventa con lista de espera (ver la formulación canónica en "Oferta"); se comunica solo lo que `product` documenta.
 - Comprador (decisión 2026-09-29): dueño, gerente o administrador responsable de la operación.
 - Criterios de descalificación: no se definen por ahora (decisión 2026-09-29).
@@ -78,7 +79,7 @@ Documentado:
 
 ## Problemas que resolvemos
 
-Documentado: el problema que TerraCore reemplaza (registro en Excel, cuadernos y WhatsApp, y la fragmentación de la operación) está en `product-2026-10-03.md` (Qué es TerraCore) y en `brand.md` (Posicionamiento).
+Documentado: el problema que TerraCore reemplaza (registro en Excel, cuadernos y WhatsApp, y la fragmentación de la operación) está en `product-2026-10-04.md` (Qué es TerraCore) y en `brand.md` (Posicionamiento).
 
 [PENDIENTE] Dolores del cliente en sus propias palabras. No hay investigación documentada.
 [PENDIENTE] Costo del problema en cifras verificadas.
@@ -100,21 +101,21 @@ Disponible hoy (Semilla):
 1. Landing de TerraCore.
 2. Trial de 14 días sin tarjeta, self-serve.
 3. Implementación en 24 horas.
-4. Al vencer el trial: ver `product-2026-10-03.md` (Trial).
+4. Al vencer el trial: ver `product-2026-10-04.md` (Trial).
 
-Captura de leads: el formulario `#demo` de la landing. Almacenamiento, campos y aviso por correo: ver `data-model-2026-10-03.md` (Almacenamiento fuera del backend).
+Captura de leads: el formulario `#demo` de la landing. Almacenamiento, campos y aviso por correo: ver `data-model-2026-10-04.md` (Almacenamiento fuera del backend).
 
 Profesional: lista de espera por el formulario `#demo` o por WhatsApp (ver "Oferta"); no hay trial ni compra.
 
 [PENDIENTE] Definición de "demo": qué incluye, quién la da y cómo se agenda (solo el trial está documentado como disponible).
-[PENDIENTE] Decidir si el comportamiento al vencer el trial sin tarjeta ni cancelación programada se comunica así y qué mensaje recibe el cliente (los avisos de prueba, ver `product-2026-10-03.md`, Trial).
+[PENDIENTE] Decidir si el comportamiento al vencer el trial sin tarjeta ni cancelación programada se comunica así y qué mensaje recibe el cliente (los avisos de prueba, ver `product-2026-10-04.md`, Trial).
 [PENDIENTE] Tiempo de respuesta y seguimiento de un lead entrante.
 [PENDIENTE] Uso comercial de los códigos de licencia (`LicenseCode`): quién los entrega y cuándo.
 [PENDIENTE] Prospección activa: ningún doc la define.
 
 ## CTAs y URLs
 
-URLs de la landing, la app y staging: ver `context-2026-10-03.md` (Ambientes).
+URLs de la landing, la app y staging: ver `context-2026-10-04.md` (Ambientes).
 
 | Elemento | Valor | Fuente |
 |---|---|---|
@@ -155,10 +156,10 @@ Compromisos documentados que se pueden citar (no son objeciones registradas): lo
 | Módulos según tipo de operación (ganadera, agrícola, mixta) | `product` |
 | Semilla: 1 sede activa y hasta 5 usuarios | `product` |
 | Roles Administrador y Operario en Semilla | `product` |
-| Importación CSV con plantilla en Animales, Cultivos, Insumos, Producción y Salud Animal (solo Administrador, solo CSV con coma; no decir "desde Excel") | `product`, audit |
+| Importación CSV con plantilla en Animales, Cultivos, Insumos, Producción y Salud Animal (solo Administrador, solo CSV con coma; no decir "desde Excel" hasta que llegue a producción) | `product`, audit |
 | Finanzas en Semilla: Resumen + Histórico | `product` |
 | Cancelación con 30 días de aviso, pago con Wompi, historial de pagos | `product` |
-| Sin mínimo de contrato, implementación en 24 horas (proceso humano, no verificable por código) | Oferta en `business-model-2026-10-03.md` |
+| Sin mínimo de contrato, implementación en 24 horas (proceso humano, no verificable por código) | Oferta en `business-model-2026-10-04.md` |
 
 ### No autorizados: no usar en contenido público
 
@@ -174,7 +175,9 @@ Compromisos documentados que se pueden citar (no son objeciones registradas): lo
 | Soporte con tiempos de respuesta por plan (48 a 72 h, 24 a 48 h, 24 h, "WhatsApp en menos de 24 horas hábiles") | Sin canal, herramienta ni SLA en el producto (ver "Condiciones comerciales") |
 | "Copia de seguridad automática cada noche" | Sin respaldo verificado (ver `product`, Soporte y respaldos, y `operations`, Backups) |
 | Export completo en CSV y borrado de datos a los 90 días del cierre de la cuenta | No existen (ver `product`, Importación y exportación); Semilla no exporta |
-| "Importas tu inventario desde Excel" | Solo CSV separado por coma; Excel está pendiente de producto (decisión 2026-10-03, ver `roadmap-2026-10-03.md`) |
+| "Importas tu inventario desde Excel" | En producción hoy solo CSV separado por coma. La importación de Excel (`.xlsx`) ya está hecha en `dev`, pero aún no se promueve a producción: se puede comunicar cuando esté en producción (ver `product`, Importación y exportación, y `roadmap-2026-10-19.md`) |
+| Avisos por WhatsApp ("recibe tus alertas por WhatsApp") | Ya está programado en `dev`, pero no envía nada hasta que la dueña configure Meta Business y se promueva a producción; sin fecha. No lo comuniques como disponible (ver `product`, Notificaciones por WhatsApp, y `operations`, WhatsApp) |
+| Notificaciones en el dispositivo (push) de la app instalada | No existen: el service worker no tiene manejador `push` (ver `product`, Notas). Es una tarea aparte, pendiente |
 | "Cultivos, Finanzas, Sedes o el Panel requieren conexión"; "Lo único que necesita internet es pagar con tarjeta" | Falsos: ver `product`, Offline-first |
 | Facturación mensual o anual, descuentos por contratación anual, factura electrónica (Decreto 358 de 2020), "IVA no incluido" | Solo existe cobro mensual de 30 días, sin IVA sumado, sin factura ni recibo (ver `product`, Cobro). Los Términos (sección 5) además hablan de "mensual o anual" y de suspensión tras 30 días de mora, mientras el back pasa a solo lectura en el primer cobro fallido (audit) |
 | "Pedido programado" de insumos, "rentabilidad visible en el dashboard" | No existen (audit); la rentabilidad por lote es de Profesional en Finanzas |
@@ -183,7 +186,7 @@ Compromisos documentados que se pueden citar (no son objeciones registradas): lo
 | Reportes a medida, exportación para contabilidad, API para ERP, DIAN/NIIF; forecasting financiero, multi-moneda, reportes PDF automatizados, facturación electrónica completa | Roadmap no autorizado para comunicación pública o fuera de alcance del MVP (`roadmap`) |
 | SLA formal 99.9% | Sin SLA: los Términos hablan de mejor esfuerzo |
 | Onboarding "sin errores" | Sin evidencia |
-| Exportación CSV como beneficio de Semilla | Semilla no la incluye (`product`) |
+| Exportación CSV como beneficio de Semilla | Semilla no la incluye (`product`); en `dev` la app ya no muestra el botón en Semilla |
 | Testimonios o casos de cliente (y presentar un caso de uso como caso de cliente real) | No hay ninguno documentado |
 | Comparaciones con competidores | No documentadas |
 
@@ -206,7 +209,7 @@ Privada por defecto. No se usa en contenido público ni se reproduce en este doc
 - proyecciones financieras
 - métricas internas equivalentes
 
-Las hipótesis internas viven en `business-model-2026-10-03.md` (protegido del sync). Solo se usan en contenido público con autorización explícita posterior.
+Las hipótesis internas viven en `business-model-2026-10-04.md` (protegido del sync). Solo se usan en contenido público con autorización explícita posterior.
 
 ## Contradicciones abiertas (no se convierten en claims)
 

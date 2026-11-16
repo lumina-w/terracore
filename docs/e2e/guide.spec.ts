@@ -23,6 +23,10 @@ test('a guide page shows its title, table of contents and pager', async ({ page 
 test('search finds a page by its content', async ({ page }) => {
   await page.goto('/');
   const input = page.locator('.topbar [data-search-input]');
+  await page.keyboard.press('Control+k');
+  await expect(input).toBeFocused();
+  await page.keyboard.press('Meta+k');
+  await expect(input).toBeFocused();
   await input.fill('vacuna');
   await expect(
     page.locator('.topbar .res-row').filter({ hasText: 'Salud Animal' }).first(),

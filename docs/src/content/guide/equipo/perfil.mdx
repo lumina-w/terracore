@@ -34,33 +34,37 @@ Se abre una ventana titulada **Editar perfil** que dice "Actualiza tu informaci�
 
 <Shot
   title="Ventana Editar perfil"
-  hint="Ventana Editar perfil con las pestañas Personal, Empresarial y Contraseña, la pestaña Personal abierta con nombre y correo con candado, cargo, teléfono, documento, rol y plan visibles."
+  hint="Ventana Editar perfil con las pestañas Personal, Empresarial y Contraseña, la pestaña Personal abierta con nombre, cargo, correo, teléfono, tipo y número de documento en dos columnas, y rol visibles."
 />
 
 ## Las tres pestañas de un vistazo
 
 | Pestaña         | Para qué sirve                           | Qué puede editar un Administrador                      | Qué puede editar un Operario     |
 | --------------- | ---------------------------------------- | ------------------------------------------------------ | -------------------------------- |
-| **Personal**    | Tus datos como persona.                  | Cargo, teléfono y documento.                           | Solo el documento.               |
+| **Personal**    | Tus datos como persona.                  | Nombre, cargo, correo, teléfono y documento.           | Solo el correo y el documento.   |
 | **Empresarial** | Los datos de tu finca o empresa.         | Nombre de la finca / empresa, NIT y dirección empresa. | Nada: los puede ver, no cambiar. |
 | **Contraseña**  | Cambiar la contraseña con la que entras. | Su propia contraseña.                                  | Su propia contraseña.            |
 
-Nombre completo y correo no se editan desde ninguna pestaña.
+El correo lo puede cambiar cualquier rol. Nombre, cargo y teléfono solo los cambia un Administrador.
 
 ## Pestaña Personal
 
 Aquí están tus datos como persona. Sirve para que el equipo y la plataforma sepan quién eres y cómo contactarte.
 
-| Dato                      | Qué es                                                               | Quién lo puede editar                                                                       |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Nombre completo           | Cómo apareces en listas, notificaciones y registros.                 | Nadie desde la pantalla (aparece bloqueado con un candado)                                  |
-| Correo                    | Tu correo de ingreso.                                                | Nadie desde la pantalla (aparece bloqueado con un candado)                                  |
-| Cargo                     | Tu oficio en la finca. Ejemplo: Mayordomo.                           | Solo un Administrador                                                                       |
-| Teléfono                  | Tu número con indicativo. Ejemplo: +57 3001234567.                   | Solo un Administrador                                                                       |
-| Documento (tipo y número) | Tu cédula. Ejemplo: tipo CC, número 1020304050.                      | Cualquier rol                                                                               |
-| Rol y plan                | Tu rol en la cuenta y el plan contratado. Se muestran, no se editan. | Se cambian en [Usuarios](/equipo/usuarios/) y en [Suscripción](/suscripcion/estado-cuenta/) |
+| Dato                      | Qué es                                               | Quién lo puede editar                                                                       |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Nombre completo           | Cómo apareces en listas, notificaciones y registros. | Solo un Administrador                                                                       |
+| Correo                    | Tu correo de ingreso.                                | Cualquier rol                                                                               |
+| Cargo                     | Tu oficio en la finca. Ejemplo: Mayordomo.           | Solo un Administrador                                                                       |
+| Teléfono                  | Tu número con indicativo. Ejemplo: +57 3001234567.   | Solo un Administrador                                                                       |
+| Documento (tipo y número) | Tu cédula. Ejemplo: tipo CC, número 1020304050.      | Cualquier rol                                                                               |
+| Rol                       | Tu rol en la cuenta. Se muestra, no se edita.        | Se cambian en [Usuarios](/equipo/usuarios/) y en [Suscripción](/suscripcion/estado-cuenta/) |
 
-Si eres Operario, **Cargo** y **Teléfono** aparecen bloqueados con el texto "Solo un administrador puede editar cargo y teléfono." Pídele al Administrador que los actualice.
+Si eres Operario, **Nombre completo**, **Cargo** y **Teléfono** aparecen bloqueados y la ventana dice "Solo un administrador puede editar nombre, cargo y teléfono." Pídele al Administrador que los actualice.
+
+El **Documento de identidad** se ve en una sola fila con dos columnas: a la izquierda el tipo y a la derecha el número. El **Rol** queda debajo.
+
+Tu **Correo electrónico** es el que usas para ingresar. Puedes cambiarlo tú mismo: la app lo guarda en minúsculas y no lo acepta si otra cuenta ya lo usa. Si lo escribes mal, te avisa "Escribe un correo válido."
 
 Reglas del documento y el teléfono:
 
@@ -73,7 +77,7 @@ Cuando guardas, aparece el aviso "Perfil actualizado correctamente". Antes de gu
 
 <Shot
   title="Mi perfil, pestaña Personal de un Operario"
-  hint="Ventana Editar perfil de un Operario con la pestaña Personal abierta: nombre y correo con candado, Cargo y Teléfono bloqueados con el texto 'Solo un administrador puede editar cargo y teléfono.', Documento editable, y Rol y plan visibles."
+  hint="Ventana Editar perfil de un Operario con la pestaña Personal abierta: Nombre, Cargo y Teléfono bloqueados con el texto 'Solo un administrador puede editar nombre, cargo y teléfono.', Correo y Documento editables, y Rol visible."
 />
 
 ## Pestaña Empresarial
@@ -88,6 +92,8 @@ Reúne los datos de tu finca o empresa. Se usan, por ejemplo, en los estados fin
 
 Estos datos **solo los edita el Administrador**. El Operario puede verlos pero no modificarlos: los campos le aparecen bloqueados. Al guardar verás "Información empresarial actualizada". Si cambias el **Nombre de la finca / empresa**, el nuevo nombre se ve enseguida en el menú.
 
+Si creaste tu cuenta con Google, este campo aparece vacío hasta que escribas el nombre real de tu finca o empresa. Puedes escribir cualquier nombre que uses.
+
 <Shot
   title="Mi perfil, pestaña Empresarial"
   hint="Ventana Editar perfil con la pestaña Empresarial abierta de un Administrador, con Nombre de la finca / empresa, NIT y Dirección empresa llenos y el botón de guardar."
@@ -97,7 +103,7 @@ El **tipo de operación** de la finca (Ganadera, Agrícola o Mixta) no se cambia
 
 ## Pestaña Contraseña
 
-Úsala para cambiar la contraseña con la que entras. Es buena idea hacerlo si la compartiste, si sospechas que alguien la conoce o si te invitaron con una contraseña que quieres reemplazar por una tuya.
+Úsala para cambiar la contraseña con la que entras. Es buena idea hacerlo si la compartiste, si sospechas que alguien la conoce o si te invitaron con una contraseña que quieres reemplazar por una tuya. Cambiarla también saca tu cuenta de cualquier otro dispositivo donde estuviera abierta.
 
 <Steps title="Cambiar tu contraseña" subtitle="Necesitas internet">
 <Step title="Abre la pestaña Contraseña">
@@ -107,12 +113,14 @@ Desde tu perfil, toca la pestaña **Contraseña**.
 </Step>
 <Step title="Escribe tu contraseña actual y la nueva">
 
-Primero tu contraseña actual, para confirmar que eres tú, y luego la contraseña nueva. La pantalla te muestra una lista de reglas y marca cuáles ya cumple tu contraseña nueva.
+Primero tu contraseña actual, para confirmar que eres tú, y luego la contraseña nueva y su confirmación. La pantalla te muestra una lista de reglas y marca cuáles ya cumple tu contraseña nueva.
 
 </Step>
 <Step title="Toca Actualizar contraseña">
 
 El botón se activa cuando la contraseña nueva cumple todas las reglas. Al terminar verás "Contraseña actualizada" y la ventana se cierra.
+
+Si entraste con Google, tu cuenta todavía no tiene contraseña. En ese caso la pestaña te lo dice ("Entraste con Google y aún no tienes contraseña. Crea una para poder ingresar también con tu correo."), no te pide contraseña actual, y el botón se llama **Crear contraseña**. Al terminar verás "Contraseña creada".
 
 </Step>
 </Steps>
@@ -139,10 +147,12 @@ Mensajes que puedes ver:
 | "Necesitas conexión para cambiar tu contraseña"                                          | Estás sin internet. Por seguridad este cambio no se guarda en el dispositivo: conéctate y vuelve a intentarlo. Tus demás datos siguen guardándose y se sincronizan al volver la conexión. |
 
 <Notice tone="info">
-  Cambiar la contraseña no cierra tus sesiones en otros dispositivos ni envía un correo de aviso.
+  Al cambiar la contraseña, tu sesión se cierra en los demás dispositivos donde estaba abierta: allí
+  tendrás que ingresar de nuevo con la contraseña nueva. En el dispositivo donde hiciste el cambio
+  sigues dentro. No se envía un correo de aviso.
 </Notice>
 
-Si entraste con Google no tienes una contraseña de TerraCore que cambiar. Si quieres crear una, sigue [Recuperar tu contraseña](/flujos/recuperar-contrasena/).
+Después de crear tu primera contraseña puedes ingresar con Google o con tu correo y esa contraseña.
 
 ## Sin conexión
 
@@ -151,7 +161,7 @@ Puedes abrir tu perfil y editar tus datos sin internet. Los cambios se guardan e
 ## Lo que no existe
 
 - **No puedes eliminar tu cuenta** desde el perfil. Si quieres dar de baja el servicio, el camino es la cancelación de la suscripción, que explicamos en [Cancelar tu suscripción](/suscripcion/cancelar/). Si quieres que otra persona deje de entrar, el Administrador la desactiva o la elimina en [Usuarios](/equipo/usuarios/).
-- No puedes cambiar tu nombre ni tu correo desde la pantalla. Si necesitas corregirlos, pídele a un Administrador que los edite en [Usuarios](/equipo/usuarios/) o, si eres tú quien administra la cuenta, escríbenos por WhatsApp.
+- Si eres Operario, no puedes cambiar tu nombre, cargo ni teléfono. Pídele a un Administrador que los actualice.
 
 ## Siguientes pasos
 

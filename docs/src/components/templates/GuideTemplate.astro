@@ -23,7 +23,12 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
 <div class="page">
   <article class="article">
     <div class="eyebrow-row"><Eyebrow>{groupLabel}</Eyebrow></div>
-    <PageHeader title={title} subtitle={summary} date={`Revisada el ${longDate(LAST_REVIEWED)}`}>
+    <PageHeader
+      title={title}
+      description={summary}
+      eyebrow={`Revisada el ${longDate(LAST_REVIEWED)}`}
+      eyebrowIcon="calendar-days"
+    >
       <Badge tone="brand" dot={false}>Plan Semilla</Badge>
     </PageHeader>
     <div class="toc-inline"><TocPanel headings={headings} /></div>
@@ -42,12 +47,9 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-    max-width: 1120px;
-    margin: 0 auto;
   }
   .article {
     min-width: 0;
-    max-width: 780px;
   }
   .eyebrow-row {
     margin-bottom: 8px;
