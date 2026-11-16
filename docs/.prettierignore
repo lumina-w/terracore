@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.astro/
+.vercel/
+pnpm-lock.yaml
+# Markdown docs are maintained by the daily docs sync and by hand, not by Prettier
+docs/
+README.md
+CLAUDE.md
+.docs-sync/
+.github/

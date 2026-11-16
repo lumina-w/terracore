@@ -1,0 +1,108 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@organisms/Sidebar.astro';
+import Topbar from '@organisms/Topbar.astro';
+import MobileAppBar from '@organisms/MobileAppBar.astro';
+import NavSheet from '@organisms/NavSheet.astro';
+import { getNav } from '@utils/guide';
+import { LAST_REVIEWED, longDate } from '@utils/constants';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Page id (`<group>/<slug>`) to mark as current in the navigation. */
+  current?: string;
+  /** Group label shown in the breadcrumb and the mobile app bar. */
+  group?: string;
+}
+const { title, description, current, group } = Astro.props;
+const groups = await getNav();
+---
+
+<BaseLayout title={title} description={description}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="shell">
+    <Sidebar groups={groups} current={current} />
+    <div class="col">
+      <Topbar group={group} title={title} />
+      <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} />
+      <main id="contenido" class="main"><slot /></main>
+      <footer class="foot">
+        <span>Guía del plan Semilla. Revisada el {longDate(LAST_REVIEWED)}.</span>
+        <span class="links">
+          <a href="https://terracoreapp.co/terminos/">Términos</a>
+          <a href="https://terracoreapp.co/privacidad/">Privacidad</a>
+          <a href="https://terracoreapp.co/habeas-data/">Habeas data</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+  <NavSheet groups={groups} current={current} />
+</BaseLayout>
+
+<script>
+  import '../scripts/sidebar';
+  import '../scripts/search';
+  import '../scripts/toc';
+</script>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--radius-lg);
+    background: var(--color-primary);
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .skip:focus {
+    left: 8px;
+    color: #fff;
+  }
+  .shell {
+    display: flex;
+    min-height: 100vh;
+  }
+  .col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--layout-content-max);
+    margin: 0 auto;
+    padding: var(--layout-page-pad-mobile);
+  }
+  @media (min-width: 1000px) {
+    .main {
+      padding: var(--layout-page-pad);
+    }
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 20px var(--layout-page-pad-mobile) 28px;
+    border-top: 1px solid var(--color-border);
+    background: #fff;
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  @media (min-width: 1000px) {
+    .foot {
+      padding: 20px var(--layout-page-pad) 28px;
+    }
+  }
+  .links {
+    display: flex;
+    gap: 16px;
+  }
+</style>

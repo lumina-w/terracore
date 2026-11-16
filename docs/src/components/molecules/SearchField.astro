@@ -1,0 +1,130 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Global topbar search (38 px, muted fill + shortcut) or list search (36 px, outlined).
+interface Props {
+  variant?: 'global' | 'list';
+  placeholder?: string;
+  shortcut?: string;
+}
+const { variant = 'list', placeholder = 'Buscar en la guía', shortcut } = Astro.props;
+---
+
+<div class="search" data-search>
+  <label class:list={['field', variant]}>
+    <Icon name="search" size={16} />
+    <input
+      type="search"
+      placeholder={placeholder}
+      aria-label={placeholder}
+      autocomplete="off"
+      data-search-input
+    />
+    {shortcut && <span class="kbd">{shortcut}</span>}
+  </label>
+  <div class="results" data-search-results hidden></div>
+</div>
+
+<style>
+  .search {
+    position: relative;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-radius: var(--radius-lg);
+    color: var(--color-muted-foreground);
+  }
+  .list {
+    height: 36px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+  }
+  .list:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+  }
+  .global {
+    width: 280px;
+    height: 38px;
+    gap: 10px;
+    border: none;
+    background: var(--color-muted);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    color: var(--color-foreground);
+  }
+  .kbd {
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+  }
+  .results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    min-width: 320px;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: tc-fade-up 180ms var(--ease-standard) backwards;
+  }
+  .results[hidden] {
+    display: none;
+  }
+  .results :global(.res-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--color-muted);
+    color: var(--color-foreground);
+  }
+  .results :global(.res-row:last-child) {
+    border-bottom: none;
+  }
+  .results :global(.res-row:hover),
+  .results :global(.res-row[aria-selected='true']) {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  .results :global(.res-title) {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .results :global(.res-meta) {
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  .results :global(.res-empty) {
+    padding: 16px;
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+    text-align: center;
+  }
+  @media (max-width: 999px) {
+    .global {
+      width: 100%;
+    }
+    .results {
+      min-width: 0;
+    }
+  }
+</style>

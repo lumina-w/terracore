@@ -1,0 +1,14 @@
+---
+import DocsLayout from '@layouts/DocsLayout.astro';
+import HomeTemplate from '@templates/HomeTemplate.astro';
+import { getNav } from '@utils/guide';
+
+const groups = await getNav();
+---
+
+<DocsLayout
+  title="Aprende a usar TerraCore"
+  description="Guía paso a paso del plan Semilla de TerraCore: cuenta, equipo, animales, cultivos, insumos, producción, finanzas y suscripción."
+>
+  <HomeTemplate groups={groups} />
+</DocsLayout>

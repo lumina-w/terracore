@@ -1,0 +1,109 @@
+---
+import Button from '@atoms/Button.astro';
+import Notice from '@molecules/Notice.astro';
+import PageHeader from '@molecules/PageHeader.astro';
+import SectionCard from '@molecules/SectionCard.astro';
+import ListRow from '@molecules/ListRow.astro';
+import SummaryCard from '@molecules/SummaryCard.astro';
+import type { ResolvedGroup } from '@utils/guide';
+import { APP_URL, LAST_REVIEWED, longDate, waLink } from '@utils/constants';
+
+interface Props {
+  groups: ResolvedGroup[];
+}
+const { groups } = Astro.props;
+const start = groups[0]?.pages ?? [];
+const rest = groups.slice(1);
+---
+
+<div class="home">
+  <PageHeader
+    title="Aprende a usar TerraCore"
+    subtitle="Guía paso a paso del plan Semilla: desde crear tu cuenta hasta llevar tu finca al día."
+    date={`Revisada el ${longDate(LAST_REVIEWED)}`}
+  >
+    <Button href={APP_URL} icon="log-in" size="toolbar">Abrir TerraCore</Button>
+    <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="toolbar">
+      Empezar
+    </Button>
+  </PageHeader>
+
+  <section class="tiles" aria-label="Semilla en cifras">
+    <SummaryCard label="Prueba gratuita" value="14 días" icon="calendar-days" />
+    <SummaryCard label="Usuarios incluidos" value="5" icon="users" />
+    <SummaryCard label="Sedes" value="1" icon="map-pin" />
+    <SummaryCard label="Roles" value="2" icon="shield-check" tone="accent">
+      <span class="note">Administrador y Operario</span>
+    </SummaryCard>
+  </section>
+
+  <div class="stack">
+    <SectionCard title="Empieza por aquí" subtitle="Cuatro páginas para dejar tu cuenta lista">
+      {
+        start.map((p) => (
+          <ListRow icon={p.icon} title={p.title} meta={p.summary} href={`/${p.id}/`} />
+        ))
+      }
+    </SectionCard>
+
+    <div class="grid">
+      {
+        rest.map((g) => (
+          <SectionCard title={g.label}>
+            {g.pages.map((p) => (
+              <ListRow icon={p.icon} title={p.title} meta={p.summary} href={`/${p.id}/`} />
+            ))}
+          </SectionCard>
+        ))
+      }
+    </div>
+
+    <Notice tone="brand" icon="message-circle">
+      <p>
+        <strong>¿Necesitas ayuda?</strong> Escríbenos por <a
+          href={waLink('Hola, tengo una duda sobre TerraCore')}>WhatsApp</a
+        > y te respondemos.
+      </p>
+    </Notice>
+  </div>
+</div>
+
+<style>
+  .home {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .tiles {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1000px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .note {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-accent-700);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

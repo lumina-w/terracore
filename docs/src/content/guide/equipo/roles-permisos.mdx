@@ -1,0 +1,123 @@
+---
+title: 'Roles y permisos'
+summary: 'Qué puede hacer un Administrador y un Operario en cada módulo, y qué ve cada uno en el menú.'
+icon: 'shield-check'
+---
+
+Un rol es el conjunto de cosas que una persona puede hacer en TerraCore. Existen para que cada quien tenga las herramientas que necesita y nada más: el dueño o administrador controla la cuenta completa, y el operario que está en el día a día registra lo que pasa en la finca sin poder borrar historial ni tocar el dinero ni los usuarios.
+
+En el plan Semilla hay dos roles: **Administrador** y **Operario**. Se asigna uno a cada persona al invitarla y se puede cambiar después desde [Usuarios](/equipo/usuarios/).
+
+<Cards cols={2}>
+  <Card title="Administrador" icon="shield-check" tone="accent">
+    Control total de la cuenta: registra, edita y borra, importa datos, gestiona usuarios y sedes, y
+    maneja la suscripción.
+  </Card>
+  <Card title="Operario" icon="hard-hat">
+    Trabaja en el día a día: crea y edita registros en los módulos operativos. Nunca borra ni
+    importa.
+  </Card>
+</Cards>
+
+El rol Colaborador (solo lectura) no existe en el plan Semilla. Lo encuentras explicado en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+
+## Qué ve cada rol en el menú
+
+El menú es lo primero que cambia. El Administrador ve además el grupo **Administración**; el Operario no.
+
+| Opción del menú | Administrador                    | Operario                                     |
+| --------------- | -------------------------------- | -------------------------------------------- |
+| Panel Central   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Animales        | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Cultivos        | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Insumos         | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Producción      | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Salud Animal    | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Usuarios        | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Sedes           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Finanzas        | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Suscripción     | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+
+Dos aclaraciones que evitan confusiones:
+
+- Lo que ves también depende del **tipo de operación** de tu finca (Ganadera, Agrícola o Mixta). Si es Ganadera no aparece **Cultivos**; si es Agrícola no aparecen **Animales** ni **Salud Animal**. Se cambia en **Suscripción**, y solo lo hace el Administrador.
+- En el celular el menú es una barra inferior con **Inicio** y los módulos principales, y un botón **Más** que abre el resto de opciones, tu perfil y **Cerrar sesión**.
+
+<Shot
+  title="Menú del Administrador y del Operario"
+  hint="Dos capturas lado a lado del menú lateral: a la izquierda el del Administrador con el grupo Administración (Usuarios, Sedes, Finanzas, Suscripción); a la derecha el del Operario sin ese grupo."
+/>
+
+## Qué puede hacer cada rol en los módulos
+
+La regla general es simple: ambos roles **leen, crean y editan**; solo el Administrador **borra e importa**.
+
+| Módulo                     | Acción                                           | Administrador                         | Operario                                                     |
+| -------------------------- | ------------------------------------------------ | ------------------------------------- | ------------------------------------------------------------ |
+| Animales                   | Ver, crear, editar, agregar notas                | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Animales                   | Eliminar (uno o varios)                          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Animales                   | Importar desde CSV                               | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Cultivos                   | Ver, crear, editar                               | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Cultivos                   | Eliminar, importar desde CSV                     | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Insumos                    | Ver, crear, editar, ajustar stock, agregar notas | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Insumos                    | Eliminar, importar desde CSV                     | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Insumos                    | Corregir un movimiento de stock                  | <Badge tone="success">Siempre</Badge> | <Badge tone="warning">Solo el suyo, en 10 minutos</Badge>    |
+| Producción                 | Ver, registrar lotes, editar                     | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Producción                 | Eliminar lotes, importar desde CSV               | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Salud Animal               | Ver, registrar vacunas, editar                   | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Salud Animal               | Eliminar registros, importar historiales         | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Panel Central              | Ver el resumen de la finca                       | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Actividad y notificaciones | Recibir y leer las notificaciones del equipo     | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Finanzas                   | Ver Resumen e Histórico                          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No está en su menú</Badge> |
+| Usuarios                   | Invitar, editar, desactivar, eliminar            | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Sedes                      | Crear, editar, eliminar, dar accesos             | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Suscripción                | Tarjeta, cancelación, tipo de operación          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Perfil                     | Editar sus propios datos y su contraseña         | <Badge tone="success">Sí</Badge>      | <Badge tone="warning">Parcial</Badge>                        |
+
+Para el detalle de cada módulo, mira [Animales](/finca/animales/), [Cultivos](/finca/cultivos/), [Insumos](/finca/insumos/), [Producción](/finca/produccion/) y [Salud Animal](/finca/salud-animal/).
+
+### El Operario nunca borra ni importa
+
+Es una decisión pensada para proteger tu historial. Un animal vendido o un lote mal registrado no se pierden por un toque equivocado en el celular: el Operario puede **corregir** (editar) pero no **eliminar**. Si algo debe desaparecer, lo hace el Administrador. Por la misma razón, el botón **Importar CSV** no aparece para el Operario.
+
+Si el Operario intenta una acción que no le corresponde, la app o el servidor la rechazan. Si lo hizo sin conexión, la verás más tarde en el panel **Cambios rechazados** con el mensaje "Solo un administrador puede eliminar registros." (ver [Trabajar sin conexión](/datos/sin-conexion/)).
+
+### La ventana de 10 minutos para corregir movimientos de stock
+
+En **Insumos**, cada vez que alguien suma o resta existencias queda un movimiento en el historial. Si alguien se equivoca (sumó 50 kg en lugar de 5 kg), puede invertir o eliminar ese movimiento, con estas reglas:
+
+- El **Administrador** puede corregir cualquier movimiento, en cualquier momento.
+- El **Operario** solo puede corregir los movimientos que él mismo registró y solo durante los **10 minutos** siguientes.
+- Si intenta corregir el movimiento de otra persona, ve "Solo quien registró el movimiento puede modificarlo."
+- Si ya pasaron los 10 minutos, ve "Ventana de edición cerrada". En ese caso, pídele al Administrador que lo corrija, o registra un ajuste nuevo.
+
+### Responsable de lotes y de vacunas
+
+Cuando un Operario registra un lote de **Producción** o una vacuna en **Salud Animal**, queda como responsable de ese registro automáticamente y **no puede cambiarlo**. Si lo intenta, la app indica "Solo Admin puede cambiar el responsable." El Administrador sí puede asignar a otra persona. Así queda claro quién hizo cada cosa.
+
+## Qué datos de tu perfil puede editar cada rol
+
+| Dato                                      | Administrador                    | Operario                                                              |
+| ----------------------------------------- | -------------------------------- | --------------------------------------------------------------------- |
+| Nombre completo y correo                  | Solo lectura                     | Solo lectura                                                          |
+| Cargo y teléfono                          | Puede editarlos                  | Solo lectura ("Solo un administrador puede editar cargo y teléfono.") |
+| Documento (tipo y número)                 | Puede editarlo                   | Puede editarlo                                                        |
+| Datos de la empresa (pestaña Empresarial) | Puede editarlos                  | Solo lectura                                                          |
+| Cambiar su contraseña                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                                      |
+
+Más detalle en [Perfil](/equipo/perfil/).
+
+## Roles y sedes
+
+El rol es el mismo en todas las sedes: lo que cambia con los **Accesos por sede** es **qué registros ve** una persona, no qué puede hacer. Un Administrador siempre ve todas las sedes. Lo explicamos en [Sedes](/equipo/sedes/).
+
+<Notice tone="info">
+  Cuando cambias el rol de alguien que tiene la app abierta, el menú y los botones se ajustan cuando
+  esa persona cierra sesión y vuelve a entrar.
+</Notice>
+
+## Siguientes pasos
+
+- [Usuarios e invitaciones](/equipo/usuarios/): invita a tu equipo y asigna un rol a cada uno.
+- [Sedes](/equipo/sedes/): decide qué sede ve cada persona.
+- [Qué no incluye Semilla](/referencia/no-incluye-semilla/): roles y funciones de otros planes.

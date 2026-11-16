@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'accent' | 'secondary' | 'ghost';
+  size?: 'sm' | 'toolbar' | 'md' | 'lg';
+  icon?: string;
+  iconRight?: string;
+  href?: string;
+  fullWidth?: boolean;
+  class?: string;
+}
+const {
+  variant = 'primary',
+  size = 'md',
+  icon,
+  iconRight,
+  href,
+  fullWidth = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+const ICON = { sm: 14, toolbar: 16, md: 16, lg: 16 }[size];
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  class:list={['btn', `v-${variant}`, `s-${size}`, { full: fullWidth }, className]}
+  {...rest}
+>
+  {icon && <Icon name={icon} size={ICON} />}
+  <slot />
+  {iconRight && <Icon name={iconRight} size={ICON} />}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--h);
+    padding: 0 var(--px);
+    border-radius: var(--r);
+    border: var(--bd, none);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: var(--fs);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--hover);
+    color: var(--fg);
+  }
+  .full {
+    width: 100%;
+  }
+  .s-sm {
+    --h: var(--control-sm);
+    --px: 12px;
+    --fs: var(--text-sm);
+    --r: var(--radius-md);
+  }
+  .s-toolbar {
+    --h: 38px;
+    --px: 14px;
+    --fs: var(--text-sm);
+    --r: var(--radius-lg);
+  }
+  .s-md {
+    --h: var(--control-md);
+    --px: 16px;
+    --fs: var(--text-md);
+    --r: var(--radius-lg);
+  }
+  .s-lg {
+    --h: var(--control-lg);
+    --px: 20px;
+    --fs: var(--text-base);
+    --r: var(--radius-lg);
+  }
+  .v-primary {
+    --bg: var(--color-primary);
+    --hover: var(--color-primary-hover);
+    --fg: #fff;
+  }
+  .v-accent {
+    --bg: var(--color-accent);
+    --hover: var(--color-accent-hover);
+    --fg: #fff;
+  }
+  .v-secondary {
+    --bg: #fff;
+    --hover: var(--color-muted);
+    --fg: var(--color-foreground);
+    --bd: 1px solid var(--color-border);
+  }
+  .v-ghost {
+    --bg: transparent;
+    --hover: var(--color-muted);
+    --fg: var(--color-foreground);
+  }
+</style>

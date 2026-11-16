@@ -1,0 +1,243 @@
+---
+title: 'Cultivos'
+summary: 'Registra tus cultivos con variedad, hectáreas, fecha de siembra y estado, y encuéntralos con búsqueda y filtros.'
+icon: 'leaf'
+---
+
+Aquí llevas el registro de lo que tienes sembrado: plátano, cacao, maíz, café u otros. Sirve para saber cuántos lotes sembrados tienes, de qué variedad, cuántas hectáreas ocupan, cuándo los sembraste y en qué estado están. Piensa en este módulo como tu libro de siembras: es el inventario de tus cultivos, no un cuaderno de cosechas ni de costos.
+
+Cultivos aparece en el menú lateral, en el grupo **Inventario**. Si tu operación es de tipo Ganadera, este módulo no se muestra (se explica más abajo).
+
+<Notice tone="info">
+  Para registrar cultivos necesitas tener tu sede creada: tus cultivos quedan en ella. Mira [Tu sede
+  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
+
+## Qué ves en la pantalla Cultivos
+
+Al entrar ves el título **Cultivos** y la frase "Lotes sembrados, área, variedad y estado de cada cultivo." Arriba a la derecha están los botones de acción. Debajo, las tarjetas de resumen, la búsqueda, los chips de estado y la tabla.
+
+<Shot
+  title="Lista de cultivos"
+  hint="Pantalla Cultivos en escritorio: botones Importar CSV y Nuevo cultivo, tarjetas Total de cultivos, Estado de los cultivos y Área sembrada, caja de búsqueda, chips de estado y tabla con al menos 5 cultivos de distintos tipos y estados."
+/>
+
+### Botones de la cabecera
+
+| Botón             | Para qué sirve                                     | Quién lo ve              |
+| ----------------- | -------------------------------------------------- | ------------------------ |
+| **Nuevo cultivo** | Abre el formulario para registrar un cultivo.      | Administrador y Operario |
+| **Importar CSV**  | Carga varios cultivos de una vez desde un archivo. | Solo Administrador       |
+
+### Tarjetas de resumen
+
+Las tarjetas te dan el panorama sin abrir la tabla:
+
+- **Total de cultivos**, repartidos por tipo (por ejemplo 3 de plátano y 2 de cacao).
+- **Estado de los cultivos**: cuántos están Activos, Cosechados, Perdidos u Otro.
+- **Área sembrada**, en hectáreas, por tipo de cultivo.
+
+### La tabla
+
+Las columnas son: **Código**, **Tipo**, **Variedad**, **Siembra**, **Área**, **Estado**, **Sede**, **Notas** y **Acciones**. El Administrador además ve una casilla de selección en cada fila. La tabla se pagina de 10, 25, 50 o 100 filas (por defecto 25) y muestra primero los cultivos más recientes.
+
+Si aún no registraste ninguno verás "Sin cultivos registrados" y el texto "Agrega tu primer cultivo o impórtalos desde una plantilla."
+
+## Qué datos guardas de cada cultivo
+
+<Fields title="Datos del cultivo" subtitle="Lo que debes completar en cada ficha">
+  <Field name="Código" tag="Obligatorio">
+    Identifica el cultivo y no se repite en tu finca. Máximo 50 caracteres. TerraCore lo propone
+    según el tipo y no lo escribes a mano en el formulario. Ejemplos: `PLA-001` para el primer lote
+    de plátano, `CAC-002` para el segundo de cacao.
+  </Field>
+  <Field name="Tipo" tag="Obligatorio">
+    Qué estás cultivando: Plátano, Cacao, Maíz, Café u Otro. Define el prefijo del código. Lo eliges
+    con los chips del formulario y, a diferencia de Animales, sí puedes cambiarlo al editar.
+  </Field>
+  <Field name="Hectáreas" tag="Obligatorio">
+    La superficie sembrada. Debe ser mayor que 0 y admite hasta dos decimales. Ejemplos: 2,5 ha para
+    un lote de plátano en la ladera, 1,75 ha para un lote de cacao. El máximo es 99.999.999,99 ha.
+    Si la dejas en 0 verás "La superficie debe ser mayor a 0."
+  </Field>
+  <Field name="Fecha de siembra" tag="Obligatorio">
+    El día en que sembraste, para saber cuánto tiempo lleva sembrado. Ejemplo: 15 de enero de 2026.
+    No puede ser una fecha futura: si pones una posterior a hoy verás "La fecha de siembra no puede
+    ser una fecha futura."
+  </Field>
+  <Field name="Estado" tag="Obligatorio">
+    En qué punto está el cultivo: Activo (el valor inicial), Cosechado, Perdido u Otro. Lo cambias
+    tú a mano al editar. Ejemplo: cuando termines de recoger el maíz de un lote, pásalo a
+    **Cosechado**.
+  </Field>
+  <Field name="Campos opcionales" tag="Opcional">
+    Variedad, Notas.
+  </Field>
+</Fields>
+
+Al guardar, TerraCore valida lo anterior. Por defecto el estado inicial es **Activo**, así que casi nunca lo cambias al crear.
+
+### Tipos de cultivo y códigos sugeridos
+
+| Tipo    | Código sugerido |
+| ------- | --------------- |
+| Plátano | `PLA-001`       |
+| Cacao   | `CAC-001`       |
+| Maíz    | `MAI-001`       |
+| Café    | `CAF-001`       |
+| Otro    | `OTR-001`       |
+
+El número es el siguiente libre que ve TerraCore. Si cambias de tipo en un cultivo nuevo, el código se recalcula con el prefijo del tipo elegido. Si el código ya existe verás "Ya existe un cultivo con este código en esta finca."
+
+Sobre los opcionales: **Variedad** admite hasta 100 caracteres (por ejemplo Hartón o CCN-51), y **Notas** admite hasta 2.000 caracteres.
+
+## Paso a paso
+
+<Steps title="Registrar un cultivo" subtitle="Toma 1 minuto">
+  <Step title="Abre Cultivos">
+    En el menú lateral, dentro de **Inventario**, toca **Cultivos**.
+  </Step>
+  <Step title="Toca Nuevo cultivo">Se abre el formulario. El **Código** ya viene sugerido.</Step>
+  <Step title="Elige el tipo">Toca el chip del tipo, por ejemplo **Plátano**.</Step>
+  <Step title="Completa los datos">
+    Indica las **Hectáreas**, la **Fecha de siembra** y el **Estado**. Si quieres, agrega la
+    **Variedad** y una nota (por ejemplo "Lote de la ladera norte").
+  </Step>
+  <Step title="Guarda">
+    Toca **Guardar cultivo**. Verás el aviso "(código) agregado" y el cultivo aparece en la tabla.
+  </Step>
+</Steps>
+
+<Shot
+  title="Formulario Nuevo cultivo"
+  hint="Ventana Nuevo cultivo con Código de solo lectura (PLA-001), Variedad, chips de Tipo, Hectáreas, Fecha de siembra, Estado y Notas. Pie con el texto 'Se guarda aunque no tengas conexión.'"
+/>
+
+El formulario dice abajo "Se guarda aunque no tengas conexión." Si estás en el lote sin señal, registra igual: se guarda en tu dispositivo y se envía al volver internet.
+
+<Steps title="Editar un cultivo" subtitle="Actualiza el estado o la variedad">
+  <Step title="Ubica el cultivo">Búscalo en la tabla o abre su ficha.</Step>
+  <Step title="Toca Editar">El **Código** se muestra pero no se cambia.</Step>
+  <Step title="Cambia lo que necesites">Por ejemplo, el **Estado** a Cosechado.</Step>
+  <Step title="Guarda">Toca **Guardar cambios**. Verás "(código) actualizado".</Step>
+</Steps>
+
+### Ficha o detalle del cultivo
+
+Al tocar un cultivo se abre un panel lateral con su ficha: el estado, el **Área**, el **Tiempo sembrado** ("menos de 1 mes", "N meses" o "N años y M meses"), la **Variedad**, la fecha de **Siembra**, la **Sede** y la **Nota**. Desde ahí puedes **Editar** y, si eres Administrador, **Eliminar**.
+
+<Shot
+  title="Detalle del cultivo"
+  hint="Panel lateral de un cultivo con estado, Área en hectáreas, Tiempo sembrado, Variedad, Siembra, Sede, Nota y botones Eliminar y Editar."
+/>
+
+## Buscar y filtrar
+
+- **Búsqueda**: escribe en "Buscar código, variedad o tipo…" y la tabla se reduce al instante.
+- **Chips de estado**: **Todos**, **Activo**, **Cosechado**, **Perdido** y **Otro**. Sirven, por ejemplo, para ver solo lo que sigue sembrado.
+- **Filtros por columna**: **Código**, **Tipo**, **Variedad**, **Siembra**, **Área** y **Estado**.
+- **Limpiar filtros**: vuelve a mostrar todo. Si los filtros no encuentran nada verás "Sin resultados".
+
+## Eliminar cultivos
+
+<Steps title="Eliminar un cultivo" subtitle="Solo el Administrador">
+  <Step title="Toca Eliminar">Desde la fila o desde la ficha.</Step>
+  <Step title="Confirma">
+    Aparece "Eliminar cultivo" con el texto "Esta acción no se puede deshacer." y la pregunta
+    "¿Seguro que quieres eliminar (tipo y variedad) ((código)) del registro?". Toca **Eliminar**.
+  </Step>
+</Steps>
+
+Para quitar varios, marca sus casillas y confirma. Verás "N cultivos eliminados". Si alguno no se puede eliminar, TerraCore te lo dice ("N eliminados, M no se pudieron eliminar") y deja marcados los que fallaron para que lo reintentes.
+
+<Notice tone="error">
+  Eliminar un cultivo no se puede deshacer. Si el cultivo solo terminó su ciclo, es mejor editarlo y
+  cambiar su estado a **Cosechado** o **Perdido**: así conservas el registro.
+</Notice>
+
+## Importar cultivos desde un archivo CSV
+
+Si ya tienes tus lotes en una hoja de cálculo, el **Administrador** puede cargarlos con **Importar CSV**. El procedimiento general está en [Importar datos desde CSV](/datos/importar-csv/). Lo esencial para Cultivos:
+
+- Descarga la plantilla "plantilla_cultivos.csv" desde la ventana de importación y tómala como modelo. También puedes tocar **Ver especificaciones de columnas**.
+- Columnas obligatorias: **Codigo**, **Tipo**, **Hectareas** y **Siembra**. Opcionales: **Variedad**, **Estado** (vacío se toma como Activo), **Notas** y **Sede** (si va vacía, se usa tu sede).
+- **Tipo**: Plátano, Cacao, Maíz, Café u Otro. **Estado**: Activo, Cosechado, Perdido u Otro.
+- **Hectareas**: con punto decimal y hasta dos decimales (2.50), mayor que 0.
+- **Siembra**: año-mes-día (2026-01-15) y no futura.
+- **Codigo**: no puede repetirse ni estar ya en uso.
+- Ves una vista previa, con las filas con problemas en rojo y su motivo. Solo se envían las filas correctas.
+- Si el servidor rechaza alguna fila, no se importa ningún cultivo y puedes descargar un archivo con los errores. Los números de fila corresponden a la línea de tu archivo.
+
+Al terminar verás "N cultivos importados" y el equipo recibe una sola notificación de resumen.
+
+<Shot
+  title="Importar cultivos desde CSV"
+  hint="Ventana de importación de cultivos con archivo cargado, vista previa de filas con una fila en rojo y su motivo, y los botones Descargar plantilla, Ver especificaciones de columnas e Importar N filas."
+/>
+
+## Cómo se conecta con otros módulos
+
+Cultivos es un registro bastante independiente:
+
+- **Producción**: al registrar un lote de producción de la familia de cultivos (por ejemplo, café o hortalizas), puedes elegir en el campo opcional **Cultivo** de cuál salió, para saber de dónde viene cada cosecha. La lista muestra "código · tipo y variedad". Si el cultivo vinculado se elimina, el lote lo muestra como "Cultivo no visible en esta sede". Mira [Producción](/finca/produccion/).
+- **Notificaciones**: cada alta, edición o eliminación genera un aviso para el equipo ("Cultivo registrado", "Cultivo actualizado", "Cultivo eliminado"). Una edición que no cambia nada no genera aviso.
+- **Panel Central y Finanzas**: Cultivos no alimenta estas pantallas. Las hectáreas y el estado que registras aquí no suman al patrimonio ni a las cifras del Panel Central.
+
+## Quién puede hacer qué
+
+| Acción                  | Administrador                    | Operario                                     |
+| ----------------------- | -------------------------------- | -------------------------------------------- |
+| Ver la lista y la ficha | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Crear y editar          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Eliminar (uno o varios) | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV            | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+
+Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). La exportación solo aplica al plan Profesional: mira [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+
+## Sin conexión
+
+Cultivos funciona sin internet, igual que Animales:
+
+- Ves, buscas y filtras tus cultivos con lo guardado en el dispositivo.
+- Crear, editar, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión. Los cambios pendientes llevan un punto amarillo con el texto "Pendiente de sincronizar".
+- Al importar sin conexión verás "N cultivos guardados en este dispositivo. Se sincronizarán al volver la conexión."
+- Si al sincronizar el código que usaste ya lo tiene otro cultivo (por ejemplo, otra persona registró uno igual sin conexión), TerraCore asigna el siguiente código libre del mismo tipo. Revisa la lista después de sincronizar por si tu cultivo quedó con otro número.
+- Si el servidor rechaza un cambio (por ejemplo, por permisos), se deshace en tu dispositivo y lo ves en **Cambios rechazados**, el botón con el triángulo rojo de la cabecera.
+
+Más en [Trabajar sin conexión](/datos/sin-conexion/).
+
+## Avisos que puedes ver
+
+| Aviso                                                                      | Cuándo aparece                                                                                                                |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| "(código) agregado" / "(código) actualizado" / "(código) eliminado"        | Al guardar, editar o eliminar un cultivo.                                                                                     |
+| "N cultivos eliminados"                                                    | Después de un borrado de varios cultivos.                                                                                     |
+| "N cultivos importados"                                                    | Al terminar la importación.                                                                                                   |
+| "Ya existe un cultivo con este código en esta finca."                      | El código ya está en uso.                                                                                                     |
+| "La superficie debe ser mayor a 0."                                        | Dejaste las hectáreas en 0.                                                                                                   |
+| "La fecha de siembra no puede ser una fecha futura."                       | Elegiste una fecha posterior a hoy.                                                                                           |
+| "Plan requerido"                                                           | Tu prueba terminó o la cuenta está cancelada: "Esta acción requiere un plan activo. Compra un plan para continuar."           |
+| "Acceso de solo lectura"                                                   | Falló el último cobro: "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
+| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." | Entraste a Cultivos con una operación de tipo Ganadera.                                                                       |
+
+En **Suscripción**, el Administrador elige el tipo de operación (Ganadera, Agrícola o Mixta). Cambiarlo solo muestra u oculta módulos: no borra datos.
+
+## Lo que Cultivos no hace
+
+- No lleva ciclos productivos, fechas de cosecha ni rendimiento. El estado **Cosechado** lo marcas tú a mano.
+- No registra cosechas parciales, costos ni insumos por cultivo.
+- No calcula nada solo: ni el estado ni los tiempos de cosecha.
+- No tiene mapa ni ubicación geográfica.
+- No tiene botón para recuperar cultivos eliminados.
+
+## Consejos
+
+- Registra cada lote que manejes por separado (por ejemplo "plátano ladera norte" y "plátano zona baja"): así tus hectáreas y estados reflejan la realidad.
+- Usa las **Notas** para el dato que te ayuda a ubicar el lote, como el nombre del potrero o el sector.
+- Cuando termines de cosechar un lote, edítalo y pásalo a **Cosechado** para que tus tarjetas de resumen cuadren.
+
+## Siguientes pasos
+
+- [Producción](/finca/produccion/): registra lo que produces y vincúlalo a un cultivo.
+- [Importar datos desde CSV](/datos/importar-csv/): carga tus lotes desde una hoja de cálculo.
+- [Animales](/finca/animales/): el otro registro de tu finca.

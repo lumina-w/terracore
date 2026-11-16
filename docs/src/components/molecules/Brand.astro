@@ -1,0 +1,59 @@
+---
+// Logo tile + name, as in the design system sidebar (white 40 px tile, wordmark, tagline).
+interface Props {
+  tagline?: string;
+}
+const { tagline = 'Documentación' } = Astro.props;
+---
+
+<a href="/" class="brand" aria-label="TerraCore, inicio de la guía">
+  <span class="tile"><img src="/logo.png" alt="" width="30" height="30" /></span>
+  <span class="names">
+    <span class="name">TerraCore</span>
+    <span class="tag">{tagline}</span>
+  </span>
+</a>
+
+<style>
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: #fff;
+  }
+  .brand:hover {
+    color: #fff;
+  }
+  .tile {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .names {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .name {
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tag {
+    font-size: 9px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-brand);
+    text-transform: uppercase;
+    color: var(--color-accent-500);
+  }
+  :global(.shell[data-collapsed]) .names {
+    display: none;
+  }
+</style>

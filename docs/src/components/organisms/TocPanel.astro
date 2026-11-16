@@ -1,0 +1,47 @@
+---
+import SectionCard from '@molecules/SectionCard.astro';
+
+// "En esta página": h2 links; the active one is highlighted by scripts/toc.ts.
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{
+  items.length > 1 && (
+    <SectionCard title="En esta página">
+      <nav class="toc" aria-label="En esta página">
+        {items.map((h) => (
+          <a href={`#${h.slug}`} data-toc-link={h.slug}>
+            {h.text}
+          </a>
+        ))}
+      </nav>
+    </SectionCard>
+  )
+}
+
+<style>
+  .toc {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 8px 12px;
+  }
+  .toc a {
+    padding: 7px 12px;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-muted-foreground);
+  }
+  .toc a:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+  .toc a[aria-current='true'] {
+    background: var(--color-primary-50);
+    color: var(--color-primary);
+    font-weight: var(--weight-semibold);
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '@layouts/DocsLayout.astro';
+import GuideTemplate from '@templates/GuideTemplate.astro';
+import { groupOf, neighbours } from '@utils/constants';
+import Notice from '@molecules/Notice.astro';
+import Steps from '@molecules/Steps.astro';
+import Step from '@molecules/Step.astro';
+import Fields from '@molecules/Fields.astro';
+import Field from '@molecules/Field.astro';
+import Shot from '@molecules/Shot.astro';
+import Cards from '@molecules/Cards.astro';
+import Card from '@molecules/Card.astro';
+import Badge from '@atoms/Badge.astro';
+import DocTable from '@molecules/DocTable.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guide');
+  const titles = new Map(entries.map((e) => [e.id, e.data.title]));
+  const pick = (id: string | null) => (id ? { id, title: titles.get(id) ?? id } : null);
+  return entries.map((entry) => {
+    const { prev, next } = neighbours(entry.id);
+    return {
+      params: { slug: entry.id },
+      props: { entry, prev: pick(prev), next: pick(next) },
+    };
+  });
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const groupLabel = groupOf(entry.id)?.label ?? '';
+---
+
+<DocsLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  current={entry.id}
+  group={groupLabel}
+>
+  <GuideTemplate
+    title={entry.data.title}
+    summary={entry.data.summary}
+    groupLabel={groupLabel}
+    headings={headings}
+    prev={prev}
+    next={next}
+  >
+    <Content
+      components={{ Notice, Steps, Step, Fields, Field, Shot, Cards, Card, Badge, table: DocTable }}
+    />
+  </GuideTemplate>
+</DocsLayout>

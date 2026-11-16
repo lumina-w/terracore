@@ -1,0 +1,41 @@
+---
+// Field reference card: header + rows (see Field.astro).
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+const { title, subtitle } = Astro.props;
+---
+
+<section class="fields">
+  <div class="head">
+    <span class="title">{title}</span>
+    {subtitle && <span class="subtitle">{subtitle}</span>}
+  </div>
+  <div><slot /></div>
+</section>
+
+<style>
+  .fields {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .title {
+    font-size: var(--type-card-title-size);
+    font-weight: var(--weight-semibold);
+  }
+  .subtitle {
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  /** Mandatory accessible name. */
+  label: string;
+  variant?: 'subtle' | 'ghost' | 'sidebar';
+  size?: 'sm' | 'md' | 'lg' | 'touch';
+  iconSize?: number;
+  href?: string;
+  class?: string;
+}
+const {
+  icon,
+  label,
+  variant = 'subtle',
+  size = 'md',
+  iconSize,
+  href,
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+const IC = { sm: 14, md: 16, lg: 16, touch: 16 }[size];
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  aria-label={label}
+  title={label}
+  class:list={['icon-btn', `v-${variant}`, `s-${size}`, className]}
+  {...rest}
+>
+  <Icon name={icon} size={iconSize ?? IC} />
+</Tag>
+
+<style>
+  .icon-btn {
+    width: var(--d);
+    height: var(--d);
+    flex-shrink: 0;
+    border: none;
+    border-radius: var(--r);
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--hbg);
+    color: var(--hfg);
+  }
+  .s-sm {
+    --d: 32px;
+    --r: var(--radius-md);
+  }
+  .s-md {
+    --d: 36px;
+    --r: var(--radius-icon-btn);
+  }
+  .s-lg {
+    --d: 38px;
+    --r: var(--radius-lg);
+  }
+  .s-touch {
+    --d: 44px;
+    --r: var(--radius-chip-lg);
+  }
+  .v-subtle {
+    --bg: var(--color-muted);
+    --hbg: var(--color-primary-100);
+    --fg: var(--color-foreground);
+    --hfg: var(--color-foreground);
+  }
+  .v-ghost {
+    --bg: transparent;
+    --hbg: var(--color-muted);
+    --fg: var(--color-muted-foreground);
+    --hfg: var(--color-foreground);
+  }
+  .v-sidebar {
+    --bg: transparent;
+    --hbg: rgba(255, 255, 255, 0.06);
+    --fg: rgba(255, 255, 255, 0.6);
+    --hfg: #fff;
+  }
+</style>

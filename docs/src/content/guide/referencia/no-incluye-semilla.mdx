@@ -1,0 +1,155 @@
+---
+title: 'Qué no incluye Semilla'
+summary: 'Funciones que llegan con el plan Profesional, qué ves al intentar usarlas y cómo unirte a la lista de espera.'
+icon: 'lock'
+---
+
+El plan Semilla cubre la operación diaria de una finca: animales, cultivos, insumos, producción, Salud Animal, sedes, usuarios, Panel Central y una vista de solo lectura de Finanzas. Algunas funciones más avanzadas llegan con el plan Profesional. Esta página te dice cuáles son, qué verás en pantalla si intentas usarlas, que el plan Profesional está en preventa con lista de espera y qué pasa con tus datos si cambias de plan. La idea es que no pierdas tiempo buscando algo que tu plan actual no trae.
+
+## Semilla y Profesional, lado a lado
+
+Esta tabla resume lo que cambia entre un plan y otro. Todo lo que no aparece aquí funciona igual en los dos.
+
+| Función                                                              | Semilla                                      | Profesional                                           |
+| -------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
+| Panel Central, Animales, Cultivos, Insumos, Producción, Salud Animal | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Importar datos con CSV (solo Administrador)                          | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Funcionamiento sin conexión en los módulos                           | <Badge tone="success">Incluido</Badge>       | <Badge tone="success">Incluido</Badge>                |
+| Herramientas (inventario de equipos y su mantenimiento)              | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Exportar datos a CSV                                                 | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Resumen e Histórico (solo lectura)                         | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Rentabilidad por lote                                      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Finanzas: Proveedores y Compras                                      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="success">Sí</Badge>                      |
+| Roles                                                                | Administrador y Operario                     | Administrador, Operario y Colaborador (solo consulta) |
+| Usuarios                                                             | Hasta 5                                      | Hasta 10                                              |
+| Sedes                                                                | 1                                            | Hasta 5                                               |
+| Selector de sede en el encabezado                                    | No aparece (siempre ves todo junto)          | Aparece cuando tienes 2 o más sedes activas           |
+| Accesos por sede para tu equipo                                      | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                      |
+
+<Notice tone="brand">
+  Accesos por sede sí está en Semilla. Puedes limitar a un Operario a una sede aunque tu plan tenga
+  una sola sede. Mira la guía [Agregar a un operario y limitar su acceso a una
+  sede](/referencia/guias/).
+</Notice>
+
+## Qué es cada función y para qué sirve
+
+Conocer el para qué te ayuda a decidir si te hace falta.
+
+### Herramientas
+
+Es un módulo para llevar el inventario de tus equipos (guadañas, bombas, motosierras, ordeñadoras): su condición (Bueno, Regular, En mantenimiento, Fuera de servicio), la fecha del último mantenimiento y lo que costó comprarlas y mantenerlas. Sirve para saber qué tienes, en qué estado está y cuándo toca revisarlo.
+
+En Semilla no aparece en el menú lateral ni en el menú inferior del celular.
+
+### Exportar a CSV
+
+La exportación de datos a un archivo solo aplica al plan Profesional. En Semilla no se exporta en ningún módulo, ni siquiera el Administrador. Importar sí está disponible (solo Administrador): mira [Importar con CSV](/datos/importar-csv/).
+
+### Finanzas ampliada
+
+En Semilla ves dos pestañas, **Resumen** e **Histórico**, de solo lectura. Con Profesional se suman:
+
+- **Rentabilidad:** el costo y el margen de cada lote de producción.
+- **Proveedores:** el catálogo de a quién le compras.
+- **Compras:** el registro de lo que compras y a quién.
+
+Para el detalle de lo que sí calcula Semilla, mira [Finanzas](/numeros/finanzas/).
+
+### Rol Colaborador
+
+Es un rol de solo consulta, pensado para personas que necesitan ver la información sin poder cambiarla, como un contador o un asesor. En Semilla, al invitar a alguien solo puedes elegir **Administrador** u **Operario**.
+
+### Más sedes y más usuarios
+
+Semilla incluye 1 sede y hasta 5 usuarios (tú cuentas como uno). Profesional sube el tope a 5 sedes y 10 usuarios. El selector de sede del encabezado, que te deja ver los números de una sede o de todas juntas, solo aparece cuando tienes 2 o más sedes activas. Por eso no lo ves en Semilla: todo se muestra consolidado.
+
+## Qué ves cuando intentas entrar a algo que no incluye tu plan
+
+La app no te deja a ciegas: te avisa. Estos son los casos y sus textos exactos.
+
+| Qué intentas                                   | Qué ves                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Abrir Herramientas escribiendo la dirección    | La app te devuelve al **Panel Central** y muestra un aviso rojo unos 3 segundos: **Módulo no disponible en tu plan. Mejora a Profesional.** |
+| Una acción de un módulo que tu plan no incluye | Aviso: **Módulo no disponible en tu plan**                                                                                                  |
+| Invitar a un sexto usuario                     | Ventana **Límite de usuarios alcanzado**                                                                                                    |
+| Crear una segunda sede                         | Ventana **Límite de sedes alcanzado**                                                                                                       |
+
+### Ventana de límite de usuarios
+
+Aparece cuando pulsas **Invitar usuario** y tu cuenta ya tiene 5 usuarios. El botón no se apaga: lo pulsas y la ventana te explica. Dice:
+
+- Título: **Límite de usuarios alcanzado**
+- Descripción: **Mejorar a Profesional para poder añadir más usuarios.**
+- Una tarjeta de **Profesional** con el texto **5 sedes · hasta 10 usuarios**
+- Botones: **Ver planes** y **Cerrar**
+
+Si la invitación llega a enviarse al servidor justo cuando otro administrador acaba de llenar el cupo, verás el mismo aviso con este texto: **Alcanzaste el límite de 5 usuarios en tu plan SEMILLA. Mejora a Profesional para agregar más miembros a tu equipo.**
+
+Recuerda que el tope cuenta a todas las personas de la cuenta: administradores, operarios, usuarios desactivados e invitaciones que todavía no se aceptaron. Eliminar a un usuario libera su cupo; desactivarlo no. Debajo de la lista de Usuarios siempre ves el conteo, por ejemplo **3 de 5 usuarios del plan Semilla**.
+
+### Ventana de límite de sedes
+
+Aparece cuando pulsas **Nueva sede** y ya tienes 1 sede. Dice:
+
+- Título: **Límite de sedes alcanzado**
+- Descripción: **Mejorar a Profesional para poder añadir más sedes.**
+- Botones: **Ver planes** y **Cerrar**
+
+También puedes ver el texto **Alcanzaste el límite de 1 sede en tu plan SEMILLA. Mejora a Profesional para agregar más sedes.** Debajo de la lista de sedes siempre aparece **Tu plan permite hasta 1 sede.** La sede inactiva también cuenta; eliminar una sede libera el cupo.
+
+<Notice tone="info">
+  El botón **Ver planes** te lleva a la pantalla Suscripción. Ahí ves el estado de tu plan, tu
+  tarjeta y tus pagos, pero no se compra ni se cambia de plan desde esa pantalla. Para unirte a la
+  lista de espera de Profesional sigue los pasos de la siguiente sección.
+</Notice>
+
+## El plan Profesional está en preventa
+
+El plan Profesional está en preventa y tiene lista de espera. Dentro de la app no hay botón de compra ni de cambio de plan. Para unirte a la lista de espera, tienes dos caminos:
+
+<Steps title="Unirte a la lista de espera" subtitle="Toma unos minutos">
+  <Step title="Elige cómo contactarnos">
+    Puedes dejar tus datos en el formulario de
+    [https://terracoreapp.co/#demo](https://terracoreapp.co/#demo) o escribirnos por WhatsApp.
+  </Step>
+  <Step title="Si usas el formulario">
+    Entra a [https://terracoreapp.co/#demo](https://terracoreapp.co/#demo) y llena el formulario. Te
+    pide nombre, correo, WhatsApp, empresa, región, el tamaño de tu operación y aceptar el
+    tratamiento de datos.
+  </Step>
+  <Step title="Si usas WhatsApp">
+    Escríbenos al [+57 310 828 3088](https://wa.me/573108283088) y cuéntanos que quieres unirte a la
+    lista de espera del plan Profesional.
+  </Step>
+  <Step title="Espera nuestro contacto">
+    El equipo de TerraCore se comunica contigo para contarte cómo sigue. Mientras tanto, tu cuenta
+    Semilla sigue funcionando igual.
+  </Step>
+</Steps>
+
+## Qué pasa con tus datos si cambias de plan
+
+Tu cuenta sigue siendo la misma. No tienes que volver a registrarte ni a cargar nada.
+
+- **Lo que ya registraste se queda.** Animales, cultivos, insumos, lotes, vacunas, sedes y usuarios siguen donde están.
+- **Las funciones nuevas aparecen cuando el equipo de TerraCore confirma el cambio en tu cuenta.** Si no las ves de inmediato, cierra y vuelve a abrir la app con internet.
+- **Tus datos de Herramientas empiezan de cero.** En Semilla no se pueden guardar herramientas, así que el módulo estará vacío hasta que cargues las tuyas.
+
+<Notice tone="warning">
+  Si más adelante vuelves a un plan menor con más usuarios o sedes que el tope, esos usuarios y
+  sedes no se borran: simplemente no podrás crear más hasta bajar del tope. Consúltalo con el equipo
+  antes de decidir.
+</Notice>
+
+## Qué sigue funcionando igual en los dos planes
+
+- La prueba gratuita de 14 días es del plan Semilla y no pide tarjeta. Mira [Prueba gratuita](/empezar/prueba-gratuita/).
+- El cobro, la tarjeta y la cancelación funcionan igual: mira [Tarjeta y pagos](/suscripcion/tarjeta-pagos/) y [Cancelar la suscripción](/suscripcion/cancelar/).
+- El trabajo sin conexión, el Panel Central y la importación con CSV.
+
+## Siguientes pasos
+
+- [Roles y permisos](/equipo/roles-permisos/): quién puede hacer qué en tu cuenta.
+- [Sedes](/equipo/sedes/): cómo funcionan el tope de 1 sede y los accesos por sede.
+- [Preguntas frecuentes](/referencia/preguntas-frecuentes/): respuestas rápidas sobre planes.

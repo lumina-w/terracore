@@ -1,0 +1,226 @@
+---
+import Icon from '@atoms/Icon.astro';
+import type { ResolvedGroup } from '@utils/guide';
+
+// Grouped page links with a drop menu per group. `dark` = sidebar styling,
+// `light` = bottom sheet styling. The group that holds the current page starts open;
+// the rest of the open/closed state is remembered by scripts/sidebar.ts.
+interface Props {
+  groups: ResolvedGroup[];
+  current?: string;
+  theme?: 'dark' | 'light';
+}
+const { groups, current, theme = 'dark' } = Astro.props;
+---
+
+<nav class={`nav ${theme}`} aria-label="Contenido de la guía" data-nav>
+  {
+    groups.map((g) => {
+      const open = g.pages.some((p) => p.id === current);
+      return (
+        <div
+          class:list={['group', { holds: open }]}
+          data-group={g.id}
+          data-open={open ? '' : undefined}
+        >
+          <button
+            type="button"
+            class="head"
+            aria-expanded={open ? 'true' : 'false'}
+            aria-controls={`panel-${theme}-${g.id}`}
+            data-group-toggle
+            title={g.label}
+          >
+            <Icon name={g.icon} size={16} />
+            <span class="label">{g.label}</span>
+            <span class="chev">
+              <Icon name="chevron-down" size={14} />
+            </span>
+          </button>
+          <div class="panel" id={`panel-${theme}-${g.id}`}>
+            <div class="inner">
+              <div class="items">
+                {g.pages.map((p) => (
+                  <a
+                    href={`/${p.id}/`}
+                    class:list={['item', { on: p.id === current }]}
+                    aria-current={p.id === current ? 'page' : undefined}
+                    title={p.title}
+                  >
+                    <Icon name={p.icon} size={16} />
+                    <span class="text">{p.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    text-align: left;
+    cursor: pointer;
+  }
+  .label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chev {
+    display: flex;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  .group[data-open] > .head .chev {
+    transform: rotate(180deg);
+  }
+
+  /* Smooth drop: the panel grows from 0 to its content height. */
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .group[data-open] > .panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .nav[data-ready] .panel {
+    transition:
+      grid-template-rows var(--duration-slow) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard);
+  }
+  .inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .group[data-open] > .panel > .inner {
+    visibility: visible;
+  }
+  .nav[data-ready] .inner {
+    transition: visibility 0s linear var(--duration-slow);
+  }
+  .nav[data-ready] .group[data-open] > .panel > .inner {
+    transition-delay: 0s;
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0 8px 14px;
+    margin-left: 18px;
+    border-left: 1px solid var(--rule);
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+  }
+  .text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dark {
+    --rule: rgba(255, 255, 255, 0.1);
+  }
+  .dark .head {
+    color: var(--color-sidebar-item);
+  }
+  .dark .head:hover,
+  .dark .holds > .head {
+    color: #fff;
+  }
+  .dark .head:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .dark .item {
+    color: var(--color-sidebar-item);
+  }
+  .dark .item:hover {
+    color: #fff;
+  }
+  .dark .item.on {
+    background: var(--color-sidebar-active);
+    color: var(--color-sidebar-active-fg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .light {
+    --rule: var(--color-border);
+  }
+  .light .head {
+    color: var(--color-foreground);
+  }
+  .light .head:hover {
+    background: var(--color-muted);
+  }
+  .light .holds > .head {
+    color: var(--color-primary);
+  }
+  .light .item {
+    color: var(--color-foreground);
+  }
+  .light .item:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+  .light .item.on {
+    background: var(--color-primary-50);
+    color: var(--color-primary);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Collapsed desktop sidebar: icons only, every group shown, no group headers. */
+  :global(.shell[data-collapsed]) .head {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  :global(.shell[data-collapsed]) .inner {
+    visibility: visible;
+  }
+  :global(.shell[data-collapsed]) .items {
+    margin-left: 0;
+    padding: 0 0 8px;
+    border-left: none;
+  }
+  :global(.shell[data-collapsed]) .text {
+    display: none;
+  }
+</style>

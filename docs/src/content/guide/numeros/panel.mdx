@@ -1,0 +1,120 @@
+---
+title: 'Panel Central'
+summary: 'Tu resumen del día: animales, producción, insumos y alertas.'
+icon: 'layout-dashboard'
+---
+
+El Panel Central es la primera pantalla que ves al entrar a TerraCore. Reúne en una sola vista lo más importante de tu finca: cuántos animales tienes, cuánto produjiste este mes, cómo está tu bodega y qué requiere tu atención hoy. Úsalo como tu tablero de arranque: lo miras en un minuto y sabes por dónde empezar la jornada.
+
+Todo lo que ves en el Panel Central se calcula con los datos que ya registraste en los demás módulos. No hay nada que llenar aquí: si una tarjeta está en 0, es porque todavía no has registrado esa información.
+
+## Qué ves en la pantalla
+
+<Shot
+  title="Panel Central central"
+  hint="Panel Central completo con el encabezado Panel Central de la finca, las cuatro tarjetas de arriba, el gráfico Producción últimos 6 meses, la dona Distribución de animales activos, Consumo de insumos, Próximas vacunas, Stock bajo y Actividad reciente, todos con datos."
+/>
+
+El encabezado dice "Panel Central de" seguido del nombre de tu finca. Debajo hay cuatro tarjetas, tres gráficos y tres listas. Todos los roles ven el mismo Panel Central.
+
+### Las cuatro tarjetas
+
+<Fields
+  title="Tarjetas de arriba"
+  subtitle="Cada una es un acceso directo al módulo correspondiente"
+>
+  <Field name="Animales activos" tag="Automático">
+    Cuántos animales tienes sin contar los fallecidos. Ejemplo: 3 animales registrados, uno
+    Fallecido, muestran 2. El texto de abajo, como "+3 este mes", cuenta los animales que
+    registraste desde el primer día del mes. Al tocarla vas a Animales.
+  </Field>
+  <Field name="Producción mensual" tag="Automático">
+    La suma de la cantidad de todos tus lotes del mes en curso. Ejemplo: 180 L de leche y 20 kg de
+    queso suman 200. El texto de abajo compara con el mes anterior ("+12% vs mes anterior") cuando
+    el mes pasado tuvo producción. Si pasas el cursor por encima, aparece el **Desglose del mes**
+    por producto. Al tocarla vas a Producción.
+  </Field>
+  <Field name="Insumos disponibles" tag="Automático">
+    Cuántos insumos distintos tienes en el inventario, con el texto "ítems en stock". Ejemplo: 14
+    insumos. Al tocarla vas a Insumos.
+  </Field>
+  <Field name="Alertas stock crítico" tag="Automático">
+    Cuántos insumos están por debajo de su mínimo, con el texto "insumos requieren atención".
+    Ejemplo: un insumo con mínimo 20 kg y 15 kg en bodega cuenta; uno con exactamente 20 kg no. Al
+    tocarla vas a Insumos, ya filtrado por **Crítico**.
+  </Field>
+</Fields>
+
+Un aviso sobre las unidades: la **Producción mensual** suma las cantidades sin convertir unidades. Si mezclas litros, kilos y unidades, el total mezcla todo. Para ver cada producto por separado usa el desglose o la pantalla de [Producción](/finca/produccion/).
+
+### Gráficos
+
+- **Producción últimos 6 meses:** líneas por tipo de producto, mes a mes. Muestra si tu producción sube, baja o se mantiene. El enlace **Ver detalles** abre Producción con ese periodo. Si todavía no hay lotes ves el texto "Volumen de producción registrado en los últimos 6 meses".
+- **Distribución de animales activos:** una gráfica circular con tus animales sin fallecidos, separados por especie (bovino, porcino...). Sirve para ver de un vistazo cómo está compuesto tu hato.
+- **Consumo de insumos:** elige un lote en el selector para ver qué insumos consumió y cuánto. Si el lote no usó insumos verás "Este lote no registra insumos consumidos". Con **Todos los lotes** ves un resumen por categoría de tus insumos.
+
+### Listas
+
+- **Próximas vacunas:** hasta 6 vacunas que vencen en los próximos 30 días, con insignias de cuántas están **vencidas** y cuántas **por vencer**. Solo aparecen las que tienen resultado distinto de Exitoso y una fecha de próxima dosis que tú registraste. El botón **Ir a Salud Animal** te lleva a [Salud Animal](/finca/salud-animal/).
+- **Stock bajo:** hasta 5 insumos cuya cantidad todavía está por encima del mínimo, pero ya cerca (hasta 1,5 veces el mínimo). Muestra el mínimo ("Mín: 20 kg") y la cantidad actual. Los que ya están por debajo del mínimo no salen aquí porque están contados en la tarjeta **Alertas stock crítico**. El botón **Ver** abre Insumos filtrado por **Bajo**.
+- **Actividad reciente:** las últimas 5 acciones de tu equipo (quién registró, editó o eliminó algo). Lo que hiciste sin conexión y aún no se envió aparece primero con la marca **Pendiente**. El botón **Historial** abre la página de Actividad. Si eres Administrador ves la actividad de todo el equipo; si eres Operario, los avisos que te llegan a ti.
+
+## Accesos rápidos
+
+Casi todo en el Panel Central se puede tocar para ir directo al detalle:
+
+| Si tocas                                   | Vas a                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| Tarjeta **Animales activos**               | [Animales](/finca/animales/), sin los fallecidos                    |
+| Tarjeta **Producción mensual**             | [Producción](/finca/produccion/), últimos 30 días                   |
+| Tarjeta **Insumos disponibles**            | [Insumos](/finca/insumos/)                                          |
+| Tarjeta **Alertas stock crítico**          | [Insumos](/finca/insumos/) filtrado por Crítico                     |
+| **Ver detalles** del gráfico de producción | [Producción](/finca/produccion/), últimos 6 meses                   |
+| **Ir a Salud Animal**                      | [Salud Animal](/finca/salud-animal/)                                |
+| **Ver** en Stock bajo                      | [Insumos](/finca/insumos/) filtrado por Bajo                        |
+| **Historial** en Actividad reciente        | Página de actividad, ver [Notificaciones](/numeros/notificaciones/) |
+
+## Sedes y tipo de operación
+
+- **Sedes:** el filtro por sede aparece solo cuando tu cuenta tiene 2 o más sedes activas. En Semilla trabajas con una sola sede, así que el Panel Central siempre muestra todo junto y no verás selector.
+- **Operación ganadera:** el Panel Central no tiene tarjetas de cultivos. Ves animales, producción, insumos y alertas.
+- **Operación agrícola:** el Panel Central es el mismo y sigue mostrando las tarjetas y listas de animales y vacunas. Como tu menú no incluye Animales ni Salud Animal, al tocarlas la app te devuelve al Panel Central con el aviso "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." Puedes cambiar tu tipo de operación en [Estado de la cuenta](/suscripcion/estado-cuenta/) si lo necesitas.
+- **Operación mixta:** ves todo.
+
+<Notice tone="info">
+  Si tu operación es agrícola, ignora las tarjetas de animales y vacunas: seguirán en 0.
+</Notice>
+
+## Sin conexión
+
+El Panel Central funciona sin internet. Se calcula con los datos guardados en tu dispositivo, así que se actualiza al instante cuando registras algo, incluso sin señal.
+
+- Si registras un insumo o un lote sin conexión, las tarjetas cambian de inmediato. En **Actividad reciente** verás esa acción marcada como **Pendiente** hasta que se sincronice.
+- El nombre de tu finca y **Actividad reciente** dependen de datos guardados en la última conexión. Si nunca abriste el Panel Central con internet, la lista de actividad puede no cargar.
+- Con conexión, los datos se sincronizan solos cada minuto aproximadamente, y al volver la señal.
+- La primera vez que usas TerraCore en un dispositivo necesitas internet. Verás "Necesitas conectarte a internet la primera vez para configurar TerraCore en este dispositivo."
+
+Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
+
+## Cómo leerlo
+
+1. Empieza por **Alertas stock crítico**: si no está en 0, abre Insumos y repón.
+2. Mira **Producción mensual** y su comparación con el mes anterior. Una baja fuerte merece una revisión de lo que pasó.
+3. Revisa **Próximas vacunas** para no dejar vencer una dosis.
+4. Cierra con **Actividad reciente** para saber qué hizo tu equipo.
+
+Los números son una foto de lo que registraste. Si algo se ve raro, casi siempre falta un registro o está en otra unidad.
+
+## Siguientes pasos
+
+<Cards cols={3}>
+  <Card title="Insumos" icon="package" href="/finca/insumos/">
+    Atiende las alertas de stock.
+  </Card>
+  <Card title="Producción" icon="factory" href="/finca/produccion/">
+    Registra tus lotes del día.
+  </Card>
+  <Card title="Notificaciones" icon="bell" href="/numeros/notificaciones/">
+    Revisa avisos y actividad.
+  </Card>
+</Cards>
