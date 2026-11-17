@@ -35,12 +35,13 @@ test('every section welcome page fits without vertical scroll on desktop', async
   const sections = [
     { id: 'empezar', title: 'Empezar', count: 3 },
     { id: 'equipo', title: 'Tu equipo', count: 4 },
-    { id: 'finca', title: 'Tu finca', count: 5 },
-    { id: 'numeros', title: 'Tus números', count: 3 },
+    { id: 'finca', title: 'Tu finca', count: 6 },
+    { id: 'numeros', title: 'Tus números', count: 4 },
     { id: 'datos', title: 'Datos y conexión', count: 3 },
     { id: 'suscripcion', title: 'Tu suscripción', count: 4 },
     { id: 'flujos', title: 'Flujos de la app', count: 8 },
-    { id: 'referencia', title: 'Referencia', count: 4 },
+    { id: 'planes', title: 'Planes', count: 3 },
+    { id: 'referencia', title: 'Referencia', count: 3 },
   ];
 
   for (const s of sections) {

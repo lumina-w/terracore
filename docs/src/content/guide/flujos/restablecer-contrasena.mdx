@@ -22,12 +22,12 @@ Toca el botón del correo. Se abre la pantalla **Nueva contraseña**, que dice "
 </Step>
 <Step title="Escribe la contraseña y su confirmación">
 
-Escribe la contraseña nueva y repítela en el campo de confirmación. Mientras escribes, una lista de cuatro reglas marca cuáles ya cumples (ver abajo).
+Escribe la contraseña nueva en **Nueva contraseña** y repítela en **Confirmar contraseña**. Apenas empiezas a escribir, debajo del campo aparece una lista de cuatro reglas que marca cuáles ya cumples: **10 caracteres o más**, **Una mayúscula**, **Una minúscula** y **Un símbolo**. Con el ícono del ojo puedes mostrar u ocultar lo que escribes.
 
 </Step>
-<Step title="Toca Guardar nueva contraseña">
+<Step title="Toca Guardar cambios">
 
-El botón se activa cuando cumples las cuatro reglas y las dos contraseñas coinciden. Si no coinciden, ves "Las contraseñas no coinciden."
+El botón se activa cuando cumples las cuatro reglas y las dos contraseñas coinciden. Mientras esté apagado, al pasar el cursor dice "Faltan datos por llenar." Si las contraseñas no coinciden, ves "Las contraseñas no coinciden."
 
 </Step>
 <Step title="Espera la confirmación">
@@ -44,7 +44,7 @@ Escribe tu correo y la contraseña que acabas de crear. La anterior ya no entra.
 
 <Shot
   title="Nueva contraseña"
-  hint="Pantalla Nueva contraseña con el texto 'Ingresa tu nueva contraseña para TerraCore.', los campos de contraseña y confirmación, la lista de cuatro reglas con algunas marcadas y el botón Guardar nueva contraseña."
+  hint="Pantalla Nueva contraseña con el texto 'Ingresa tu nueva contraseña para TerraCore.', los campos de contraseña y confirmación, la lista de cuatro reglas con algunas marcadas, el botón Guardar cambios y el enlace Volver al inicio de sesión."
 />
 
 <Shot
@@ -64,6 +64,8 @@ Escribe tu correo y la contraseña que acabas de crear. La anterior ya no entra.
   </Field>
 </Fields>
 
+Si abriste la pantalla por error, toca **Volver al inicio de sesión**.
+
 Además de las cuatro reglas, TerraCore rechaza al guardar una contraseña muy común (como una secuencia de números o una palabra típica), una que sea solo números o una demasiado parecida a tu correo. Si pasa, elige otra más larga y personal.
 
 ## Vigencia del enlace y mensajes
@@ -75,19 +77,19 @@ Además de las cuatro reglas, TerraCore rechaza al guardar una contraseña muy c
 
 Si pediste varios enlaces, al usar uno los demás dejan de servir. Si abres un enlace ya usado o vencido, la app no te deja avanzar.
 
-| Mensaje                                                                                                                    | Qué significa                                                                         | Qué hacer                                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **El enlace es inválido o expiró.**                                                                                        | El enlace ya se usó, venció o fue reemplazado por otro más nuevo.                     | Pide uno nuevo con **¿Olvidaste tu contraseña?**. Si eras un invitado, pídele a tu Administrador que te reenvíe la invitación. |
-| **Token inválido o expirado.**                                                                                             | Abriste la pantalla sin pasar por el enlace del correo, o el enlace llegó incompleto. | Abre el enlace completo desde el correo.                                                                                       |
-| **Las contraseñas no coinciden.**                                                                                          | La confirmación es distinta a la contraseña.                                          | Escríbelas de nuevo.                                                                                                           |
-| **Mínimo 10 caracteres.** / **Al menos una mayúscula.** / **Al menos una minúscula.** / **Al menos un carácter especial.** | A la contraseña le falta esa regla.                                                   | Corrígela hasta que las cuatro reglas queden marcadas.                                                                         |
-| **Sin conexión. Verifica tu red.**                                                                                         | No hay internet.                                                                      | Conéctate y repite.                                                                                                            |
-| **Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo.**                                                 | Llegaste al límite de 5 intentos por hora entre pedir y usar enlaces.                 | Espera un rato y vuelve a intentar.                                                                                            |
+| Mensaje                                                                                                           | Qué significa                                                                         | Qué hacer                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **El enlace es inválido o expiró.**                                                                               | El enlace ya se usó, venció o fue reemplazado por otro más nuevo.                     | Pide uno nuevo con **¿Olvidaste tu contraseña?**. Si eras un invitado, pídele a tu Administrador que te reenvíe la invitación. |
+| **Token inválido o expirado.**                                                                                    | Abriste la pantalla sin pasar por el enlace del correo, o el enlace llegó incompleto. | Abre el enlace completo desde el correo.                                                                                       |
+| **Las contraseñas no coinciden.**                                                                                 | La confirmación es distinta a la contraseña.                                          | Escríbelas de nuevo.                                                                                                           |
+| Una regla sin marcar en la lista (**10 caracteres o más**, **Una mayúscula**, **Una minúscula** o **Un símbolo**) | A la contraseña le falta esa regla y el botón sigue apagado.                          | Corrígela hasta que las cuatro reglas queden marcadas.                                                                         |
+| **Sin conexión. Verifica tu red.**                                                                                | No hay internet.                                                                      | Conéctate y repite.                                                                                                            |
+| **Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo.**                                        | Llegaste al límite de 5 intentos por hora entre pedir y usar enlaces.                 | Espera un rato y vuelve a intentar.                                                                                            |
 
 ## Qué cambia y qué no
 
 - Tu contraseña anterior deja de servir apenas guardas la nueva.
-- Tu sesión se cierra en todos los dispositivos donde estaba abierta. Restablecer la contraseña (o cambiarla desde tu perfil) saca tu cuenta de esos dispositivos: la próxima vez que alguien los use, la app pide ingresar de nuevo, y solo entra quien tenga la contraseña nueva. Si crees que alguien más usó tu cuenta, cambia la contraseña: eso cierra también su sesión.
+- Tu sesión se cierra en todos los dispositivos donde estaba abierta. Restablecer la contraseña (o cambiarla desde tu perfil) saca tu cuenta de esos dispositivos: la próxima vez que alguien los use, la app lo lleva a la pantalla de ingreso con el aviso "Tu sesión terminó y debes iniciar sesión de nuevo. Si no puedes entrar, pide a la persona administradora de tu cuenta que revise tu usuario.", y solo entra quien tenga la contraseña nueva. Si crees que alguien más usó tu cuenta, cambia la contraseña: eso cierra también su sesión.
 - Lo que tenías sin sincronizar en un dispositivo no se pierde: se conserva y se envía cuando vuelves a entrar ahí con tu misma cuenta.
 - TerraCore no te manda un correo de aviso por el cambio.
 - Si tu cuenta nació con Google, este es uno de los caminos para crear tu primera contraseña (el otro es la pestaña **Contraseña** de [Mi perfil](/equipo/perfil/), sin pedir la actual). Desde entonces puedes entrar con Google o con correo y contraseña.
@@ -95,4 +97,4 @@ Si pediste varios enlaces, al usar uno los demás dejan de servir. Si abres un e
 
 ## Quién lo ve
 
-Cualquier persona con un enlace válido, Administrador u Operario, sin necesidad de tener sesión iniciada.
+Cualquier persona con un enlace válido, con cualquier rol, sin necesidad de tener sesión iniciada.

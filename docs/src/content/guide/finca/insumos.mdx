@@ -1,474 +1,303 @@
 ---
 title: 'Insumos'
-summary: 'Controla tu inventario, movimientos de stock y alertas de stock bajo.'
+summary: 'Controla tu inventario de insumos, sus movimientos de stock y las alertas de stock bajo.'
 icon: 'package'
 ---
 
-Insumos es tu bodega dentro de TerraCore: alimentos, medicamentos, vacunas, fertilizantes, combustible y todo lo que usas para trabajar la finca. Sirve para saber cuánto tienes de cada cosa, cuánto vale, quién lo movió y cuándo se está acabando. Lo usas cada vez que compras algo, lo gastas o quieres revisar el estado de tu bodega.
+Insumos es tu bodega dentro de TerraCore: alimentos, medicamentos, vacunas, fertilizantes, combustible y todo lo que usas para trabajar la finca. Sirve para saber cuánto tienes de cada cosa, dónde está guardado, cuánto vale, quién lo movió y cuándo se está acabando. Lo usas cada vez que compras algo, lo gastas o quieres revisar tu bodega.
 
-El módulo tiene **dos vistas**: **Inventario**, que es la foto de lo que tienes hoy, y **Movimientos**, que es el historial de cada entrada y salida. El stock de cada insumo cambia solo por movimientos, y cada movimiento queda con su razón, su fecha y la persona que lo hizo, así que siempre puedes ver de dónde salió la cantidad que tienes hoy.
+El módulo tiene **dos vistas**: **Inventario**, que es la foto de lo que tienes hoy, y **Movimientos**, que es el historial de cada entrada y salida. El stock de cada insumo cambia solo por movimientos, y cada movimiento queda con su motivo, su fecha y la persona que lo hizo. Insumos aparece en el menú lateral, en el grupo **Recursos**.
 
 <Notice tone="info">
-  Para crear insumos necesitas tener tu sede creada: tus insumos quedan en ella. Mira [Tu sede es
-  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+  Para crear insumos necesitas tu sede creada: cada insumo queda en una sede y en una ubicación de
+  ella (si aún no tienes ubicaciones, puedes agregar una desde el mismo formulario). Mira [Tu sede
+  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
-## Las dos vistas de Insumos
+## Qué ves en la pantalla
 
-Arriba de la pantalla ves dos pestañas. Cambias de una a otra con un toque.
+Arriba ves el título **Inventario de insumos** y la frase "Alimentos, medicamentos y demás suministros con su stock, costo y proveedor. Cada entrada o salida queda en Movimientos, y el nivel de stock te avisa cuando un insumo baja de su mínimo." A la derecha están **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar insumo** (Administrador y Operario). Cuando marcas insumos en la tabla aparece **Eliminar N insumos** (solo Administrador).
+
+Debajo están las tarjetas de resumen y la lista, con el buscador, las pestañas **Inventario** y **Movimientos** en el centro y los chips de stock a la derecha.
 
 <Shot
-  title="Pestañas Inventario y Movimientos"
-  hint="Parte superior de la pantalla Insumos con las dos pestañas, Inventario (activa) y Movimientos, y debajo las cuatro tarjetas de resumen."
+  src="/capturas/insumos-inventario.webp"
+  alt="Pantalla Inventario de insumos con las cuatro tarjetas de resumen, buscador, pestañas Inventario y Movimientos, chips de stock y tabla de insumos"
+  title="Pantalla Insumos"
+  hint="Pantalla Inventario de insumos con las cuatro tarjetas (Ítems en inventario, Stock crítico, Stock bajo, Valor del inventario), el buscador, las pestañas Inventario y Movimientos, los chips Todos, Suficiente, Bajo y Crítico, y la tabla con al menos 6 insumos."
 />
 
-| Vista           | Para qué sirve                                                                  | Qué muestra                                                                            | Qué puedes hacer ahí                                                                                         |
-| --------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Inventario**  | Saber cuánto tienes hoy de cada insumo, cuánto vale y cuáles se están acabando. | Una fila por insumo, con cantidad, mínimo, proveedor y estado de stock.                | Crear, editar y eliminar insumos, ajustar stock, importar CSV, escribir notas y abrir el historial de stock. |
-| **Movimientos** | Revisar qué entró y qué salió, cuándo, por qué razón y quién lo hizo.           | Una fila por cada entrada o salida de todos tus insumos, con el stock antes y después. | Filtrar el historial y corregir un movimiento con **Invertir** o **Eliminar**, según tus permisos.           |
+### Tarjetas de resumen
 
-Una forma sencilla de pensarlo: en **Inventario** ves el resultado y en **Movimientos** ves la historia que lo explica.
+| Tarjeta                  | Qué muestra                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| **Ítems en inventario**  | Cuántos insumos tienes y cuántos tienen stock suficiente. El detalle los reparte por tipo.            |
+| **Stock crítico**        | Cuántos insumos están por debajo de su mínimo, con sus nombres.                                       |
+| **Stock bajo**           | Cuántos están en el mínimo o hasta 1,5 veces por encima de él.                                        |
+| **Valor del inventario** | Lo que vale tu bodega: cantidad en stock por costo unitario. Te dice cuántos insumos no tienen costo. |
 
 ## Vista Inventario
 
-<Shot
-  title="Pantalla Insumos"
-  hint="Pantalla Insumos con las cuatro tarjetas de resumen arriba (Ítems en inventario, Stock crítico, Stock bajo, Valor del inventario), el buscador, los chips de categoría, los botones Nuevo insumo e Importar CSV, y la tabla con al menos 6 insumos en estados Crítico, Bajo y OK."
-/>
+La tabla tiene una fila por insumo. Las columnas, en este orden, son: **ID**, **Nombre**, **Tipo**, **Proveedor**, **Cantidad**, **Contenido**, **Mínimo**, **Ubicación**, **Sede**, **Stock**, **Última compra**, **Costo unit.**, **Fecha creación**, **Notas** y **Acciones**. La tabla muestra 25 insumos por página (puedes cambiarlo a 10, 50 o 100).
 
-Arriba hay cuatro tarjetas de resumen:
+En cada fila encuentras **Ajustar stock**, **Historial de stock**, **Editar** y, solo para el Administrador, **Eliminar**. Al tocar el nombre se abre la ficha del insumo, con su tipo, proveedor, cantidad, mínimo, ubicación, sede, costo unitario, valor total, última compra, días desde la compra y su historial de movimientos. En la ficha están **Cerrar**, **Editar**, **Eliminar** y **Ajustar stock**, según tu rol.
 
-| Tarjeta                  | Qué muestra                                                                        |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| **Ítems en inventario**  | Cuántos insumos distintos tienes registrados.                                      |
-| **Stock crítico**        | Cuántos insumos están por debajo de su mínimo.                                     |
-| **Stock bajo**           | Cuántos insumos todavía están por encima del mínimo, pero ya cerca de él.          |
-| **Valor del inventario** | Lo que vale tu bodega: para cada insumo, cantidad por costo unitario, todo sumado. |
+Si aún no tienes insumos verás "Sin insumos registrados" y "Agrega tu primer insumo o impórtalos desde una plantilla."
 
-Debajo están el buscador, los chips de categoría y la tabla de insumos, con una fila por cada insumo. Arriba a la derecha están los botones **Nuevo insumo** y, solo para el Administrador, **Importar CSV**.
+### Qué significa Suficiente, Bajo y Crítico
 
-### Qué muestra cada columna
+| Estado                                   | Cuándo aparece                                                                   | Qué hacer                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------- |
+| <Badge tone="error">Crítico</Badge>      | La cantidad es menor que el mínimo que definiste.                                | Repón pronto. TerraCore te avisa. |
+| <Badge tone="warning">Bajo</Badge>       | No está por debajo del mínimo, pero es igual o menor a 1,5 veces el mínimo.      | Ve planeando la compra.           |
+| <Badge tone="success">Suficiente</Badge> | La cantidad está por encima de 1,5 veces el mínimo, o el insumo no tiene mínimo. | Nada.                             |
 
-| Columna            | Qué muestra                                                                                                 | Para qué te sirve                                        |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **Código**         | El identificador del insumo, como `INS-001`.                                                                | Nombrarlo sin confusión, aunque dos insumos se parezcan. |
-| **Nombre**         | El nombre con el que lo registraste.                                                                        | Reconocerlo rápido.                                      |
-| **Categoría**      | Alimento, Medicamento, Vacuna, Fertilizante y las demás.                                                    | Agrupar y filtrar la bodega.                             |
-| **Cantidad**       | Lo que tienes hoy, con su unidad (por ejemplo 100 kg).                                                      | Saber cuánto hay. Cambia solo con movimientos.           |
-| **Mínimo**         | La cantidad por debajo de la cual quieres que te avise.                                                     | Es la referencia del estado de stock.                    |
-| **Proveedor**      | A quién le compras, tal como lo escribiste.                                                                 | Saber a quién llamar cuando toca reponer.                |
-| **Costo unitario** | Lo que te cuesta una unidad, en pesos.                                                                      | Con él se calcula el valor del inventario.               |
-| **Última compra**  | La fecha de tu última compra.                                                                               | Ver hace cuánto no repones un insumo.                    |
-| **Estado**         | <Badge tone="error">Crítico</Badge>, <Badge tone="warning">Bajo</Badge> u <Badge tone="success">OK</Badge>. | Decidir qué comprar primero.                             |
-
-En cada fila encuentras estas acciones:
-
-- **Editar:** corrige nombre, categoría, mínimo, proveedor, costo unitario, última compra y notas.
-- **Ajustar stock:** registra una entrada o una salida de cantidad.
-- **Historial de stock:** abre solo los movimientos de ese insumo.
-- **Eliminar:** solo la ve el Administrador.
-
-La exportación solo aplica al plan Profesional. Más información en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
-
-### Qué significa Crítico, Bajo y OK
-
-Cada insumo tiene un estado según su cantidad y su mínimo:
-
-| Estado                              | Cuándo aparece                                                                          | Qué hacer                                     |
-| ----------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------- |
-| <Badge tone="error">Crítico</Badge> | La cantidad es menor que el mínimo que definiste.                                       | Repón pronto. TerraCore te avisa.             |
-| <Badge tone="warning">Bajo</Badge>  | La cantidad no está por debajo del mínimo, pero es igual o menor a 1,5 veces el mínimo. | Es un aviso temprano: ve planeando la compra. |
-| <Badge tone="success">OK</Badge>    | La cantidad está por encima de 1,5 veces el mínimo.                                     | Nada.                                         |
-
-Ejemplo: un insumo con mínimo 20 kg está en **Crítico** con 19 kg, en **Bajo** con 20 kg hasta 30 kg, y en **OK** con más de 30 kg.
-
-Un insumo con mínimo 0 nunca aparece en **Crítico**, porque nunca baja del mínimo. Si no quieres alertas para un insumo, déjale el mínimo en 0.
-
-## Categorías
-
-Cada insumo pertenece a una categoría: Alimento, Medicamento, Vacuna, Fertilizante, Pesticida, Combustible, Forraje, Semillas, Limpieza, Suplementos u Otro. Los chips de categoría arriba de la tabla filtran la lista con un toque.
+Ejemplo: con mínimo 20 kg, un insumo está en **Crítico** con 19 kg, en **Bajo** desde 20 kg hasta 30 kg y en **Suficiente** con más de 30 kg. Con mínimo 0 nunca aparece en Crítico.
 
 ## Qué datos guardas
 
-<Fields title="Datos del insumo" subtitle="Lo que registras en el formulario Nuevo insumo">
-  <Field name="Código" tag="Automático">
-    TerraCore sugiere el siguiente libre, con la forma `INS-001`, `INS-002`. Aparece de solo
-    lectura: no lo escribes tú.
-  </Field>
-  <Field name="Nombre" tag="Obligatorio">
-    El nombre con el que lo reconoces, por ejemplo "Concentrado 18%" o "Vacuna aftosa". No puede
-    repetirse: si ya existe uno igual (sin importar mayúsculas, tildes o espacios) la app muestra
-    "Ya existe un insumo con ese nombre."
-  </Field>
-  <Field name="Categoría" tag="Obligatorio">
-    Una de las once categorías de la lista. Ejemplo: Forraje para el concentrado, Medicamento para
-    la ivermectina, Combustible para el ACPM.
-  </Field>
-  <Field name="Cantidad" tag="Obligatorio">
-    Lo que tienes hoy. Solo se escribe al crear el insumo. Después, la cantidad cambia únicamente
-    con movimientos (ajustar stock, producción, salud animal). Admite hasta tres decimales.
-    Ejemplos: 100 kg de concentrado, 0,5 L de desparasitante, 1,25 kg de sal. Máximo 99.999.999,999.
-  </Field>
-  <Field name="Unidad" tag="Obligatorio">
-    L, kg, unidad, saco, caja, g o ml. Ejemplo: kg para el concentrado, L para el combustible. Se
-    elige al crear y después queda de solo lectura.
-  </Field>
-  <Field name="Mínimo (alerta)" tag="Obligatorio">
-    La cantidad por debajo de la cual quieres que el insumo se considere Crítico y que TerraCore te
-    avise. No puede ser negativo y admite hasta tres decimales. Ejemplo: si tienes 100 kg y quieres
-    enterarte cuando queden menos de 20 kg, escribe 20.
-  </Field>
-  <Field name="Proveedor" tag="Obligatorio">
-    Texto libre con el nombre de a quién le compras. No está conectado a ninguna lista de
-    proveedores: lo escribes tal cual. Ejemplo: "Agropecuaria Solla".
-  </Field>
-  <Field name="Costo unitario (COP)" tag="Obligatorio">
-    Lo que te cuesta una unidad, en pesos. No puede ser negativo; escribe 0 si no tuvo costo.
-    Ejemplo: $ 18.500 por saco. Con este dato se calcula el valor del inventario y lo que gastas en
-    insumos cada vez que entra stock (ver [Finanzas](/numeros/finanzas/)).
-  </Field>
-  <Field name="Última compra" tag="Obligatorio">
-    La fecha de tu última compra, por ejemplo 3 de octubre de 2026. No puede ser una fecha futura:
-    la app muestra "La fecha no puede ser futura." y no te deja guardar hasta que la corrijas.
-    Cuando registras una entrada de stock, esta fecha pasa a ser la de hoy.
-  </Field>
-  <Field name="Campos opcionales" tag="Opcional">
-    Notas.
-  </Field>
+<Fields title="Datos del insumo" subtitle="Lo que completas en el formulario Nuevo insumo">
+<Field name="ID" tag="Automático">
+
+TerraCore lo asigna con el prefijo del tipo y el siguiente número libre: `ALI` Alimento, `MED` Medicamento, `VAC` Vacuna, `FER` Fertilizante, `PES` Pesticida, `COM` Combustible, `FOR` Forraje, `SEM` Semillas, `LIM` Limpieza, `SUP` Suplementos, `OTR` Otro. Ejemplo: `FOR-001`. Si cambias el tipo de un insumo nuevo, el ID se recalcula.
+
+</Field>
+<Field name="Nombre" tag="Obligatorio">
+
+El nombre con el que lo reconoces, por ejemplo "Concentrado 18%" o "Vacuna aftosa". No puede repetirse dentro de la misma sede (sin importar mayúsculas, tildes ni espacios): verás "Ya existe un insumo con ese nombre en esta sede." Es importante porque Salud Animal busca por nombre el insumo de una vacuna.
+
+</Field>
+<Field name="Tipo" tag="Obligatorio">
+
+Alimento, Medicamento, Vacuna, Fertilizante, Pesticida, Combustible, Forraje, Semillas, Limpieza, Suplementos u Otro. Se elige al crear y después queda bloqueado. Ejemplo: Medicamento para la ivermectina, Combustible para el ACPM.
+
+</Field>
+<Field name="Cantidad" tag="Obligatorio">
+
+Lo que tienes hoy. Solo se escribe al crear el insumo; después cambia únicamente con movimientos. Admite hasta tres decimales. Ejemplos: 100 kg de concentrado, 0,5 L de desparasitante.
+
+</Field>
+<Field name="Unidad" tag="Obligatorio">
+
+L, kg, unidad, saco, caja, g o ml. Se elige al crear y después queda bloqueada. Producción y Salud Animal descuentan en esta unidad.
+
+</Field>
+<Field name="Mínimo (alerta)" tag="Obligatorio">
+
+La cantidad por debajo de la cual el insumo pasa a Crítico y TerraCore te avisa. Admite hasta tres decimales. Ejemplo: si quieres enterarte cuando queden menos de 20 kg, escribe 20.
+
+</Field>
+<Field name="Ubicación" tag="Obligatorio">
+
+Dónde se guarda dentro de la sede, elegido de las ubicaciones de esa sede. Ejemplos: Bodega, Cuarto frío. Toca **+** dentro de la lista para agregar una nueva.
+
+</Field>
+<Field name="Sede" tag="Obligatorio">
+
+La sede del insumo. Con una sola sede aparece ya puesta. Si tienes varias, el insumo nuevo queda en la sede que elegiste en el selector del encabezado, y al editarlo puedes cambiarla.
+
+</Field>
+<Field name="Costo unitario (COP)" tag="Obligatorio">
+
+Lo que cuesta una unidad, en pesos. Escribe 0 si no tuvo costo. Ejemplo: $ 18.500 por saco. Con él se calcula el valor del inventario y el costo de lo que consumes.
+
+</Field>
+<Field name="Fecha de creación" tag="Automático">
+
+La pone el sistema al guardar y no se edita.
+
+</Field>
+<Field name="Campos opcionales" tag="Opcional">
+  Proveedor, Contenido por unidad, Unidad del contenido, Última compra, Notas.
+</Field>
 </Fields>
 
-Al crear un insumo se piden todos los campos menos **Notas**. Si algún campo obligatorio está vacío o tiene un error, el botón **Guardar** queda deshabilitado hasta que lo corrijas. Al editar un insumo antiguo, la app solo te exige lo que ya tenía lleno.
+Algunas reglas de los opcionales que conviene saber: el **Proveedor** se elige de los proveedores activos que registraste en Finanzas, pestaña **Proveedores** ("Elige un proveedor"); si escribes uno que no está, ves "Elige un proveedor registrado en Finanzas." Si en Finanzas no tienes la pestaña **Proveedores**, el campo es texto libre y te sugiere los que ya escribiste; la **Última compra** no puede ser una fecha futura ("La fecha no puede ser futura."); **Notas** admite hasta 500 caracteres. **Contenido por unidad** y **Unidad del contenido** van juntos y sirven cuando aplicas el insumo en otra unidad: una caja de vacuna con 200 ml lleva 200 y ml, y así Salud Animal puede descontar una dosis en ml de un stock guardado en cajas.
+
+Mientras falte algo, **Guardar cambios** queda desactivado. Al editar un insumo antiguo, la app solo te exige lo que ya tenía lleno.
 
 ## Paso a paso
 
 <Steps title="Crear un insumo" subtitle="Toma 1 minuto">
-  <Step title="Abre Insumos">En el menú lateral, toca **Insumos**.</Step>
-  <Step title="Toca Nuevo insumo">
-    Se abre el formulario con el código ya sugerido (por ejemplo `INS-001`).
-  </Step>
+  <Step title="Abre Insumos">En el menú lateral, dentro de **Recursos**, toca **Insumos**.</Step>
+  <Step title="Toca Agregar insumo">Se abre **Nuevo insumo** con el ID ya asignado.</Step>
   <Step title="Completa los datos">
-    Llena nombre, categoría, cantidad, unidad, mínimo, proveedor, costo unitario y fecha de última
-    compra. Agrega una nota si quieres.
+    Elige el tipo, escribe nombre, cantidad, unidad, mínimo y costo unitario, y elige la ubicación.
   </Step>
-  <Step title="Guarda">
-    Toca **Guardar**. Verás un aviso como "Concentrado 18% agregado" y el insumo aparece en la
-    tabla.
-  </Step>
+  <Step title="Guarda">Toca **Guardar cambios**. Verás "Insumo Concentrado 18% agregado".</Step>
 </Steps>
 
-Si creas el insumo con una cantidad mayor que 0, TerraCore registra solo un movimiento de entrada con la razón **Inventario inicial**. Si lo creas con cantidad 0, no se registra ningún movimiento.
+<Shot
+  src="/capturas/insumos-nuevo.webp"
+  alt="Formulario Nuevo insumo con ID automático, tipo, proveedor, cantidad, unidad, mínimo, ubicación y costo unitario"
+  title="Formulario Nuevo insumo"
+  hint="Ventana Nuevo insumo con los campos completos antes de guardar."
+/>
 
-<Steps title="Editar un insumo" subtitle="Para corregir nombre, mínimo, proveedor, costo o fecha">
-  <Step title="Abre la edición">En la fila del insumo, toca **Editar**.</Step>
-  <Step title="Cambia lo que necesites">
-    Puedes cambiar nombre, categoría, mínimo, proveedor, costo unitario, última compra y notas.
-    **Cantidad** y **Unidad** aparecen bloqueadas.
-  </Step>
-  <Step title="Guarda">
-    Toca **Guardar**. Tu equipo recibe un aviso de actividad con lo que cambió.
-  </Step>
-</Steps>
+Si creas el insumo con una cantidad mayor que 0, TerraCore registra un movimiento de entrada con el motivo **Inventario inicial**.
 
-Para cambiar la cantidad no se edita el insumo: se usa **Ajustar stock** (más abajo). Así el historial siempre explica de dónde sale cada número.
+Para editarlo, toca **Editar**: puedes cambiar todo menos el ID, el tipo, la cantidad y la unidad. Verás "Insumo Concentrado 18% actualizado". Para cambiar solo la nota, toca la nota en la columna **Notas** (o "Agregar nota…"); verás "Nota de Concentrado 18% guardada". Cambiar una nota no mueve el stock.
 
-## Buscar y filtrar en Inventario
+<Shot
+  src="/capturas/insumos-editar.webp"
+  alt="Formulario Editar Concentrado 18% mostrando ID, tipo, cantidad y unidad bloqueados y los demás campos editables"
+  title="Editar insumo"
+  hint="Ventana Editar insumo con los campos de identidad bloqueados y los campos editables listos para guardar."
+/>
 
-La tabla de **Inventario** se filtra al instante, sin esperar al servidor:
+## Buscar y filtrar
 
-- **Buscador:** escribe parte del nombre o del código.
-- **Chips de categoría:** toca una categoría para ver solo esos insumos.
-- **Filtros por columna:** cantidad, mínimo, costo unitario y fecha de última compra.
-- **Orden:** toca el encabezado de una columna para ordenar.
-- **Tamaño de página:** la tabla muestra 25 insumos por página por defecto.
-- **Limpiar filtros:** quita todos los filtros de una vez.
+- **Buscador:** "Buscar nombre, ID o proveedor…". También encuentra por tipo, ubicación, sede y estado de stock.
+- **Chips de stock:** **Todos**, **Suficiente**, **Bajo** y **Crítico**, con su cantidad.
+- **Filtros por columna:** toca el encabezado para ordenar o filtrar: listas con casillas (Tipo, Proveedor, Ubicación, Sede, Stock), mínimo y máximo (Cantidad, Contenido, Mínimo, Costo unit.) y rango de fechas (Última compra).
+- **Limpiar filtros:** quita todo de una vez.
 
-Desde el Panel Central puedes llegar ya filtrado: la tarjeta de alertas abre Insumos solo con los **Crítico**, y el enlace de la lista Stock bajo abre solo los **Bajo**.
+Desde el [Panel Central](/numeros/panel/) llegas ya filtrado: la alerta de stock abre los **Crítico** y la lista de stock bajo abre los **Bajo**.
 
 ## Vista Movimientos
 
-Un movimiento es cualquier cambio en la cantidad de un insumo. Hay dos tipos: **entrada** (suma) y **salida** (resta). La pestaña **Movimientos** es el libro de esos cambios: te sirve para saber por qué un insumo tiene la cantidad que tiene, quién hizo cada cambio y cuándo.
+Un movimiento es cualquier cambio en la cantidad de un insumo: una **entrada** suma y una **salida** resta. La pestaña **Movimientos** es el registro de todas las entradas y salidas: ajustes manuales, consumos por producción y aplicación de vacunas.
 
 <Shot
+  src="/capturas/insumos-movimientos.webp"
+  alt="Pestaña Movimientos de Insumos con la tabla de entradas y salidas, motivos, responsables, fechas, notas y botones Invertir y Eliminar"
   title="Pestaña Movimientos"
-  hint="Pestaña Movimientos de Insumos con la lista de movimientos: cantidad con signo más o menos, stock antes y después, insignia de la razón, nota entre comillas, fecha y usuario. Filtros arriba y botones Invertir y Eliminar en cada fila."
+  hint="Pestaña Movimientos con la tabla Nombre / ID, Tipo, Cantidad, Anterior, Nuevo, Motivo, Responsable, Fecha, Notas y los botones Invertir y Eliminar en cada fila."
 />
 
-### Qué muestra cada columna
+Las columnas son **Nombre / ID**, **Tipo** (Entrada o Salida), **Cantidad**, **Anterior** y **Nuevo** (el stock antes y después), **Motivo**, **Responsable**, **Fecha**, **Notas** y **Acciones**. Todas menos Notas y Acciones se pueden filtrar desde su encabezado. Para ver solo los movimientos de un insumo, abre su **Historial de stock** desde la fila o mira su ficha.
 
-La pestaña lista todos los movimientos de todos tus insumos. Cada fila trae:
-
-| Dato                      | Qué muestra                                                                                | Ejemplo                               |
-| ------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
-| **Cantidad con signo**    | Cuánto se movió. Con **+** es una entrada y con **-** es una salida.                       | +50 kg o -44 kg                       |
-| **Stock antes y después** | El stock del insumo justo antes y justo después del movimiento.                            | 56 kg a 106 kg                        |
-| **Razón**                 | Una insignia con el motivo del movimiento (ver la tabla de abajo).                         | Producción registrada                 |
-| **Nota**                  | El comentario que se escribió, entre comillas. Si no hay, queda vacío.                     | "Compra a Solla, factura 1234"        |
-| **Fecha**                 | Cuándo ocurrió.                                                                            | 3 de octubre de 2026                  |
-| **Usuario**               | La persona que lo registró.                                                                | El nombre del Administrador           |
-| **Invertir y Eliminar**   | Los botones para corregir el movimiento. Se activan o se ponen en gris según tus permisos. | Ver la sección Revertir un movimiento |
-
-Fíjate en el stock antes y después: si no te cuadra una cantidad, esas dos cifras te dicen exactamente cuánto había y cuánto quedó en cada paso.
-
-### Cómo filtrar los movimientos
-
-Arriba de la lista puedes combinar estos filtros:
-
-- **Tipo:** solo entradas o solo salidas.
-- **Razón:** solo los movimientos de un motivo, por ejemplo **Producción registrada**.
-- **Insumo:** solo los de un insumo.
-- **Usuario:** solo los que hizo una persona.
-- **Fecha:** solo los de un día o un rango de fechas.
-
-La lista se pagina de 25 en 25. Para ver de una vez todos los movimientos de un solo insumo, también puedes abrir su **Historial de stock** desde su fila en **Inventario**.
-
-### De dónde sale el stock y adónde va
-
-| Razón                     | Cuándo se genera                                                                                                                                                                                                                  | Tipo             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| **Inventario inicial**    | Al crear un insumo con cantidad mayor que 0 (o al importarlo con cantidad).                                                                                                                                                       | Entrada          |
-| **Ajuste manual**         | Cuando usas **Ajustar stock** o inviertes un movimiento.                                                                                                                                                                          | Entrada o salida |
-| **Producción registrada** | Cuando registras un lote en [Producción](/finca/produccion/) que consume ese insumo (salida), cuando editas los insumos de ese lote (salida o entrada, por la diferencia) y cuando lo borras (entrada que devuelve lo consumido). | Entrada o salida |
-| **Vacuna registrada**     | Cuando registras una vacuna en [Salud Animal](/finca/salud-animal/) que descuenta su dosis de ese insumo o que lo usa como insumo (salida), y cuando eliminas ese registro (entrada que devuelve lo descontado).                  | Entrada o salida |
-
-Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud Animal, o cuando registras una salida. También sube cuando editas un lote para que consuma menos o cuando lo borras, y cuando eliminas una vacunación: TerraCore devuelve esos insumos por ti. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
+| Motivo                    | Cuándo se genera                                                                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Inventario inicial**    | Al crear o importar un insumo con cantidad mayor que 0.                                                                                                          |
+| **Ajuste manual**         | Al usar **Ajustar stock** o al invertir un movimiento.                                                                                                           |
+| **Producción registrada** | Cuando un lote de [Producción](/finca/produccion/) consume el insumo, cuando editas sus insumos (por la diferencia) y cuando lo borras o lo anulas (devolución). |
+| **Vacuna registrada**     | Cuando una vacunación de [Salud Animal](/finca/salud-animal/) descuenta su dosis o el insumo usado, y cuando eliminas ese registro (devolución).                 |
 
 ### Ajustar stock
 
 Usa **Ajustar stock** cuando compras algo (entrada) o cuando gastas o pierdes algo fuera de Producción y Salud Animal (salida).
 
-<Shot
-  title="Ajustar stock"
-  hint="Ventana Ajustar stock con el selector Entrada o Salida, la cantidad, la nota, la línea Resultado con el stock final y el botón Confirmar entrada."
-/>
-
 <Steps title="Registrar una entrada o una salida" subtitle="Toma menos de 1 minuto">
-  <Step title="Abre Ajustar stock">En la fila del insumo, toca **Ajustar stock**.</Step>
-  <Step title="Elige el tipo">Selecciona **Entrada** si suma o **Salida** si resta.</Step>
-  <Step title="Escribe la cantidad y una nota">
-    La cantidad debe ser mayor que 0 y admite hasta tres decimales (por ejemplo 0,5 o 1,25). La nota
-    es opcional pero ayuda, por ejemplo "Compra a Solla, factura 1234".
+  <Step title="Abre Ajustar stock">
+    En la fila, la tarjeta o la ficha del insumo, toca **Ajustar stock**. La ventana muestra el
+    stock actual y el mínimo.
   </Step>
-  <Step title="Revisa el Resultado">
-    La ventana te muestra cómo quedará el stock antes de confirmar.
+  <Step title="Elige Entrada o Salida">En **Tipo de movimiento**.</Step>
+  <Step title="Escribe la cantidad">
+    Mayor que 0, hasta tres decimales. **Resultado** te muestra cómo queda el stock y el **Motivo**
+    aparece como Ajuste manual.
   </Step>
-  <Step title="Confirma">
-    Toca **Confirmar entrada** o **Confirmar salida**. Verás un aviso como "Entrada de 50 kg en
-    Concentrado 18%".
+  <Step title="Agrega una nota si quieres">Por ejemplo "Compra a Solla, factura #1234".</Step>
+  <Step title="Guarda">
+    Toca **Guardar cambios**. Verás un aviso como "Entrada de 50 kg en Concentrado 18%".
   </Step>
 </Steps>
 
-Una entrada también actualiza la **Última compra** del insumo a la fecha de hoy. Además, el valor de la entrada (cantidad por el **Costo unitario** del insumo) cuenta como gasto de insumos del mes en [Finanzas](/numeros/finanzas/). Una salida no es un gasto nuevo.
+Una entrada actualiza la **Última compra** a la fecha de hoy. TerraCore no deja que un insumo baje de 0: si la salida es mayor que lo que hay, la ventana avisa "La salida supera el stock disponible." y no te deja guardar. Si otro dispositivo cambió el stock justo antes, verás "Stock insuficiente. Disponible: 5.0." con la cantidad real.
 
-### El stock nunca queda en negativo
+### Invertir o eliminar un movimiento
 
-TerraCore no deja que un insumo baje de 0. Si intentas sacar más de lo que hay:
+| Acción       | Qué hace                                                                                                                     | Qué queda en el historial                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Invertir** | Crea el movimiento contrario. La ventana **¿Invertir movimiento?** te dice qué creará; confirma con **Confirmar inversión**. | Los dos movimientos, el nuevo con motivo Ajuste manual. |
+| **Eliminar** | Deshace el efecto del movimiento sobre el stock.                                                                             | El movimiento desaparece.                               |
 
-- En la ventana de ajuste aparece el aviso **"La salida supera el stock disponible."**, el **Resultado** no se calcula y **Confirmar salida** queda deshabilitado.
-- Si otra persona o dispositivo cambió el stock justo antes y tu salida ya no alcanza, la app muestra "Stock insuficiente. Disponible: 5.0." con la cantidad real que hay.
-- Un lote de producción que pide más de lo disponible se rechaza con "Stock insuficiente: Concentrado (hay 5, pides 10)." Lo explicamos en [Producción](/finca/produccion/).
+Al terminar verás "Movimiento invertido correctamente" o "Movimiento eliminado". Si quieres conservar la historia, prefiere **Invertir**. No puedes invertir una entrada si el stock ya no alcanza: la ventana muestra "Stock insuficiente: (cantidad) disponibles." y **Confirmar inversión** queda desactivado ni eliminar una entrada si el stock quedaría negativo ("No se puede eliminar: el stock resultante sería negativo ...").
 
-## Revertir un movimiento
+Los movimientos de un lote se corrigen en [Producción](/finca/produccion/), editando, borrando o anulando el lote. No los compenses aquí a mano: quedarían contados dos veces.
 
-Si registraste algo mal, puedes corregirlo desde la pestaña **Movimientos** o desde el **Historial de stock** del insumo. Hay dos formas de revertir un movimiento: **Invertir** y **Eliminar**. Ambas devuelven el stock a como estaba antes, pero se diferencian en el rastro que dejan.
+| Rol               | Qué puede invertir o eliminar   | Hasta cuándo                           |
+| ----------------- | ------------------------------- | -------------------------------------- |
+| **Administrador** | Cualquier movimiento.           | Siempre.                               |
+| **Operario**      | Solo los que él mismo registró. | Solo en los **10 minutos** siguientes. |
 
-| Acción       | Qué hace con el stock                                                                             | Qué queda en el historial                                                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Invertir** | Crea un movimiento contrario: una entrada se cancela con una salida y una salida con una entrada. | Quedan **los dos movimientos**: el original y el nuevo, con razón **Ajuste manual** y la nota "Inversión de movimiento" más el número del original. |
-| **Eliminar** | Deshace el efecto del movimiento sobre el stock, como si nunca hubiera ocurrido.                  | **No queda rastro**: el movimiento desaparece del historial.                                                                                        |
-
-Ejemplo: registraste por error una entrada de 50 kg de concentrado y el stock pasó de 56 a 106 kg. Con **Invertir**, TerraCore agrega una salida de 50 kg y el stock vuelve a 56 kg; en **Movimientos** verás las dos filas. Con **Eliminar**, el stock vuelve a 56 kg y la fila de los 50 kg deja de existir.
-
-Si necesitas conservar la historia de lo que pasó, prefiere **Invertir**. Al terminar verás "Movimiento invertido correctamente" o "Movimiento eliminado".
-
-Los movimientos con razón **Producción registrada** van con su lote. Si el consumo de un lote quedó mal, corrígelo en [Producción](/finca/produccion/): edita el lote o bórralo, y TerraCore ajusta o devuelve el stock. No lo corrijas aquí a mano, porque quedaría contado dos veces.
-
-### Quién puede revertir y hasta cuándo
-
-El tiempo para revertir depende de tu rol:
-
-| Rol               | Qué movimientos puede revertir    | Hasta cuándo                                              |
-| ----------------- | --------------------------------- | --------------------------------------------------------- |
-| **Administrador** | Cualquiera, de cualquier persona. | Siempre. No hay límite de tiempo.                         |
-| **Operario**      | Solo los que él mismo registró.   | Solo dentro de los **10 minutos** siguientes al registro. |
-
-- Pasados los 10 minutos, el Operario ya no puede revertir ese movimiento: los botones **Invertir** y **Eliminar** quedan en gris. Si necesita corregirlo, debe pedirle al Administrador que lo haga, o registrar un ajuste nuevo con **Ajustar stock** y dejar una nota que lo explique.
-- Si pasas el cursor por un botón en gris verás el motivo: "Solo el creador puede modificar este movimiento" (el movimiento es de otra persona) o "Ventana de edición cerrada" (ya pasaron los 10 minutos).
-
-### Qué pasa con el stock al revertir
-
-TerraCore revisa que el stock nunca quede en negativo:
-
-- No puedes **invertir** una entrada si el stock ya bajó y no alcanza para devolverla. La app avisa "Stock insuficiente para invertir: disponible 5 kg, se requieren 20 kg".
-- Tampoco puedes **eliminar** una entrada si al quitarla el stock quedaría negativo: "No se puede eliminar: el stock resultante sería negativo".
-- Revertir una salida (por ejemplo, una salida de **Ajuste manual** que hiciste por error) devuelve esa cantidad al insumo.
-
-Cuando el movimiento ya no se puede revertir, la solución es registrar primero una entrada con **Ajustar stock** y luego intentar de nuevo, o dejar el movimiento como está y registrar el ajuste que lo compense.
+Si el botón está en gris, al pasar por encima verás el motivo: "Solo el creador puede modificar este movimiento" o "Ventana de edición cerrada".
 
 <Notice tone="warning">
-  Eliminar un movimiento borra su rastro del historial: después no podrás ver que existió. Si
-  quieres dejar constancia de una corrección, usa Invertir.
+  Eliminar un movimiento borra su rastro del historial. Si quieres dejar constancia de la
+  corrección, usa Invertir.
 </Notice>
 
-## Notas
+## Eliminar insumos
 
-Cada insumo tiene un campo **Notas** para comentarios (por ejemplo, dónde lo guardas o para qué se usa). Ábrelo desde el detalle del insumo, escribe hasta 500 caracteres y guarda: verás "Nota guardada". Cambiar una nota no modifica el stock. Tanto el Administrador como el Operario pueden hacerlo.
+Solo el Administrador elimina, y solo para un insumo cargado por error. La ventana **Eliminar insumo** te pregunta "¿Seguro que quieres eliminar (nombre) (ID) del inventario?", te dice cuántos movimientos tiene ("Se eliminarán todos sus movimientos. Los lotes de producción que lo referencien conservarán su historial.") y te recuerda: "Úsalo solo si lo cargaste por error: también borra sus movimientos de stock y el gasto que sumaban en el estado de resultados. Si el insumo se agotó o ya no lo usas, registra una salida con «Ajustar stock»." Verás "Insumo Concentrado 18% eliminado".
 
-## Importar desde CSV
-
-Si ya llevas tu inventario en una hoja de cálculo, puedes cargarlo de una vez. Solo el **Administrador** ve el botón **Importar CSV**.
+Para varios, marca sus casillas y toca **Eliminar N insumos**; verás "N insumos eliminados".
 
 <Shot
-  title="Importar insumos desde CSV"
-  hint="Ventana de importación con el botón Descargar plantilla, el enlace Ver especificaciones de columnas, la vista previa con filas y una columna de error, la casilla Solo errores y el botón Importar N filas."
+  src="/capturas/insumos-eliminar.webp"
+  alt="Ventana de confirmación Eliminar insumo mostrando las advertencias de borrado de movimientos y gasto antes de confirmar"
+  title="Eliminar insumo"
+  hint="Ventana Eliminar insumo con la pregunta de confirmación, el aviso sobre borrado de movimientos y gasto, y el conteo de movimientos registrados."
 />
 
-<Steps title="Importar insumos" subtitle="Solo Administrador">
-  <Step title="Descarga la plantilla">
-    Toca **Importar CSV** y luego **Descargar plantilla**. Es un archivo de ejemplo con las columnas
-    correctas. **Ver especificaciones de columnas** te muestra las reglas.
-  </Step>
-  <Step title="Llena tu archivo">Una fila por insumo, con las columnas de la plantilla.</Step>
-  <Step title="Súbelo y revisa">
-    La ventana marca con un asterisco rojo las columnas obligatorias. TerraCore valida cada fila y
-    te muestra una vista previa de 25 en 25. Arriba verás un resumen como "12 filas listas · 2 con
-    error". Marca **Solo errores** para ver únicamente las filas con problema.
-  </Step>
-  <Step title="Importa">
-    Toca **Importar N filas**. Solo se importan las filas válidas; las que tienen error se dejan
-    fuera para que las corrijas y las subas después.
-  </Step>
-</Steps>
+## Importar desde un archivo
 
-Al terminar verás un aviso como "12 insumos importados" o "12 importados · 2 con error".
+El **Administrador** puede cargar su inventario con **Importar CSV o Excel**. Se abre **Importar insumos desde CSV o Excel**, con la plantilla, las reglas de cada columna y una vista previa. Cada insumo importado entra con su cantidad, que queda como movimiento **Inventario inicial**. Al terminar verás "N insumos importados". Las columnas y reglas están en [Importar datos desde CSV](/datos/importar-csv/#insumos).
 
-<Fields
-  title="Columnas del archivo"
-  subtitle="La primera fila debe tener estos encabezados (sin importar tildes ni mayúsculas)"
->
-  <Field name="Nombre" tag="Obligatorio">
-    Nombre del insumo, por ejemplo Concentrado 18%.
-  </Field>
-  <Field name="Categoria" tag="Obligatorio">
-    Escrita con mayúscula inicial: Alimento, Medicamento, Vacuna, Fertilizante, Pesticida,
-    Combustible, Forraje, Semillas, Limpieza, Suplementos u Otro.
-  </Field>
-  <Field name="Cantidad" tag="Obligatorio">
-    Hasta tres decimales. Ejemplos: 100, 12,5 o 0.125. Un punto con tres cifras, como 1.500, se
-    rechaza porque no se sabe si es mil quinientos o uno con cinco: escribe 1500 o 1,5.
-  </Field>
-  <Field name="Minimo" tag="Obligatorio">
-    Igual que Cantidad. Ejemplo: 20.
-  </Field>
-  <Field name="Unidad" tag="Obligatorio">
-    Por ejemplo kg, L o saco. Usa la misma unidad que en tu inventario.
-  </Field>
-  <Field name="Proveedor" tag="Obligatorio">
-    Texto libre. Ejemplo: Agropecuaria Solla.
-  </Field>
-  <Field name="UltimaCompra" tag="Obligatorio">
-    Fecha de hoy o anterior, con la forma 2026-10-03 (año, mes y día).
-  </Field>
-  <Field name="CostoUnitario" tag="Obligatorio">
-    Número con punto para decimales, en pesos y sin el signo $. Ejemplo: 18500.
-  </Field>
-  <Field name="Campos opcionales" tag="Opcional">
-    ID (la columna debe existir, pero la celda puede ir vacía: TerraCore asigna el código), Nota,
-    Sede (si la dejas vacía, se usa tu sede).
-  </Field>
-</Fields>
+<Shot
+  src="/capturas/insumos-importar.webp"
+  alt="Modal Importar insumos desde CSV o Excel con la vista previa de filas válidas y con errores antes de importar"
+  title="Importar insumos desde CSV o Excel"
+  hint="Ventana Importar insumos desde CSV o Excel con un archivo cargado, la vista previa mostrando filas listas y filas con errores, y el botón Importar."
+/>
 
-Cosas que debes cuidar al preparar el archivo:
+## Exportar a CSV
 
-- **Separador:** TerraCore solo lee archivos separados por comas. Si tu hoja de cálculo guarda con punto y coma (frecuente con Excel configurado en español de Colombia), el archivo no se reconoce y verás "Falta columna 'ID'." Guárdalo como CSV separado por comas.
-- **Decimales:** en las cantidades puedes usar coma o punto, con hasta tres decimales (0,5 o 1.25). En el costo unitario usa solo números, sin separador de miles. Por ejemplo 15000.5, no 15.000,5.
-- **Excel:** por ahora solo se importa CSV, no archivos de Excel (.xlsx).
-
-Mensajes que puedes ver en la vista previa:
-
-| Mensaje                                                 | Qué significa                                                                      |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| "El archivo está vacío o sin datos."                    | El archivo no tiene filas.                                                         |
-| "Falta columna 'Proveedor'."                            | Falta un encabezado obligatorio (el nombre cambia según la columna).               |
-| "Columna Nombre: vacío, requerido"                      | Una celda obligatoria está vacía (aplica igual a las demás columnas obligatorias). |
-| "ID debe ser INS-NNN (ej: INS-001) o dejarse en blanco" | El ID no tiene el formato correcto.                                                |
-| "ID ya existe o está duplicado"                         | Ese código ya está en uso o se repite en el archivo.                               |
-| "Categoría no reconocida"                               | La categoría no está en la lista o no tiene la mayúscula inicial.                  |
-| "UltimaCompra es fecha futura, debe ser hoy o anterior" | La fecha de compra es posterior a hoy.                                             |
-| "Columna Sede: no coincide con ninguna sede"            | Escribiste una sede que no existe.                                                 |
-
-Cada insumo importado con cantidad queda con su cantidad inicial registrada en **Movimientos**. Importar muchos insumos a la vez también genera avisos de actividad para tu equipo.
-
-<Notice tone="info">
-  La exportación solo aplica al plan Profesional. Consulta [Qué no incluye
-  Semilla](/referencia/no-incluye-semilla/).
-</Notice>
+Con **Exportar CSV** descargas en un archivo los insumos que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N insumos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
 
 ## Quién puede hacer qué
 
-| Acción                              | Administrador                                | Operario                                                    |
-| ----------------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
-| Ver insumos, movimientos y tarjetas | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            |
-| Crear y editar insumos              | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            |
-| Ajustar stock y escribir notas      | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            |
-| Invertir o eliminar movimientos     | <Badge tone="success">Todos, siempre</Badge> | <Badge tone="warning">Solo los suyos, en 10 minutos</Badge> |
-| Eliminar un insumo                  | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                |
-| Eliminar varios insumos a la vez    | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                |
-| Importar CSV                        | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                |
+| Acción                              | Administrador                                | Operario                                                    | Colaborador                                  |
+| ----------------------------------- | -------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------- |
+| Ver insumos, movimientos y tarjetas | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            | <Badge tone="success">Sí</Badge>             |
+| Crear y editar insumos y notas      | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            | <Badge tone="neutral" dot={false}>No</Badge> |
+| Ajustar stock                       | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            | <Badge tone="neutral" dot={false}>No</Badge> |
+| Invertir o eliminar movimientos     | <Badge tone="success">Todos, siempre</Badge> | <Badge tone="warning">Solo los suyos, en 10 minutos</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Eliminar insumos (uno o varios)     | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel                | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                | <Badge tone="neutral" dot={false}>No</Badge> |
+| Pedir una exportación               | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            | <Badge tone="neutral" dot={false}>No</Badge> |
 
-El Operario no ve los botones de eliminar ni **Importar CSV**.
-
-### Eliminar insumos
-
-Solo el Administrador elimina. Para uno, usa **Eliminar** en la fila y confirma; verás "Concentrado 18% eliminado". Para varios, marca las casillas de las filas y toca **Eliminar N insumos** (por ejemplo "3 insumos eliminados"). El insumo deja de aparecer en las listas, en el valor del inventario y en las alertas, y sus movimientos dejan de verse. Tu equipo recibe un aviso crítico de eliminación.
-
-Si tu cuenta está en solo lectura, cualquier acción de escritura abre una ventana en lugar de guardar: **Plan requerido** ("Esta acción requiere un plan activo. Compra un plan para continuar.") con la prueba vencida o la cuenta cancelada, y **Acceso de solo lectura** con un pago pendiente. Puedes seguir consultando todo. Más detalle en [Estado de la cuenta](/suscripcion/estado-cuenta/).
+Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
 
 ## Alertas de stock
 
-TerraCore te avisa del stock bajo de tres maneras, dentro de la app (no por correo). Si instalas la app, también puedes ver los avisos como notificaciones del dispositivo, y en camino hay avisos por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)):
+TerraCore te avisa del stock bajo dentro de la app (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)):
 
-- **Aviso inmediato:** cuando un insumo pasa a estar por debajo de su mínimo, tú y tu equipo reciben una notificación de **Stock bajo**, por ejemplo "Stock bajo: Concentrado (INS-001) tiene 20 kg (mínimo: 25)". Llega una sola vez: mientras el insumo siga por debajo del mínimo, los siguientes movimientos no la repiten. Si lo repones y vuelve a bajar, te avisa de nuevo. También llega si subes el mínimo por encima de lo que tienes, o si creas el insumo ya por debajo. Si el stock queda justo en el mínimo, no hay aviso.
-- **Aviso diario:** cada mañana a las 8:00 (hora de Colombia), TerraCore revisa tus insumos y avisa de los que siguen por debajo del mínimo, una vez al día por insumo.
-- **En el Panel Central:** la tarjeta **Alertas stock crítico** cuenta los insumos por debajo del mínimo y la lista **Stock bajo** muestra los que se acercan.
+- **Aviso inmediato:** cuando un insumo pasa a estar por debajo de su mínimo, tu equipo recibe **Stock bajo**, por ejemplo "Stock bajo: Concentrado (FOR-001) tiene 20 kg (mínimo: 25)". Llega una sola vez: mientras siga por debajo, los siguientes movimientos no lo repiten. Si lo repones y vuelve a bajar, avisa de nuevo. También llega si subes el mínimo por encima de lo que tienes o si creas el insumo ya por debajo. Justo en el mínimo no hay aviso.
+- **Aviso diario:** cada mañana a las 8:00 (hora de Colombia), TerraCore avisa de los insumos que siguen por debajo del mínimo.
+- **En el Panel Central:** la alerta de stock crítico y la lista de stock bajo.
 
-Las notificaciones las reciben los Administradores y Operarios activos; a un Operario limitado con Accesos por sede solo le llegan las de sus sedes. Más detalle en [Notificaciones y actividad](/numeros/notificaciones/) y [Panel Central](/numeros/panel/).
+A quién le llegan se explica en [Notificaciones y actividad](/numeros/notificaciones/#a-quién-le-llegan).
 
 ## Sin conexión
 
-Insumos funciona sin internet, siempre que ya hayas abierto TerraCore con conexión al menos una vez en ese dispositivo.
+Insumos funciona sin internet, siempre que ya hayas abierto TerraCore con conexión en ese dispositivo.
 
-- Puedes consultar, buscar, crear, editar, eliminar, escribir notas e importar CSV. Lo que hagas queda guardado en el dispositivo y se envía al volver la señal. Arriba verás el indicador de sincronización: "Sin conexión · 3" mientras hay cambios pendientes y "Sincronizado" cuando todo llegó.
-- Al importar sin conexión verás "3 insumos guardados en este dispositivo. Se sincronizarán al volver la conexión."
-- Un ajuste de stock sin conexión cambia la cantidad al instante en tu dispositivo. Si dos dispositivos hacen ajustes distintos sin conexión, al sincronizar se suman las diferencias: ninguno pisa al otro. Si una salida ya no alcanza porque otro dispositivo sacó antes, se rechaza y la ves en **Cambios rechazados**, en el encabezado.
-- Si registras un lote de [Producción](/finca/produccion/) sin conexión, el stock de los insumos usados sí se descuenta en tu dispositivo. El valor real y definitivo se refleja aquí cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. No lo ajustes a mano. Lo mismo pasa si editas o borras un lote sin conexión: el ajuste o la devolución del stock se ve de inmediato en tu dispositivo y se confirma al sincronizar.
-- Si registras o eliminas una vacunación de [Salud Animal](/finca/salud-animal/) sin conexión, pasa lo mismo: la dosis y el insumo usado se descuentan o se devuelven de inmediato en tu dispositivo y se confirman al sincronizar. No los ajustes a mano.
-- Si necesitas dejar una nota junto con un ajuste de stock, hazlo con conexión.
-- El **Historial de stock** de un insumo se abre sin conexión solo si ya lo habías abierto antes con internet. Si no, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet." Los ajustes hechos sin conexión aparecen en el historial después de sincronizar.
-- Invertir o eliminar un movimiento sin conexión también se guarda y se aplica al volver la señal ("Reversión guardada. Se aplicará al volver la conexión.").
+- Puedes consultar, crear, editar, eliminar, ajustar stock, escribir notas e importar. Todo se envía al volver la señal.
+- Un ajuste de stock cambia la cantidad al instante en tu dispositivo. Si dos dispositivos ajustan sin conexión, al sincronizar se suman las diferencias. Una salida que ya no alcanza se rechaza y la ves en **Cambios rechazados**.
+- Lo que descuentan o devuelven Producción y Salud Animal sin conexión se ve de inmediato en tu dispositivo y se confirma al sincronizar. No lo ajustes a mano.
+- Invertir o eliminar un movimiento sin conexión se guarda y se aplica al volver: "Reversión guardada. Se aplicará al volver la conexión." o "Movimiento eliminado. Se aplicará al volver la conexión."
 
-Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
+Más en [Funcionamiento sin conexión](/datos/sin-conexion/).
 
 ## Cómo se conecta con otros módulos
 
-- **Producción:** cada lote que registras con insumos descuenta su stock automáticamente. Si editas el lote, el stock se ajusta por la diferencia, y si lo borras, los insumos vuelven al inventario. Importar lotes por CSV no descuenta nada. Ver [Producción](/finca/produccion/).
-- **Salud Animal:** al registrar una vacunación, TerraCore descuenta la dosis del insumo de categoría **Vacuna** que se llama igual que la vacuna y, si lo elegiste, el insumo usado. Eliminar el registro devuelve las dos cosas. Si la dosis no alcanza, la vacunación se guarda y la app te avisa para que revises el stock. Ver [Salud Animal](/finca/salud-animal/#la-dosis-se-descuenta-de-tu-insumo-vacuna).
-- **Finanzas:** el **Valor del inventario** y el patrimonio salen de tus insumos (cantidad por costo unitario). Un insumo sin costo unitario aporta 0. Ver [Finanzas](/numeros/finanzas/).
-- **Panel Central y notificaciones:** las alertas de stock se muestran en ambos.
+- **Producción:** un lote descuenta los insumos que consume, ajusta la diferencia si lo editas y los devuelve si lo borras o lo anulas. Importar lotes no descuenta nada. Ver [Producción](/finca/produccion/).
+- **Salud Animal:** una vacunación descuenta la dosis del insumo de tipo **Vacuna** que se llama igual que la vacuna y, si lo elegiste, el insumo usado; eliminarla los devuelve. Ver [Salud Animal](/finca/salud-animal/#la-dosis-se-descuenta-de-tu-insumo-vacuna).
+- **Finanzas:** el valor del inventario sale de cantidad por costo unitario. Lo que consumes fuera de un lote o de una vacunación (una salida de Ajuste manual) cuenta como gasto de insumos a su costo unitario; comprar no es un gasto. Ver [Finanzas](/numeros/finanzas/).
+- **Panel Central y notificaciones:** muestran las alertas de stock.
 
 ## Lo que no hace
 
-- No suma stock por una compra: la forma de reponer es registrar una **Entrada** con **Ajustar stock**.
-- No convierte unidades: si compras en kg y consumes en g, son insumos distintos o debes registrar siempre en la misma unidad.
-- No conecta el proveedor con una lista de proveedores: es solo un texto.
-- No exporta datos. La exportación solo aplica al plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
-
-### Herramientas
-
-Las herramientas y su mantenimiento son parte del plan Profesional y no aparecen en tu menú. Más información en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+- No repone stock solo: una compra se registra como **Entrada** con **Ajustar stock**.
+- No convierte unidades del stock: registra siempre en la misma unidad (el contenido por unidad solo sirve para las dosis de Salud Animal).
+- No lleva tus herramientas ni su mantenimiento: eso vive en [Herramientas](/finca/herramientas/).
+- No crea proveedores: se registran en Finanzas, pestaña **Proveedores** (ver [Finanzas](/numeros/finanzas/)).
 
 ## Consejos
 
 - Define un mínimo realista para cada insumo que no te puede faltar. Con mínimo 0 no tendrás alertas.
-- Registra cada compra como **Entrada** con una nota (proveedor o número de factura). Después sabrás de dónde salió el stock.
-- Registra siempre la misma unidad para el mismo insumo.
-- Revisa el filtro **Crítico** cada semana, antes de hacer tu lista de compras.
+- Registra cada compra como **Entrada** con una nota (proveedor o factura).
+- Revisa el chip **Crítico** cada semana antes de hacer tu lista de compras.

@@ -19,7 +19,7 @@ Una contraseña temporal es una que no elegiste tú y que debes cambiar antes de
 Apenas ingresas con tu correo y tu contraseña y la cuenta está marcada para cambiarla, la app te lleva directo a esta pantalla. Mientras no la completes:
 
 - No puedes abrir el Panel Central ni ningún otro módulo: cualquier pantalla a la que intentes ir te devuelve aquí.
-- No hay botón para saltarla. Se sale solo cambiando la contraseña.
+- No hay botón para saltarla ni para cerrar sesión desde ella. Se sale solo cambiando la contraseña.
 
 Al terminar, la marca se quita y no vuelve a aparecer.
 
@@ -38,19 +38,19 @@ Verás el título **Cambiar contraseña**, la insignia **Primer ingreso** y el t
 </Step>
 <Step title="Completa los tres campos">
 
-Escribe tu contraseña actual (la temporal), la contraseña nueva y su confirmación. Mientras escribes, la pantalla marca cuáles de las cuatro reglas ya cumples.
+Escribe tu contraseña actual (la temporal) en **Contraseña actual**, la nueva en **Nueva contraseña** y repítela en **Confirmar contraseña**. Apenas empiezas a escribir la nueva, aparece la lista de cuatro reglas y marca cuáles ya cumples: **10 caracteres o más**, **Una mayúscula**, **Una minúscula** y **Un símbolo**.
 
 </Step>
-<Step title="Guarda el cambio">
+<Step title="Toca Cambiar contraseña">
 
-Toca el botón para guardar. Verás "¡Contraseña actualizada! Redirigiendo…" y, a los 2 segundos, la app te lleva al **Panel Central**. Ya no tienes que iniciar sesión otra vez en ese dispositivo; si tu cuenta estaba abierta en otros, allí la sesión se cierra. Si tu cuenta todavía no ha aceptado los Términos, antes del Panel Central la app te muestra esa pantalla (ver [Aceptar los Términos al entrar](/empezar/crear-cuenta/#aceptar-los-términos-al-entrar)).
+Toca **Cambiar contraseña**. Verás "¡Contraseña actualizada! Redirigiendo…" y, a los 2 segundos, la app te lleva al **Panel Central**. Ya no tienes que iniciar sesión otra vez en ese dispositivo; si tu cuenta estaba abierta en otros, allí la sesión se cierra. Si tu cuenta todavía no ha aceptado los Términos, antes del Panel Central la app te muestra esa pantalla (ver [Aceptar los Términos al entrar](/empezar/crear-cuenta/#aceptar-los-términos-al-entrar)).
 
 </Step>
 </Steps>
 
 <Shot
   title="Cambiar contraseña"
-  hint="Pantalla Cambiar contraseña con la insignia Primer ingreso, el texto 'Debes cambiar tu contraseña temporal antes de continuar.', los campos de contraseña actual, nueva y confirmación, y la lista de cuatro reglas."
+  hint="Pantalla Cambiar contraseña con la insignia Primer ingreso, el texto 'Debes cambiar tu contraseña temporal antes de continuar.', los campos Contraseña actual, Nueva contraseña y Confirmar contraseña, la lista de cuatro reglas y el botón Cambiar contraseña."
 />
 
 ## Reglas de la contraseña nueva
@@ -59,7 +59,7 @@ Toca el botón para guardar. Verás "¡Contraseña actualizada! Redirigiendo…"
   <Field name="Contraseña actual" tag="Obligatorio">
     La contraseña temporal con la que acabas de entrar.
   </Field>
-  <Field name="Contraseña nueva" tag="Obligatorio">
+  <Field name="Nueva contraseña" tag="Obligatorio">
     Mínimo 10 caracteres, con al menos una mayúscula, una minúscula y un símbolo (algo que no sea
     letra ni número). Ejemplo: Cafe-Finca-2026.
   </Field>
@@ -68,20 +68,20 @@ Toca el botón para guardar. Verás "¡Contraseña actualizada! Redirigiendo…"
   </Field>
 </Fields>
 
-El botón de guardar solo se activa cuando se cumplen las cuatro reglas y las dos contraseñas nuevas coinciden.
+El botón **Cambiar contraseña** solo se activa cuando escribiste la contraseña actual, se cumplen las cuatro reglas y las dos contraseñas nuevas coinciden. Si no coinciden, ves "Las contraseñas no coinciden."
 
 ## Mensajes que puedes ver
 
-| Mensaje                                                                                                                    | Qué significa                                                                                                        | Qué hacer                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Contraseña actual incorrecta.**                                                                                          | La contraseña temporal que escribiste no es la correcta.                                                             | Escríbela igual a como te la dieron.                                                           |
-| **Necesitas conexión para cambiar tu contraseña**                                                                          | No hay internet. Por seguridad la contraseña nueva no se guarda en tu dispositivo: se cambia directo en el servidor. | Conéctate y repite. Tus demás datos siguen guardándose y se sincronizan al volver la conexión. |
-| **Mínimo 10 caracteres.** / **Al menos una mayúscula.** / **Al menos una minúscula.** / **Al menos un carácter especial.** | A la contraseña nueva le falta esa regla.                                                                            | Corrígela.                                                                                     |
+| Mensaje                                                                                                           | Qué significa                                                                                                        | Qué hacer                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Contraseña actual incorrecta.**                                                                                 | La contraseña temporal que escribiste no es la correcta.                                                             | Escríbela igual a como te la dieron.                                                           |
+| **Necesitas conexión para cambiar tu contraseña**                                                                 | No hay internet. Por seguridad la contraseña nueva no se guarda en tu dispositivo: se cambia directo en el servidor. | Conéctate y repite. Tus demás datos siguen guardándose y se sincronizan al volver la conexión. |
+| Una regla sin marcar en la lista (**10 caracteres o más**, **Una mayúscula**, **Una minúscula** o **Un símbolo**) | A la contraseña nueva le falta esa regla y el botón sigue apagado.                                                   | Corrígela.                                                                                     |
 
 ## Si no tienes la contraseña actual
 
-Algunas cuentas, por ejemplo las que se crearon con Google, no tienen una contraseña propia que escribir como "actual". Si entraste con Google, abre tu perfil: en la pestaña **Contraseña** no te pedirá la actual y podrás crear tu primera contraseña con el botón **Crear contraseña** (ver [Mi perfil](/equipo/perfil/)). Si esta pantalla te pide una contraseña que no tienes, cierra sesión, usa **¿Olvidaste tu contraseña?** y crea una con el enlace del correo (ver [Recuperar tu contraseña](/flujos/recuperar-contrasena/)). Si no logras salir, escribe al equipo (contact@luminaw.co o WhatsApp +57 310 828 3088).
+Si esta pantalla te pide una contraseña actual que no tienes o que no recuerdas, no hay forma de saltarla desde ella. Escribe al equipo (contact@luminaw.co o WhatsApp +57 310 828 3088) y te ayudan a recuperar el acceso.
 
 ## Quién lo ve
 
-Cualquier persona, Administrador u Operario, cuya cuenta quedó marcada para cambiar la contraseña. Si más adelante quieres cambiarla por gusto, hazlo en la pestaña **Contraseña** de [Mi perfil](/equipo/perfil/).
+Cualquier persona, con cualquier rol, cuya cuenta quedó marcada para cambiar la contraseña. Si más adelante quieres cambiarla por gusto, hazlo en la pestaña **Contraseña** de [Mi perfil](/equipo/perfil/).

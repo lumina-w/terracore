@@ -18,25 +18,26 @@ La pantalla tiene tres zonas: el menú para cambiar de módulo, el encabezado co
 
 ### Menú lateral en computador
 
-Arriba ves el logo de TerraCore con el nombre de tu finca. Debajo, el menú agrupa los módulos así:
+Arriba ves el logo de TerraCore ("Campo Inteligente") y, debajo, el nombre de tu finca. Debajo, el menú agrupa los módulos así:
 
-| Grupo     | Módulos                                                 |
-| --------- | ------------------------------------------------------- |
-| General   | **Panel Central**                                       |
+| Grupo     | Módulos                                                      |
+| --------- | ------------------------------------------------------------ |
+| General   | **Panel Central**                                            |
 | Operación | **Animales**, **Cultivos**, **Producción**, **Salud Animal** |
-| Recursos  | **Insumos**, **Herramientas**                           |
-| Gestión   | **Finanzas**, **Sedes**, **Usuarios**, **Suscripción**  |
+| Recursos  | **Insumos**, **Herramientas**                                |
+| Gestión   | **Finanzas**, **Sedes**, **Usuarios**, **Suscripción**       |
 
 - Puedes colapsar o expandir el menú con el botón **Menú** del encabezado para ganar espacio. La app recuerda cómo lo dejaste.
 - Al pie del menú ves tu foto o iniciales, tu nombre, tu cargo (si lo tienes) y tu rol. Toca tu nombre para abrir tu perfil (ver [Perfil](/equipo/perfil/)) o usa el botón de salida a la derecha para **Cerrar sesión**.
-- **Herramientas** está disponible desde el plan Profesional; en el plan Semilla no aparece en el menú.
+- **Herramientas** aparece en el menú cuando tu plan la incluye (ver [Planes](/planes/)). Ahí registras tus equipos y sus mantenimientos (ver [Herramientas](/finca/herramientas/)).
+- Con el menú colapsado solo ves los íconos: pasa el cursor sobre uno para ver su nombre.
 
 ### Barra inferior en celular
 
 Por debajo de 1024 píxeles de ancho aparece una barra inferior con cuatro espacios:
 
 1. **Inicio**, que lleva al Panel Central.
-2. Los dos primeros módulos de uso diario que tengas disponibles según este orden: **Animales**, **Salud** (así se muestra Salud Animal en la barra), **Cultivos**, **Insumos** y **Producción**.
+2. Los dos primeros módulos de uso diario que tengas disponibles según este orden: **Animales**, **Salud** (así se muestra Salud Animal en la barra), **Cultivos**, **Insumos** y **Producción**. **Herramientas**, cuando la tienes, queda en la hoja **Más**.
 3. **Más**, que abre una hoja inferior con el resto de módulos disponibles, tu perfil (**Ver y editar perfil**) y **Cerrar sesión**.
 
 <Shot
@@ -55,32 +56,37 @@ Al abrir TerraCore, si ya ingresaste en ese dispositivo, entras directo al **Pan
 
 ## El encabezado
 
-En computador, a la izquierda está el botón **Menú**; en celular aparece el logo de TerraCore. A la derecha, de izquierda a derecha, ves:
+En computador, a la izquierda está el botón **Menú** y el texto "Plataforma de gestión agropecuaria"; en celular aparece el logo de TerraCore. A la derecha, de izquierda a derecha, ves:
 
 <Fields title="Elementos del encabezado" subtitle="Qué es cada uno">
-  <Field name="Selector de sede" tag="Automático">
+  <Field name="Selector de sede">
     Un menú llamado "Sede activa" con "Todas las sedes" y cada sede activa (con su tipo). Solo
-    aparece cuando tienes 2 o más sedes activas para elegir.
+    aparece cuando tienes 2 o más sedes activas para elegir. Al elegir una sede, los módulos
+    muestran solo los registros de esa sede; con "Todas las sedes" ves el total de tu empresa.
+    Cuántas sedes puedes tener depende de tu plan (ver [Planes](/planes/)).
   </Field>
-  <Field name="Indicador de sincronización" tag="Automático">
-    Muestra si tus datos están al día, cuántos cambios faltan por subir o si estás sin conexión. Ver
-    la tabla de abajo.
+  <Field name="Indicador de sincronización">
+    Muestra si tus datos están al día, cuántos cambios faltan por subir o si estás sin conexión. En
+    pantallas angostas solo ves el ícono. Ver la tabla de abajo.
   </Field>
-  <Field name="Búsqueda rápida" tag="Atajo Ctrl+K / ⌘K">
-    La lupa abre un buscador para saltar directo a cualquier módulo, pestaña de Finanzas,
-    notificaciones o tu perfil.
+  <Field name="Búsqueda rápida">
+    La lupa ("Buscar en la app", atajo Ctrl+K o ⌘K) abre un buscador con el campo "Ir a un módulo,
+    pestaña, sección o recurso…" para saltar directo a un módulo, a una pestaña (por ejemplo
+    Insumos > Movimientos), a Notificaciones o a **Cuenta y perfil**. Cada resultado muestra si es
+    Módulo, Pestaña, Sección, Recurso o Cuenta. Solo lista lo que tu rol puede abrir.
   </Field>
-  <Field name="Cambios rechazados" tag="Automático">
-    Un triángulo rojo con un número. Solo aparece si el servidor no aceptó algún cambio que hiciste.
-    Abre la ventana "Cambios rechazados", donde puedes revisarlos y usar **Descartar todos**.
+  <Field name="Cambios rechazados">
+    Un triángulo rojo con un número. Solo aparece si el servidor no aceptó algún cambio que hiciste
+    sin conexión. Abre la ventana "Cambios rechazados", donde puedes descartar cada aviso o usar
+    **Descartar todos**.
   </Field>
-  <Field name="Documentación" tag="Enlace">
+  <Field name="Documentación">
     El ícono de libro abierto abre esta documentación oficial en una pestaña nueva.
   </Field>
-  <Field name="Tour de la app (?)" tag="Ayuda">
+  <Field name="Tour de la app (?)">
     Inicia o repite el recorrido guiado por la plataforma.
   </Field>
-  <Field name="Campana" tag="Notificaciones">
+  <Field name="Campana">
     Muestra el contador de avisos sin leer y abre tus notificaciones.
   </Field>
 </Fields>
@@ -89,30 +95,40 @@ En computador, a la izquierda está el botón **Menú**; en celular aparece el l
 
 TerraCore guarda tus cambios en el dispositivo y los envía al servidor cuando hay conexión. El indicador te dice en qué punto está ese envío:
 
-| Lo que ves                                             | Qué significa                                                                                  |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Sincronizado** (verde)                               | Todo lo que registraste ya está en el servidor.                                                |
-| **Sincronizando** (gris)                               | La app está enviando o recibiendo cambios.                                                     |
-| **N pendiente(s)** (ámbar)                             | Tienes cambios guardados en el dispositivo que aún no se envían. Con 10 o más ves "9+".        |
-| **N en espera** (ámbar)                                | Tu cuenta está en solo lectura y esos cambios se enviarán al actualizar tu método de pago.      |
-| **Sin conexión** (rojo, con contador si hay pendientes) | No hay internet. Puedes seguir trabajando, y los cambios se envían al volver la conexión.     |
-| **Sin conexión** (gris)                                | Todavía no hubo la primera sincronización en este dispositivo.                                 |
-| **Error al sincronizar** (botón rojo)                  | No se pudo sincronizar con el servidor. Toca el botón para reintentar.                         |
+| Lo que ves                                           | Qué significa                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Sincronizado** (verde)                             | Todo lo que registraste ya está en el servidor.                                            |
+| **Sincronizando** (gris)                             | La app está enviando o recibiendo cambios.                                                 |
+| **N pendiente(s)** (ámbar)                           | Tienes cambios guardados en el dispositivo que aún no se envían. Con 10 o más ves "9+".    |
+| **N en espera** (ámbar)                              | Tu cuenta está en solo lectura y esos cambios se enviarán al actualizar tu método de pago. |
+| **Sin conexión** (rojo, con "· N" si hay pendientes) | No hay internet. Puedes seguir trabajando, y los cambios se envían al volver la conexión.  |
+| **Sin conexión** (gris)                              | Todavía no hubo la primera sincronización en este dispositivo.                             |
+| **Error al sincronizar** (botón rojo)                | No se pudo sincronizar con el servidor. Toca el botón para reintentar.                     |
 
-Cuando estás sin conexión o el servidor no responde, aparece una franja ámbar debajo del encabezado que te lo recuerda. Más detalle en [Trabajar sin conexión](/datos/sin-conexion/).
+Si pasas el cursor sobre el indicador ves el detalle, por ejemplo "3 cambios pendientes de sincronizar". Más detalle en [Trabajar sin conexión](/datos/sin-conexion/).
+
+### Franjas de aviso
+
+Debajo del encabezado pueden aparecer franjas que valen para toda la app:
+
+- **Sin conexión:** "Sin conexión. Trabajas con los datos guardados en este dispositivo: todos los módulos siguen guardando y se sincronizan al volver la señal." Si hay internet pero el servidor no responde: "No pudimos conectar con el servidor. Mostrando los últimos datos guardados."
+- **Estado de tu cuenta (solo Administrador):** la prueba gratuita, la tarjeta o un cobro que falló, con su botón (ver [Estado de tu cuenta](/suscripcion/estado-cuenta/)).
+- **Tu equipo (solo Administrador):** "Agrega al menos una persona a tu equipo." con **Agregar usuarios**, mientras seas la única persona de la cuenta.
+- **Contraseña (cuentas de Google):** "Iniciaste sesión con Google. Agrega una contraseña en tu perfil para ingresar también con tu correo." con **Agregar contraseña**.
 
 ### La campana
 
 La campana abre una ventana con tus notificaciones:
 
-- **Filtro por prioridad:** **Todas**, **Críticas**, **Operacionales** e **Informativas**.
-- **Marcar como leídas:** cada aviso se marca al abrirlo (o con su acción), y arriba tienes el botón **Marcar todas como leídas**.
+- Arriba dice cuántas tienes "sin leer" o "Estás al día: no tienes notificaciones sin leer."
+- **Prioridad:** una lista con **Todas**, **Críticas**, **Operacionales** e **Informativas**.
+- **Marcar como leídas:** cada aviso se marca al abrirlo (o con su acción), y arriba tienes el botón **Marcar todas como leídas**. Al abrir un aviso también puedes eliminarlo.
 - Si no hay avisos, ves "Sin notificaciones" y "Cuando haya actividad, aparecerá aquí."
 - Al pie, **Ver todas las notificaciones** abre la pantalla de Actividad, donde ves el historial completo y tus preferencias. Ver [Notificaciones y actividad](/numeros/notificaciones/).
 
 ### Ayuda y recorrido guiado
 
-La primera vez que entras al Panel Central en un navegador, TerraCore inicia solo un recorrido guiado que señala el menú y los módulos principales. Usa **Siguiente** y **Anterior** para avanzar, **Cerrar** para salir y **¡Empezar!** al final. Puedes repetirlo cuando quieras con el botón **?** del encabezado. En el celular el recorrido muestra la barra inferior y abre la hoja **Más** por ti.
+La primera vez que entras al Panel Central en un navegador (si eres Administrador, después de terminar los pasos obligatorios de **Deja lista tu cuenta**), TerraCore inicia solo un recorrido guiado que señala el menú, los módulos, tu perfil, el indicador sin conexión, el buscador, la documentación, la campana y el botón de WhatsApp. Usa **Siguiente** y **Anterior** para avanzar, **Cerrar** para salir y **¡Empezar!** al final. Puedes repetirlo cuando quieras con el botón **?** del encabezado. En el celular el recorrido muestra la barra inferior y abre la hoja **Más** por ti.
 
 En tu primer ingreso, además, la app te guía para completar tu perfil, crear tu sede e invitar a tu equipo (ver [Tu primer ingreso](/empezar/crear-cuenta/#tu-primer-ingreso)).
 
@@ -132,10 +148,10 @@ En tu primer ingreso, además, la app te guía para completar tu perfil, crear t
 | Usuarios      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Suscripción   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Esta tabla es con operación mixta y un plan que incluye Herramientas (Profesional o Enterprise). El grupo **Gestión** completo desaparece del menú para Operario y Colaborador.
+Esta tabla es con operación mixta y con **Herramientas** incluida en tu plan. El grupo **Gestión** completo desaparece del menú del Operario y del Colaborador, y el buscador tampoco les ofrece esos módulos. El Colaborador ve los mismos módulos que el Operario, pero solo consulta: no crea, no edita ni borra registros.
 
 - Si tu rol cambia, el menú se actualiza cuando vuelves a iniciar sesión. Si te promovieron o te quitaron permisos y no ves el cambio, cierra sesión y entra de nuevo.
-- Si un usuario que no es administrador intenta abrir una sección exclusiva (como Usuarios, Sedes o Suscripción), la app lo devuelve al Panel Central con el aviso "Esta sección es solo para administradores."
+- Si un Operario o un Colaborador intenta abrir **Usuarios**, por ejemplo escribiendo la dirección, la app lo devuelve al Panel Central con el aviso "Esta sección es solo para administradores."
 
 Los permisos detallados por rol están en [Roles y permisos](/equipo/roles-permisos/).
 
@@ -149,7 +165,7 @@ El tipo de operación decide qué módulos ve tu equipo, según lo que hace tu f
 | **Agrícola** | Cultivos                | Animales y Salud Animal |
 | **Mixta**    | Todos                   | Ninguno                 |
 
-Panel Central, Insumos, Herramientas (si tu plan lo incluye), Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo.
+Panel Central, Insumos, Herramientas, Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo.
 
 - Toda cuenta nueva empieza en **Mixta**, porque el registro no te lo pregunta.
 - Solo el Administrador lo cambia, en **Suscripción**, sección **Tipo de operación**, con tres botones: **Ganadera**, **Agrícola** y **Mixta**. Los demás roles ven "Tu operación es" y el tipo, con "Solo un administrador puede cambiarla."
@@ -185,8 +201,8 @@ Casi todos los módulos muestran sus registros en una tabla con las mismas herra
 - **Detalle de un registro.** Al tocar una fila se abre su ficha. Desde ahí editas, agregas notas o borras, según tu rol.
 - **Confirmaciones de borrado.** Antes de borrar, la app pide confirmación con un título como "Eliminar animal" o "Eliminar insumo" y el botón **Eliminar**. En un borrado múltiple el título dice, por ejemplo, "Eliminar 3 animales".
 - **Cómo cerrar.** Toca fuera de una ventana de confirmación, usa el botón de cerrar o la tecla Escape.
-- **Mensajes breves.** Después de guardar o de un error, aparece un aviso corto arriba a la derecha por unos 3 segundos. Un aviso nuevo reemplaza al anterior.
-- **Cuando algo falla al cargar.** Verás "Error al cargar los datos" con el botón **Reintentar**. Si ocurre un error inesperado, la app muestra "Algo salió mal" con **Recargar** y **Ir al Dashboard**.
+- **Mensajes breves.** Después de guardar o de un error, aparece un aviso corto arriba a la derecha por unos segundos. Si llegan varios, se apilan hasta 3.
+- **Cuando algo falla al cargar.** Verás "Error al cargar los datos" con el botón **Reintentar**. Si ocurre un error inesperado, la app muestra "Algo salió mal" con **Recargar** e **Ir al panel**.
 
 <Shot
   title="Ventana de confirmación"

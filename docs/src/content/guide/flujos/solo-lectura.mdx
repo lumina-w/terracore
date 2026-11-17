@@ -14,23 +14,25 @@ Solo lectura significa que puedes ver todos tus datos, pero no crear, editar ni 
 | Cobro fallido        | **Pago pendiente**      | El último cobro con tu tarjeta no se pudo completar.                                             |
 | Cancelación aplicada | **Cancelado**           | Llegó la fecha de una cancelación programada.                                                    |
 
-En los tres casos TerraCore se comporta igual: consultas todo y no registras cambios. Si en cambio la pantalla te cubre completa con "Tu cuenta está inactiva" o "Tu suscripción está pausada", mira [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/).
+En los tres casos TerraCore se comporta igual: consultas todo y no registras cambios. Si en cambio la pantalla te cubre completa con "Tu cuenta está inactiva", "Tu suscripción está pausada" o "Tu prueba gratuita terminó", mira [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/).
 
 ## Cómo lo ves en la app
 
 ### Franjas rojas (solo el Administrador)
 
-- Con la prueba vencida y sin pago: "Tu trial ha expirado y tu cuenta está en solo lectura: puedes consultar tus datos, pero no registrar cambios hasta que actives un plan." con los enlaces **Agregar tarjeta** (o **Ver suscripción**, si ya hay una tarjeta) y **Ver planes**.
-- Con un cobro fallido: "Tu último cobro falló. Tienes acceso de solo lectura hasta que actualices tu tarjeta." con el enlace **Actualizar tarjeta**.
+El Administrador ve una sola franja a la vez, debajo del encabezado:
+
+- Con la prueba vencida y sin pago: "Tu prueba gratuita terminó y tu cuenta quedó en solo lectura: puedes consultar tus datos, pero no registrar cambios hasta que actives un plan." con los enlaces **Agregar tarjeta** (o **Ver suscripción**, si ya hay una tarjeta) y **Ver planes** (abre el sitio de TerraCore en una pestaña nueva).
+- Con un cobro fallido: "Tu último cobro falló. Tu cuenta quedó en solo lectura hasta que actualices tu tarjeta." con el enlace **Actualizar tarjeta**.
 
 <Shot
   title="Franja de prueba vencida"
-  hint="Franja roja superior 'Tu trial ha expirado y tu cuenta está en solo lectura: puedes consultar tus datos, pero no registrar cambios hasta que actives un plan.' con los enlaces Agregar tarjeta y Ver planes."
+  hint="Franja roja superior 'Tu prueba gratuita terminó y tu cuenta quedó en solo lectura: puedes consultar tus datos, pero no registrar cambios hasta que actives un plan.' con los enlaces Agregar tarjeta y Ver planes."
 />
 
 <Shot
   title="Franja de pago pendiente"
-  hint="Franja roja superior 'Tu último cobro falló. Tienes acceso de solo lectura hasta que actualices tu tarjeta.' con el enlace Actualizar tarjeta."
+  hint="Franja roja superior 'Tu último cobro falló. Tu cuenta quedó en solo lectura hasta que actualices tu tarjeta.' con el enlace Actualizar tarjeta."
 />
 
 ### Ventanas al intentar guardar (todos los roles)
@@ -42,7 +44,7 @@ Cuando cualquier persona intenta crear, editar o borrar, la app abre una ventana
 | **Plan requerido**         | Prueba vencida o cuenta cancelada. | "Esta acción requiere un plan activo. Compra un plan para continuar."                                  |
 | **Acceso de solo lectura** | Pago pendiente.                    | "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
 
-La ventana **Acceso de solo lectura** tiene el botón **Actualizar pago**, que lleva a **Suscripción**, y el botón **Cerrar**. La ventana **Plan requerido** tiene **Ver planes** y **Cerrar**. Con la prueba vencida o la cuenta cancelada, el botón de eliminar además muestra "Compra un plan para continuar" al pasar el cursor.
+La ventana **Acceso de solo lectura** tiene el botón **Actualizar pago**, que lleva a **Suscripción**, y el botón **Cerrar**. La ventana **Plan requerido** muestra además un recuadro "Según tu uso, te recomendamos:" con un plan sugerido, y tiene **Ver planes** (abre el sitio de TerraCore en una pestaña nueva) y **Cerrar**. Con la prueba vencida o la cuenta cancelada, los botones de editar y eliminar además muestran "Compra un plan para continuar" al pasar el cursor.
 
 <Shot
   title="Aviso Plan requerido"
@@ -58,13 +60,14 @@ Si un cambio llega hasta el servidor, el mensaje es "Tu acceso es de solo lectur
 
 ## Qué puedes y qué no
 
-| Puedes                                                        | No puedes                                               |
-| ------------------------------------------------------------- | ------------------------------------------------------- |
-| Ver todos tus módulos y consultar tus datos, buscar y filtrar | Crear, editar o borrar registros                        |
-| Ingresar, cerrar sesión y cambiar tu contraseña               | Invitar, editar o eliminar usuarios                     |
-| Agregar, actualizar o quitar tu tarjeta (Administrador)       | Editar tu perfil                                        |
-| Programar o revertir una cancelación (Administrador)          | Cambiar el tipo de operación                            |
-| Pedir ayuda al equipo por WhatsApp o correo                   | Marcar notificaciones como leídas o guardar un referido |
+| Puedes                                                                 | No puedes                                               |
+| ---------------------------------------------------------------------- | ------------------------------------------------------- |
+| Ver todos tus módulos y consultar tus datos, buscar y filtrar          | Crear, editar o borrar registros                        |
+| Ingresar, cerrar sesión, cambiar tu contraseña y aceptar los Términos  | Invitar, editar o eliminar usuarios                     |
+| Agregar, actualizar o quitar tu tarjeta (Administrador)                | Editar tu perfil                                        |
+| Programar o revertir una cancelación (Administrador, con un plan pago) | Cambiar el tipo de operación                            |
+| Pedir ayuda al equipo por WhatsApp o correo                            | Marcar notificaciones como leídas o guardar un referido |
+| Exportar a CSV con cobro pendiente o cuenta cancelada                  | Exportar con la prueba gratuita terminada               |
 
 Tus datos no se borran en ningún caso. Si quieres entender cómo se cobra y qué ocurre con tus datos al cancelar, mira [Cancelar tu suscripción](/suscripcion/cancelar/).
 
@@ -79,7 +82,7 @@ Tus datos no se borran en ningún caso. Si quieres entender cómo se cobra y qu�
 <Steps title="Volver a trabajar con normalidad" subtitle="Según el motivo">
 <Step title="Si hay un pago pendiente">
 
-El Administrador abre **Suscripción**, toca **Actualizar tarjeta** en **Método de pago** y guarda una tarjeta válida. El cobro se vuelve a intentar en la siguiente madrugada (hora de Colombia) y, si se aprueba, la cuenta vuelve a **Activo**.
+El Administrador abre **Suscripción**, toca **Actualizar tarjeta** en **Método de pago** y guarda una tarjeta válida (también puede llegar ahí con **Actualizar pago** de la ventana **Acceso de solo lectura**). El cobro se vuelve a intentar en la siguiente madrugada (hora de Colombia) y, si se aprueba, la cuenta vuelve a **Activo**.
 
 </Step>
 <Step title="Si la prueba venció y no hay tarjeta">
@@ -94,11 +97,11 @@ Agregar o cambiar la tarjeta no la reactiva. Escribe al equipo (WhatsApp +57 310
 </Step>
 </Steps>
 
-Pagar y guardar la tarjeta necesitan internet. Sin conexión verás "Necesitas conexión para pagar". Si eres Operario, avisa a tu Administrador: solo él puede agregar la tarjeta.
+Pagar y guardar la tarjeta necesitan internet. Sin conexión verás "Necesitas conexión para pagar". Si eres Operario o Colaborador, avisa a tu Administrador: solo él puede agregar la tarjeta.
 
 ## Quién ve qué
 
-| Qué                             | Administrador                    | Operario                                     |
+| Qué                             | Administrador                    | Operario y Colaborador                       |
 | ------------------------------- | -------------------------------- | -------------------------------------------- |
 | Franja roja arriba              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Ventana al intentar guardar     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |

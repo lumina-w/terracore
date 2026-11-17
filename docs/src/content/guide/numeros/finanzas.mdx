@@ -1,302 +1,239 @@
 ---
 title: 'Finanzas'
-summary: 'Resumen del mes, histórico por periodos, rentabilidad por cultivo y patrimonio estimado, con cada cifra explicada: de dónde sale y cómo se calcula.'
+summary: 'Mira el resultado de tu finca por periodo, su historia, la rentabilidad de cada lote y el valor de lo que tienes, con cada cifra explicada.'
 icon: 'wallet'
 ---
 
-Finanzas te da una idea rápida de cómo va tu finca en plata: cuánto vendiste este mes, en qué lo gastaste, cuánto te queda, cuánto vale lo que tienes y cuánto te deja cada cultivo. En el plan Semilla es una pantalla de consulta: no se llena ni se edita, porque todas las cifras salen de lo que ya registraste en Producción, Animales, Insumos, Cultivos y Salud Animal.
+Finanzas es donde llevas la plata de tu finca: registras lo que vendes, gastas, compras y pierdes, anotas los cobros y los pagos (completos o en abonos), llevas a tus trabajadores y sus horas, y TerraCore te muestra cuánto te queda en cada periodo y cuánto deja cada lote. A esas cifras se suman solas las que ya registraste en Animales, Insumos, Salud Animal, Cultivos, Producción y Herramientas.
 
-Los valores son estimados: se calculan con los precios y costos que registraste en cada módulo. Como esos campos son obligatorios al crear un registro (con 0 cuando no hubo costo), las cifras suelen salir completas. Esta página te explica, indicador por indicador, qué datos entran, de qué módulo salen y cómo se llega a cada valor.
-
-Finanzas aparece en el menú del Administrador.
+Los valores son estimados: se calculan con los precios y costos que registraste. Esta página explica las pestañas de cifras y, cifra por cifra, de dónde sale cada valor. Cómo registrar ventas, gastos, compras, proveedores, trabajadores y pérdidas está en [Ventas, gastos y compras](/numeros/movimientos/). Finanzas aparece en el menú del Administrador.
 
 ## Qué ves en la pantalla
 
 <Shot
   title="Finanzas, pestaña Resumen"
-  hint="Pantalla Finanzas con el título, la insignia Plan Semilla, el subtítulo Resumen financiero estimado de octubre 2026, el aviso de valores estimados, las pestañas Resumen, Histórico y Rentabilidad y las tarjetas de ingresos, gastos y utilidad del mes."
+  hint="Pantalla Finanzas de tu finca con la insignia de tu plan, el aviso de valores estimados, todas las pestañas desde Resumen hasta Recursos, el selector de periodo Este mes y las tarjetas Ingresos, Gastos y Resultado de este mes con datos."
 />
 
-Arriba ves el título **Finanzas** con la insignia **Plan Semilla**, el subtítulo "Resumen financiero estimado" con el mes actual (por ejemplo "octubre 2026") y el aviso "Los valores son estimados basados en precios registrados en cada módulo." Debajo hay tres pestañas: **Resumen**, **Histórico** y **Rentabilidad**.
+Arriba ves el título **Finanzas de tu finca** con una insignia con el nombre de tu plan y el subtítulo, que termina con el mes actual (por ejemplo "Mes: noviembre 2026"). Debajo está el aviso "Los valores son estimados basados en precios registrados en cada módulo." y, después, las pestañas:
 
-Los valores en pesos se muestran con punto de miles y sin decimales: $ 1.234.567. Los centavos se redondean. Si la utilidad es negativa, se pinta en rojo.
+| Pestaña          | Para qué sirve                                                                                     | Botón de la cabecera   |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ---------------------- |
+| **Resumen**      | El resultado del periodo, el dinero que se movió, lo que te deben y debes, y lo que vale tu finca. | No tiene               |
+| **Ventas**       | Registrar lo que vendes y sus cobros.                                                              | **Agregar venta**      |
+| **Gastos**       | Registrar salarios, jornales, servicios, transporte y otros gastos, y sus pagos.                   | **Agregar gasto**      |
+| **Compras**      | Registrar lo que compras a tus proveedores, sus ítems y sus pagos.                                 | **Agregar compra**     |
+| **Proveedores**  | Guardar a quién le compras.                                                                        | **Agregar proveedor**  |
+| **Personal**     | Llevar a tus trabajadores, sus horas y su costo.                                                   | **Agregar trabajador** |
+| **Histórico**    | Revisar tus resultados por meses o por rangos de fechas.                                           | No tiene               |
+| **Rentabilidad** | Ver cuánto deja cada lote de producción: ingreso, costos y margen.                                 | No tiene               |
+| **Pérdidas**     | Registrar lo que se pierde por enfermedad, mortalidad, desperdicio, robo o clima.                  | **Agregar pérdida**    |
+| **Recursos**     | La guía de Finanzas dentro de la app: fórmulas, de dónde sale cada cifra y qué hace cada pestaña.  | No tiene               |
 
-## Reglas generales de cálculo
+Las pestañas que ves dependen de tu plan: mira [Planes](/planes/). Ventas, Gastos, Compras, Proveedores, Personal y Pérdidas se explican en [Ventas, gastos y compras](/numeros/movimientos/).
 
-Estas reglas valen para todas las tarjetas:
+Los valores en pesos se muestran con punto de miles y sin decimales: $ 1.234.567. Un resultado negativo se pinta en rojo.
 
-- **Mes calendario, hora de Colombia.** El Resumen siempre muestra el mes en curso, del día 1 al último día. El mes cambia a la medianoche de Colombia. Un lote con fecha del último día del mes cuenta en ese mes, aunque lo registres a las 11 de la noche.
-- **Solo registros vigentes.** Lo que eliminaste (un lote, un animal, un insumo, una vacuna) deja de sumar.
-- **Dos tipos de cifras.** Los **ingresos y gastos** dependen del mes (solo cuenta lo que ocurrió en esas fechas). El **valor del inventario**, el **valor del hato** y el **patrimonio** son una foto de hoy y no dependen del mes.
-- **Solo precios y costos que tú registraste.** TerraCore no inventa valores: si un dato vale 0, aporta $ 0.
-- **Consolidado.** En Semilla Finanzas muestra siempre toda tu finca junta.
+Casi todas las cifras tienen el botón **¿Cómo se calcula?**, que despliega una explicación en palabras sencillas con la **Fórmula**, de dónde **Viene** el dato y un **Ejemplo**. Las filas con registros detrás tienen además **Ver detalle**.
+
+### Elegir el periodo
+
+Cada pestaña con cifras tiene un selector de periodo arriba a la derecha:
+
+- En **Resumen**: **Este mes**, **Mes anterior**, **Este semestre**, **Este año** y **Personalizado**.
+- En **Ventas**, **Gastos**, **Compras**, **Personal**, **Rentabilidad** y **Pérdidas**: las mismas opciones más **Todo**.
+- **Proveedores** y **Recursos** no tienen periodo, y el **Histórico** tiene su propio selector.
+
+Con **Personalizado** eliges una fecha de inicio y una final, ninguna futura. Si la inicial es posterior a la final, la app te avisa: "La fecha inicial no puede ser posterior a la final." Los títulos de las tarjetas cambian con el periodo, por ejemplo "Ingresos de este mes" o "Total vendido de este año".
+
+## Cómo se calculan las cifras
+
+Estas reglas valen para todas las pestañas:
+
+- **Hora de Colombia.** El mes y los periodos cambian a la medianoche de Colombia.
+- **Solo registros vigentes.** Lo que eliminas deja de sumar.
+- **Una venta cuenta desde que la registras**, aunque todavía no la hayas cobrado. Un gasto cuenta desde su fecha, aunque todavía no lo hayas pagado. El dinero que de verdad entró o salió se ve aparte, en **Dinero que ya se movió**.
+- **Comprar insumos no es un gasto.** Una compra sale de caja en la fecha de cada pago; el insumo queda en tu inventario y cuenta como gasto cuando se consume.
+- **El precio de venta de un lote de Producción es solo un estimado:** no es un ingreso. El ingreso es la venta que registras en **Ventas**.
+- **Solo precios y costos que tú registraste.** TerraCore no inventa valores: un dato en 0 aporta $ 0.
 
 ### De dónde sale cada dato
 
-| Indicador                    | Módulo de origen                     | Campo que se usa                                               | Cómo se calcula                                                      | Periodo                          |
-| ---------------------------- | ------------------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------- |
-| **Ventas de producción**     | [Producción](/finca/produccion/)     | **Cantidad** y **Precio de venta por unidad (COP)** del lote   | Cantidad por precio de venta de cada lote, sumado                    | Lotes con fecha del mes en curso |
-| **Ventas de animales**       | [Animales](/finca/animales/)         | **Valor de la venta (COP)** al dar de baja un animal por venta | Suma del valor de venta de los animales dados de baja                | Fecha de la baja en el mes       |
-| **Gasto en Animales**        | [Animales](/finca/animales/)         | **Precio de adquisición (COP)** y **Fecha de adquisición**     | Suma de lo que pagaste por los animales que llegaron al hato         | Fecha de adquisición en el mes   |
-| **Gasto en Insumos**         | [Insumos](/finca/insumos/)           | **Costo unitario (COP)** y las entradas de stock               | Cantidad de cada entrada por el costo unitario, sumado               | Entradas del mes                 |
-| **Gasto en Salud animal**    | [Salud Animal](/finca/salud-animal/) | **Costo del tratamiento (COP)**                                | Suma de los costos de los registros aplicados en el mes              | Fecha de aplicación en el mes    |
-| **Gasto en Cultivos**        | [Cultivos](/finca/cultivos/)         | **Costo de siembra** y **Costo de ciclo o mantenimiento**      | Los dos costos, completos, en el mes de la siembra                   | Fecha de siembra en el mes       |
-| **Gasto en Producción**      | [Producción](/finca/produccion/)     | **Costo de producción (COP)** del lote                         | Suma del costo de cada lote del mes                                  | Lotes con fecha del mes en curso |
-| **Utilidad del mes**         | Las anteriores                       | Ingresos y Total gastos                                        | Ingresos menos Total gastos                                          | Mes en curso                     |
-| **Valor inventario insumos** | [Insumos](/finca/insumos/)           | **Cantidad** actual y **Costo unitario (COP)**                 | Cantidad por costo unitario de cada insumo, sumado                   | Foto de hoy                      |
-| **Valor del hato**           | [Animales](/finca/animales/)         | **Precio de adquisición (COP)**                                | Suma del precio de adquisición de los animales que siguen en el hato | Foto de hoy                      |
-| **Total patrimonio**         | Las dos anteriores                   | Valor inventario insumos y Valor del hato                      | Valor inventario insumos más Valor del hato                          | Foto de hoy                      |
+| Cifra                             | Viene de                                  | Cómo se calcula                                                                                      |
+| --------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Ventas registradas**            | Finanzas > Ventas                         | Cantidad por precio unitario de cada venta con fecha en el periodo.                                  |
+| **Ventas de animales**            | [Animales](/finca/animales/)              | Valor de venta de los animales dados de baja por venta en el periodo.                                |
+| **Animales**                      | [Animales](/finca/animales/)              | Precio de compra de los animales adquiridos en el periodo, según su fecha de adquisición.            |
+| **Insumos consumidos**            | [Insumos](/finca/insumos/)                | Salidas de stock que no fueron a un lote ni a una vacunación, por el costo unitario del insumo.      |
+| **Salud animal**                  | [Salud Animal](/finca/salud-animal/)      | Insumos que consumieron las vacunaciones del periodo más el costo que escribiste en cada registro.   |
+| **Cultivos**                      | [Cultivos](/finca/cultivos/)              | Costo de siembra más costo de ciclo de los cultivos sembrados en el periodo.                         |
+| **Costo de lo vendido**           | [Producción](/finca/produccion/) y Ventas | Lo que costó producir las unidades de los lotes que vendiste en el periodo.                          |
+| **Personal**                      | Finanzas > Gastos                         | Salarios, jornales y pagos a contratistas del periodo que no están ligados a un lote.                |
+| **Otros gastos**                  | Finanzas > Gastos                         | Los demás gastos del periodo que no están ligados a un lote.                                         |
+| **Mantenimiento de herramientas** | Herramientas                              | El costo del último mantenimiento de cada herramienta cuya fecha de mantenimiento cae en el periodo. |
+| **Pérdidas**                      | Finanzas > Pérdidas                       | El valor estimado de cada pérdida ocurrida en el periodo.                                            |
+| **Inventario**                    | [Insumos](/finca/insumos/)                | Cantidad actual por costo unitario de cada insumo. Es una foto de hoy.                               |
+| **Equipos**                       | Herramientas                              | Lo que costó adquirir las herramientas que tienes vigentes. Es una foto de hoy.                      |
+| **Hato**                          | [Animales](/finca/animales/)              | Precio de adquisición de los animales que siguen en tu finca. Es una foto de hoy.                    |
+| **Producción en stock**           | [Producción](/finca/produccion/)          | Unidades que aún tienes en tus lotes por el costo por unidad de cada lote. Es una foto de hoy.       |
+
+**El costo de un lote** son los insumos que consumió, su costo adicional y los gastos que ligaste a él. Ese costo espera en el lote hasta que lo vendes. Ejemplo (cifras de ejemplo): un lote de 100 litros costó $ 100.000, es decir $ 1.000 por litro. Si vendes 40 litros, el **Costo de lo vendido** es $ 40.000 y los otros $ 60.000 siguen en **Producción en stock**.
 
 ## Pestaña Resumen
 
-Muestra el mes en curso. Arriba hay tres tarjetas: **Ingresos del mes**, **Gastos del mes** y **Utilidad del mes**. Cada tarjeta y cada fila de los desgloses tiene el botón **¿Cómo se calcula?**, que despliega en lenguaje sencillo una explicación con estas partes:
+Muestra el resultado del periodo que elijas (al entrar, **Este mes**).
 
-- **Fórmula:** la operación que hace TerraCore.
-- **Viene de:** el módulo del que salen los datos.
-- **En tu plan:** qué entra y qué no entra en el plan Semilla (aparece donde el plan cambia algo).
-- **Ejemplo:** una cuenta con cifras sencillas.
+### Las tres tarjetas
 
-Solo una explicación está abierta a la vez: al abrir otra, la anterior se cierra. Si todavía no registras nada, verás todo en $ 0 y no aparece la tarjeta de ingresos por producto.
+<Fields title="Tarjetas del Resumen">
+<Field name="Ingresos" tag="Automático">
+
+Lo que vendiste en el periodo, cobrado o no: tus **Ventas** más los **Animales vendidos**. Ejemplo (cifras de ejemplo): vendiste 20 L de leche a $ 2.000 y 10 kg de queso a $ 15.000 ($ 190.000) y un novillo en $ 3.000.000: los ingresos son $ 3.190.000. El detalle **De dónde salen los ingresos** separa las dos fuentes.
+
+</Field>
+<Field name="Gastos" tag="Automático">
+
+Todo lo que se descuenta en el periodo: animales comprados, insumos consumidos, salud animal, cultivos, costo de lo vendido, personal, otros gastos, mantenimiento de herramientas y pérdidas. La línea te dice cuál es **El más alto**. El detalle **En qué se fue el gasto** muestra las cuatro categorías más grandes.
+
+</Field>
+<Field name="Resultado" tag="Automático">
+
+Ingresos menos gastos. La línea lo dice en palabras: "Ganaste: vendiste más de lo que gastaste", "Perdiste: gastaste más de lo que vendiste" o "Sin ventas ni gastos en el período". Ejemplo: ingresos de $ 1.000.000 y gastos de $ 400.000 dan un resultado de $ 600.000.
+
+</Field>
+</Fields>
+
+### Gráficos
+
+- **Finanzas** mes a mes: ingresos, gastos y resultado de cada mes, igual que el gráfico del [Panel Central](/numeros/panel/), con su selector de meses, de series y de categoría de gasto.
+- **Gastos**: una dona con "¿En qué se va la plata?", del más alto al más bajo. Al tocar las porciones de salud, costo de lo vendido, trabajadores u otros se abre su detalle.
+- **Ingresos por producto**: una dona con lo que más vendes. Si tus ventas no tienen producto separado, muestra ventas y animales vendidos.
+
+### Dinero que ya se movió y pagos pendientes
+
+Aparecen solo cuando hay cobros, pagos o saldos en el periodo.
+
+- **Dinero que ya se movió:** **Cobrado** (lo que recibiste de tus ventas y la venta de animales), **Pagado** (lo que pagaste de tus gastos) y **Neto de caja** (cobrado menos pagado). No cambia el resultado: una venta cuenta desde que la registras, aunque todavía no la hayas cobrado.
+- **Pagos pendientes**, al último día del periodo: **Te deben** (lo que falta cobrar de tus ventas) y **Debes** (lo que falta pagar de tus gastos).
+
+### Desglose del resultado y valor actual de tu finca
 
 <Shot
-  title="Botón ¿Cómo se calcula? abierto"
-  hint="Tarjeta Ingresos del mes con el desplegable ¿Cómo se calcula? abierto, mostrando las líneas Fórmula, Viene de Producción y Animales y el Ejemplo con 20 litros de leche y 10 kg de queso."
+  title="Desglose del resultado y valor de la finca"
+  hint="Tarjetas Desglose del resultado, con Ventas registradas, Ventas de animales, Total ventas, cada categoría de gasto con su botón Ver detalle, Mantenimiento de herramientas, Total gastos y Resultado del período, y Valor actual de tu finca, con Inventario, Equipos, Hato, Producción en stock y Total estimado."
 />
 
-### Ingresos del mes
+- **Desglose del resultado:** **Ventas registradas**, **Ventas de animales**, **Total ventas**, cada categoría de gasto (**Animales**, **Insumos consumidos**, **Salud animal**, **Cultivos**, **Costo de lo vendido**, **Personal**, **Otros gastos** y **Mantenimiento de herramientas**), **Total gastos** y **Resultado del período**. Si registraste horas de trabajo en lotes de Producción, verás también **Horas registradas (informativo)**, que no suma como gasto.
+- **Valor actual de tu finca:** **Inventario**, **Equipos** (tus herramientas), **Hato**, **Producción en stock** y **Total estimado** (la suma de todos). No depende del periodo: es lo que tienes hoy. Si en el periodo entró stock a tus insumos, verás **Entradas de inventario (período, informativo)**, que no es un gasto.
+- **Estructura de costos y pérdidas:** muestra las **Pérdidas** del periodo. "Ya están incluidas en el total de gastos de arriba: no se suman otra vez."
 
-**Qué es:** lo que vendiste este mes. Junta dos fuentes, que ves separadas en la sección **Ingresos del mes** ("De dónde salen los ingresos"):
+El **Total estimado** no es un balance contable: no incluye terrenos, dinero en caja ni deudas.
 
-- **Ventas de producción:** los lotes de [Producción](/finca/produccion/) con fecha del mes en curso. Para cada lote se multiplica la **Cantidad** por el **Precio de venta por unidad (COP)**, y se suman todos los lotes. Un lote con precio de venta 0 entra, pero suma $ 0.
-- **Ventas de animales:** el **Valor de la venta (COP)** de los animales que diste de baja por venta este mes, según la fecha de la baja. Las bajas por muerte u otro motivo no suman ingreso. Mira [Dar de baja un animal](/finca/animales/#dar-de-baja-un-animal).
-- **Total ingresos:** la suma de las dos.
+### Ver detalle
 
-**Qué no entra:** los lotes de otro mes, los lotes eliminados y los animales eliminados (eliminar un animal quita también su venta de las cifras).
-
-Ejemplo (cifras de ejemplo): este mes registraste 20 L de leche a $ 2.000 y 10 kg de queso a $ 15.000, y vendiste un novillo por $ 3.000.000.
-
-- Leche: 20 × $ 2.000 = $ 40.000
-- Queso: 10 × $ 15.000 = $ 150.000
-- Ventas de producción: $ 190.000
-- Ventas de animales: $ 3.000.000
-- **Ingresos del mes: $ 3.190.000**
-
-### Ingresos por tipo de producto
-
-**Qué es:** las ventas de producción separadas por producto, de mayor a menor. Aparece solo cuando hay ingresos de producción.
-
-**Cómo sale el valor:** por cada producto (Leche, Huevos, Café y los demás), la suma de cantidad por precio de los lotes de ese producto.
-
-Ejemplo (cifras de ejemplo): leche 100 L a $ 2.000 y queso 10 kg a $ 15.000.
-
-- Leche: 100 × $ 2.000 = $ 200.000
-- Queso: 10 × $ 15.000 = $ 150.000
-- La tarjeta muestra primero Leche y luego Queso.
-
-### Gastos del mes
-
-**Qué es:** todo lo que gastaste este mes. Se muestra por categoría en la sección **Gastos detallados** ("Desglose del gasto del período por origen"), y el **Total gastos** es la suma de todas.
-
-| Categoría        | Qué entra                                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Animales**     | Lo que pagaste por los animales que llegaron a tu hato este mes, según su fecha de adquisición.                             |
-| **Insumos**      | Lo que pagaste cuando entró stock este mes: cada entrada por el costo unitario del insumo, menos las salidas con costo.     |
-| **Salud animal** | El costo de los tratamientos y vacunas aplicados este mes.                                                                  |
-| **Cultivos**     | El costo de siembra y el costo de ciclo o mantenimiento de los cultivos sembrados este mes, completos en el mes de siembra. |
-| **Producción**   | El costo de producción de los lotes del mes. Los insumos que consumió el lote no se vuelven a contar aquí.                  |
-
-**Insumos, con más detalle.** Lo que cuenta es lo que **pagas cuando entra stock**, no lo que consumes. Una entrada de stock es el inventario inicial de un insumo nuevo o una entrada que registras con **Ajustar stock**. Los consumos de un lote de Producción o de una vacuna no son un gasto nuevo, porque ya los pagaste cuando entraron. Tampoco cuenta lo que TerraCore devuelve al inventario cuando editas o borras un lote: es una devolución, no una compra. Si inviertes una entrada que registraste por error, su valor se resta. Para que la cifra sea correcta, mantén el **Costo unitario** de cada insumo al día.
-
-**Qué no entra:** los registros de otro mes, los eliminados y las categorías que dependen de otro plan (por ejemplo, el mantenimiento de herramientas). Mira [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
-
-Ejemplo (cifras de ejemplo): este mes compraste un novillo de $ 2.000.000, entraron 50 sacos de abono a $ 40.000, aplicaste una vacuna de $ 25.000, sembraste un lote con $ 450.000 de siembra y $ 120.000 de ciclo, y registraste un lote con costo de producción de $ 80.000.
-
-- Animales: $ 2.000.000
-- Insumos: 50 × $ 40.000 = $ 2.000.000
-- Salud animal: $ 25.000
-- Cultivos: $ 450.000 + $ 120.000 = $ 570.000
-- Producción: $ 80.000
-- **Total gastos: $ 4.675.000**
-
-### Utilidad del mes
-
-**Qué es:** lo que te queda del mes después de descontar los gastos a lo que vendiste.
-
-**Cómo sale el valor:** Ingresos del mes menos Total gastos.
-
-Ejemplo (cifras de ejemplo): ingresos de $ 1.000.000 y gastos de $ 400.000.
-
-- $ 1.000.000 menos $ 400.000 = **$ 600.000**
-
-Si los gastos son mayores que los ingresos, la utilidad sale negativa y se pinta en rojo. Es normal en un mes en que compras animales o insumos grandes: ese gasto se cuenta completo en el mes en que lo pagas.
-
-<Notice tone="warning">
-  La utilidad estimada no es una utilidad contable. Cuenta cada compra en el mes en que la pagas y
-  no incluye mano de obra ni costos que no registraste. Úsala como referencia del mes.
-</Notice>
-
-### Valor inventario insumos
-
-**Qué es:** lo que vale tu bodega hoy.
-
-**Qué ítems entran:** todos los insumos de [Insumos](/finca/insumos/) que tienes registrados.
-
-**Cómo sale el valor:** el **Costo unitario (COP)** de cada insumo por su **Cantidad** actual, todo sumado. No depende del mes: es una foto de hoy. Cambia cuando haces un movimiento (si gastas insumo, el valor baja; si compras, sube) o cuando editas un costo unitario.
-
-Ejemplo (cifras de ejemplo): tienes 50 sacos de abono a $ 40.000 y 10 L de desparasitante con costo unitario 0.
-
-- Abono: 50 × $ 40.000 = $ 2.000.000
-- Desparasitante: 10 × $ 0 = $ 0
-- **Valor inventario insumos: $ 2.000.000**
-
-### Valor del hato
-
-**Qué es:** lo que vale tu ganado, según lo que pagaste por él.
-
-**Qué ítems entran:** los animales que siguen en tu hato, es decir, los que no han sido dados de baja ni están marcados como **Fallecido**.
-
-**Cómo sale el valor:** la suma del **Precio de adquisición (COP)** de esos animales. También es una foto de hoy. Cuando das de baja a un animal, deja de sumar al valor del hato.
-
-No usa el peso ni el precio del mercado: solo lo que registraste como precio de adquisición.
-
-Ejemplo (cifras de ejemplo): dos animales en el hato, uno de $ 2.000.000 y otro de $ 1.000.000.
-
-- **Valor del hato: $ 3.000.000**
-
-### Total patrimonio
-
-**Qué es:** una estimación de lo que tienes: tu bodega más tu hato.
-
-**Cómo sale el valor:** Valor inventario insumos más Valor del hato.
-
-Ejemplo (cifras de ejemplo): inventario de $ 500.000 y hato de $ 2.000.000.
-
-- $ 500.000 más $ 2.000.000 = **$ 2.500.000**
-
-No es un balance contable. No incluye cultivos, terrenos, herramientas, dinero en caja ni deudas. En Semilla la fila de herramientas no aparece.
+**Ver detalle** abre una ventana con los registros que forman la cifra en el periodo, cada uno con su fecha y su valor, y abajo cuántos registros son y su total (por ejemplo "3 registro(s) · $ 450.000"). Al tocar un registro vas a él: una venta, un gasto o una compra se abren en su pestaña, y un animal, una vacunación, un cultivo o un insumo se abren en su módulo. Al cerrarlo vuelves a la cifra de la que saliste. Si no hay nada detrás verás "No hay registros detrás de esta cifra en el período."
 
 ### Por qué una cifra puede salir en cero
 
-Casi siempre un cero significa que ese dato vale 0 o que no hay registros en el mes, no que algo falló.
+| Si ves en cero...       | Revisa esto                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Ingresos**            | Que registraste tus ventas en la pestaña **Ventas** con fecha del periodo. El precio de venta de un lote no cuenta. |
+| **Ventas de animales**  | Que diste de baja al animal con motivo **Venta**, con valor mayor que 0 y fecha dentro del periodo.                 |
+| **Insumos consumidos**  | Que hubo salidas de stock fuera de lotes y vacunaciones, y que el insumo tiene **Costo unitario**.                  |
+| **Costo de lo vendido** | Que vendiste unidades de un lote eligiéndolo en **Lote de producción** y que el lote tiene costo.                   |
+| **Inventario**          | Que tus insumos tienen **Costo unitario** y cantidad mayor que 0.                                                   |
+| **Hato**                | Que tus animales tienen **Precio de adquisición** y siguen en la finca.                                             |
 
-| Si ves en cero...            | Revisa esto                                                                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ventas de producción**     | Que tus lotes tengan **Precio de venta por unidad (COP)** mayor que 0 y que su fecha sea de este mes.                                       |
-| **Ventas de animales**       | Que hayas dado de baja un animal con motivo **Venta**, con valor mayor que 0, y que la fecha de la baja sea de este mes.                    |
-| **Gastos de una categoría**  | Que los registros de ese módulo tengan costo mayor que 0 y que su fecha (adquisición, entrada, aplicación, siembra o lote) sea de este mes. |
-| **Valor inventario insumos** | Que tus insumos tengan **Costo unitario (COP)** y cantidad mayor que 0.                                                                     |
-| **Valor del hato**           | Que tus animales tengan **Precio de adquisición (COP)** y sigan en el hato.                                                                 |
-| **Total patrimonio**         | Si inventario y hato están en cero, el patrimonio también.                                                                                  |
-
-### Cómo hacer que las cifras reflejen tu realidad
-
-- Escribe el **Precio de venta por unidad** real en cada lote.
-- Registra la venta de un animal con **Dar de baja** (motivo **Venta** y su valor), en lugar de eliminarlo.
-- Mantén el **Costo unitario** de tus insumos actualizado antes de registrar una entrada de stock.
-- Registra el **Precio de adquisición** y la **Fecha de adquisición** de tus animales.
-- Escribe los costos de siembra y de ciclo de tus cultivos.
+<Notice tone="warning">
+  El resultado es una estimación para tu finca, no una utilidad contable. Solo incluye lo que
+  registraste: si no anotas un pago de jornal o un flete, no aparece.
+</Notice>
 
 ## Pestaña Histórico
 
-El Histórico te deja mirar tus resultados por periodos. Es útil para ver cómo ha cambiado tu finca de un mes a otro, o para revisar una semana, un trimestre o el rango de fechas que tú elijas.
+El Histórico te deja mirar tus resultados por periodos: cómo ha cambiado tu finca de un mes a otro, o cómo te fue en los últimos días o en las fechas que elijas.
 
 <Shot
   title="Finanzas, pestaña Histórico"
-  hint="Pestaña Histórico con la barra de periodos Mensual, Semana, 3 meses, 6 meses y Rango, el selector Período, la fecha de generación y las tarjetas Resultado del período (Ingresos, Gastos, Utilidad neta), Ingresos del período, Gastos detallados y Patrimonio."
+  hint="Pestaña Histórico con el selector Mensual, las tarjetas Ingresos, Gastos y Utilidad neta, la tabla Períodos registrados con Período, Ingresos, Gastos, Utilidad neta y Estado, el gráfico Evolución de resultados y las tarjetas Resultado, Gastos y Patrimonio al día de hoy."
 />
 
-### Los periodos que puedes elegir
+En el selector eliges:
 
-Arriba hay una barra con cinco opciones:
+| Opción            | Qué muestra                                          |
+| ----------------- | ---------------------------------------------------- |
+| **Mensual**       | La lista de meses guardados (la que ves al entrar).  |
+| **7 días**        | Los últimos 7 días, hoy incluido.                    |
+| **90 días**       | Los últimos 90 días, hoy incluido.                   |
+| **180 días**      | Los últimos 180 días, hoy incluido.                  |
+| **Personalizado** | Las fechas que tú elijas, con un máximo de 366 días. |
 
-| Opción      | Qué muestra                                                                                          |
-| ----------- | ---------------------------------------------------------------------------------------------------- |
-| **Mensual** | La lista de meses guardados (la que se muestra al entrar). Eliges el mes en el selector **Período**. |
-| **Semana**  | Los últimos 7 días, hoy incluido.                                                                    |
-| **3 meses** | Los últimos 90 días, hoy incluido.                                                                   |
-| **6 meses** | Los últimos 180 días, hoy incluido.                                                                  |
-| **Rango**   | Las fechas que tú elijas: una de inicio y una final.                                                 |
+Con **Personalizado** la app te avisa debajo de las fechas si algo no cumple: "Elige la fecha de inicio.", "Elige la fecha final.", "La fecha final no puede ser anterior a la de inicio.", "La fecha final no puede ser futura." o "El rango puede abarcar como máximo 366 días."
 
-Con **Rango** reglas simples: debes elegir las dos fechas, la final no puede ser anterior a la de inicio ni futura, y el rango puede abarcar como máximo 366 días. Si algo no cumple, la app te lo dice debajo de las fechas, por ejemplo "El rango puede abarcar como máximo 366 días."
+Para el periodo que elijas ves las tarjetas **Ingresos**, **Gastos** y **Utilidad neta**, y debajo **Resultado** (con la fecha en que se generó), **Gastos** por categoría (incluido el **Mantenimiento de herramientas** y las **Pérdidas**) y **Patrimonio al día de hoy** (inventario, herramientas, hato y total). Si vendiste animales o hay ingresos por producto, aparecen **Ingresos por origen** e **Ingresos por tipo de producto**.
 
-Semana, 3 meses, 6 meses y Rango siempre muestran toda tu finca junta.
-
-### Qué tarjetas trae
-
-Para el periodo que elijas, el Histórico muestra:
-
-| Tarjeta                   | Qué trae                                                                      | Cómo se calcula                                        |
-| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Resultado del período** | **Ingresos**, **Gastos** y **Utilidad neta** del periodo.                     | Igual que en el Resumen, sobre las fechas del periodo. |
-| **Ingresos**              | Ventas de producción, ventas de animales y los ingresos por tipo de producto. | Igual que en el Resumen.                               |
-| **Gastos detallados**     | Animales, Insumos, Salud animal, Cultivos y Producción, y el Total gastos.    | Igual que en el Resumen, sobre las fechas del periodo. |
-| **Patrimonio**            | Valor inventario insumos, valor del hato y total.                             | Igual que en el Resumen.                               |
-
-También ves la fecha en que se generó ("Generado el").
-
-Ejemplo (cifras de ejemplo): en el periodo de septiembre el Histórico muestra ingresos de $ 1.200.000, gastos de $ 90.000 y una utilidad neta de $ 1.110.000.
-
-### El patrimonio en Semana, 3 meses, 6 meses y Rango
-
-El sistema no guarda el patrimonio de cada día. Por eso, en estos periodos la tarjeta se llama **Patrimonio al día de hoy** y te avisa que el valor es el de hoy, no el del último día del rango. En la lista **Mensual**, la tarjeta se llama **Patrimonio al cierre del período** y muestra el valor de cuando se guardó ese mes.
+En **Mensual** ves además la tabla **Períodos registrados**, con **Período**, **Ingresos**, **Gastos**, **Utilidad neta** y **Estado** (**Abierto** el mes en curso, **Cerrado** los anteriores). Toca un periodo para ver su detalle. El gráfico **Evolución de resultados** muestra ingresos, gastos y utilidad neta de todos tus meses, y **Composición de gastos del período**, en qué se fue el gasto del mes elegido.
 
 ### Cómo se guarda cada mes
 
-La lista **Mensual** no se arma sola al final del mes. Funciona así:
+- El mes en curso se guarda cuando alguien abre el Histórico durante ese mes, y se actualiza cada vez que lo abres.
+- Un mes aparece en la lista solo si se abrió el Histórico mientras era el mes en curso, y queda con las cifras de la última vez que se abrió.
+- Si después corriges un dato de un mes anterior, el mes guardado no se recalcula. Usa **Personalizado** con las fechas de ese mes: siempre calcula con tus datos actuales.
+- El patrimonio es siempre el de hoy, no el del último día del periodo.
 
-- La foto del mes se guarda **cuando alguien abre la pestaña Histórico durante ese mes**. Cada vez que la abres, se actualiza la del mes en curso con las cifras de ese momento.
-- Un mes aparece solo si abriste el Histórico durante ese mes, y queda con las cifras de la última vez que lo abriste.
-- Cada mes guardado queda con los datos de ese momento. Si después corriges un precio o agregas un lote con fecha de un mes anterior, el mes ya guardado no se recalcula. Para eso puedes usar **Rango** con las fechas de ese mes, que siempre calcula con los datos actuales.
-- Para que un mes quede bien guardado, ábrelo **al final del mes**, cuando ya registraste todo.
+- Si un mes se guardó cuando tu cuenta tenía otro plan, su detalle te avisa que solo incluye el detalle de gastos que ese plan calculaba.
 
-Por eso el Histórico no es un registro contable. Es una forma cómoda de revisar tus resultados por periodos.
+Si todavía no hay meses verás "Sin períodos registrados: Cuando registres movimientos, cada mes aparecerá aquí."
 
 ## Pestaña Rentabilidad
 
-Responde una pregunta práctica: ¿cuánto te deja cada cultivo? Aparece en todos los planes y muestra una fila por cada cultivo de [Cultivos](/finca/cultivos/), ordenada por margen. Los cultivos sin ingresos van al final.
+Rentabilidad te dice cuánto deja cada lote de [Producción](/finca/produccion/): lo que te entró por él, lo que costó producirlo y lo que te quedó. Sirve para saber qué producto o qué lote te conviene repetir y cuál te está dejando pérdida. Muestra los lotes del periodo que elijas, según su fecha.
 
 <Shot
   title="Finanzas, pestaña Rentabilidad"
-  hint="Pestaña Rentabilidad con la tabla Rentabilidad por cultivo: Cultivo, Estado, Ingresos, Siembra, Ciclo, Insumos, Costos totales, Utilidad y Margen %."
+  hint="Pestaña Rentabilidad con el gráfico Comparativo de rentabilidad por lote y su selector de métrica, y la tabla Rentabilidad por lote con las columnas Lote, Producto, Ingreso, Costo insumos, Mano de obra, Otros costos, Costo total, Costo unit., Margen y Margen %, con un lote marcado Sobrecosto."
 />
 
-Las columnas son:
+- **Comparativo de rentabilidad por lote:** un gráfico de barras por lote. En el selector eliges la métrica: **Ingresos**, **Costos** o **Utilidad**.
+- **Rentabilidad por lote:** la tabla, ordenada por margen, con filtros por columna.
 
-| Columna            | Qué es                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| **Cultivo**        | El código, el tipo y la variedad.                                                           |
-| **Estado**         | El estado del cultivo (Activo, Cosechado, Perdido u Otro).                                  |
-| **Ingresos**       | Lo que vendieron los lotes de [Producción](/finca/produccion/) vinculados a ese cultivo.    |
-| **Siembra**        | El **Costo de siembra** del cultivo.                                                        |
-| **Ciclo**          | El **Costo de ciclo o mantenimiento** del cultivo.                                          |
-| **Insumos**        | Lo que costaron los insumos consumidos por esos lotes, al costo unitario del insumo.        |
-| **Costos totales** | Siembra más Ciclo más Insumos.                                                              |
-| **Utilidad**       | Ingresos menos Costos totales. En rojo si es negativa.                                      |
-| **Margen %**       | La utilidad dividida entre los ingresos, por cien: cuánto de cada peso vendido es ganancia. |
+| Columna           | Qué es                                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ingreso**       | Lo que vendiste del lote en **Ventas**. Mientras no tenga ventas, lo que valdría al precio de venta estimado del lote.                 |
+| **Costo insumos** | Lo que costaron los insumos que usó el lote, a su costo unitario.                                                                      |
+| **Mano de obra**  | Los salarios, jornales y pagos a contratistas que ligaste al lote en **Gastos**.                                                       |
+| **Otros costos**  | El costo extra del lote más los demás gastos ligados a él.                                                                             |
+| **Costo total**   | La suma de los tres anteriores.                                                                                                        |
+| **Costo unit.**   | El costo total dividido por la cantidad producida.                                                                                     |
+| **Margen**        | Ingreso menos costo total. En verde si ganaste, en rojo si perdiste.                                                                   |
+| **Margen %**      | Cuánto de cada peso vendido es ganancia. Ejemplo (cifras de ejemplo): ingreso de $ 500.000 y costo de $ 350.000 dan $ 150.000, el 30%. |
 
-Para que un cultivo muestre ingresos, vincúlalo al registrar el lote: en el formulario de Producción, el campo opcional **Cultivo**. Los insumos de esos lotes se reparten al cultivo y no son un gasto adicional. El **Costo de producción** del lote no entra en esta tabla.
+Cuando el costo total de un lote es mayor que su ingreso, el lote lleva la marca **Sobrecosto** ("El costo total del lote supera su ingreso."). Si eso pasa al guardar el lote, te llega además el aviso **Lote con sobrecosto** (mira [Notificaciones](/numeros/notificaciones/)). El costo se recalcula solo cuando cambias el lote, sus ventas o los gastos ligados a él.
 
-Ejemplo (cifras de ejemplo): un lote de plátano vendió $ 1.000.000. El cultivo tuvo $ 450.000 de siembra, $ 120.000 de ciclo y $ 100.000 de insumos.
+Si no tienes lotes en el periodo verás, por ejemplo, "Sin lotes en este mes" y, si todavía no registras ninguno, "Cuando registres lotes de producción, su costo aparecerá aquí."
 
-- Costos totales: $ 450.000 + $ 120.000 + $ 100.000 = $ 670.000
-- Utilidad: $ 1.000.000 menos $ 670.000 = **$ 330.000**
-- Margen: 33 %
+## Pestaña Recursos
 
-La rentabilidad por lote de producción, con su margen y su alerta de sobrecosto, llega con el plan Profesional (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
+Es la guía de Finanzas dentro de la app, ajustada a tu plan. Trae:
+
+- **Tres cifras que conviene distinguir:** el **Resultado de la operación** (ingresos menos gastos), el **Movimiento de caja** (cobros menos pagos reales) y el **Patrimonio estimado** (lo que tienes hoy).
+- **De dónde sale cada cifra:** qué aporta cada módulo a los ingresos, a los gastos y al patrimonio.
+- **Qué hace cada pestaña de Finanzas.**
+- **Fórmulas y reglas de cálculo:** las mismas explicaciones de **¿Cómo se calcula?**, todas juntas.
+- **Cómo funcionan las sedes** y **Uso sin conexión.**
+
+## Quién puede hacer qué
+
+| Acción                                                                                               | Administrador                    |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Ver el Resumen, el Histórico, Rentabilidad y Recursos                                                | <Badge tone="success">Sí</Badge> |
+| Agregar y editar ventas, gastos, compras, proveedores, cobros, pagos, trabajadores, horas y pérdidas | <Badge tone="success">Sí</Badge> |
+| Eliminar ventas, gastos, compras, proveedores, cobros, pagos, trabajadores, horas y pérdidas         | <Badge tone="success">Sí</Badge> |
+
+Eliminar es solo del Administrador. Si tu cuenta está en solo lectura, puedes consultar Finanzas pero no registrar ni cambiar nada (mira [Acceso de solo lectura](/flujos/solo-lectura/)).
 
 ## Sin conexión
 
-Finanzas también funciona sin internet. Las cifras se recalculan en tu dispositivo con los datos locales que tienes guardados (tus lotes, animales, insumos, cultivos y registros de salud), usando las mismas fórmulas de esta página. Verás un aviso: "Sin conexión: estas cifras se calculan en este dispositivo con tus datos locales. Se recalculan al sincronizar."
-
-- Las cifras incluyen los cambios que hiciste sin conexión y que todavía no se sincronizaron. Por ejemplo, si registras un lote con precio sin conexión, tus ingresos del mes suben de inmediato.
-- Si solo hay una copia guardada y no se puede recalcular, verás "Sin conexión: se muestra el último cálculo guardado. Se recalcula al sincronizar."
-- Si nunca abriste Finanzas con internet en ese dispositivo, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet."
-- En los periodos Semana, 3 meses, 6 meses y Rango, sin conexión el gasto en insumos y el patrimonio son aproximados, y la app te lo avisa: "Sin conexión, el gasto en insumos de Semilla (sale de los movimientos de stock) y el patrimonio son aproximados: el patrimonio es el de hoy."
-- Al volver la señal, el aviso desaparece y se muestran las cifras del servidor.
-- El mes y las fechas siguen la hora de Colombia también sin conexión.
+Finanzas funciona sin internet. Las cifras se calculan en tu dispositivo con los datos que tienes guardados, con las mismas reglas de esta página, e incluyen lo que registraste sin conexión. Puedes agregar ventas, gastos, compras, proveedores, cobros, pagos, trabajadores, horas y pérdidas sin señal: los registros pendientes se marcan en la tabla y se envían solos al volver la conexión.
 
 Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
-
-## Lo que no hay en Semilla
-
-En Semilla, Finanzas es de solo lectura: no hay botones para crear ni editar. Otras funciones, como la rentabilidad por lote, los proveedores, las compras, el mantenimiento de herramientas y las pérdidas, llegan con planes superiores. La exportación solo aplica al plan Profesional. Mira la lista completa en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).

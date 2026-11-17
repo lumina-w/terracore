@@ -1,383 +1,338 @@
 ---
 title: 'Producción'
-summary: 'Registra lotes de producción, descuenta insumos y mira tus números del mes.'
+summary: 'Registra lotes de producción con su origen, sus insumos y sus costos, sigue lo que sale de cada lote y mira tus números del mes.'
 icon: 'factory'
 ---
 
-Producción es el cuaderno de resultados de tu finca. Cada vez que ordeñas, recoges huevos, cosechas o procesas algo, lo registras como un lote: cuánto salió, cuánto trabajo costó, qué insumos gastaste y, si quieres, a qué precio lo vendes. Con esos lotes TerraCore te muestra cuánto produces cada mes, cómo cambia frente al mes anterior y cuánto ingresa por ventas.
+Producción es el cuaderno de resultados de tu finca. Cada vez que ordeñas, recoges huevos, cosechas o procesas algo, lo registras como un lote: qué obtuviste, de qué animales o de qué cultivo salió, cuánto, cuánto trabajo y qué insumos costó. TerraCore calcula el costo total y por unidad del lote, descuenta los insumos del inventario y te muestra cuánto produces cada mes.
 
-Un lote también conecta tres cosas de tu finca: descuenta del inventario los insumos que consumiste (por ejemplo el concentrado), alimenta los ingresos y gastos de Finanzas (con el precio de venta y el costo) y deja constancia de quién lo registró.
-
-## Qué ves en la pantalla
-
-<Shot
-  title="Pantalla Producción"
-  hint="Pantalla Producción completa con el selector de periodo, las cinco tarjetas de resumen, el gráfico por semana o mes, la distribución por producto, Mes vs Mes, los chips Todo, Ganadería y Cultivos, el botón Nuevo lote y la tabla de lotes."
-/>
-
-La pantalla tiene dos partes. Arriba está el **resumen**, con tarjetas y gráficos que te ayudan a entender lo que has producido. Abajo está la **tabla de lotes**, con cada registro. El botón **Colapsar resumen** esconde las tarjetas y los gráficos para que veas más filas de la tabla, y lo vuelves a abrir cuando quieras.
-
-Los controles de la pantalla son:
-
-- **Periodo:** 7 días, 30 días (el que se muestra al entrar), 90 días, Año o Personalizado.
-- **Chips Todo, Ganadería y Cultivos:** filtran solo la tabla de lotes. Las tarjetas y los gráficos siguen mostrando todo.
-- **Buscador y filtros por columna:** para encontrar un lote por código, producto, fecha y más. La tabla muestra 25 lotes por página.
-- **Nuevo lote:** abre el formulario para registrar un lote.
-
-## Gráficos y tarjetas de Producción
-
-Todo el resumen sale de los lotes que has registrado. Si no hay lotes en el periodo, los gráficos aparecen vacíos y las tarjetas en 0. Cada pieza responde una pregunta distinta, así que conviene mirarlas juntas.
-
-### Selector de periodo
-
-El **periodo** decide qué fechas entran en los gráficos. Cámbialo con los botones de arriba:
-
-| Opción            | Qué muestra                                                                                               |
-| ----------------- | --------------------------------------------------------------------------------------------------------- |
-| **7 días**        | La última semana. Sirve para ver el ritmo de estos días.                                                  |
-| **30 días**       | El último mes. Es el que se muestra al entrar.                                                            |
-| **90 días**       | Los últimos tres meses. Sirve para ver tendencias y estaciones.                                           |
-| **Año**           | Un periodo largo para comparar la evolución de la finca.                                                  |
-| **Personalizado** | El rango que tú elijas: toca la fecha de inicio y la fecha de fin, y los gráficos se ajustan a ese rango. |
-
-Si llegas a Producción desde el enlace **Ver detalles** del gráfico de 6 meses del [Panel Central](/numeros/panel/), se abre mostrando los últimos 6 meses.
-
-Cuando elijas **Personalizado**, revisa siempre las dos fechas antes de leer los gráficos, para estar seguro de que el rango es el que quieres.
-
-### Tarjetas de resumen
-
-<Shot
-  title="Tarjetas de resumen de Producción"
-  hint="Las cinco tarjetas de resumen de Producción: Producción este mes, Mes anterior, Variación vs. mes anterior (con flecha y porcentaje), Promedio diario y Mejor día (con la fecha)."
-/>
-
-| Tarjeta                        | Qué mide                                                                 | Cómo leerla                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| **Producción este mes**        | La suma de las cantidades de todos los lotes con fecha del mes en curso. | Es tu total del mes hasta hoy. Sube cada vez que registras un lote.           |
-| **Mes anterior**               | La misma suma, pero del mes calendario pasado.                           | Es tu punto de comparación.                                                   |
-| **Variación vs. mes anterior** | Cuánto subió o bajó este mes frente al anterior, en porcentaje.          | Positiva: vas mejor que el mes pasado. Negativa: vas por debajo.              |
-| **Promedio diario**            | Cuánto produces en promedio por día.                                     | Te ayuda a saber tu ritmo normal y a notar cuándo un día se sale de lo común. |
-| **Mejor día**                  | El día en que registraste la mayor producción, con su fecha.             | Te dice cuándo tuviste tu día más productivo, para repetir lo que funcionó.   |
-
-Ejemplo (cifras de ejemplo): este mes llevas 4.200 y el mes anterior fueron 3.500. La variación es de más 20 %, porque produjiste 700 más que el mes pasado y 700 es el 20 % de 3.500.
-
-### Gráfico de producción por semana o por mes
-
-<Shot
-  title="Gráfico de producción en barras"
-  hint="Gráfico de producción en barras por semana, con el selector Semana o Mes y el selector Barras o Líneas arriba, el tiempo en el eje horizontal y la cantidad en el eje vertical."
-/>
-
-Este es el gráfico principal. Te muestra **cómo sube y baja lo que produces con el tiempo**.
-
-- **Eje horizontal:** el tiempo, dividido en semanas o en meses.
-- **Eje vertical:** la cantidad producida, sumando los lotes de cada semana o de cada mes.
-- **Agrupación:** eliges si cada punto o barra representa una **semana** o un **mes**. Usa semana para ver el día a día de un periodo corto (7 o 30 días) y mes para periodos largos (90 días o Año).
-- **Forma:** puedes verlo en **barras** o en **líneas**. Las barras sirven para comparar un periodo contra otro. Las líneas sirven para ver la tendencia, es decir, si en general vas subiendo, bajando o estable.
-- **Periodo:** el gráfico sigue el periodo que elegiste arriba.
-
-Para leerlo, busca primero la tendencia (¿sube, baja o se mantiene?) y luego las barras que se salen del resto: una semana muy baja puede ser una falla de registro o un problema real en la finca.
-
-<Shot
-  title="Gráfico de producción en líneas"
-  hint="El mismo gráfico de producción en formato de líneas por mes, con puntos marcados en cada mes."
-/>
-
-### Distribución por producto
-
-<Shot
-  title="Distribución por producto"
-  hint="Gráfica circular (dona) con una porción por producto, por ejemplo Leche, Huevos y Café, con sus nombres y su parte del total."
-/>
-
-Es una gráfica circular que muestra **qué parte del total representa cada producto** (leche, huevos, café, queso y los demás) dentro del periodo elegido.
-
-- Cada porción es un producto. Una porción grande significa que ese producto pesa mucho en tu producción.
-- Sirve para ver de qué vive tu finca y si dependes demasiado de un solo producto.
-- Solo aparecen los productos que tienen lotes en el periodo.
-
-Si cambias el periodo, la distribución cambia con él. Esta gráfica es la mejor forma de mirar cada producto por separado (ver la nota sobre unidades más abajo).
-
-### Mes vs Mes
-
-<Shot
-  title="Mes vs Mes"
-  hint="Gráfico Mes vs Mes que compara la producción del mes actual con la del mes anterior."
-/>
-
-Compara **el mes actual con el mes anterior**. Es la vista rápida para responder si este mes va mejor o peor que el pasado. Complementa la tarjeta **Variación vs. mes anterior**: la tarjeta te da el porcentaje y esta gráfica te deja ver los dos meses lado a lado.
-
-### Cómo se conectan los gráficos con la tabla
-
-Los gráficos y las tarjetas suman **todos los lotes**, sin importar si son de ganadería o de cultivos. Los chips **Todo**, **Ganadería** y **Cultivos** solo cambian la tabla de lotes de abajo. Si quieres ver los números de un solo grupo, filtra la tabla y mira la distribución por producto.
-
-<Notice tone="info">Los lotes que borras dejan de contar en las tarjetas y en los gráficos.</Notice>
-
-## Operación mixta, ganadera o agrícola
-
-TerraCore le da a cada finca un tipo de operación: **Ganadera**, **Agrícola** o **Mixta** (la que viene por defecto). El Administrador lo cambia en [Estado de la cuenta](/suscripcion/estado-cuenta/). Producción es la pantalla donde se juntan las dos mitades de la finca.
-
-Los productos se agrupan en dos familias:
-
-| Familia    | Productos                               |
-| ---------- | --------------------------------------- |
-| Ganadería  | Leche, Huevos, Carne, Queso, Miel, Lana |
-| Cultivos   | Cultivo, Frutas, Hortalizas, Café       |
-| En las dos | Otro                                    |
-
-- **Si tu operación es mixta:** en esta pantalla se concentran las dos categorías de productos, ganadería y cultivos, en los mismos gráficos y en la misma lista. Los gráficos suman todo y la distribución por producto muestra, por ejemplo, Leche y Café en la misma gráfica. Los chips **Ganadería** y **Cultivos** te sirven para separar la tabla cuando lo necesites.
-- **Si tu operación es solo ganadera:** el menú no muestra Cultivos, y en la práctica lo que registras en Producción son productos de ganadería (leche, huevos, carne, queso, miel, lana). Los gráficos muestran solo lo que registraste.
-- **Si tu operación es solo agrícola:** el menú no muestra Animales ni Salud Animal, y lo que registras son productos de cultivos (cultivo, frutas, hortalizas, café). Los gráficos muestran solo lo que registraste.
-
-En los tres casos las tarjetas y los gráficos funcionan igual: suman los lotes que hayas registrado. El tipo de operación decide qué módulos ves en el menú y qué productos te sugiere la plantilla de importación, pero no impide registrar un lote de otro grupo ni esconde los gráficos.
-
-### Una nota sobre las unidades
-
-TerraCore suma las cantidades tal como las registraste, sin convertir unidades. Si registras leche en litros y queso en kilos, el total mezcla litros y kilos. Esto afecta sobre todo a las tarjetas y al gráfico por semana o mes, que suman todos los productos. Para leer bien los números:
-
-- Usa siempre la misma unidad para un mismo producto (por ejemplo, leche siempre en L).
-- Mira cada producto por separado en la **Distribución por producto** o filtrando la tabla.
-- Toma los totales generales como una referencia de volumen, no como una cifra exacta de un solo producto.
-
-## Registrar un lote
-
-Registra un lote al terminar la jornada o la cosecha, mientras tienes frescos los datos. Así el inventario y los ingresos se mantienen al día.
+Después, cada lote lleva su existencia: lo que vendes, consumes, regalas o pierdes sale de él, y siempre sabes cuánto queda **Disponible**. Producción aparece en el menú lateral, en el grupo **Operación**.
 
 <Notice tone="info">
-  Para registrar lotes necesitas tener tu sede creada: los lotes quedan en ella. Mira [Tu sede es
+  Para registrar lotes necesitas tu sede y al menos una ubicación creadas. Mira [Tu sede es
   obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
+## Qué ves en la pantalla
+
+Arriba ves el título **Lotes de producción** y, a la derecha, **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar lote**. Cuando marcas lotes aparece **Eliminar N lotes** (solo Administrador). Debajo están las tarjetas, el selector de periodo, los gráficos y la lista de lotes.
+
 <Shot
-  title="Formulario Nuevo lote"
-  hint="Formulario Nuevo lote con los chips de producto arriba, fecha, cantidad, unidad, horas de trabajo, responsable, la sección Insumos consumidos con una línea y su stock disponible, y los campos de costo, precio de venta y notas."
+  src="/capturas/produccion-activos.webp"
+  alt="Pantalla Lotes de producción con las tarjetas de resumen, selector de periodo, gráficos, comparación mensual y pestañas Activos e Historial"
+  title="Pantalla Producción"
+  hint="Pantalla Lotes de producción con las cuatro tarjetas, el selector de periodo, el gráfico de producción, Distribución por producto, Comparación con el mes anterior y la lista con las pestañas Activos e Historial."
 />
 
-<Fields title="Datos del lote" subtitle="Lo que registras en el formulario Nuevo lote">
-  <Field name="Código del lote" tag="Automático">
-    Lo genera TerraCore al guardar, con la forma `LCH-2026-10-03-001`: un prefijo del producto, la
-    fecha del lote y un número que sube con cada lote del mismo producto y día (`-001`, `-002`).
-    Mientras llenas el formulario ves una vista previa como `LCH-2026-10-03-###` y el aviso "El
-    número final se asigna al guardar." No lo puedes cambiar.
-  </Field>
-  <Field name="Fecha" tag="Obligatorio">
-    El día en que se produjo. Puede ser hoy o un día anterior, nunca una fecha futura. Ejemplo: 3 de
-    octubre de 2026. Con esta fecha se decide a qué mes pertenece el lote en las tarjetas y en
-    Finanzas.
-  </Field>
-  <Field name="Producto" tag="Obligatorio">
-    Lo eliges con los botones: Leche, Huevos, Cultivo, Carne, Queso, Miel, Lana, Frutas, Hortalizas,
-    Café u Otro. Define el prefijo del código (`LCH` leche, `HVO` huevos, `CTL` cultivo, `CRN`
-    carne, `QSO` queso, `MIL` miel, `LNA` lana, `FRU` frutas, `HRT` hortalizas, `CFE` café, `OTR`
-    otro).
-  </Field>
-  <Field name="Cantidad" tag="Obligatorio">
-    Cuánto produjiste. Debe ser mayor que 0 y admite hasta tres decimales. Ejemplos: 180 (litros de
-    leche), 412 (kilos de café), 0,125. Máximo 99.999.999,999.
-  </Field>
-  <Field name="Unidad" tag="Obligatorio">
-    L, kg, unidades, saco, caja, g o ml. TerraCore propone una según el producto: por ejemplo L para
-    la leche, y puedes cambiarla.
-  </Field>
-  <Field name="Horas de trabajo" tag="Obligatorio">
-    Las horas de trabajo que costó el lote, entre 0 y 999,99. Ejemplo: 4,5 horas. Sirven para que
-    tengas el registro del esfuerzo de cada lote.
-  </Field>
-  <Field name="Responsable" tag="Obligatorio">
-    La persona a cargo del lote. El Administrador la elige de la lista de usuarios de tu cuenta. Si
-    eres Operario, queda tu nombre fijo y no se puede cambiar.
-  </Field>
-  <Field name="Insumos consumidos" tag="Obligatorio">
-    Al menos una línea con el insumo que gastaste y la cantidad. Ejemplo: Concentrado 18%, 44 kg.
-    Cada línea muestra "Stock disponible" y avisa "Supera el stock disponible" si pides más de lo
-    que hay. La unidad se toma del insumo, así que no hay que escogerla.
-  </Field>
-  <Field name="Costo de producción (COP)" tag="Obligatorio">
-    El costo extra del lote, sin contar los insumos que ya descontaste (jornales, transporte,
-    empaque). Ejemplo: $ 80.000. Escribe 0 si no tuvo costo: el 0 es un valor válido, un campo vacío
-    no.
-  </Field>
-  <Field name="Precio de venta por unidad (COP)" tag="Obligatorio">
-    Cuánto vendes cada unidad del lote. Ejemplo: $ 2.500 por litro. Escribe 0 si el lote no se
-    vende. Es el que alimenta los ingresos de Finanzas.
-  </Field>
-  <Field name="Campos opcionales" tag="Opcional">
-    Cultivo (solo aparece con Cultivo, Frutas, Hortalizas, Café u Otro, con la opción "Sin
-    cultivo"), Notas.
-  </Field>
+### Tarjetas de resumen
+
+| Tarjeta                        | Qué mide                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| **Producción este mes**        | La suma de las cantidades de los lotes del mes en curso. El detalle muestra los tres productos con más cantidad. |
+| **Mes anterior**               | La misma suma del mes calendario pasado.                                                                         |
+| **Variación vs. mes anterior** | Cuánto subió o bajó este mes frente al anterior, en porcentaje.                                                  |
+| **Promedio diario**            | Cuánto produces por día en el periodo elegido. El detalle muestra el **Mejor día**.                              |
+
+Ejemplo: este mes llevas 4.200 y el mes anterior fueron 3.500. La variación es +20 %.
+
+### Periodo y gráficos
+
+El periodo decide qué fechas entran en los gráficos: **7 días**, **30 días** (el que se muestra al entrar), **90 días**, **Año** o **Personalizado** (eliges desde y hasta). Si llegas desde el gráfico del [Panel Central](/numeros/panel/), Producción se abre con ese mismo rango de meses.
+
+- **Gráfico de producción:** la cantidad de cada producto en el tiempo, agrupada por semana en 7 y 30 días y por mes en periodos más largos. Lo ves en **Barras** o **Líneas**, y con los chips de **Producto** muestras u ocultas cada uno.
+- **Distribución por producto:** qué parte de los lotes del periodo es de cada producto.
+- **Comparación con el mes anterior:** cuánto produjiste de cada producto este mes frente al pasado, con el cambio en porcentaje.
+
+Si no hay lotes en el periodo verás "Sin producción en el período" o "Sin lotes en el período".
+
+### Una nota sobre las unidades
+
+TerraCore suma las cantidades tal como las registraste, sin convertir unidades: si registras leche en litros y queso en kilos, el total los mezcla. Usa siempre la misma unidad para un mismo producto y mira cada producto por separado en los gráficos.
+
+## La lista de lotes
+
+La lista tiene dos pestañas: **Activos**, con tus lotes, e **Historial**, con cada entrada, venta, salida, ajuste y anulación de tus lotes, con su motivo.
+
+<Shot
+  src="/capturas/produccion-historial.webp"
+  alt="Pestaña Historial de Producción con las entradas, cantidades anterior y nueva, motivos y filtros"
+  title="Pestaña Historial de Producción"
+  hint="Pestaña Historial mostrando los movimientos de lotes con fecha, nombre/ID, tipo, movimiento, cantidad, anterior, nuevo y motivo."
+/>
+
+En **Activos** tienes el buscador "Buscar lote, producto, responsable, insumo…", los chips **Todos**, **Disponibles** y **Agotados y anulados**, y los chips de rama **Todos**, **Pecuaria** y **Agrícola**. Las columnas, en este orden, son: **ID**, **Nombre**, **Rama**, **Tipo**, **Producto**, **Fecha**, **Origen**, **Ubicación**, **Sede**, **Cantidad**, **Área**, **Disponible**, **Estado**, **Fecha anulación**, **Motivo anulación**, **Insumos**, **Costo extra**, **Costo total**, **Costo/u**, **Precio venta**, **Responsable**, **Horas**, **Fecha creación**, **Notas** y **Acciones**. La tabla muestra 25 lotes por página.
+
+| Estado         | Qué significa                                            |
+| -------------- | -------------------------------------------------------- |
+| **Disponible** | Al lote le queda cantidad.                               |
+| **Agotado**    | Ya salió todo lo que produjo.                            |
+| **Anulado**    | Se registró por error y se anuló; queda en el historial. |
+
+El estado lo calcula TerraCore. En **Historial** las columnas son **Fecha**, **Nombre / ID**, **Tipo**, **Movimiento** (Entrada, Salida o Ajuste), **Cantidad**, **Anterior**, **Nuevo**, **Motivo**, **Responsable** y **Notas**.
+
+Si aún no tienes lotes verás "Sin lotes de producción registrados" y "Agrega tu primer lote de producción o impórtalos desde una plantilla."
+
+## Rama, tipo y producto
+
+Cada lote tiene una **Rama**, un **Tipo de producción** (que define el prefijo del ID) y un **Producto** en tus palabras.
+
+| Rama         | Tipos de producción (prefijo del ID)                                                                                                                                                                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pecuaria** | Leche (`LEC`), Huevos (`HUE`), Carnes (`CAR`), Productos apícolas (`API`), Fibras animales (`FIB`)                                                                                                        |
+| **Agrícola** | Cereales (`CER`), Leguminosas de grano (`LEG`), Frutas (`FRU`), Hortalizas (`HOR`), Raíces y tubérculos (`RAI`), Café y cacao (`CAF`), Oleaginosas (`OLE`), Cultivos azucareros (`AZU`), Forrajes (`FOR`) |
+| Las dos      | Otro (`OTR`)                                                                                                                                                                                              |
+
+El **Producto** es texto libre y el formulario te sugiere opciones del tipo, por ejemplo "Leche cruda de vaca" o "Queso" para Leche, "Huevo de gallina" para Huevos, "Café pergamino seco" para Café y cacao.
+
+## Registrar un lote
+
+<Fields title="Datos del lote" subtitle="Lo que completas en Nuevo lote de producción">
+<Field name="ID" tag="Automático">
+
+Lo asigna TerraCore con el prefijo del tipo y el siguiente número, por ejemplo `HUE-001`. Mientras llenas el formulario ves una vista previa y el aviso "El número se asigna al guardar."
+
+</Field>
+<Field name="Nombre" tag="Obligatorio">
+
+Un nombre para reconocer el lote, por ejemplo "Ordeño de la mañana".
+
+</Field>
+<Field name="Rama" tag="Obligatorio">
+
+Pecuaria o Agrícola. Decide qué tipos puedes elegir y de dónde sale el lote.
+
+</Field>
+<Field name="Tipo de producción" tag="Obligatorio">
+
+Uno de la rama elegida, por ejemplo Leche. Propone la unidad: L para Leche, unidades para Huevos, kg para la mayoría.
+
+</Field>
+<Field name="Producto" tag="Obligatorio">
+
+Lo que se obtuvo dentro del tipo, por ejemplo "Leche cruda de vaca".
+
+</Field>
+<Field name="Fecha de producción" tag="Obligatorio">
+
+Hoy o un día anterior, nunca futura. Ejemplo: 3 de octubre de 2026. Decide a qué mes pertenece el lote en las tarjetas.
+
+</Field>
+<Field name="Animales que aportaron" tag="Obligatorio">
+
+Solo en la rama Pecuaria: marca los animales que produjeron el lote. La lista muestra los animales de la sede y la ubicación elegidas que pueden dar ese producto ese día, por ejemplo hembras con finalidad Leche para un lote de leche. Si no hay ninguno verás "No hay animales compatibles en esta ubicación. Revisa la especie, el sexo y la finalidad en Animales." Solo Productos apícolas no pide animales.
+
+</Field>
+<Field name="Ciclo de cultivo" tag="Obligatorio">
+
+Solo en la rama Agrícola: el cultivo del que salió el lote. Muestra los ciclos de la sede cuyo tipo da ese producto. El lote toma la ubicación del cultivo, y no puede tener fecha posterior a su cierre.
+
+</Field>
+<Field name="Ubicación" tag="Obligatorio">
+
+Donde se produjo, por ejemplo Gallinero 2. En la rama Agrícola sale del ciclo de cultivo y no se cambia.
+
+</Field>
+<Field name="Sede" tag="Obligatorio">
+
+La sede del lote. Con una sola sede activa aparece ya puesta. Si tienes varias, el lote nuevo queda en la sede que elegiste en el selector del encabezado; en la rama Agrícola la toma del ciclo de cultivo.
+
+</Field>
+<Field name="Cantidad producida" tag="Obligatorio">
+
+Mayor que 0, hasta tres decimales. Ejemplos: 180 (litros), 412 (kilos), 0,125.
+
+</Field>
+<Field name="Unidad" tag="Obligatorio">
+
+L, kg, unidades, docena, saco, caja, g o ml.
+
+</Field>
+<Field name="Costo extra (COP)" tag="Obligatorio">
+
+Mano de obra, transporte u otros, sin los insumos. Ejemplo: $ 80.000. Escribe 0 si no hubo.
+
+</Field>
+<Field name="Precio de venta por unidad (COP)" tag="Obligatorio">
+
+El precio estimado de cada unidad, por ejemplo $ 2.500 por litro. Escribe 0 si el lote no se vende.
+
+</Field>
+<Field name="Responsable" tag="Obligatorio">
+
+La persona a cargo. El Administrador la elige de la lista de su equipo. Si eres Operario, quedas tú y no se puede cambiar.
+
+</Field>
+<Field name="Horas de trabajo" tag="Obligatorio">
+
+Entre 0 y 999,99. Ejemplo: 4,5.
+
+</Field>
+<Field name="Disponible y Estado" tag="Automático">
+
+Los calcula TerraCore: lo que queda del lote después de ventas y salidas, y si está Disponible, Agotado o Anulado.
+
+</Field>
+<Field name="Campos opcionales" tag="Opcional">
+  Área cosechada (ha), Insumos consumidos, Notas.
+</Field>
 </Fields>
 
-Ejemplo completo: producto Leche, fecha de hoy, cantidad 180 L, horas 4,5, responsable el Administrador, insumo Concentrado 18% con 44 kg, y precio de venta por unidad $ 2.500. TerraCore calcula que esos 180 L valen $ 450.000 en ingresos.
+Sobre los opcionales: el **Área cosechada (ha)** solo aplica a la rama Agrícola, cuando se recolectó una parte del ciclo, y no puede superar el área sembrada del ciclo, que el formulario muestra como referencia. En **Insumos consumidos** eliges cada insumo de tu inventario y escribes cuánto usaste; cada línea muestra el stock y el costo por unidad, y avisa "Supera el stock" si pides más de lo que hay: mientras eso pase, el lote no se puede guardar.
 
-El botón **Guardar** se habilita cuando están completos fecha, producto, cantidad mayor que 0, unidad, horas, responsable, insumos válidos, costo y precio de venta (0 vale en los dos). Al editar un lote antiguo, la app solo te exige lo que ya tenía lleno. Si cambias el producto a uno que no es de cultivos, el campo Cultivo se limpia solo.
-
-Sobre cómo escribir los números: acepta 1500, 1,5, 1.5, 1.500.000 y 1.500,5. Un 1.500 suelto no se acepta porque no queda claro si son mil quinientos o uno con cinco: la app avisa "Escribe un número con máximo 3 decimales, por ejemplo 1500 o 0,5." Escríbelo como 1500.
+Debajo, el **Resumen de costos** suma **Insumos**, **Costo extra** y **Costo total**, y calcula el costo por unidad mientras escribes.
 
 <Steps title="Registrar un lote" subtitle="Toma 2 minutos">
-  <Step title="Abre Producción">En el menú lateral, toca **Producción**.</Step>
-  <Step title="Toca Nuevo lote">Se abre el formulario.</Step>
-  <Step title="Elige el producto y llena los datos">
-    Toca el producto, escribe fecha, cantidad, unidad y horas de trabajo. Si eres Administrador,
-    elige el responsable.
+  <Step title="Toca Agregar lote">
+    Se abre **Nuevo lote de producción**: "Qué obtuviste, de dónde salió, cuánto y cuánto costó."
   </Step>
-  <Step title="Agrega los insumos consumidos">
-    En **Insumos consumidos**, elige el insumo y escribe cuánto usaste. Si usaste varios, agrega una
-    línea por insumo. Debajo verás el aviso "Al guardar se descuenta del stock de cada insumo lo que
-    registres aquí."
+  <Step title="Di qué obtuviste">Elige rama, tipo y producto, escribe el nombre y la fecha.</Step>
+  <Step title="Di de dónde salió">
+    Pecuaria: elige la ubicación y marca los animales. Agrícola: elige el ciclo de cultivo.
   </Step>
-  <Step title="Escribe costo y precio">
-    Completa el **Costo de producción (COP)** y el **Precio de venta por unidad (COP)**; escribe 0
-    si no aplican. El precio de venta alimenta los ingresos de Finanzas y el costo, sus gastos.
+  <Step title="Escribe cuánto y cuánto costó">
+    Cantidad, unidad, insumos consumidos, costo extra, precio de venta, responsable y horas.
   </Step>
   <Step title="Guarda">
-    Toca **Guardar**. Verás un aviso como "Lote LCH-2026-10-03-001 creado. Se descontó del stock:
+    Toca **Guardar cambios**. Verás un aviso como "Lote HUE-001 creado. Se descontó del stock:
     Concentrado 18% 44 kg (quedan 56)."
   </Step>
 </Steps>
 
+<Shot
+  src="/capturas/produccion-nuevo.webp"
+  alt="Formulario Nuevo lote de producción de rama Pecuaria con ID automático, animales que aportaron, costos y resumen"
+  title="Formulario Nuevo lote de producción"
+  hint="Formulario Nuevo lote de producción de rama Pecuaria con ID HUE-###, Nombre, Rama, Tipo de producción, Producto, Fecha de producción, Animales que aportaron marcados, Ubicación, Sede, Cantidad producida, Unidad, Insumos consumidos con una línea y su stock, Costo extra, Precio de venta y el Resumen de costos."
+/>
+
 ### Qué pasa con los insumos
 
-Al guardar el lote, TerraCore descuenta del inventario cada insumo que registraste y deja en [Insumos](/finca/insumos/) un movimiento de salida con la razón **Producción registrada** y la nota con el código del lote. No tienes que hacer el descuento a mano. TerraCore sigue llevando ese stock mientras el lote exista: lo ajusta si editas el lote y lo devuelve si lo borras (ver [Editar un lote](#editar-un-lote) y [Borrar un lote](#borrar-un-lote)).
+Al guardar, TerraCore descuenta del inventario cada insumo del lote y deja en [Insumos](/finca/insumos/) una salida con el motivo **Producción registrada**. El lote guarda el costo de cada insumo en ese momento. No tienes que descontar nada a mano.
 
-Si un insumo no alcanza, el lote no se guarda y no se descuenta nada. Verás un mensaje como "Stock insuficiente: Concentrado 18% (hay 40, pides 44)." Si repites el mismo insumo en dos líneas, TerraCore suma las cantidades antes de comparar con el stock. Repón el insumo con una entrada en Insumos y vuelve a guardar el lote.
+Si un insumo no alcanza, el lote no se guarda y no se descuenta nada: verás un mensaje como "Stock insuficiente: Concentrado 18% (hay 40, pides 44)." Repón el insumo con una entrada en Insumos y vuelve a guardar.
 
-<Notice tone="info">
-  Los insumos que ofrece el formulario son los de tu inventario actual. Si te falta uno, créalo
-  primero en Insumos.
-</Notice>
+## Ficha del lote: salidas, ajustes y anulación
+
+Al tocar el ID o el nombre de un lote se abre su ficha: lo **Disponible** de lo producido, la rama, el producto, la fecha, la ubicación, la sede, el origen, el área cosechada, el responsable y las horas; el **Costo de producción** (insumos, costo extra, costo total, costo por unidad y precio de venta); los **Insumos consumidos** y la sección **Salidas y ajustes**. Abajo están **Cerrar**, **Eliminar**, **Editar** y **Más acciones** con **Registrar salida**, **Ajustar existencias** y **Anular lote**. **Registrar salida** solo aparece si al lote le queda cantidad, y un lote anulado ya no muestra estas acciones.
+
+<Shot
+  src="/capturas/produccion-detalle.webp"
+  alt="Ficha del lote LCH-001 con disponible, costo de producción, insumos consumidos, salidas y botones de acción"
+  title="Ficha del lote"
+  hint="Ficha de un lote de leche con Disponible 120 L de 180 L producidos, sus datos, Costo de producción, Insumos consumidos, Salidas y ajustes con una venta, y los botones Cerrar, Eliminar, Editar y Más acciones."
+/>
+
+### Registrar salida
+
+Usa **Registrar salida** cuando sale parte del lote. El **Motivo** puede ser:
+
+- **Venta**: el botón **Registrar venta** te lleva a Finanzas, pestaña Ventas, con el lote elegido, para anotar el comprador, el precio y si ya te pagaron. Al guardar la venta se descuenta de lo que queda del lote. Mira [Finanzas](/numeros/finanzas/).
+- **Consumo interno**, **Pérdida o descarte**, **Donación** u **Otro**: escribes la cantidad (no más de lo que queda: "Solo quedan 20 L."), la fecha (no anterior a la del lote) y, con Otro, **¿Qué pasó?**. Toca **Guardar salida** y verás "Salida registrada".
+
+### Ajustar existencias
+
+Si lo que hay no coincide con lo registrado, toca **Ajustar existencias**, escribe la **Cantidad real** y el **Motivo de la corrección** (por ejemplo "Conteo físico del día") y toca **Guardar ajuste**. Verás "Existencias ajustadas".
+
+### Anular lote
+
+Solo el Administrador. Úsalo si el lote se registró por error y quieres que quede constancia: escribe el **Motivo** y toca **Anular lote**. Los insumos que consumió vuelven al stock, sus salidas dejan de contar y el lote queda como **Anulado**. Si tiene ventas o gastos vinculados, elimínalos primero en Finanzas. Anular necesita conexión. Verás "Lote HUE-001 anulado".
 
 ## Editar un lote
 
-Edita un lote cuando te equivocaste en un dato o cuando quieres agregar el precio de venta. Toca **Editar** en la fila del lote y cambia lo que necesites. El código y la fecha de creación no cambian.
+Toca **Editar** en la fila o en la ficha. Se abre **Editar lote HUE-001** y el ID no cambia. Un lote anulado no se edita. Al guardar verás "Lote HUE-001 actualizado".
 
-Si cambias los insumos consumidos, TerraCore ajusta el stock por ti, en el mismo momento en que guarda el lote. Solo mueve la diferencia entre lo que el lote ya tenía y lo que dejas ahora. El formulario te lo recuerda con el aviso "Al guardar, el stock de cada insumo se ajusta por la diferencia con lo que el lote ya tenía."
+<Shot
+  src="/capturas/produccion-editar.webp"
+  alt="Formulario Editar lote LCH-001 con ID bloqueado, insumos consumidos y costo extra"
+  title="Editar lote de producción"
+  hint="Ventana Editar lote mostrando el ID bloqueado, los insumos consumidos con su ajuste por diferencia y el botón Guardar cambios."
+/>
 
-| Cambio en el insumo                          | Qué hace con el stock    | Cómo queda en Movimientos                                                                              |
-| -------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Consumes más que antes, o agregas un insumo  | Descuenta la diferencia. | Salida con razón **Producción registrada** y la nota "Lote" más el código.                             |
-| Consumes menos que antes, o quitas un insumo | Devuelve la diferencia.  | Entrada con razón **Producción registrada** y la nota "Devolución por edición del lote" más el código. |
-| Dejas los insumos igual                      | No mueve nada.           | No queda ningún movimiento.                                                                            |
+Si cambias los insumos consumidos, TerraCore ajusta el stock por la diferencia, como te recuerda el formulario: "Al guardar, el stock de cada insumo se ajusta por la diferencia con lo que el lote ya tenía."
 
-Ejemplo: el lote tenía 44 kg de concentrado. Si lo cambias a 50 kg, el stock baja 6 kg más. Si en cambio lo bajas a 40 kg, el stock sube 4 kg.
+| Cambio en el insumo                          | Qué hace con el stock    |
+| -------------------------------------------- | ------------------------ |
+| Consumes más que antes, o agregas un insumo  | Descuenta la diferencia. |
+| Consumes menos que antes, o quitas un insumo | Devuelve la diferencia.  |
+| Dejas los insumos igual                      | No mueve nada.           |
 
-No tienes que corregir nada en Insumos después de editar un lote. Si haces un ajuste a mano, ese consumo queda contado dos veces.
-
-Otras reglas del ajuste:
-
-- **Si no alcanza el stock para lo que agregas**, el lote no se guarda y no cambia nada, ni en el lote ni en el inventario. Verás un mensaje como "Stock insuficiente: Concentrado 18% (hay 4, el cambio necesita 6 más)." Repón el insumo con una entrada en Insumos y vuelve a guardar.
-- **Una línea que solo tiene el nombre del insumo**, sin vínculo con tu inventario (por ejemplo, la de un lote importado desde CSV), aparece en el formulario como "Concentrado (sin vínculo al inventario)". Esa línea nunca descontó stock, así que editar el lote no mueve nada por ella. Si la cambias por un insumo de tu inventario, para el stock es como agregar ese insumo: se descuenta completo.
-- **Si quitas del lote un insumo que ya eliminaste de tu inventario**, no hay a dónde devolverlo y no queda ningún movimiento.
-
-Solo el Administrador puede cambiar el responsable de un lote. Un Operario que edita un lote no ve ese campo habilitado.
+Si lo que agregas no alcanza, el lote no cambia: "Stock insuficiente: Concentrado 18% (hay 4, el cambio necesita 6 más)." Una línea marcada **Sin vínculo** (por ejemplo, de un lote importado) nunca descontó stock, así que editarla no mueve nada. Solo el Administrador cambia el responsable: para los demás el campo aparece bloqueado ("Solo un administrador puede asignar o cambiar el responsable.").
 
 ## Borrar un lote
 
-Solo el Administrador borra lotes. Toca **Eliminar** en la fila y confirma en la ventana **Eliminar lote**, que te avisa "Esta acción no se puede deshacer." y "Los insumos que consumió vuelven al stock." También puedes marcar varios y borrarlos juntos, y verás "3 lotes eliminados". Tu equipo recibe un aviso crítico de eliminación.
-
-Qué pasa con el stock: **al borrar un lote, TerraCore devuelve al inventario los insumos que ese lote había consumido**. En [Insumos](/finca/insumos/) queda, por cada insumo, una entrada con la razón **Producción registrada** y la nota "Devolución por borrado del lote" más el código. Un lote borrado deja de contar en las tarjetas, gráficos y en los ingresos de Finanzas.
-
-- Se devuelve lo que el lote tenía registrado al momento de borrarlo. Si lo habías editado, cuenta lo que dejó la última edición.
-- Una línea que solo tiene el nombre del insumo, sin vínculo con tu inventario, no devuelve nada, porque nunca descontó.
-- Si un insumo del lote ya no existe en tu inventario, no se devuelve.
-- La devolución no es una compra: no suma al gasto de insumos en [Finanzas](/numeros/finanzas/).
-
-<Notice tone="warning">
-  No registres una entrada en Insumos después de borrar un lote, ni un ajuste después de editarlo.
-  TerraCore ya movió ese stock, y hacerlo a mano lo contaría dos veces.
-</Notice>
-
-## Importar lotes desde CSV
-
-Sirve para cargar de una vez lotes que llevabas en una hoja de cálculo. Solo el **Administrador** ve el botón de importación. Funciona igual que en Insumos: descargas la plantilla, la llenas (la ventana marca con un asterisco rojo las columnas obligatorias), revisas la vista previa (25 filas por página, con la casilla **Solo errores**) y tocas **Importar N filas**. Solo se importan las filas válidas.
+Solo el Administrador, y solo para un lote cargado por error. La ventana **Eliminar lote** pregunta "¿Seguro que quieres eliminar el lote (ID) (tipo, fecha)?" y recuerda: "Úsalo solo si lo cargaste por error: los insumos que consumió vuelven al stock y su venta y su costo salen del estado de resultados." Verás "Lote HUE-001 eliminado". Para varios, marca sus casillas y toca **Eliminar N lotes**.
 
 <Shot
-  title="Importar lotes desde CSV"
-  hint="Ventana de importación de Producción con la plantilla, la vista previa de filas con su columna de error y el botón Importar N filas."
+  src="/capturas/produccion-eliminar.webp"
+  alt="Ventana de confirmación Eliminar lote con el aviso sobre devolución de insumos y estado de resultados"
+  title="Eliminar lote de producción"
+  hint="Ventana Eliminar lote con la pregunta de confirmación y el aviso de devolución de stock."
 />
 
-<Fields title="Columnas del archivo" subtitle="La primera fila debe tener estos encabezados">
-  <Field name="Fecha" tag="Obligatorio">
-    Con la forma 2026-10-03 (año, mes y día). Mensajes: "Fecha vacía" o "Fecha debe ser YYYY-MM-DD".
-  </Field>
-  <Field name="Producto" tag="Obligatorio">
-    Uno de la lista, con o sin tilde y en singular o plural: Leche, Huevos, Cultivo, Carne, Queso,
-    Miel, Lana, Frutas, Hortalizas, Café, Otro. Si no lo reconoce, la app te muestra los valores
-    válidos.
-  </Field>
-  <Field name="Cantidad" tag="Obligatorio">
-    Número con hasta tres decimales, por ejemplo 180 o 1,5.
-  </Field>
-  <Field name="Unidad" tag="Obligatorio">
-    Por ejemplo L, kg o unidades.
-  </Field>
-  <Field name="Horas" tag="Obligatorio">
-    Horas de trabajo, por ejemplo 4,5. Mensaje si falta: "Horas vacías".
-  </Field>
-  <Field name="Costo" tag="Obligatorio">
-    El costo extra del lote en pesos, mayor o igual a 0. Escribe 0 si no tuvo costo.
-  </Field>
-  <Field name="PrecioVenta" tag="Obligatorio">
-    El precio de venta por unidad en pesos, mayor o igual a 0. Escribe 0 si no se vende.
-  </Field>
-  <Field name="Campos opcionales" tag="Opcional">
-    Insumos, Responsable, Notas, Sede.
-  </Field>
-</Fields>
+Al borrar, TerraCore devuelve al inventario los insumos que el lote tenía registrados, con una entrada **Producción registrada** en [Insumos](/finca/insumos/). Una línea sin vínculo no devuelve nada, y a un insumo que ya eliminaste no se le devuelve.
 
-Reglas que conviene saber:
+<Notice tone="warning">
+  No registres una entrada en Insumos después de borrar o anular un lote, ni un ajuste después de
+  editarlo. TerraCore ya movió ese stock, y hacerlo a mano lo contaría dos veces.
+</Notice>
 
-- **Insumos** se escribe como `Concentrado 44 kg; Sal mineralizada 1,5 kg` (nombre, cantidad y unidad, separados por punto y coma). Es solo descriptivo: **importar un lote nunca descuenta stock**. Por eso, editar o borrar después un lote importado tampoco mueve el stock de esas líneas.
-- **Responsable** acepta el correo o el nombre exacto de un usuario de tu cuenta. Si no coincide, la fila marca error.
-- Los lotes importados traen su **Costo** y su **PrecioVenta**, así que entran en los ingresos y gastos de [Finanzas](/numeros/finanzas/) como cualquier otro lote. La importación no asigna cultivo.
-- Una fecha futura la rechaza el servidor aunque pase la vista previa.
-- Como en Insumos, el archivo debe ir separado por comas y por ahora no se importa Excel (.xlsx).
-- La exportación solo aplica al plan Profesional. Consulta [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+## Importar lotes
+
+El **Administrador** puede cargar lotes con **Importar CSV o Excel**, en la ventana **Importar lotes desde CSV o Excel**. Los animales, el cultivo y el responsable se escriben por su nombre y la vista previa muestra debajo el ID con el que quedan enlazados. La columna de insumos queda solo como registro: **importar un lote nunca descuenta stock**, y editar o borrar después ese lote tampoco mueve el stock de esas líneas. Las columnas y reglas están en [Importar datos desde CSV](/datos/importar-csv/#producción).
+
+<Shot
+  src="/capturas/produccion-importar.webp"
+  alt="Modal Importar lotes desde CSV o Excel con vista previa, animales enlazados por ID y errores por fila"
+  title="Importar lotes desde CSV o Excel"
+  hint="Ventana Importar lotes desde CSV o Excel con un archivo cargado, vista previa mostrando filas válidas y con errores, y el botón Importar."
+/>
+
+## Exportar a CSV
+
+Con **Exportar CSV** descargas en un archivo los lotes que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N lotes exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
 
 ## Quién puede hacer qué
 
-| Acción                          | Administrador                    | Operario                                                 |
-| ------------------------------- | -------------------------------- | -------------------------------------------------------- |
-| Ver lotes, tarjetas y gráficos  | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         |
-| Crear lotes                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí, queda como responsable</Badge> |
-| Editar lotes                    | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         |
-| Elegir o cambiar el responsable | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             |
-| Eliminar lotes (uno o varios)   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             |
-| Importar CSV                    | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             |
+| Acción                                    | Administrador                    | Operario                                                 | Colaborador                                  |
+| ----------------------------------------- | -------------------------------- | -------------------------------------------------------- | -------------------------------------------- |
+| Ver lotes, tarjetas, gráficos e historial | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         | <Badge tone="success">Sí</Badge>             |
+| Crear y editar lotes                      | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí, queda como responsable</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Registrar salidas y ajustar existencias   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         | <Badge tone="neutral" dot={false}>No</Badge> |
+| Elegir o cambiar el responsable           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Anular y eliminar lotes                   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Pedir una exportación                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Si un Operario intenta cambiar el responsable, la app responde "Solo Admin puede cambiar el responsable." Si tu cuenta está en solo lectura, las acciones de escritura abren una ventana en lugar de guardar: **Plan requerido** ("Esta acción requiere un plan activo. Compra un plan para continuar.") con la prueba vencida o la cuenta cancelada, y **Acceso de solo lectura** con un pago pendiente (ver [Modo solo lectura](/flujos/solo-lectura/)).
+Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
 
 ## Sin conexión
 
-Producción funciona sin internet, siempre que ya hayas abierto TerraCore con conexión una vez en ese dispositivo.
+Producción funciona sin internet, siempre que ya hayas abierto TerraCore con conexión en ese dispositivo.
 
-- Puedes consultar lotes, tarjetas y gráficos, y también crear, editar, borrar e importar. Lo que hagas se guarda en el dispositivo y se envía al volver la señal. Verás un aviso como "Lote guardado sin conexión. Se enviará al reconectar."
-- El **código del lote** se asigna al sincronizar. Mientras tanto verás "Pendiente de sincronizar".
-- Si el lote usa insumos, el stock de esos insumos **sí se descuenta en tu dispositivo** al guardar el lote. El valor real y definitivo se refleja en [Insumos](/finca/insumos/) cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. Por eso no debes volver a ajustar el stock a mano.
-- Si editas o borras sin conexión un lote que usa insumos, el ajuste o la devolución del stock también se ve de inmediato en tu dispositivo y se confirma al sincronizar. Tampoco lo ajustes a mano.
-- Si al sincronizar ya no alcanza el stock (por ejemplo, otro dispositivo gastó el insumo antes), el lote se rechaza, desaparece de tu dispositivo y lo ves en **Cambios rechazados**, en el encabezado. Repón el insumo y registra el lote otra vez.
-- El selector de responsable necesita que hayas abierto la pantalla con conexión alguna vez.
+- Puedes consultar, crear, editar, borrar, registrar salidas y ajustes, e importar. Todo se envía al volver la señal. Anular un lote sí necesita conexión.
+- El ID del lote se asigna al sincronizar; mientras tanto verás "Pendiente de sincronizar".
+- Si el lote usa insumos, el stock **sí se descuenta en tu dispositivo** al guardarlo: "Lote guardado sin conexión. El stock de los insumos ya se descontó en este dispositivo y se confirmará al reconectar. No necesitas ajustar Insumos a mano." Lo mismo al editar o borrar.
+- Si al sincronizar ya no alcanza el stock, el lote se rechaza, se deshace el descuento y lo ves en **Cambios rechazados**.
 
-Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
+Más en [Funcionamiento sin conexión](/datos/sin-conexion/).
 
 ## Cómo se conecta con otros módulos
 
-- **Insumos:** cada lote descuenta lo que consumió. Si editas el lote, el stock se ajusta por la diferencia, y si lo borras, los insumos vuelven al inventario. Ver [Insumos](/finca/insumos/).
-- **Cultivos:** un lote de la familia de cultivos puede apuntar a un cultivo registrado. Ver [Cultivos](/finca/cultivos/).
-- **Finanzas:** los **Ingresos del mes** incluyen la cantidad por el precio de venta de cada lote del mes. El **Costo de producción (COP)** de cada lote cuenta como gasto de Producción del mes. Ver [Finanzas](/numeros/finanzas/).
-- **Panel Central:** la tarjeta **Producción mensual** y el gráfico de 6 meses salen de tus lotes. Ver [Panel Central](/numeros/panel/).
+- **Insumos:** cada lote descuenta lo que consumió, ajusta la diferencia al editarlo y lo devuelve al borrarlo o anularlo. Ver [Insumos](/finca/insumos/).
+- **Animales y Cultivos:** un lote pecuario se enlaza con los animales que aportaron y uno agrícola con su ciclo de cultivo. Ver [Animales](/finca/animales/) y [Cultivos](/finca/cultivos/).
+- **Finanzas:** tus ingresos son las ventas que registras en Finanzas; el precio de venta del lote es solo una estimación. El costo del lote (insumos más costo extra) cuenta como costo de lo que vendes. Ver [Finanzas](/numeros/finanzas/).
+- **Rentabilidad por lote:** en Finanzas, la pestaña **Rentabilidad** tiene la tabla **Rentabilidad por lote**, ordenada por margen, con el **Ingreso**, el **Costo insumos**, la **Mano de obra**, los **Otros costos**, el **Costo total**, el **Costo unit.**, el **Margen** y el **Margen %** de cada lote, y un gráfico para compararlos. El costo se recalcula cuando cambias el lote. Ver [Finanzas](/numeros/finanzas/).
+- **Panel Central:** la producción del mes y el gráfico de meses salen de tus lotes. Ver [Panel Central](/numeros/panel/).
 - **Notificaciones:** crear, editar o borrar un lote avisa a tu equipo. Ver [Notificaciones y actividad](/numeros/notificaciones/).
 
 ## Lo que no hace
 
-- No recupera un lote borrado: borrarlo no se puede deshacer.
-- No convierte unidades entre insumos (kg y g, L y ml).
-- No relaciona un lote con un animal o grupo de animales.
-- No calcula rendimiento por animal, por hectárea o por cultivo.
-- No exporta datos. La exportación solo aplica al plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
+- No recupera un lote borrado.
+- No convierte unidades entre productos ni entre insumos.
+- No calcula rendimiento por animal o por hectárea.
 
 ## Consejos
 
-- Registra el lote el mismo día. Tus tarjetas y los ingresos de Finanzas se mantienen al día.
-- Usa siempre la misma unidad para un mismo producto (por ejemplo, leche siempre en L). Así las tarjetas y el gráfico son comparables.
-- Escribe el precio de venta por unidad real si quieres que el lote cuente bien como ingreso en Finanzas; con 0 el lote no suma ingresos.
-- Antes de registrar un lote con insumos, revisa en Insumos que haya suficiente stock.
+- Registra el lote el mismo día, y registra cada venta desde **Registrar salida** para que lo disponible cuadre.
+- Usa siempre la misma unidad para un mismo producto.
+- Antes de un lote con insumos, revisa en Insumos que haya stock suficiente.

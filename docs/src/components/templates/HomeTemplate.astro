@@ -4,7 +4,6 @@ import Card from '@molecules/Card.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import SectionCard from '@molecules/SectionCard.astro';
 import ListRow from '@molecules/ListRow.astro';
-import { LAST_REVIEWED, longDate } from '@utils/constants';
 
 const PRODUCT_CAPABILITIES = [
   {
@@ -35,7 +34,7 @@ const PRODUCT_CAPABILITIES = [
     icon: 'wrench',
     title: 'Herramientas',
     meta: 'Inventario de las herramientas y equipos de la finca, con su mantenimiento.',
-    href: '/referencia/no-incluye-semilla/',
+    href: '/finca/herramientas/',
   },
   {
     icon: 'trending-up',
@@ -46,7 +45,7 @@ const PRODUCT_CAPABILITIES = [
   {
     icon: 'stethoscope',
     title: 'Salud Animal',
-    meta: 'Historial de vacunación, próximas dosis, calendario, alertas y descuento automático de vacunas.',
+    meta: 'Vacunaciones, tratamientos, revisiones y cambios de estado, próximas dosis, calendario y descuento automático de vacunas.',
     href: '/finca/salud-animal/',
   },
   {
@@ -63,20 +62,20 @@ const PRODUCT_CAPABILITIES = [
   },
   {
     icon: 'dollar-sign',
-    title: 'Finanzas, proveedores y compras',
-    meta: 'Resumen del mes, histórico por periodo y sede, rentabilidad por cultivo y lote, proveedores, compras y pérdidas.',
+    title: 'Finanzas, compras y proveedores',
+    meta: 'Resumen del mes, ventas, gastos, compras, proveedores, personal, rentabilidad por lote e histórico por periodo y sede.',
     href: '/numeros/finanzas/',
   },
   {
     icon: 'bell',
     title: 'Notificaciones',
-    meta: 'Avisos oportunos en la app sobre stock, vacunas, actividad del equipo y cuenta.',
+    meta: 'Avisos en la app y en tu dispositivo sobre stock, refuerzos, actividad del equipo y cuenta.',
     href: '/numeros/notificaciones/',
   },
   {
     icon: 'file-spreadsheet',
     title: 'Importación y exportación',
-    meta: 'Carga masiva desde CSV y Excel con vista previa, y exportación CSV con solicitud y aprobación.',
+    meta: 'Carga masiva desde CSV o Excel con vista previa, y exportación a CSV con aprobación del administrador.',
     href: '/datos/importar-csv/',
   },
   {
@@ -104,13 +103,10 @@ const PRODUCT_CAPABILITIES = [
   <PageHeader
     title="TerraCore, gestión agropecuaria en un solo lugar"
     description="Organiza el trabajo de operaciones ganaderas, agrícolas o mixtas: desde los registros de campo y la producción hasta el inventario, las finanzas y el seguimiento diario."
-    eyebrow={`Actualizada el ${longDate(LAST_REVIEWED)}`}
-    eyebrowIcon="calendar-days"
+    category="Guía de TerraCore"
   >
     <Button href="/referencia/" variant="outline" icon="book-open" size="md">Referencia</Button>
-    <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="md">
-      Empezar
-    </Button>
+    <Button href="/empezar/" variant="secondary" icon="rocket" size="md"> Empezar </Button>
   </PageHeader>
 
   <SectionCard
@@ -169,16 +165,22 @@ const PRODUCT_CAPABILITIES = [
 
   <section class="plans" aria-labelledby="planes-title">
     <div class="plans-head">
-      <h2 id="planes-title">Qué incluye cada plan</h2>
-      <p>Los módulos, límites y accesos disponibles según el plan de tu operación.</p>
+      <div class="plans-head-copy">
+        <h2 id="planes-title">Qué incluye cada plan</h2>
+        <p>Los módulos, límites y accesos disponibles según el plan de tu operación.</p>
+      </div>
+      <Button href="/planes/" variant="outline" icon="layers" size="md"
+        >Ver el detalle de los planes</Button
+      >
     </div>
     <div class="plan-cards">
       <Card title="Plan Semilla" icon="sprout">
         <ul class="plan-list">
+          <li>Disponible, con prueba gratuita de 14 días</li>
           <li>1 sede y hasta 5 usuarios</li>
           <li>Roles Administrador y Operario</li>
           <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
-          <li>Finanzas: ingresos, gastos por categoría, utilidad y rentabilidad por cultivo</li>
+          <li>Finanzas: ventas, gastos, personal, resumen del mes e histórico</li>
           <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
           <li>Se instala en celular o computador para abrirla como una app</li>
           <li>Importación por CSV y Excel, y notificaciones</li>
@@ -186,11 +188,15 @@ const PRODUCT_CAPABILITIES = [
       </Card>
       <Card title="Plan Profesional" icon="users" tone="accent">
         <ul class="plan-list">
+          <li>En preventa, con lista de espera</li>
           <li>Hasta 5 sedes y hasta 10 usuarios</li>
           <li>Roles Administrador, Operario y Colaborador de solo consulta</li>
           <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
           <li>Herramientas, Proveedores y Compras</li>
-          <li>Finanzas: ingresos, gastos, utilidad, rentabilidad por cultivo y por lote, y gasto de herramientas</li>
+          <li>
+            Finanzas: todo lo de Semilla, más compras, proveedores, rentabilidad por lote y gasto de
+            herramientas
+          </li>
           <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
           <li>Se instala en celular o computador para abrirla como una app</li>
           <li>Importación por CSV y Excel, notificaciones y exportación CSV con aprobación</li>
@@ -198,19 +204,19 @@ const PRODUCT_CAPABILITIES = [
       </Card>
       <Card title="Plan Enterprise" icon="chart-column" tone="primary">
         <ul class="plan-list">
-          <li>Sedes y usuarios ilimitados</li>
+          <li>A la medida de tu operación</li>
+          <li>Sedes y usuarios sin tope</li>
           <li>Roles Administrador, Operario y Colaborador de solo consulta</li>
           <li>Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal</li>
           <li>Herramientas, Proveedores y Compras</li>
-          <li>Finanzas: ingresos, gastos, utilidad, rentabilidad por cultivo y por lote, gasto de herramientas y registro de pérdidas</li>
-            <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
-            <li>Se instala en celular o computador para abrirla como una app</li>
-            <li>Importación por CSV y Excel, notificaciones y exportación CSV con aprobación</li>
+          <li>Finanzas: todo lo de Profesional, más el registro de pérdidas</li>
+          <li>Funciona sin conexión y sincroniza los cambios al volver la señal</li>
+          <li>Se instala en celular o computador para abrirla como una app</li>
+          <li>Importación por CSV y Excel, notificaciones y exportación CSV con aprobación</li>
         </ul>
       </Card>
     </div>
   </section>
-
 </div>
 
 <style>
@@ -238,8 +244,20 @@ const PRODUCT_CAPABILITIES = [
   }
   .plans-head {
     display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 16px;
+  }
+  .plans-head-copy {
+    display: flex;
     flex-direction: column;
     gap: 4px;
+  }
+  .plans-head :global(.btn) {
+    width: fit-content;
+    margin-left: auto;
+    flex-shrink: 0;
   }
   .plans-head h2,
   .plans-head p {

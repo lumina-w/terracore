@@ -1,0 +1,262 @@
+---
+title: 'Herramientas'
+summary: 'Registra el equipo de tu finca con su condición, su costo y su último mantenimiento, y sabe cuál está pendiente de revisión.'
+icon: 'wrench'
+---
+
+Herramientas es el inventario de tu equipo de trabajo: el tractor, la guadañadora, la fumigadora, la ordeñadora, la motobomba. Sirve para saber en qué estado está cada herramienta, cuánto te costó, cuándo fue su último mantenimiento y cuánto pagaste por él. Lo usas cuando compras un equipo, cuando lo mandas al taller y cuando quieres ver qué está pendiente de revisión.
+
+Herramientas aparece en el menú lateral, en el grupo **Recursos**, debajo de Insumos (en el celular, abre **Más**). Si no lo ves, revisa qué incluye tu plan en [Planes](/planes/).
+
+<Notice tone="info">
+  Para crear herramientas necesitas tu sede creada: cada herramienta queda en una sede. Mira [Tu
+  sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
+
+## Qué ves en la pantalla
+
+Arriba ves el título **Herramientas y equipos** y la frase "El equipo agrícola de tu finca con su condición, sede y costo de compra. Registra cada mantenimiento con su fecha y costo para saber en qué estado está cada herramienta." A la derecha están **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar herramienta** (Administrador y Operario).
+
+<Shot
+  src="/capturas/herramientas-lista.webp"
+  alt="Pantalla Herramientas y equipos con las tres tarjetas de resumen, buscador, filtro de costo y tabla de 6 herramientas"
+  title="Pantalla Herramientas"
+  hint="Pantalla Herramientas y equipos con las tres tarjetas (Herramientas, Valor del equipo, Mantenimiento vencido), la línea Valor total del equipo y costo de mantenimiento, el buscador, el filtro Costo adq. y la tabla con al menos 5 herramientas, una Fuera de servicio resaltada en rojo."
+/>
+
+### Tarjetas de resumen
+
+| Tarjeta                   | Qué muestra                                                                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Herramientas**          | Cuántas herramientas tienes, cuántas están en buen estado y cuántas no se pueden usar (En mantenimiento o Fuera de servicio). El detalle **Distribución por condición** las reparte por condición, sin seguir los filtros. |
+| **Valor del equipo**      | La suma del costo de compra de las herramientas que muestra la lista, con sus filtros, y lo que suman sus mantenimientos. El detalle **Valor por condición** reparte ese valor por condición.                              |
+| **Mantenimiento vencido** | Cuántas herramientas de la lista, con sus filtros, llevan más de 6 meses sin mantenimiento, con sus nombres y la fecha del último. Si no hay ninguna verás "Todas las herramientas tienen el mantenimiento al día".        |
+
+En el celular las tarjetas se resumen como **Herramientas**, **Sin uso** y **Sin mant.**
+
+Encima de la tabla, en escritorio, verás además **Valor total del equipo** y **costo de mantenimiento** con sus sumas.
+
+### La tabla
+
+Las columnas, en este orden, son: **ID**, **Herramienta**, **Condición**, **Último mant.**, **Costo compra**, **Costo mant.**, **Sede**, **Notas** y **Acciones**. La lista viene ordenada por nombre, de la A a la Z.
+
+- La **Condición** se ve como una etiqueta de color: **Bueno** en verde, **Regular** en amarillo, **En mantenimiento** en azul y **Fuera de servicio** en rojo. Las filas Fuera de servicio se resaltan en rojo claro.
+- Debajo de la fecha del **Último mant.** ves hace cuánto fue, por ejemplo "hace 45 días". Pasados 180 días el texto cambia de color para avisarte que ya toca revisión.
+- En **Acciones** están **Editar** y, solo para el Administrador, **Eliminar**.
+
+En el celular cada herramienta es una tarjeta con su nombre, su ID y su sede, la condición, la fecha del último mantenimiento y los botones **Editar** y **Eliminar**, según tu rol.
+
+Si aún no tienes herramientas verás "Sin herramientas registradas" y "Agrega tu primera herramienta o impórtalas desde una plantilla."
+
+## Qué datos guardas
+
+<Fields title="Datos de una herramienta" subtitle="Lo que pide la ventana Nueva herramienta">
+<Field name="ID" tag="Obligatorio">
+
+El código de la herramienta, con el formato `HER-` y tres números. Ejemplo: `HER-016`. No se repite. Si escribes otro formato ves "Usa el formato HER-NNN (ej: HER-016)", y si ya existe, "Ya existe una herramienta con este código."
+
+</Field>
+<Field name="Nombre" tag="Obligatorio">
+
+Cómo reconoces la herramienta en la finca. Ejemplo: Tractor John Deere, Guadañadora Stihl, Fumigadora de espalda 20 L.
+
+</Field>
+<Field name="Condición" tag="Obligatorio">
+
+En qué estado está hoy: **Bueno**, **Regular**, **En mantenimiento** o **Fuera de servicio**. Viene **Bueno**. Ejemplo: el tractor que está en el taller va en En mantenimiento; la motobomba que se quemó va en Fuera de servicio.
+
+</Field>
+<Field name="Último mantenimiento" tag="Obligatorio">
+
+La fecha del último mantenimiento o revisión, elegida en el calendario. No puede ser una fecha futura. Ejemplo: 1 de abril de 2026. Si la herramienta es nueva y nunca ha tenido mantenimiento, pon la fecha de compra.
+
+</Field>
+<Field name="Costo de adquisición (COP)" tag="Obligatorio">
+
+Lo que pagaste por la herramienta, en pesos. Ejemplo: $ 85.000.000 para un tractor. Admite hasta 2 decimales, con coma o punto (800000,50). Escribe 0 si no tuvo costo, por ejemplo una herramienta heredada: el 0 es un valor válido, un campo vacío no.
+
+</Field>
+<Field name="Costo último mant. (COP)" tag="Obligatorio">
+
+Lo que costó el último mantenimiento, en pesos. Ejemplo: $ 350.000 por el cambio de aceite y filtros. Admite hasta 2 decimales. Escribe 0 si la herramienta aún no ha tenido mantenimiento.
+
+</Field>
+<Field name="Sede" tag="Obligatorio">
+
+La sede donde está la herramienta. Si tienes una sola sede activa, aparece bloqueada con su nombre. Si tienes varias, la herramienta nueva queda en la sede que elegiste en el selector del encabezado, y al editarla puedes cambiarla. Mira [Sedes](/equipo/sedes/#ver-una-sede-o-todas-el-selector-de-sede).
+
+</Field>
+<Field name="Campos opcionales" tag="Opcional">Notas.</Field>
+</Fields>
+
+Todos los campos menos **Notas** son obligatorios, y el formulario lo recuerda con "Los campos marcados con asterisco son obligatorios."
+
+## Paso a paso
+
+### Agregar una herramienta
+
+<Steps title="Agregar una herramienta" subtitle="Administrador y Operario">
+<Step title="Abre Herramientas">En el menú, grupo **Recursos**, toca **Herramientas**.</Step>
+<Step title="Toca Agregar herramienta">
+
+Se abre la ventana **Nueva herramienta**, con el texto "Completa los datos de la herramienta a registrar."
+
+</Step>
+<Step title="Completa los datos">
+
+Escribe el ID, el nombre, la condición, la fecha del último mantenimiento y los dos costos. Si quieres, agrega una nota, por ejemplo "Revisar el hidráulico".
+
+</Step>
+<Step title="Toca Guardar cambios">
+
+El botón se activa cuando todos los obligatorios están completos y correctos. Verás "Herramienta Tractor John Deere agregada".
+
+</Step>
+</Steps>
+
+<Shot
+  src="/capturas/herramientas-nuevo.webp"
+  alt="Formulario Nueva herramienta con ID automático HER-016, nombre, condición, costos y sede"
+  title="Formulario Nueva herramienta"
+  hint="Ventana Nueva herramienta con los campos ID (placeholder HER-016), Nombre, Condición, Último mantenimiento, Costo de adquisición (COP), Costo último mant. (COP), Sede y Notas, y los botones Cancelar y Guardar cambios."
+/>
+
+### Registrar un mantenimiento
+
+Cada vez que una herramienta pasa por el taller o le haces una revisión, actualízala para que su estado y su costo queden al día.
+
+<Steps title="Registrar un mantenimiento" subtitle="Administrador y Operario">
+<Step title="Abre la herramienta">En la fila de la herramienta, toca **Editar**. Se abre "Editar (nombre)".</Step>
+<Step title="Actualiza la fecha y el costo">
+
+Cambia **Último mantenimiento** a la fecha de la revisión y **Costo último mant. (COP)** a lo que pagaste. Si la herramienta volvió a funcionar, cambia la **Condición** a **Bueno**.
+
+</Step>
+<Step title="Toca Guardar cambios">
+
+El botón se activa cuando cambiaste algo. Verás "Herramienta (nombre) actualizada".
+
+</Step>
+</Steps>
+
+<Notice tone="warning">
+  TerraCore guarda solo el último mantenimiento de cada herramienta: al registrar uno nuevo, la
+  fecha y el costo anteriores se reemplazan. Si quieres dejar constancia del anterior, anótalo en
+  **Notas** antes de guardar.
+</Notice>
+
+Si mientras tanto la herramienta está en el taller, cámbiala a **En mantenimiento**; si se dañó y no tiene arreglo, a **Fuera de servicio**. Así la tarjeta **Herramientas** te dice cuántas tienes disponibles de verdad.
+
+### Editar una herramienta
+
+Con **Editar** cambias cualquier dato: el nombre, la condición, las fechas, los costos, la sede o las notas. La ventana dice "Modifica los campos y guarda los cambios." Una herramienta registrada antes de la regla del formato `HER-` conserva su ID hasta que lo cambies.
+
+<Shot
+  src="/capturas/herramientas-editar.webp"
+  alt="Formulario Editar Tractor John Deere 5075E con sus campos de condición, mantenimiento, costos y notas"
+  title="Editar herramienta"
+  hint="Ventana Editar herramienta mostrando los campos editables de condición, último mantenimiento, costos y notas."
+/>
+
+### Eliminar una herramienta
+
+Solo el Administrador elimina, y solo para una herramienta cargada por error.
+
+<Steps title="Eliminar una herramienta" subtitle="Solo el Administrador">
+<Step title="Toca Eliminar">En la fila o en la tarjeta de la herramienta, toca **Eliminar**.</Step>
+<Step title="Lee la ventana">
+
+Se abre **Eliminar herramienta** con "Esta acción no se puede deshacer." y la pregunta "¿Seguro que quieres eliminar (nombre) (ID) del registro?". El recuadro te recuerda: "Úsala solo si la cargaste por error: también quita su valor y su mantenimiento del estado de resultados. Si la herramienta se dañó o ya no la usas, cambia su condición a «Fuera de servicio» en «Editar»."
+
+</Step>
+<Step title="Confirma">Toca **Eliminar**. Verás "Herramienta (nombre) eliminada".</Step>
+</Steps>
+
+<Shot
+  src="/capturas/herramientas-eliminar.webp"
+  alt="Ventana de confirmación Eliminar herramienta con la advertencia sobre estado de resultados y Fuera de servicio"
+  title="Eliminar herramienta"
+  hint="Ventana Eliminar herramienta con la pregunta de confirmación y el aviso de usar Fuera de servicio si ya no se usa."
+/>
+
+## Buscar y filtrar
+
+- **Buscador:** "Buscar herramienta, condición o notas…". Encuentra por ID, nombre, condición, fecha del último mantenimiento y notas.
+- **Costo adq.:** un filtro con mínimo y máximo para el costo de compra. Ejemplo: solo las herramientas que costaron más de $ 5.000.000.
+- **Filtros por columna:** toca el encabezado para ordenar o filtrar: texto (ID, Herramienta), lista con casillas (Condición, Sede), rango de fechas (Último mant.) y mínimo y máximo (Costo compra, Costo mant.).
+- **En el celular:** arriba de la lista tienes el filtro de **Condición** y los botones para ordenar por nombre o por último mantenimiento.
+- **Limpiar filtros** quita la búsqueda, los filtros y el orden.
+
+Abajo eliges cuántas herramientas ver por página (10, 25, 50 o 100; por defecto 25).
+
+## Importar y exportar
+
+### Importar desde un archivo
+
+El **Administrador** puede cargar su equipo de una vez con **Importar CSV o Excel**. Se abre **Importar herramientas desde CSV o Excel**, donde descargas la plantilla `plantilla_herramientas.csv`, ves las reglas de cada columna y revisas una vista previa antes de importar. Las columnas son **ID**, **Nombre**, **Condición**, **Último mantenimiento**, **Costo compra**, **Costo mantenimiento**, **Sede** y **Notas**; todas son obligatorias menos **Notas**. Al terminar verás "N herramientas importadas". El detalle está en [Importar datos desde CSV](/datos/importar-csv/#herramientas).
+
+<Shot
+  src="/capturas/herramientas-importar.webp"
+  alt="Panel Importar herramientas desde CSV o Excel con la vista previa de filas válidas y filas con error"
+  title="Importar herramientas desde CSV o Excel"
+  hint="Sección Importar herramientas desde CSV o Excel con un archivo cargado, la vista previa de filas listas y con errores, y el botón Importar."
+/>
+
+### Exportar a CSV
+
+Con **Exportar CSV** descargas en un archivo las herramientas que muestra la tabla, con los filtros que tengas puestos. El archivo tiene las mismas columnas de la plantilla, así que se puede volver a importar.
+
+Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación** ("Necesitas aprobación de un administrador para exportar estos datos."), tocas **Solicitar exportación** y verás "Solicitud enviada". Un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N herramientas exportadas a CSV". Cada aprobación sirve para una descarga. Mira [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
+
+## Quién puede hacer qué
+
+| Acción                        | Administrador                    | Operario                                     | Colaborador                                  |
+| ----------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Ver la lista y las tarjetas   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>             |
+| Agregar y editar herramientas | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Registrar un mantenimiento    | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Eliminar una herramienta      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel          | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Pedir una exportación         | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+
+Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
+
+## Sin conexión
+
+Herramientas funciona sin internet, siempre que ya hayas abierto TerraCore con conexión en ese dispositivo.
+
+- Puedes consultar, agregar, editar, eliminar e importar. Cada cambio queda marcado como pendiente y se envía al volver la señal.
+- Si al sincronizar el servidor rechaza un cambio (por ejemplo, otra persona ya registró ese ID), lo verás en **Cambios rechazados**.
+- La exportación necesita una aprobación que se pide con conexión; sin internet la solicitud se guarda ("Solicitud guardada") y sale al volver la señal.
+
+Más en [Trabajar sin conexión](/datos/sin-conexion/).
+
+## Cómo se conecta con otros módulos
+
+- **Finanzas:** el **Costo último mant.** cuenta como gasto **Mantenimiento de herramientas** en el mes de la fecha del **Último mantenimiento**, y el **Costo de adquisición** de las herramientas vigentes suma al valor actual de tu finca (**Valor de herramientas**). Por eso eliminar una herramienta los quita del estado de resultados. Mira [Finanzas](/numeros/finanzas/).
+- **Sedes:** cada herramienta vive en una sede. Si la sede está desactivada, sus herramientas no se pueden editar hasta activarla ("La sede (nombre) está desactivada: actívala en Sedes para editar este registro."); si la sede se eliminó, quedan en pausa, sin editar ni eliminar. Mira [Sedes](/equipo/sedes/).
+- **Selector de sede:** con varias sedes, la lista y las tarjetas muestran solo las herramientas de la sede elegida, o todas con **Todas las sedes**.
+
+## Avisos que puedes ver
+
+| Aviso                                                                                                   | Cuándo aparece                                                         |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| "Herramienta (nombre) agregada" / "Herramienta (nombre) actualizada" / "Herramienta (nombre) eliminada" | Al guardar, editar o eliminar una herramienta.                         |
+| "Usa el formato HER-NNN (ej: HER-016)"                                                                  | El ID no tiene el formato `HER-` con números.                          |
+| "Ya existe una herramienta con este código."                                                            | El ID ya está en uso.                                                  |
+| "N herramientas importadas" / "N herramientas exportadas a CSV"                                         | Al terminar una importación o una exportación.                         |
+| "Necesitas permiso del administrador para exportar datos."                                              | Un Colaborador tocó **Exportar CSV**.                                  |
+| "Plan requerido" / "Acceso de solo lectura"                                                             | Prueba terminada, cuenta cancelada o cobro vencido: no puedes guardar. |
+
+## Lo que no hace
+
+- No guarda un historial de mantenimientos: solo el último, con su fecha y su costo.
+- No te envía avisos por mantenimiento vencido: lo ves en la tarjeta **Mantenimiento vencido** y en el color de la fecha.
+- No descuenta insumos ni combustible: el ACPM o el aceite que gastas se registran en [Insumos](/finca/insumos/).
+- No calcula depreciación: el valor del equipo es el costo de compra.
+
+## Consejos
+
+- Revisa la tarjeta **Mantenimiento vencido** cada mes y programa las revisiones de lo que lleva más de 6 meses.
+- Cuando una herramienta se dañe, no la elimines: cámbiala a **Fuera de servicio** y conservas su historia y su valor.
+- Usa **Notas** para la placa, el número de serie o el taller que la atiende.

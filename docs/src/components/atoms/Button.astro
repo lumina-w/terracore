@@ -39,33 +39,152 @@ const external = href && /^https?:/.test(href);
   aria-disabled={href && (disabled || loading) ? 'true' : undefined}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
-  class:list={['btn', `v-${variant}`, `s-${size}`, { full: fullWidth, loading, disabled: disabled || loading }, className]}
+  class:list={[
+    'btn',
+    `v-${variant}`,
+    `s-${size}`,
+    { full: fullWidth, loading, disabled: disabled || loading },
+    className,
+  ]}
   {...rest}
 >
-  {loading ? <span class="spin"><Icon name="loader-circle" size={iconSize} /></span> : icon && <Icon name={icon} size={iconSize} />}
+  {
+    loading ? (
+      <span class="spin">
+        <Icon name="loader-circle" size={iconSize} />
+      </span>
+    ) : (
+      icon && <Icon name={icon} size={iconSize} />
+    )
+  }
   <slot />
   {!loading && iconRight && <Icon name={iconRight} size={iconSize} />}
 </Tag>
 
 <style>
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--h); padding: 0 var(--px); border: var(--border, 0); border-radius: var(--radius); background: var(--bg); color: var(--fg); font-family: inherit; font-size: var(--font-size); font-weight: var(--weight-semibold); line-height: 1; white-space: nowrap; text-decoration: none; user-select: none; cursor: pointer; transition: background-color 120ms var(--ease-standard), border-color 120ms var(--ease-standard), color 120ms var(--ease-standard), box-shadow 120ms var(--ease-standard), transform 120ms var(--ease-standard); }
-  .btn:not(.disabled):hover { background: var(--hover-bg); color: var(--hover-fg, var(--fg)); }
-  .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-  .btn:not(.disabled):active { transform: translateY(1px) scale(0.97); }
-  .btn.disabled { cursor: not-allowed; opacity: 0.45; pointer-events: none; }
-  .full { width: 100%; }
-  .spin { animation: spin 700ms linear infinite; }
-  .s-sm { --h: 32px; --px: 12px; --font-size: var(--text-sm); --radius: var(--radius-md); }
-  .s-md { --h: 40px; --px: 16px; --font-size: var(--text-md); --radius: var(--radius-lg); }
-  .s-lg { --h: 46px; --px: 20px; --font-size: var(--text-base); --radius: 10px; }
-  .s-fab { --h: 52px; --px: 20px; --font-size: var(--text-base); --radius: var(--radius-fab); box-shadow: var(--shadow-fab); }
-  .v-primary { --bg: var(--color-primary); --hover-bg: var(--color-primary-hover); --fg: #fff; }
-  .v-secondary { --bg: var(--color-accent); --hover-bg: var(--color-accent-hover); --fg: #fff; }
-  .v-tertiary { --bg: transparent; --hover-bg: var(--color-accent-50); --fg: var(--color-accent); --hover-fg: var(--color-accent-700); }
-  .v-outline { --bg: #fff; --hover-bg: var(--color-muted); --fg: var(--color-foreground); --border: 1px solid var(--color-border); }
-  .v-ghost { --bg: transparent; --hover-bg: var(--color-muted); --fg: var(--color-foreground); }
-  .v-danger { --bg: #fff; --hover-bg: var(--color-destructive-100); --fg: var(--color-destructive-900); --border: 1px solid var(--color-destructive-300); }
-  .v-danger-solid { --bg: #b91c1c; --hover-bg: var(--color-destructive-900); --fg: #fff; }
-  @media (max-width: 767px) { .s-md { min-height: 48px; } .s-lg { min-height: 48px; border-radius: var(--radius-xl); } }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--h);
+    padding: 0 var(--px);
+    border: var(--border, 0);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: var(--font-size);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color 120ms var(--ease-standard),
+      border-color 120ms var(--ease-standard),
+      color 120ms var(--ease-standard),
+      box-shadow 120ms var(--ease-standard),
+      transform 120ms var(--ease-standard);
+  }
+  .btn:not(.disabled):hover {
+    background: var(--hover-bg);
+    color: var(--hover-fg, var(--fg));
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+  .btn:not(.disabled):active {
+    transform: translateY(1px) scale(0.97);
+  }
+  .btn.disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .full {
+    width: 100%;
+  }
+  .spin {
+    animation: spin 700ms linear infinite;
+  }
+  .s-sm {
+    --h: 32px;
+    --px: 12px;
+    --font-size: var(--text-sm);
+    --radius: var(--radius-md);
+  }
+  .s-md {
+    --h: 40px;
+    --px: 16px;
+    --font-size: var(--text-md);
+    --radius: var(--radius-lg);
+  }
+  .s-lg {
+    --h: 46px;
+    --px: 20px;
+    --font-size: var(--text-base);
+    --radius: 10px;
+  }
+  .s-fab {
+    --h: 52px;
+    --px: 20px;
+    --font-size: var(--text-base);
+    --radius: var(--radius-fab);
+    box-shadow: var(--shadow-fab);
+  }
+  .v-primary {
+    --bg: var(--color-primary);
+    --hover-bg: var(--color-primary-hover);
+    --fg: #fff;
+  }
+  .v-secondary {
+    --bg: var(--color-accent);
+    --hover-bg: var(--color-accent-hover);
+    --fg: #fff;
+  }
+  .v-tertiary {
+    --bg: transparent;
+    --hover-bg: var(--color-accent-50);
+    --fg: var(--color-accent);
+    --hover-fg: var(--color-accent-700);
+  }
+  .v-outline {
+    --bg: #fff;
+    --hover-bg: var(--color-muted);
+    --fg: var(--color-foreground);
+    --border: 1px solid var(--color-border);
+  }
+  .v-ghost {
+    --bg: transparent;
+    --hover-bg: var(--color-muted);
+    --fg: var(--color-foreground);
+  }
+  .v-danger {
+    --bg: #fff;
+    --hover-bg: var(--color-destructive-100);
+    --fg: var(--color-destructive-900);
+    --border: 1px solid var(--color-destructive-300);
+  }
+  .v-danger-solid {
+    --bg: #b91c1c;
+    --hover-bg: var(--color-destructive-900);
+    --fg: #fff;
+  }
+  @media (max-width: 767px) {
+    .s-md {
+      min-height: 48px;
+    }
+    .s-lg {
+      min-height: 48px;
+      border-radius: var(--radius-xl);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 </style>

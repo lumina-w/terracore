@@ -8,11 +8,22 @@ Tu cuenta siempre está en uno de cuatro estados: **En prueba**, **Activo**, **P
 
 ## Dónde ves el estado
 
-El Administrador ve el estado en **Suscripción**, en la sección **Estado del plan**: una insignia con el plan, otra con el estado y, según el caso, "Tu prueba vence el" con la fecha o "Próximo cobro:" con la fecha. El próximo cobro solo se muestra cuando la cuenta está **Activo** y no hay cancelación programada.
+El Administrador ve el estado en **Suscripción**, en la sección **Estado del plan**: una insignia con el plan, otra con el estado y una línea que cambia según el caso:
+
+| Situación              | Qué dice la línea                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| Prueba vigente         | "Prueba gratuita hasta el" con la fecha y los días que quedan.                      |
+| Prueba vencida         | "Tu prueba gratuita terminó el" con la fecha.                                       |
+| **Activo**             | "Se renueva el" con la fecha "con un cobro automático a tu tarjeta."                |
+| Cancelación programada | "Cancelación programada: tu suscripción termina el" con la fecha "y no se renueva." |
+| **Pago pendiente**     | "El último cobro no se pudo hacer. Actualiza tu método de pago para renovar."       |
+| **Cancelado**          | "Tu suscripción terminó y no se renueva."                                           |
+
+Debajo, la misma sección muestra cuántos **Usuarios** y **Sedes** usas de tu plan (por ejemplo, 3 de 5), lo que incluye tu plan y un recuadro con qué cambia cuando termina tu prueba o tu suscripción.
 
 <Shot
   title="Estado del plan"
-  hint="Sección Estado del plan de la pantalla Suscripción con la insignia del plan Semilla, la insignia de estado Activo y el texto 'Próximo cobro:' con una fecha."
+  hint="Sección Estado del plan de la pantalla Suscripción con la insignia del plan, la insignia de estado Activo, el texto 'Se renueva el' con una fecha y los recuadros de Usuarios y Sedes en uso."
 />
 
 ## Los cuatro estados de un vistazo
@@ -31,14 +42,14 @@ Mientras no puedes registrar, tus datos siguen intactos y puedes verlos todos. E
 
 Los primeros 14 días tienes acceso completo. Cuando termina la prueba, pasa una de estas cosas: si hay tarjeta, se cobra y la cuenta pasa a **Activo**; si no hay tarjeta, queda en solo lectura. Todo el detalle, con los avisos y las franjas, está en [Prueba gratuita de 14 días](/suscripcion/prueba-gratuita/).
 
-- Con la prueba vigente, el Administrador ve una franja azul con "Tu prueba gratuita termina el" y la fecha, con el enlace **Agregar tarjeta**.
+- Con la prueba vigente y sin tarjeta, el Administrador ve una franja con "Tu prueba gratuita termina el" y la fecha, con el enlace **Agregar tarjeta**.
 - Con la prueba vencida y sin tarjeta, la cuenta queda en solo lectura (ver [Modo solo lectura](/flujos/solo-lectura/)).
 
 ## Activo
 
 Es el estado normal de una cuenta al día: puedes consultar y registrar sin restricciones, según tu rol.
 
-- TerraCore cobra tu plan cada 30 días con la tarjeta guardada. La fecha aparece en **Próximo cobro**.
+- TerraCore cobra tu plan cada 30 días con la tarjeta guardada. La fecha aparece en **Estado del plan**, en la línea "Se renueva el".
 - Si quitas tu tarjeta y no tienes una cancelación programada, la cuenta pasa a **Pago pendiente** hasta que agregues una nueva. Antes de quitarla, la app te lo advierte.
 
 ## Pago pendiente
@@ -64,4 +75,4 @@ Cuando tu cuenta está en solo lectura (prueba vencida, pago pendiente o cancela
 
 ## Cuenta inactiva y suscripción pausada
 
-Es una situación poco común: tu cuenta fue desactivada por el equipo de TerraCore, o tu suscripción quedó pausada. En lugar de tus datos ves una pantalla completa ("Tu cuenta está inactiva", "Tu suscripción está pausada" o "TRIAL EXPIRADO"). Qué dice cada una, qué botones ofrece y cómo se recupera el acceso está en [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/).
+En algunos casos, en lugar de tus datos ves una pantalla completa ("Tu cuenta está inactiva", "Tu suscripción está pausada" o "Tu prueba gratuita terminó"). Por ejemplo, si el equipo de TerraCore desactivó tu cuenta o, para el Administrador, si la suscripción quedó **Cancelado**. Qué dice cada una, qué botones ofrece y cómo se recupera el acceso está en [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/).

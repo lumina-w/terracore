@@ -1,6 +1,6 @@
 ---
 title: 'Aceptar una invitación'
-summary: 'Cómo se suman operarios y administradores al equipo y qué hacen al recibir la invitación.'
+summary: 'Cómo se suman administradores, operarios y colaboradores al equipo y qué hacen al recibir la invitación.'
 icon: 'mail-check'
 ---
 
@@ -13,8 +13,9 @@ Nadie se suma a tu finca por su cuenta: a TerraCore se entra por invitación. El
 | El Administrador de la cuenta (quien contrata) | Crea la cuenta él mismo, de forma manual o con Google. Ver [Crea tu cuenta e ingresa](/empezar/crear-cuenta/). |
 | Un Operario                                    | Lo invita un Administrador desde **Usuarios**. Acepta la invitación con el enlace del correo.                  |
 | Otro Administrador                             | Igual que el Operario: lo invita un Administrador y en el formulario se elige el rol **Administrador**.        |
+| Un Colaborador                                 | Igual que el Operario, con el rol **Colaborador**: solo consulta, sin modificar datos.                         |
 
-Semilla permite 5 personas en total. Una invitación que todavía no se acepta ya ocupa un cupo (ver [Usuarios e invitaciones](/equipo/usuarios/)).
+Cuántas personas caben en tu cuenta depende de tu plan (ver [Planes](/planes/)). Una invitación que todavía no se acepta ya ocupa un cupo (ver [Usuarios e invitaciones](/equipo/usuarios/)).
 
 ## Qué hace la persona invitada
 
@@ -31,7 +32,7 @@ Se abre la pantalla **Nueva contraseña**, la misma que se usa para restablecerl
 </Step>
 <Step title="Escribe su contraseña">
 
-Escribe una contraseña con al menos 10 caracteres, una mayúscula, una minúscula y un símbolo, y repítela. La pantalla le muestra cuáles reglas ya cumple. Después toca **Guardar nueva contraseña**.
+Escribe una contraseña con al menos 10 caracteres, una mayúscula, una minúscula y un símbolo, y repítela. La pantalla le marca cuáles reglas ya cumple (**10 caracteres o más**, **Una mayúscula**, **Una minúscula**, **Un símbolo**). Después toca **Guardar cambios**.
 
 </Step>
 <Step title="Ingresa">
@@ -46,7 +47,7 @@ Como su cuenta la creó un Administrador, la primera vez que entra la app le mue
 </Step>
 <Step title="Primera vez en el dispositivo">
 
-La app prepara los datos de la finca en ese dispositivo ("Preparando TerraCore para uso offline...") y necesita internet. Solo pasa la primera vez. Ver [Trabajar sin conexión](/datos/sin-conexion/).
+La app prepara los datos de la finca en ese dispositivo ("Preparando TerraCore para usarlo sin conexión...") y necesita internet. Solo pasa la primera vez. Ver [Trabajar sin conexión](/datos/sin-conexion/).
 
 </Step>
 </Steps>
@@ -58,31 +59,33 @@ La app prepara los datos de la finca en ese dispositivo ("Preparando TerraCore p
 
 <Shot
   title="Nueva contraseña desde la invitación"
-  hint="Pantalla Nueva contraseña abierta desde el enlace de invitación, con los dos campos, la lista de cuatro reglas y el botón Guardar nueva contraseña."
+  hint="Pantalla Nueva contraseña abierta desde el enlace de invitación, con los dos campos, la lista de cuatro reglas y el botón Guardar cambios."
 />
 
 ## Qué ve la persona después de entrar
 
-El menú depende de su rol. Un Operario ve los módulos del trabajo diario (Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal, según el tipo de operación) y no ve Usuarios, Sedes, Finanzas ni Suscripción. Un Administrador ve todo. El detalle está en [Roles y permisos](/equipo/roles-permisos/) y en el [Recorrido por la app](/empezar/recorrido/).
+El menú depende de su rol. Un Operario ve los módulos del trabajo diario (Panel Central, Animales, Cultivos, Insumos, Herramientas, Producción y Salud Animal, según el tipo de operación y tu plan) y no ve Usuarios, Sedes, Finanzas ni Suscripción. Un Colaborador ve los mismos módulos que el Operario, pero solo para consultar. Un Administrador ve todo. El detalle está en [Roles y permisos](/equipo/roles-permisos/) y en el [Recorrido por la app](/empezar/recorrido/).
 
 ## Vigencia y qué hacer si el enlace falla
 
-| Situación                     | Qué pasa                                                                                                                                                                    | Qué hacer                                                                                                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pasaron más de 7 días         | La app dice "El enlace es inválido o expiró."                                                                                                                               | La persona le pide a un Administrador que le reenvíe la invitación.                                                                                           |
-| El enlace ya se usó           | El mismo mensaje. Cada enlace sirve una sola vez.                                                                                                                           | Si ya creó su contraseña, solo debe ingresar. Si la olvidó, usa **¿Olvidaste tu contraseña?** (ver [Recuperar tu contraseña](/flujos/recuperar-contrasena/)). |
-| No encuentra el correo        | Puede estar en correo no deseado.                                                                                                                                           | Revisar allí. Si no está, el Administrador usa **Restablecer contraseña** en su fila para enviar otro enlace de 7 días.                                       |
-| El correo no salió al invitar | El formulario del Administrador sigue abierto y dice "No pudimos enviar el correo de invitación, así que no creamos el usuario." No se creó el usuario ni se gastó un cupo. | El Administrador revisa que el correo esté bien escrito y toca **Enviar invitación** otra vez.                                                                |
+| Situación                     | Qué pasa                                                                                                                                                                                                                            | Qué hacer                                                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pasaron más de 7 días         | La app dice "El enlace es inválido o expiró."                                                                                                                                                                                       | La persona le pide a un Administrador que le reenvíe la invitación.                                                                                           |
+| El enlace ya se usó           | El mismo mensaje. Cada enlace sirve una sola vez.                                                                                                                                                                                   | Si ya creó su contraseña, solo debe ingresar. Si la olvidó, usa **¿Olvidaste tu contraseña?** (ver [Recuperar tu contraseña](/flujos/recuperar-contrasena/)). |
+| No encuentra el correo        | Puede estar en correo no deseado.                                                                                                                                                                                                   | Revisar allí. Si no está, el Administrador usa **Restablecer contraseña** en su fila para enviar otro enlace de 7 días.                                       |
+| El correo no salió al invitar | El formulario del Administrador sigue abierto y dice "No pudimos enviar el correo de invitación, así que no creamos el usuario. Revisa que el correo sea correcto e inténtalo de nuevo." No se creó el usuario ni se gastó un cupo. | El Administrador revisa que el correo esté bien escrito y toca **Enviar invitación** otra vez.                                                                |
 
 Si te invitan dos veces o pides un enlace nuevo, al usar uno los demás pendientes dejan de servir.
 
 ## Lo que ve el Administrador
 
-Después de enviar la invitación, el Administrador ve la ventana **Invitación enviada a** con el correo y el aviso "El enlace vence en 7 días." La persona aparece en la lista como **Activo** desde el primer momento. La señal de que todavía no entró es que su columna **Último acceso** dice **Nunca**.
+Después de enviar la invitación, el Administrador ve la ventana **Invitación enviada a** con el correo, el texto "Enviamos a" ese correo "un enlace para crear su contraseña." y el aviso "El enlace vence en 7 días." La cierra con **Entendido**. La persona aparece en la lista como **Activo** desde el primer momento. La señal de que todavía no entró es que su columna **Último acceso** dice **Sin accesos**.
+
+Si el Administrador invita sin conexión, la ventana dice **Invitación guardada para** con el correo y el aviso "Aparece como pendiente en la lista hasta que se sincronice." El correo sale cuando vuelve la señal y la invitación se sincroniza.
 
 ## Quién ve qué
 
-| Pantalla                                             | Administrador                                     | Operario                                          |
+| Pantalla                                             | Administrador                                     | Operario y Colaborador                            |
 | ---------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
 | Invitar y reenviar invitaciones en **Usuarios**      | <Badge tone="success">Sí</Badge>                  | <Badge tone="neutral" dot={false}>No</Badge>      |
 | Correo de invitación y pantalla **Nueva contraseña** | <Badge tone="success">Sí, si lo invitaron</Badge> | <Badge tone="success">Sí, si lo invitaron</Badge> |

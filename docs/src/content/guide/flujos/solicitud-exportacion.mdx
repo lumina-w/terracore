@@ -1,30 +1,82 @@
 ---
 title: 'Solicitud de exportación'
-summary: 'Qué es exportar tus registros, en qué plan aplica y a dónde acudir si necesitas tus datos.'
+summary: 'Cómo pedir una exportación a CSV, cómo la aprueba o rechaza el administrador y cómo descargar tu archivo.'
 icon: 'file-down'
 ---
 
-Exportar es sacar tus registros de TerraCore a un archivo. En el plan Semilla no se exporta, en ningún módulo, ni siquiera el Administrador. Por eso en Semilla no existe una solicitud de exportación: ese flujo solo aplica al plan Profesional. Esta página te dice qué verás en Semilla y a dónde acudir si necesitas tus datos.
+Exportar es sacar los registros de un módulo a un archivo CSV, por ejemplo para entregarle el inventario a tu contador o guardar una copia de tu hato. En TerraCore cada exportación pasa por la aprobación de un administrador, así siempre sabes quién sacó qué información de la finca. Esta página explica la solicitud, la aprobación y la descarga. Que tu cuenta tenga exportación depende de tu plan (ver [Planes](/planes/)).
 
-## Qué significa en Semilla
+## Dónde se exporta
 
-- No hay forma de exportar desde Animales, Cultivos, Insumos, Producción, Salud Animal ni Finanzas.
-- En Semilla no existe ninguna solicitud de exportación.
-- Importar sí está disponible: el Administrador puede cargar sus datos con CSV (ver [Importar datos desde CSV](/datos/importar-csv/)).
+El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos**, **Herramientas**, **Producción** y **Salud Animal**. Finanzas, Sedes y Usuarios no se exportan. El botón queda apagado cuando el listado no tiene registros.
 
-Tus datos siguen siendo tuyos y están completos. Se ven en pantalla, con búsqueda, filtros y orden, en cada módulo.
+## Pedir la exportación
 
-## Si necesitas una copia de tus datos
+<Steps title="Enviar una solicitud" subtitle="Administrador u Operario">
+<Step title="Toca Exportar CSV">
 
-Escribe al equipo de TerraCore y cuéntale qué necesitas: WhatsApp +57 310 828 3088 o contact@luminaw.co. Mientras tanto, puedes consultar cada módulo en pantalla.
+En el módulo, toca **Exportar CSV**. Si no tienes una aprobación pendiente de usar, se abre la ventana **Solicitud de exportación** con el módulo y cuántos registros tiene, por ejemplo "Animales · 120 registros", y el texto "Necesitas aprobación de un administrador para exportar estos datos. Se enviará una solicitud que un administrador podrá aprobar o rechazar."
 
-## En el plan Profesional
+</Step>
+<Step title="Toca Solicitar exportación">
 
-La exportación solo aplica al plan Profesional. Lo que no incluye Semilla está resumido en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+Ves "Solicitud enviada" y "El administrador recibirá una notificación para aprobar la exportación." Toca **Entendido** o espera a que la ventana se cierre sola. Para no enviarla, toca **Cancelar**.
 
-## Quién lo ve
+</Step>
+</Steps>
 
-| Qué                       | Administrador                                | Operario                                     |
-| ------------------------- | -------------------------------------------- | -------------------------------------------- |
-| Exportar datos en Semilla | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Importar CSV              | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+<Shot
+  title="Solicitud de exportación"
+  hint="Ventana 'Solicitud de exportación' con el subtítulo 'Animales · 120 registros', el texto sobre la aprobación del administrador y los botones Cancelar y Solicitar exportación."
+/>
+
+Si el envío falla, la ventana dice "No se pudo enviar la solicitud. Intenta de nuevo." y puedes volver a tocar **Solicitar exportación**.
+
+## Aprobar o rechazar
+
+Cada Administrador de la cuenta recibe en la campana el aviso **Solicitud de exportación pendiente**, con el texto de quién la pidió, qué módulo y cuántos registros, por ejemplo "Ana Gómez solicitó exportar animales (120 registros)". La exportación la pide también un Administrador: en ese caso la aprueba él mismo u otro Administrador.
+
+<Steps title="Revisar una solicitud" subtitle="Solo Administrador">
+<Step title="Abre el aviso">En la campana o en **Actividad**, toca el aviso de la solicitud.</Step>
+<Step title="Decide">
+
+Ves "El operador solicita exportar datos. Revisa y decide:" con los botones **Rechazar** y **Aprobar exportación**. Al tocar uno ves "Exportación aprobada" o "Exportación rechazada".
+
+</Step>
+</Steps>
+
+<Shot
+  title="Aprobar una exportación"
+  hint="Detalle de la notificación 'Solicitud de exportación pendiente' con el aviso 'El operador solicita exportar datos. Revisa y decide:' y los botones Rechazar y Aprobar exportación."
+/>
+
+## Descargar el archivo
+
+Quien pidió la exportación recibe el aviso **Exportación aprobada**, con "Tu solicitud de exportar animales fue aprobada", o **Exportación rechazada**. Con la aprobación:
+
+1. Vuelve al módulo y toca **Exportar CSV** otra vez.
+2. El archivo se descarga con el nombre del módulo y la fecha, por ejemplo `animales_2026-11-17.csv`, y ves un aviso con cuántos registros se exportaron, por ejemplo "120 animales exportados a CSV".
+3. TerraCore deja la nota de la exportación en **Actividad**.
+
+<Notice tone="info">
+  Cada aprobación sirve para una sola descarga de ese módulo, y solo para la persona que la pidió.
+  Para exportar de nuevo, envía otra solicitud.
+</Notice>
+
+El archivo de **Salud Animal** trae las mismas columnas de su plantilla de importación, más el nombre del animal, así que puedes volver a importarlo (ver [Importar y exportar datos](/datos/importar-csv/)).
+
+## Sin conexión y estado de la cuenta
+
+- **Sin conexión:** la solicitud se guarda en tu dispositivo ("Solicitud guardada" y "Guardamos tu solicitud. Se enviará al administrador cuando vuelva la conexión.") y sale al volver la señal. La aprobación la da el administrador con internet. Si ya tenías una aprobación, puedes descargar el archivo sin conexión.
+- **Cobro pendiente o cuenta cancelada:** puedes seguir pidiendo y descargando exportaciones, para que siempre puedas sacar tus datos.
+- **Prueba gratuita terminada:** el botón abre la ventana **Plan requerido** (ver [Modo solo lectura](/flujos/solo-lectura/)).
+
+## Quién puede hacer qué
+
+| Qué                              | Administrador                    | Operario                                     | Colaborador                                  |
+| -------------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Pedir una exportación            | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Aprobar o rechazar exportaciones | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel             | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+
+El Colaborador ve el botón, pero al tocarlo aparece "Necesitas permiso del administrador para exportar datos."

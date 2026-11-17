@@ -11,11 +11,19 @@ interface Props {
   hint?: string;
   src?: string;
   alt?: string;
+  /** Optional CSS aspect-ratio (e.g. "3 / 1") to frame the image in a smaller container without resizing it. */
+  aspectRatio?: string;
+  /** Optional CSS object-position when aspectRatio is set (defaults to "top center"). */
+  position?: string;
 }
-const { title, hint, src, alt = title } = Astro.props;
+const { title, hint, src, alt = title, aspectRatio, position = 'top center' } = Astro.props;
 ---
 
-<figure class="shot" data-shot={title}>
+<figure
+  class:list={['shot', { cropped: Boolean(aspectRatio) }]}
+  data-shot={title}
+  style={aspectRatio ? `--shot-ratio: ${aspectRatio}; --shot-pos: ${position};` : undefined}
+>
   {
     src ? (
       <img src={src} alt={alt} loading="lazy" decoding="async" />
@@ -41,6 +49,19 @@ const { title, hint, src, alt = title } = Astro.props;
     height: auto;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+  }
+  .shot.cropped {
+    aspect-ratio: var(--shot-ratio);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .shot.cropped img {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--shot-pos, top center);
+    border: 0;
+    border-radius: 0;
   }
   .shot :global(.empty) {
     min-height: 200px;

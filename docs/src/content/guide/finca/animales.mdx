@@ -1,255 +1,343 @@
 ---
 title: 'Animales'
-summary: 'Registra y controla tu ganado: fichas, estado de salud, bajas y ventas, búsqueda, filtros, notas e importación desde CSV.'
+summary: 'Registra y controla tu ganado: fichas, nacimientos, estado de salud, bajas y ventas, filtros e importación.'
 icon: 'paw-print'
 ---
 
-Aquí llevas el registro de cada animal de tu finca. Sirve para saber cuántos tienes, de qué tipo y raza, cómo están de salud, dónde están y cuánto te costaron. Es la base de otros módulos: las vacunas de [Salud Animal](/finca/salud-animal/) se registran sobre un animal, y el Panel Central y Finanzas usan sus datos para calcular cifras.
+Aquí llevas el registro de cada animal de tu finca. Sirve para saber cuántos tienes, de qué tipo, raza y sexo, para qué los crías, cómo están de salud, dónde están y cuánto te costaron. Es la base de otros módulos: los eventos de [Salud Animal](/finca/salud-animal/) se registran sobre un animal, los lotes de [Producción](/finca/produccion/) se enlazan con los animales que los producen, y el Panel Central y Finanzas usan sus datos para calcular cifras.
 
-Animales aparece en el menú lateral, en el grupo **Inventario**. Si tu operación es de tipo Agrícola, este módulo no se muestra (más abajo explicamos cómo cambiarlo).
+Animales aparece en el menú lateral, en el grupo **Operación**. Si tu operación es de tipo Agrícola, este módulo no se muestra (más abajo explicamos cómo cambiarlo).
 
 <Notice tone="info">
-  Para registrar animales necesitas tener tu sede creada: tus animales quedan en ella. Mira [Tu sede
-  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+  Para registrar animales necesitas tu sede creada y al menos una ubicación en ella: cada animal
+  queda en una sede y en una ubicación. Mira [Tu sede es
+  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
 ## Qué ves en la pantalla Animales
 
-Al entrar ves el título **Animales** y la frase "Registro y seguimiento del ganado de tu finca." Arriba a la derecha están los botones de acción y debajo todo lo que usas a diario.
+Al entrar ves el título **Registro de animales** y la frase "Cada animal de tu finca con su especie, raza, sexo, peso, finalidad y estado de salud. Regístralos por sede, enlaza las crías con su madre y filtra o exporta el listado cuando lo necesites." Arriba a la derecha están los botones de acción y debajo todo lo que usas a diario.
 
 <Shot
   title="Lista de animales"
-  hint="Pantalla Animales completa en escritorio: título, botones Importar CSV y Nuevo animal, tarjetas de resumen, caja de búsqueda, chips de estado de salud con contadores y tabla con al menos 5 animales de distintos tipos y estados."
+  hint="Pantalla Registro de animales en escritorio: botones Limpiar filtros, Importar CSV o Excel y Agregar animal, las tres tarjetas de resumen, la caja de búsqueda, los chips de estado de salud con contadores y el chip Dados de baja, y la tabla con al menos 5 animales de distintos tipos."
+  src="/capturas/animales-lista.webp"
+  alt="Pantalla Registro de animales con las tres tarjetas de resumen, búsqueda, filtros por estado de salud y tabla con animales de distintos tipos."
 />
 
 ### Botones de la cabecera
 
-| Botón            | Para qué sirve                                     | Quién lo ve              |
-| ---------------- | -------------------------------------------------- | ------------------------ |
-| **Nuevo animal** | Abre el formulario para registrar un animal.       | Administrador y Operario |
-| **Importar CSV** | Carga muchos animales de una vez desde un archivo. | Solo Administrador       |
+| Botón                                | Para qué sirve                                                                                                | Quién lo ve                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| **Agregar animal**                   | Abre el formulario para registrar un animal.                                                                  | Administrador y Operario                 |
+| **Importar CSV o Excel**             | Carga muchos animales de una vez desde un archivo.                                                            | Solo Administrador                       |
+| **Exportar CSV**                     | Descarga tus animales en un archivo, con la aprobación de un administrador (ver "Exportar a CSV", más abajo). | Todos (el Colaborador no puede exportar) |
+| **Limpiar filtros**                  | Quita la búsqueda, los filtros, el orden y el chip **Dados de baja**.                                         | Todos                                    |
+| **Eliminar N animales** (o "animal") | Aparece al marcar casillas en la tabla y borra los animales marcados.                                         | Solo Administrador                       |
 
-En el celular, **Nuevo animal** es un botón flotante en la esquina de la pantalla y cada animal se muestra como una tarjeta con sus botones **Editar**, **Dar de baja** y **Eliminar (error)** (según tu rol).
+En el celular los botones comparten una fila arriba de la lista y cada animal se muestra como una tarjeta con sus botones **Editar**, **Dar de baja** (o **Revertir baja**) y **Eliminar**, según tu rol.
+
+Si todavía no hay ninguna ubicación en tu sede, **Agregar animal** se ve apagado. Al pasar el dedo o el cursor sobre él verás "Para agregar registros, primero crea al menos una ubicación." y el enlace **Crear ubicación**, que te lleva a [Sedes](/equipo/sedes/).
 
 ### Tarjetas de resumen
 
-Encima de la tabla hay tarjetas que se actualizan solas con lo que registras:
+Encima de la lista hay tres tarjetas que se actualizan solas con lo que registras. Con **Colapsar resumen** las ocultas y con **Ver resumen** las vuelves a mostrar.
 
-- **Total** de animales.
-- Animales **por tipo** (Bovino, Porcino, etc.).
-- Animales **por estado de salud**.
-- **Refuerzos próximos 30 días**: cuántas vacunas tienen su próxima dosis cerca. Para decidir qué hacer con una vacuna, usa siempre las cifras de [Salud Animal](/finca/salud-animal/), que son las de referencia.
+| Tarjeta                        | Qué muestra                                                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Total de animales**          | Cuántos animales hay (activos, o dados de baja si tienes ese chip encendido), cuántas hembras y cuántos machos, y la distribución por tipo. |
+| **Estado de salud**            | Cuántos animales tienen alertas (Enfermo, En tratamiento o Cuarentena), el porcentaje saludable y la distribución por estado.               |
+| **Refuerzos próximos 30 días** | Cuántas dosis sin aplicar vencen de hoy a 30 días y cuántas en menos de 5 días, por tipo de animal. No sigue los filtros de la lista.       |
 
-En escritorio puedes colapsar las tarjetas. En el celular ves tres fichas: **Total**, **Con alertas** y **Refuerzos**.
+Para decidir qué hacer con una vacuna, usa siempre las cifras de [Salud Animal](/finca/salud-animal/), que son las de referencia. En el celular ves tres fichas: **Total**, **Con alertas** y **Refuerzos**.
 
 ### La tabla
 
-En escritorio la tabla tiene estas columnas: **ID**, **Nombre**, **Tipo**, **Raza**, **Nacimiento**, **Peso**, **Precio adq.**, **Salud**, **Ubicación**, **Sede**, **Notas** y **Acciones**. El Administrador además ve una casilla de selección al inicio de cada fila.
+En escritorio la tabla tiene estas columnas, en este orden: **ID**, **Nombre**, **Tipo**, **Especie**, **Raza**, **Sexo**, **Finalidad**, **Peso**, **Ubicación**, **Sede**, **Salud**, **Nacimiento**, **Edad (años)**, **Madre**, **Precio adq.**, **Fecha adq.**, **Motivo baja**, **Fecha baja**, **Valor venta**, **Nota baja**, **Salud previa**, **Fecha creación**, **Notas** y **Acciones**. El Administrador además ve una casilla de selección al inicio de cada fila.
 
-La tabla se pagina de 10, 25, 50 o 100 filas por página (por defecto 25). La columna **Sede** muestra la sede donde quedó cada animal.
+- Un animal dado de baja muestra junto a su estado de salud una etiqueta como "Baja: Venta".
+- La tabla se pagina de 10, 25, 50 o 100 filas por página (por defecto 25).
+- La tabla muestra el hato activo. Los animales dados de baja se ven con el chip **Dados de baja** (ver [Dar de baja un animal](#dar-de-baja-un-animal)).
 
-La tabla muestra el hato activo. Los animales dados de baja se ven con el chip **Dados de baja** (ver [Dar de baja un animal](#dar-de-baja-un-animal)).
-
-Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Agrega tu primer animal para comenzar." con el botón **Nuevo animal**.
+Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Agrega tu primer animal o impórtalos desde una plantilla."
 
 ## Qué datos guardas de cada animal
 
-<Fields title="Datos del animal" subtitle="Lo que debes completar en cada ficha">
-  <Field name="ID (código)" tag="Obligatorio">
+<Fields title="Datos del animal" subtitle="Lo que completas en Agregar animal">
+  <Field name="ID" tag="Automático">
     Es la identificación única del animal dentro de tu finca, como la marca o el número de arete.
-    Ejemplos: `BOV-001` para la primera vaca, `POR-014` para el cerdo número 14. No se repite, tiene
-    máximo 50 caracteres y TerraCore lo propone según el tipo: no lo escribes a mano en el
-    formulario.
+    Ejemplos: `BOV-001` para la primera vaca, `POR-014` para el cerdo número 14. TerraCore lo
+    calcula con el prefijo del tipo y el siguiente número libre: no lo escribes a mano.
   </Field>
   <Field name="Nombre" tag="Obligatorio">
     El nombre con el que tu equipo reconoce al animal, para encontrarlo rápido en la lista.
     Ejemplos: Lola, Manchas, Lote 3 de engorde. Máximo 255 caracteres.
   </Field>
   <Field name="Tipo" tag="Obligatorio">
-    La especie del animal: Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. Define el
-    prefijo del código y la lista de razas. Lo eliges al crear (por ejemplo **Bovino**) y después no
-    se puede cambiar; si te equivocas, registra el animal de nuevo con el tipo correcto.
+    La clase de animal: Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. El formulario nuevo
+    arranca en **Porcino**; cámbialo si registras otro tipo. Define el prefijo del ID, la lista de
+    razas y las finalidades que puedes marcar. Después de guardar no se puede cambiar; si te
+    equivocas, registra el animal de nuevo con el tipo correcto.
+  </Field>
+  <Field name="Especie" tag="Obligatorio">
+    Solo para el tipo **Avícola** (en los demás aparece apagado con "No aplica"): Gallina, Codorniz,
+    Pato, Pavo o Ganso. Ejemplo: una ponedora Lohmann Brown es **Gallina**.
   </Field>
   <Field name="Raza" tag="Obligatorio">
     Se elige de una lista que depende del tipo (ver tabla más abajo). Ejemplos: Holstein para un
-    bovino lechero, Duroc para un porcino, Paso Fino Colombiano para un equino.
+    bovino lechero, Duroc para un porcino. En el tipo **Otro** no hay lista: escribes la raza o el
+    cruce, por ejemplo "Cruce criollo" (máximo 100 caracteres).
   </Field>
-  <Field name="Peso (kg)" tag="Obligatorio">
+  <Field name="Sexo" tag="Obligatorio">
+    **Macho** o **Hembra**. Solo las hembras pueden ser madre de otro animal y tener el botón
+    **Registrar nacimiento**.
+  </Field>
+  <Field name="Finalidad productiva" tag="Obligatorio">
+    Para qué crías al animal. Puedes marcar varias. Decide en qué lotes de Producción puede
+    aparecer: una vaca marcada con **Leche** aparece al registrar un lote de leche. Las opciones
+    dependen del tipo (ver tabla más abajo).
+  </Field>
+  <Field name="Peso" tag="Obligatorio">
     El peso actual, en kilogramos y con hasta dos decimales. Ejemplos: 445 kg, 120,5 kg. El máximo
     es 99.999,99 kg y no admite negativos. Solo guarda el último peso: al pesar de nuevo, edita el
     animal.
   </Field>
-  <Field name="Fecha de nacimiento" tag="Obligatorio">
-    Sirve para calcular la edad que ves en la ficha. Ejemplo: 21 de marzo de 2024. No puede ser una
-    fecha futura. Si no la sabes con certeza, pon la fecha aproximada.
-  </Field>
-  <Field name="Salud" tag="Obligatorio">
-    El estado sanitario del animal: Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido. Un
-    animal nuevo arranca en Saludable. Lo cambias tú al editar; por ejemplo, pasa una vaca con
-    mastitis a **En tratamiento**.
-  </Field>
   <Field name="Ubicación" tag="Obligatorio">
-    Dónde está el animal ahora, en texto libre. Ejemplos: Establo norte, Potrero 3, Corral 2. Máximo
-    255 caracteres. Al escribir, TerraCore te sugiere ubicaciones que ya usaste para que no escribas
-    el mismo lugar de dos formas.
-  </Field>
-  <Field name="Precio de adquisición (COP)" tag="Obligatorio">
-    Lo que pagaste por el animal, en pesos colombianos. Ejemplos: $ 2.500.000 por un novillo, $
-    800.000 por un cerdo. No admite negativos. Esta cifra alimenta el **Valor del hato** de
-    Finanzas.
-  </Field>
-  <Field name="Fecha de adquisición" tag="Obligatorio">
-    El día en que el animal entró a tu hato. Ejemplo: 1 de abril de 2024. No puede ser futura ni
-    anterior a la fecha de nacimiento. Con ella, el precio de adquisición se cuenta como gasto de
-    ese mes en [Finanzas](/numeros/finanzas/).
+    Dónde está el animal dentro de la sede. Se elige de las ubicaciones de tu sede, por ejemplo
+    "Potrero 1" o "Establo norte". Si el lugar no está en la lista, abre la lista y toca el signo
+    más junto a "Buscar ubicación…" (**Agregar ubicación**), escribe el nombre y queda creado en tu
+    sede ("Ubicación Potrero 3 agregada").
   </Field>
   <Field name="Sede" tag="Obligatorio">
-    La sede donde queda el animal. En el plan Semilla tienes una sola sede, así que el campo aparece
-    bloqueado con su nombre y no tienes que elegirla. Mira [Tu sede es
+    La sede donde queda el animal. Si tienes una sola sede activa, el campo aparece bloqueado con su
+    nombre y no tienes que elegirla. Si tienes varias, el animal nuevo queda en la sede que elegiste
+    en el selector del encabezado (si estás en **Todas las sedes**, la app te pide escoger una), y
+    al editarlo puedes cambiarla, por ejemplo a Finca Santa Rosa. Mira [Tu sede es
     obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
   </Field>
+  <Field name="Salud" tag="Obligatorio">
+    El estado sanitario del animal: Saludable, En tratamiento, Enfermo o Cuarentena. Un animal nuevo
+    arranca en Saludable. Lo cambias al editar o con un evento **Cambio de estado** en Salud Animal;
+    por ejemplo, pasa una vaca con mastitis a **En tratamiento**. Fallecido no se elige aquí: si un
+    animal murió, usa **Dar de baja** con el motivo **Muerte**.
+  </Field>
+  <Field name="Fecha de nacimiento" tag="Obligatorio">
+    Sirve para calcular la edad. Ejemplo: 21 de marzo de 2024. No puede ser una fecha futura. Si no
+    la sabes con certeza, pon la fecha aproximada.
+  </Field>
+  <Field name="Precio de adquisición (COP)" tag="Obligatorio">
+    Lo que pagaste por el animal, en pesos colombianos. Ejemplos: $ 2.500.000 por un novillo, 0 por
+    una cría nacida en la finca. No admite negativos. El precio cuenta como gasto en
+    [Finanzas](/numeros/finanzas/).
+  </Field>
+  <Field name="Fecha de adquisición" tag="Obligatorio">
+    El día en que el animal entró a tu hato. Ejemplo: 1 de abril de 2024. Si nació en la finca, usa
+    su fecha de nacimiento. No puede ser futura ("La fecha de adquisición no puede ser futura.") ni
+    anterior al nacimiento ("No puede ser anterior a la fecha de nacimiento."). El precio se cuenta
+    como gasto del mes de esta fecha.
+  </Field>
+  <Field name="Fecha de creación" tag="Automático">
+    La pone TerraCore sola con el día en que registraste el animal. No se edita.
+  </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Notas.
+    Madre, Notas, Motivo de baja.
   </Field>
 </Fields>
 
-El botón de guardar queda apagado hasta que completes todos los campos obligatorios. En un animal nuevo se piden todos los campos menos **Notas**; al editar un animal antiguo no te obliga a llenar lo que ya estaba vacío. Así te aseguras de que cada animal tenga la información mínima para que el Panel Central y Finanzas calculen bien. **Notas** admite hasta 500 caracteres.
+El botón **Guardar cambios** queda apagado hasta que completes todos los campos obligatorios. Al editar un animal registrado antes de que existieran Sexo, Finalidad productiva o Fecha de adquisición, la app no te obliga a llenarlos. **Notas** admite hasta 500 caracteres. En **Madre** solo aparecen las hembras del mismo tipo nacidas antes que el animal, con la opción "Sin madre registrada".
 
-### Tipos de animal y razas disponibles
+El formulario también trae los campos de una baja (**Motivo de baja**, **Fecha de baja**, **Valor de venta (COP)**, **Nota de baja** y **Salud previa**). Quedan apagados hasta que eliges un motivo; si lo eliges, la fecha, el valor (0 si no es una venta) y la nota pasan a ser obligatorios. Para el día a día usa el botón **Dar de baja**, que se explica más abajo.
 
-Al elegir el tipo, el campo **Raza** muestra solo las razas de ese tipo. Si cambias el tipo antes de guardar, la raza elegida se borra y eliges otra.
+### Tipos de animal, razas y finalidades
 
-| Tipo    | Código sugerido | Razas                                                                                                                              |
-| ------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bovino  | `BOV-001`       | Holstein, Normando, Gyr, Brahman, Nelore, Cebú, Shorthorn                                                                          |
-| Porcino | `POR-001`       | Landrace, Duroc, Pietrain, Yorkshire, Hampshire, Criollo Colombiano                                                                |
-| Ovino   | `OVI-001`       | Katahdin, Santa Inés, Dorper, Pelibuey, Charollais, Corriedale, Romney Marsh, Merino Rambouillet, Criolla                          |
-| Caprino | `CAP-001`       | Saanen, Alpina, Toggenburg, Anglonubiana, Boer, Angora                                                                             |
-| Equino  | `EQU-001`       | Paso Fino Colombiano, Trocha Pura, Trocha-Galope, Trote-Galope, Criollo Llanero Araucano, Pura Sangre                              |
-| Avícola | `AVI-001`       | Leghorn, Babcock Brown, Lohmann Brown, Dekalb Warren, Hisex Brown, Rhode Island Red, Sussex, Plymouth Rock, Ross, Hubbard, Cornish |
-| Otro    | `OTR-001`       | Sin lista fija                                                                                                                     |
+Al elegir el tipo, el campo **Raza** muestra solo las razas de ese tipo y **Finalidad productiva** solo las finalidades que le corresponden. Si cambias el tipo antes de guardar, se borran la finalidad y la madre, y la raza si no es del tipo nuevo.
+
+| Tipo    | Código sugerido | Razas                                                                                                                              | Finalidades                                               |
+| ------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Bovino  | `BOV-001`       | Holstein, Normando, Gyr, Brahman, Nelore, Cebú, Shorthorn                                                                          | Leche, Carne, Reproducción                                |
+| Porcino | `POR-001`       | Landrace, Duroc, Pietrain, Yorkshire, Hampshire, Criollo Colombiano                                                                | Carne, Reproducción                                       |
+| Ovino   | `OVI-001`       | Katahdin, Santa Inés, Dorper, Pelibuey, Charollais, Corriedale, Romney Marsh, Merino Rambouillet, Criolla                          | Leche, Carne, Fibra, Reproducción                         |
+| Caprino | `CAP-001`       | Saanen, Alpina, Toggenburg, Anglonubiana, Boer, Angora                                                                             | Leche, Carne, Fibra, Reproducción                         |
+| Equino  | `EQU-001`       | Paso Fino Colombiano, Trocha Pura, Trocha-Galope, Trote-Galope, Criollo Llanero Araucano, Pura Sangre                              | Reproducción                                              |
+| Avícola | `AVI-001`       | Leghorn, Babcock Brown, Lohmann Brown, Dekalb Warren, Hisex Brown, Rhode Island Red, Sussex, Plymouth Rock, Ross, Hubbard, Cornish | Huevos para consumo, Huevos fértiles, Carne, Reproducción |
+| Otro    | `OTR-001`       | Sin lista: la escribes                                                                                                             | Leche, Huevos para consumo, Carne, Fibra, Reproducción    |
 
 ### Cómo se arma el código
 
-TerraCore propone el código con tres letras del tipo, un guion y un número de tres cifras, por ejemplo `BOV-004`. El número es el siguiente libre que ve en tu lista. Si cambias el chip de **Tipo** en un animal nuevo, el código cambia al prefijo de ese tipo.
+TerraCore propone el código con tres letras del tipo, un guion y un número de tres cifras, por ejemplo `BOV-004`. El número es el siguiente al mayor que ya existe para ese tipo, contando también los animales dados de baja. Si cambias el **Tipo** en un animal nuevo, el código cambia al prefijo de ese tipo.
 
-Si el código que propone ya está en uso, la app te avisa con este mensaje: "Ya existe un animal con este código en esta finca."
+Si el código ya está en uso, la app te avisa con este mensaje: "Ya existe un animal con este código en esta finca." Un animal eliminado libera su código.
 
 ## Paso a paso
 
 <Steps title="Registrar un animal" subtitle="Toma 1 minuto">
-  <Step title="Abre Animales">
-    En el menú lateral, dentro de **Inventario**, toca **Animales**.
+  <Step title="Abre Animales">En el menú lateral, dentro de **Operación**, toca **Animales**.</Step>
+  <Step title="Toca Agregar animal">
+    Se abre el formulario "Nuevo animal", con el texto "Completa los datos del animal a registrar."
   </Step>
-  <Step title="Toca Nuevo animal">Se abre el formulario "Nuevo animal".</Step>
   <Step title="Elige el tipo">
-    Toca el chip del tipo (por ejemplo **Bovino**). El campo **ID** se completa solo con el código
-    sugerido.
+    Escoge el **Tipo** (por ejemplo **Bovino**). El **ID** se completa solo con el código sugerido.
+    Si es Avícola, elige también la **Especie**.
   </Step>
   <Step title="Completa los datos">
-    Escribe el **Nombre**, elige la **Raza**, indica el **Peso (kg)**, la **Fecha de nacimiento**,
-    el estado de **Salud**, la **Ubicación**, el **Precio de adquisición (COP)** y la **Fecha de
-    adquisición**. Si quieres, agrega una nota.
+    Escribe el **Nombre**, elige la **Raza**, el **Sexo** y la **Finalidad productiva**, indica el
+    **Peso**, la **Ubicación**, el estado de **Salud**, la **Fecha de nacimiento**, el **Precio de
+    adquisición (COP)** y la **Fecha de adquisición**. Si quieres, elige la madre y agrega una nota.
   </Step>
   <Step title="Guarda">
-    Toca **Guardar animal**. Verás el aviso "(nombre) agregado" y el animal aparece en la tabla.
+    Toca **Guardar cambios**. Verás el aviso "Animal (nombre) agregado" y el animal aparece en la
+    lista.
   </Step>
 </Steps>
 
 <Shot
   title="Formulario Nuevo animal"
-  hint="Ventana Nuevo animal con el campo ID de solo lectura (BOV-001), chips de Tipo, Raza, Peso, Fecha de nacimiento, Salud, Ubicación, Precio de adquisición y Notas con contador de caracteres. Pie con el texto 'Se guarda aunque no tengas conexión.'"
+  hint="Ventana Nuevo animal con el ID de solo lectura (BOV-001), Nombre, Tipo, Especie apagada, Raza, Sexo, Finalidad productiva, Peso, Ubicación, Sede bloqueada, Salud, Fecha de nacimiento, Madre, Precio de adquisición, Fecha de adquisición, los campos de baja apagados, Notas y Fecha de creación."
+  src="/capturas/animales-nuevo.webp"
+  alt="Formulario Nuevo animal con el ID BOV-001, campos obligatorios, sede bloqueada y campos de baja deshabilitados."
 />
 
-En la parte de abajo del formulario verás el texto "Se guarda aunque no tengas conexión." Es cierto: si no tienes internet, el animal queda guardado en tu dispositivo y se envía cuando vuelva la conexión.
+Si no tienes internet, el animal queda guardado en tu dispositivo y se envía cuando vuelva la conexión (ver [Sin conexión](#sin-conexión)).
 
 <Steps title="Editar un animal" subtitle="Cambia peso, estado, ubicación u otros datos">
   <Step title="Ubica el animal">Búscalo en la tabla o toca su tarjeta en el celular.</Step>
   <Step title="Toca Editar">
-    Se abre el formulario con el título "Editar" y el nombre del animal. El **ID** y el **Tipo** se
+    Desde el icono de lápiz de la fila, el botón de la tarjeta o el de la ficha. Se abre "Editar
+    (nombre)" con el texto "Modifica los campos y guarda los cambios." El **ID** y el **Tipo** se
     muestran pero no se pueden cambiar.
   </Step>
   <Step title="Cambia lo que necesites">
-    Cambia los datos que necesites y revisa que todo quede correcto.
+    Cambia los datos que necesites. Desde aquí también tienes el botón **Dar de baja** (o **Revertir
+    baja**).
   </Step>
   <Step title="Guarda">
-    Toca **Guardar cambios**. El botón se activa solo cuando algo cambió. Verás "(nombre)
+    Toca **Guardar cambios**. El botón se activa solo cuando algo cambió. Verás "Animal (nombre)
     actualizado".
   </Step>
 </Steps>
 
+<Shot
+  src="/capturas/animales-editar.webp"
+  alt="Modal Editar Lola con ID y Tipo bloqueados, datos modificables y botones Dar de baja y Guardar cambios"
+  title="Editar animal"
+  hint="Ventana Editar animal mostrando el ID y Tipo bloqueados, los campos editables y el botón Dar de baja."
+/>
+
 ### Ficha o detalle del animal
 
-Al tocar el nombre de un animal se abre un panel lateral con su ficha.
+Al tocar el nombre de un animal se abre su ficha.
 
 <Shot
   title="Detalle del animal"
-  hint="Panel lateral de un animal con iniciales, estado de salud, Peso, Edad (por ejemplo 1 año y 2 meses), Ubicación, Nacimiento, Precio adq., sección Historial sanitario con una vacuna, Nota y botones Eliminar y Editar."
+  hint="Ficha de una vaca con su estado de salud, Peso, Edad, Nacimiento, Ingreso al hato, Sede, Ubicación, Precio adq., la sección Historial sanitario con una vacuna, la Nota y los botones Cerrar, Eliminar, Editar y Más acciones."
+  src="/capturas/animales-detalle.webp"
+  alt="Ficha de detalle de la vaca Lola con sus datos principales, historial sanitario con vacuna de Fiebre Aftosa, nota y botones de acción."
 />
 
 La ficha muestra:
 
-- Las iniciales del animal y su estado de salud.
-- **Peso**, **Ubicación**, **Nacimiento** y **Precio adq.**
+- El nombre, el ID, el tipo, la raza y el estado de salud.
+- **Peso**, **Edad**, **Nacimiento**, **Ingreso al hato** (la fecha de adquisición), **Sede**, **Ubicación** y **Precio adq.**
 - **Edad**, que TerraCore calcula sola: "recién nacido" si tiene menos de un mes, "N meses", "N años" o "N años y M meses".
-- **Historial sanitario**: las vacunas del animal cuya próxima dosis está cerca (30 días o menos) o ya pasó. Las vacunas completas se consultan en [Salud Animal](/finca/salud-animal/).
+- **Historial sanitario**: las vacunas del animal cuya próxima dosis está cerca (30 días o menos) o ya pasó, o "Sin vacunas próximas o vencidas." El historial completo se consulta en [Salud Animal](/finca/salud-animal/).
 - **Nota**, o "Sin notas" si no hay ninguna.
-- Los botones **Editar** y **Eliminar**.
+- Si el animal fue dado de baja, un recuadro "Dado de baja: (motivo)" con la fecha, el valor de la venta y el resultado (ver [Dar de baja un animal](#dar-de-baja-un-animal)).
+
+Abajo están **Cerrar**, **Editar** y **Eliminar** (solo Administrador). Las demás acciones (**Registrar nacimiento** en las hembras activas y **Dar de baja** o **Revertir baja**) van en **Más acciones**; si el animal tiene una sola, aparece como botón directo.
+
+### Registrar un nacimiento
+
+Cuando una hembra de tu hato tiene una cría, regístrala desde la ficha de la madre: así la cría queda enlazada con ella.
+
+<Steps title="Registrar un nacimiento" subtitle="Administrador y Operario">
+  <Step title="Abre la ficha de la madre">
+    Toca el nombre de la hembra. La opción solo aparece en hembras que siguen en el hato.
+  </Step>
+  <Step title="Toca Registrar nacimiento">
+    Está en **Más acciones**. Se abre "Nacimiento de una cría de (nombre)", con el texto "La cría
+    entra al inventario con su madre, su fecha de nacimiento y su propio ID."
+  </Step>
+  <Step title="Revisa lo que ya viene lleno">
+    La cría trae el tipo, la raza, la especie, la sede y la ubicación de la madre, la madre ya
+    elegida, la fecha de nacimiento y de adquisición de hoy, el precio de adquisición en 0 y la
+    salud en Saludable.
+  </Step>
+  <Step title="Completa y guarda">
+    Escribe el **Nombre**, elige el **Sexo** y la **Finalidad productiva** e indica el **Peso**.
+    Toca **Guardar cambios** y verás "Nacimiento de (nombre) registrado".
+  </Step>
+</Steps>
 
 ### Nota rápida
 
-En la tabla, la columna **Notas** te deja escribir sin abrir el formulario completo. Toca "Agregar nota…" (o la nota que ya existe), escribe hasta 500 caracteres en la ventana **Notas** y guarda. Verás "Nota guardada". Funciona también sin conexión.
+En la tabla, la columna **Notas** te deja escribir sin abrir el formulario completo. Toca "Agregar nota…" (o la nota que ya existe), escribe hasta 500 caracteres en la ventana **Notas** y toca **Guardar cambios**. Verás "Nota de (nombre) guardada". Una nota larga se recorta y la abres con **Ver más**.
 
 ### Cambiar el estado de salud
 
-El estado de salud lo cambias tú, editando el animal. No cambia solo. Si cambias un animal a **Enfermo**, TerraCore avisa al resto del equipo (ver la sección de alertas más abajo).
+El estado de salud no cambia solo. Lo cambias editando el animal o registrando un evento **Cambio de estado** en [Salud Animal](/finca/salud-animal/), que además deja constancia en el historial sanitario. Si un animal pasa a **Enfermo**, TerraCore avisa al resto del equipo (ver la sección de alertas más abajo).
 
 <Notice tone="info">
-  El estado de salud del animal y las vacunas de Salud Animal son cosas separadas: registrar una
-  vacuna no cambia el estado de salud del animal. Si hace falta, cámbialo tú al editarlo.
+  Registrar una vacunación, un tratamiento o una revisión no cambia el estado de salud del animal.
+  Solo lo cambian la edición del animal y el evento Cambio de estado.
 </Notice>
 
 ## Buscar y filtrar
 
-- **Búsqueda**: escribe en la caja "Buscar nombre, ID o raza…". También encuentra por ubicación.
+- **Búsqueda**: escribe en la caja "Buscar nombre, ID o raza…".
 - **Chips de estado de salud**: **Todos**, **Saludable**, **En tratamiento**, **Enfermo**, **Cuarentena** y **Fallecido**. Cada chip muestra cuántos animales tiene. Puedes combinar varios.
-- **Dados de baja**: por defecto la lista muestra solo tu hato activo. Toca este chip para ver los animales que ya salieron (vendidos, muertos u otro motivo).
-- **Filtros por columna** (en escritorio): texto, selección múltiple, rangos de peso o precio y rangos de fechas, según la columna. También puedes ordenar tocando el encabezado de una columna.
-- **Celular**: chips de **Tipo** y orden por nombre, peso y fecha.
+- **Dados de baja**: por defecto la lista muestra solo tu hato activo. Toca este chip para ver los animales que ya salieron (vendidos, muertos, beneficiados u otro motivo).
+- **Filtros por columna** (en escritorio): texto en ID y Nombre, selección múltiple en Tipo, Especie, Raza, Sexo, Finalidad, Ubicación, Sede, Salud, Madre, Motivo baja y Salud previa, rangos en Peso, Edad (años), Precio adq. y Valor venta, y rangos de fechas en Nacimiento, Fecha adq. y Fecha baja. También puedes ordenar tocando el encabezado de una columna.
+- **Celular**: filtros de **Tipo** y **Salud**, el chip **Dados de baja** y orden por nombre, peso y nacimiento.
 - **Limpiar filtros**: quita todo y vuelve a la lista completa.
 
-Si los filtros no encuentran nada, verás "Sin resultados" con un resumen de los filtros activos y el botón **Limpiar filtros**.
+Si los filtros no encuentran nada, verás "Sin resultados" con un resumen de los filtros activos.
 
 <Notice tone="brand">
-  El Panel Central enlaza a esta pantalla con los chips Saludable, En tratamiento, Enfermo y
-  Cuarentena ya marcados: es la lista de animales activos (sin los fallecidos).
+  La tarjeta Animales activos del Panel Central te trae a esta pantalla con los chips Saludable, En
+  tratamiento, Enfermo y Cuarentena ya marcados: es la lista de animales vivos de tu hato.
 </Notice>
 
 ## Dar de baja un animal
 
-Cuando un animal sale de tu hato (lo vendiste, murió o se fue por otra razón), no lo elimines: dalo de baja. Así conservas su historial y, si lo vendiste, la venta cuenta como ingreso en [Finanzas](/numeros/finanzas/).
+Cuando un animal sale de tu hato (lo vendiste, murió, lo beneficiaste o se fue por otra razón), no lo elimines: dalo de baja. Así conservas su historial y, si lo vendiste, la venta cuenta como ingreso en [Finanzas](/numeros/finanzas/).
 
 <Steps title="Dar de baja a un animal" subtitle="Administrador y Operario">
   <Step title="Toca Dar de baja">
-    Usa el icono de salida de la fila, el botón **Dar de baja** de la tarjeta o el de la ficha. Se
-    abre la ventana "Dar de baja a (nombre)", que dice "Sale del hato activo sin borrar su
-    historial."
+    Usa el icono de salida de la fila, el botón **Dar de baja** de la tarjeta, el del formulario de
+    edición o el de la ficha. Se abre la ventana "Dar de baja a (nombre)", que dice "Sale del hato
+    activo sin borrar su historial."
   </Step>
   <Step title="Elige el motivo">
-    **Venta**, **Muerte** u **Otro**. Si eliges **Muerte**, el animal se marca como fallecido.
+    **Venta**, **Muerte**, **Beneficio** u **Otro**. Si eliges **Muerte**, el animal queda como
+    Fallecido.
   </Step>
   <Step title="Escribe el valor de la venta">
     Solo aparece si el motivo es **Venta**: **Valor de la venta (COP)**. Es obligatorio; escribe 0
-    si no hubo pago. Entra como ingreso del mes de la baja. Con **Muerte** u **Otro** no hay venta y
-    el valor queda en 0.
+    si no hubo pago. Entra como ingreso del mes de la baja. Con los demás motivos no hay venta y el
+    valor queda en 0.
   </Step>
-  <Step title="Elige la fecha y confirma">
+  <Step title="Elige la fecha y escribe la nota">
     La **Fecha de la baja** no puede ser futura ni anterior a la fecha en que adquiriste el animal
-    (o, si no la tiene, a su nacimiento). Toca **Dar de baja** y verás "(nombre) dado de baja".
+    (o, si no la tiene, a su nacimiento). **Notas** es obligatoria solo con el motivo **Otro**, para
+    explicar por qué salió (por ejemplo, "Se donó a la vereda"); admite hasta 500 caracteres.
+  </Step>
+  <Step title="Revisa el resultado y confirma">
+    La ventana te muestra si el animal deja **Ganancia**, **Pérdida** o "Sin ganancia ni pérdida":
+    la venta menos lo que pagaste por él (**Compra**) y lo que gastaste en su salud (**Sanidad**).
+    Toca **Dar de baja** y verás "Animal (nombre) dado de baja".
   </Step>
 </Steps>
 
-El animal sale de la lista principal, de los contadores del hato activo y del **Valor del hato**. Para verlo, activa el chip **Dados de baja**. Si te equivocaste, abre ese chip, toca **Revertir baja** y confirma: se borran el motivo, el valor de la venta y la fecha, y el animal vuelve al hato activo ("Baja de (nombre) revertida").
+<Shot
+  title="Ventana Dar de baja"
+  hint="Ventana Dar de baja a Lola con Motivo Venta, Valor de la venta, Fecha de la baja, Notas con contador 0/500 y el recuadro verde Ganancia con las líneas Venta, Compra y Sanidad."
+  src="/capturas/animales-baja.webp"
+  alt="Ventana Dar de baja a Lola con motivo Venta, valor de venta, fecha de baja, notas 0/500 y recuadro verde de Ganancia."
+/>
+
+El animal sale de la lista principal, de los contadores del hato activo y del valor del hato. Para verlo, activa el chip **Dados de baja**. Un animal dado de baja con el motivo **Beneficio** se puede enlazar después con un lote de carne en [Producción](/finca/produccion/).
+
+Si te equivocaste, abre ese chip y toca **Revertir baja**. La ventana "Revertir baja" ("Vuelve al hato activo.") pregunta "¿Revertir la baja de (nombre) (código)? Se borran el motivo, el valor de la venta y la fecha de la baja." Confirma con **Revertir baja** y verás "Baja de (nombre) revertida". Si la baja era por muerte, el animal recupera el estado de salud que tenía antes.
 
 ## Eliminar animales
 
@@ -264,7 +352,14 @@ El animal sale de la lista principal, de los contadores del hato activo y del **
   </Step>
 </Steps>
 
-El texto de la ventana te recuerda: "Úsalo solo si lo cargaste por error: también quita su venta del estado de resultados. Si el animal salió del hato, usa «Dar de baja»." Verás el aviso "(nombre) eliminado". El animal desaparece de la lista, de las tarjetas y del Panel Central.
+La ventana te recuerda: "Úsalo solo si lo cargaste por error: también quita su venta del estado de resultados. Si el animal salió del hato, usa «Dar de baja»." Verás el aviso "Animal (nombre) eliminado". El animal desaparece de la lista, de las tarjetas y del Panel Central.
+
+<Shot
+  src="/capturas/animales-eliminar.webp"
+  alt="Ventana de confirmación Eliminar animal mostrando la advertencia sobre ventas y Dar de baja"
+  title="Eliminar animal"
+  hint="Ventana Eliminar animal con la pregunta de confirmación y el aviso de usar Dar de baja si salió del hato."
+/>
 
 <Notice tone="error">
   Eliminar no se puede deshacer: no hay papelera ni forma de recuperar un animal, y también quita su
@@ -276,93 +371,91 @@ El texto de la ventana te recuerda: "Úsalo solo si lo cargaste por error: tambi
 El Administrador puede eliminar varios animales a la vez:
 
 <Steps title="Eliminar varios animales">
-  <Step title="Selecciona">Marca las casillas de los animales que quieres quitar.</Step>
-  <Step title="Toca el botón de eliminar">
-    Aparece la ventana "Eliminar N animales" con la pregunta "¿Seguro que quieres eliminar N
-    animales del registro?".
+  <Step title="Selecciona">
+    Marca las casillas de los animales que quieres quitar. Junto a la búsqueda verás "N
+    seleccionados".
+  </Step>
+  <Step title="Toca Eliminar N animales">
+    El botón aparece en la cabecera. Se abre la ventana "Eliminar N animales" con la pregunta
+    "¿Seguro que quieres eliminar N animales del registro?".
   </Step>
   <Step title="Confirma">
-    Si aceptas, se eliminan todos o ninguno. Verás "N animales eliminados".
+    Toca **Eliminar**. Verás un aviso con cuántos animales se eliminaron.
   </Step>
 </Steps>
 
-## Importar animales desde un archivo CSV
+## Importar animales desde un archivo
 
-Si ya tienes tu ganado en una hoja de cálculo, el **Administrador** puede cargarlo de una vez con **Importar CSV**. Todo el procedimiento, con sus pantallas y errores, está en [Importar datos desde CSV](/datos/importar-csv/). Lo esencial para Animales:
+Si ya tienes tu ganado en una hoja de cálculo, el **Administrador** puede cargarlo de una vez con **Importar CSV o Excel**. Se abre la ventana "Importar animales desde CSV o Excel", donde descargas la plantilla "plantilla_animales.csv", ves qué pide cada columna y revisas una vista previa antes de importar. Todo el procedimiento, con sus columnas, reglas y errores, está en [Importar datos desde CSV](/datos/importar-csv/).
 
-- El archivo debe ser CSV separado por comas y guardado en UTF-8. En Excel con configuración regional de Colombia, el CSV suele salir separado por punto y coma: cámbialo antes de cargarlo.
-- Descarga la plantilla "plantilla_animales.csv" desde la ventana "Importar animales desde CSV".
-- La ventana marca con un asterisco rojo las columnas obligatorias: **Nombre**, **Tipo**, **Raza**, **Nacimiento**, **Peso**, **Salud**, **Ubicacion** (sin tilde), **Precio_adq** y **Fecha_adq**. Opcionales: **ID** (si va vacío, TerraCore lo asigna), **Notas** y **Sede** (si va vacía, se usa tu sede).
-- El **Tipo** se escribe tal cual aparece en la app: Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. **Salud** también: Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido.
-- Si escribes el **ID**, debe tener el formato del código (por ejemplo `BOV-001`), con el prefijo que corresponde al tipo, y no puede repetirse ni estar ya en uso.
-- La fecha de **Nacimiento** va como año-mes-día (2024-03-21) y no puede ser futura. **Fecha_adq** también va así y no puede ser futura ni anterior al nacimiento.
-- En **Peso** puedes usar coma o punto para los decimales (445,5 o 445.5), con hasta 2 decimales y sin unidad (445 y no 445 kg). En **Precio_adq** escribe solo el número, sin puntos de miles ni signo de pesos (2500000). Una celda que no se puede leer como un número marca la fila con error, en lugar de guardarse con otro valor.
-- Antes de importar ves una vista previa: las filas con problemas se marcan en rojo con el motivo y solo se envían las filas correctas.
-- Si el servidor encuentra un error en alguna fila, no se importa ningún animal y puedes descargar un archivo con los errores para corregirlos.
-
-Al terminar verás "N filas importadas" con las opciones **Importar más** y **Cerrar**. El equipo recibe una sola notificación de resumen, no una por animal.
+Al terminar verás un aviso con cuántos animales se importaron. El equipo recibe una sola notificación de resumen, no una por animal.
 
 <Shot
-  title="Importar animales desde CSV"
-  hint="Ventana Importar animales desde CSV con el archivo cargado, el resumen 'Archivo: nombre.csv · N filas listas · M con errores', casilla Solo errores y el botón Importar N filas."
+  title="Importar animales desde CSV o Excel"
+  hint="Ventana Importar animales desde CSV o Excel con el archivo cargado, la tabla de columnas, la vista previa con filas válidas y con errores, y el botón para importar."
+  src="/capturas/animales-importar.webp"
+  alt="Ventana Importar animales desde CSV o Excel con archivo cargado, especificaciones de columnas, vista previa de filas válidas y con errores, y botón para importar."
 />
 
 ## Alertas y cifras que generan los animales
 
 Lo que registras aquí alimenta otras partes de TerraCore:
 
-- **Animal enfermo**: cuando editas un animal y cambias su estado a **Enfermo**, el Administrador y los Operarios reciben la notificación "Animal enfermo" (nombre y código del animal). No se genera si registras el animal ya como Enfermo desde el principio. Aparece además el aviso normal "Animal actualizado".
-- **Registro de actividad**: cada alta, edición o eliminación genera una notificación para el equipo ("Animal registrado", "Animal actualizado", "Animal eliminado"). Mira [Notificaciones y actividad](/numeros/notificaciones/).
-- **Panel Central**: la tarjeta **Animales activos** cuenta los animales que no están en estado Fallecido y muestra cuántos se agregaron este mes. La gráfica de distribución por tipo sale de aquí.
-- **Finanzas**: el **Valor del hato** suma el precio de adquisición de los animales que siguen en tu hato (sin baja y no fallecidos) y entra en el **Patrimonio estimado**. El precio de adquisición cuenta como gasto del mes de la fecha de adquisición, y la venta de un animal dado de baja cuenta como ingreso del mes de la baja. Más detalle en [Finanzas](/numeros/finanzas/).
-- **Salud Animal**: cada vacuna pertenece a un animal. Ver [Salud Animal](/finca/salud-animal/).
+- **Animal enfermo**: cuando un animal que no estaba enfermo pasa a **Enfermo** (al editarlo o con un Cambio de estado en Salud Animal), el equipo recibe la notificación "Animal enfermo" con el nombre y el código del animal. No se genera si registras el animal ya como Enfermo desde el principio.
+- **Registro de actividad**: cada alta, edición o eliminación queda en las notificaciones del equipo. Mira [Notificaciones y actividad](/numeros/notificaciones/).
+- **Panel Central**: la tarjeta **Animales activos** y la gráfica de animales activos por tipo salen de aquí.
+- **Finanzas**: el valor del hato suma el precio de adquisición de los animales que siguen en tu hato (sin baja y no fallecidos). El precio de adquisición cuenta como gasto del mes de la fecha de adquisición, y la venta de un animal dado de baja cuenta como ingreso del mes de la baja. Más detalle en [Finanzas](/numeros/finanzas/).
+- **Producción**: la finalidad, el sexo y la especie deciden qué animales puedes enlazar a cada lote. Ver [Producción](/finca/produccion/).
+- **Salud Animal**: cada evento de salud pertenece a un animal. Ver [Salud Animal](/finca/salud-animal/).
+- **Pérdidas**: en Finanzas, una pérdida se puede enlazar a un animal, por ejemplo una muerte por enfermedad. Ver [Finanzas](/numeros/finanzas/).
 
 ## Quién puede hacer qué
 
-| Acción                  | Administrador                    | Operario                                     |
-| ----------------------- | -------------------------------- | -------------------------------------------- |
-| Ver la lista y la ficha | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Crear y editar          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Dar de baja y revertir  | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Nota rápida             | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Eliminar un animal      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Borrado masivo          | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Importar CSV            | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Acción                      | Administrador                    | Operario                                     | Colaborador                                  |
+| --------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Ver la lista y la ficha     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>             |
+| Crear, editar y nacimientos | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Dar de baja y revertir      | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Nota rápida                 | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Eliminar un animal          | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Borrado masivo              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel        | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Pedir una exportación       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Si un Operario intenta eliminar, la app lo rechaza y muestra un aviso de permiso. Los roles se explican en [Roles y permisos](/equipo/roles-permisos/).
+Los roles se explican en [Roles y permisos](/equipo/roles-permisos/).
+
+### Exportar a CSV
+
+Con **Exportar CSV** descargas tus animales en un archivo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N animales exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
 
 ## Sin conexión
 
 Animales funciona sin internet:
 
 - Puedes ver, buscar, filtrar y ordenar tus animales con lo que ya está guardado en el dispositivo.
-- Crear, editar, escribir notas, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión (se revisa cada minuto con la app abierta).
-- Los cambios pendientes se marcan con un punto amarillo con el texto "Pendiente de sincronizar". En la cabecera ves **Sincronizando**, **Sincronizado**, **N pendiente(s)** o **Sin conexión**.
-- Al importar sin conexión verás "N animales guardados en este dispositivo. Se sincronizarán al volver la conexión." y el servidor vuelve a revisar las filas al sincronizar.
-
-Hay tres matices:
-
-- Si, mientras estabas sin conexión, otra persona registró un animal con el mismo código, tu cambio se rechaza al sincronizar y se deshace en tu dispositivo. Lo verás en **Cambios rechazados** (el botón con un triángulo rojo en la cabecera), con el texto "Ya existe un animal con este código en esta finca." Puedes tocar **Descartar** o **Descartar todos** y volver a registrarlo.
-- Si otra persona editó el mismo animal antes de que tu cambio llegara, prevalece lo que ya estaba guardado.
-- Las tarjetas de **Refuerzos**, el **Historial sanitario** de la ficha, los contadores de los chips y las listas de razas y ubicaciones necesitan haberse cargado antes con internet. Sin conexión pueden verse vacíos.
+- Crear, editar, registrar nacimientos, dar de baja, escribir notas, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión.
+- Los cambios pendientes se marcan con un punto con el texto "Pendiente de sincronizar".
+- Si, mientras estabas sin conexión, otra persona registró un animal con el mismo código, tu cambio se rechaza al sincronizar. Lo verás en **Cambios rechazados**, con el texto "Ya existe un animal con este código en esta finca.", y puedes volver a registrarlo.
+- Las tarjetas de resumen y el historial sanitario de la ficha necesitan haberse cargado antes con internet. Sin conexión pueden verse vacíos.
 
 La primera vez que abres TerraCore en un dispositivo necesitas internet. Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
 ## Avisos que puedes ver
 
-| Aviso                                                                      | Cuándo aparece                                                                                                                |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| "(nombre) agregado" / "(nombre) actualizado" / "(nombre) eliminado"        | Al guardar, editar o eliminar un animal.                                                                                      |
-| "(nombre) dado de baja" / "Baja de (nombre) revertida"                     | Al dar de baja un animal o revertir la baja.                                                                                  |
-| "La fecha de la baja no puede ser futura."                                 | Elegiste una fecha posterior a hoy al dar de baja.                                                                            |
-| "Nota guardada"                                                            | Al guardar una nota rápida.                                                                                                   |
-| "N animales eliminados"                                                    | Después de un borrado masivo.                                                                                                 |
-| "N animales importados"                                                    | Al cerrar la importación.                                                                                                     |
-| "Ya existe un animal con este código en esta finca."                       | El código ya está en uso.                                                                                                     |
-| "La fecha de nacimiento no puede ser una fecha futura."                    | Elegiste una fecha posterior a hoy.                                                                                           |
-| "Plan requerido"                                                           | Tu prueba terminó o la cuenta está cancelada: "Esta acción requiere un plan activo. Compra un plan para continuar."           |
-| "Acceso de solo lectura"                                                   | Falló el último cobro: "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
-| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." | Entraste a Animales con una operación de tipo Agrícola.                                                                       |
+| Aviso                                                                                    | Cuándo aparece                                                                                                                |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| "Animal (nombre) agregado" / "Animal (nombre) actualizado" / "Animal (nombre) eliminado" | Al guardar, editar o eliminar un animal.                                                                                      |
+| "Nacimiento de (nombre) registrado"                                                      | Al registrar una cría.                                                                                                        |
+| "Animal (nombre) dado de baja" / "Baja de (nombre) revertida"                            | Al dar de baja un animal o revertir la baja.                                                                                  |
+| "La fecha de la baja no puede ser futura."                                               | Elegiste una fecha posterior a hoy al dar de baja.                                                                            |
+| "No puede ser anterior a la adquisición del animal."                                     | La fecha de la baja quedó antes de la fecha de adquisición.                                                                   |
+| "Nota de (nombre) guardada"                                                              | Al guardar una nota rápida.                                                                                                   |
+| "Ya existe un animal con este código en esta finca."                                     | El código ya está en uso.                                                                                                     |
+| "La fecha de nacimiento no puede ser una fecha futura."                                  | Elegiste una fecha posterior a hoy.                                                                                           |
+| "Para registrar una muerte usa Dar de baja con el motivo Muerte."                        | Intentaste marcar un animal como Fallecido sin darlo de baja.                                                                 |
+| "Plan requerido"                                                                         | Tu prueba terminó o la cuenta está cancelada: "Esta acción requiere un plan activo. Compra un plan para continuar."           |
+| "Acceso de solo lectura"                                                                 | Falló el último cobro: "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
+| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."               | Entraste a Animales con una operación de tipo Agrícola.                                                                       |
 
 ### Tipo de operación
 
@@ -372,14 +465,14 @@ En **Suscripción** el Administrador elige el tipo de operación de la finca: Ga
 
 Para evitar confusiones, estas cosas no existen hoy en el módulo:
 
-- No guarda sexo, categoría, estado reproductivo, padre ni madre.
+- No guarda el padre ni el estado reproductivo: solo la madre, para los animales nacidos en la finca.
 - No lleva historial de pesos: hay un solo peso, el actual, que tú actualizas al editar.
-- No avisa por edad ni por peso. Las únicas alertas ligadas a animales son el aviso de animal enfermo y las de vacunas.
+- No avisa por edad ni por peso. Las únicas alertas ligadas a animales son el aviso de animal enfermo y los recordatorios de Salud Animal.
 - No tiene botón para recuperar animales eliminados.
-- La exportación solo aplica al plan Profesional (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos
 
-- Elige un esquema simple para la **Ubicación** (por ejemplo "Potrero 1", "Establo norte") y úsalo siempre igual: así los filtros te sirven más.
+- Crea las ubicaciones de tu sede (por ejemplo "Potrero 1", "Establo norte") antes de registrar animales: así eliges siempre el mismo lugar y los filtros te sirven más.
 - Actualiza el **Peso** cada vez que pesas al animal. Como no hay historial, solo queda el último valor.
-- Antes de cargar muchos animales por CSV, importa un archivo de prueba con dos o tres filas para confirmar el formato.
+- Registra las crías con **Registrar nacimiento** desde la ficha de la madre, en lugar de crearlas sueltas: así quedan enlazadas.
+- Antes de cargar muchos animales desde un archivo, importa uno de prueba con dos o tres filas para confirmar el formato.

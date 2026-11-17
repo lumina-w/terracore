@@ -1,4 +1,6 @@
 ---
+import Badge from '@atoms/Badge.astro';
+import DocTable from '@molecules/DocTable.astro';
 import ListRow from '@molecules/ListRow.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import SectionCard from '@molecules/SectionCard.astro';
@@ -8,17 +10,45 @@ interface Props {
   group: ResolvedGroup;
 }
 const { group } = Astro.props;
-const countLabel = `${group.pages.length} ${group.pages.length === 1 ? 'guía' : 'guías'}`;
 const isGettingStarted = group.id === 'empezar';
+const isPlans = group.id === 'planes';
+
+// Side-by-side comparison shown only on the Planes landing. `true`/`false` render as badges.
+type Cell = string | boolean;
+const PLAN_COMPARISON: { feature: string; cells: [Cell, Cell, Cell] }[] = [
+  { feature: 'Disponibilidad', cells: ['Disponible', 'Lista de espera', 'A la medida'] },
+  { feature: 'Prueba gratuita', cells: ['14 días sin tarjeta', false, false] },
+  { feature: 'Usuarios', cells: ['Hasta 5', 'Hasta 10', 'Sin tope'] },
+  { feature: 'Sedes', cells: ['1', 'Hasta 5', 'Sin tope'] },
+  {
+    feature: 'Roles',
+    cells: [
+      'Administrador y Operario',
+      'Administrador, Operario y Colaborador',
+      'Administrador, Operario y Colaborador',
+    ],
+  },
+  { feature: 'Accesos por sede', cells: [true, true, true] },
+  {
+    feature: 'Panel Central, Animales, Cultivos, Insumos, Producción y Salud Animal',
+    cells: [true, true, true],
+  },
+  { feature: 'Notificaciones y trabajo sin conexión', cells: [true, true, true] },
+  { feature: 'Importar desde CSV o Excel', cells: [true, true, true] },
+  {
+    feature: 'Finanzas: Resumen, Ventas, Gastos, Personal, Histórico y Recursos',
+    cells: [true, true, true],
+  },
+  { feature: 'Herramientas', cells: [false, true, true] },
+  { feature: 'Finanzas: Compras, Proveedores y Rentabilidad', cells: [false, true, true] },
+  { feature: 'Gasto de herramientas en el estado de resultados', cells: [false, true, true] },
+  { feature: 'Finanzas: Pérdidas', cells: [false, false, true] },
+  { feature: 'Exportar a CSV con aprobación', cells: [false, true, true] },
+];
 ---
 
 <div class="section-welcome" data-dense={group.pages.length > 6 ? '' : undefined}>
-  <PageHeader
-    title={group.label}
-    description={group.summary}
-    eyebrow={`${isGettingStarted ? 'Primeros pasos' : 'Módulo'} · ${countLabel}`}
-    eyebrowIcon={group.icon}
-  />
+  <PageHeader category="Guía de TerraCore" title={group.label} description={group.summary} />
 
   {
     isGettingStarted && (
@@ -75,6 +105,40 @@ const isGettingStarted = group.id === 'empezar';
       ))
     }
   </SectionCard>
+  {
+    isPlans && (
+      <DocTable title="Los planes lado a lado">
+        <thead>
+          <tr>
+            <th>Función</th>
+            <th>Semilla</th>
+            <th>Profesional</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PLAN_COMPARISON.map((row) => (
+            <tr>
+              <td>{row.feature}</td>
+              {row.cells.map((cell) => (
+                <td>
+                  {cell === true ? (
+                    <Badge tone="success">Sí</Badge>
+                  ) : cell === false ? (
+                    <Badge tone="neutral" dot={false}>
+                      No
+                    </Badge>
+                  ) : (
+                    cell
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </DocTable>
+    )
+  }
 </div>
 
 <style>

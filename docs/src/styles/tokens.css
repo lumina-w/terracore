@@ -335,4 +335,10 @@ select {
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) transparent;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
 }

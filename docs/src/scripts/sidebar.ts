@@ -81,9 +81,40 @@ function setOpenGroup(id: string | null) {
   }
 }
 
-// Restore one open group only: the sidebar is an exclusive accordion.
-const remembered = readOpen();
-if (remembered?.[0]) setOpenGroup(remembered[0]);
+// One open group only (exclusive accordion). The group that holds the current page always
+// wins, so arriving from a link reveals where you are; elsewhere the remembered group returns.
+const holding = navs[0]?.querySelector<HTMLElement>('[data-group].holds')?.dataset.group;
+if (holding) {
+  setOpenGroup(holding);
+  saveOpen([holding]);
+} else {
+  const remembered = readOpen();
+  if (remembered?.[0]) setOpenGroup(remembered[0]);
+}
+
+// Bring the current link into view inside its own scroll area, without moving the page.
+function revealCurrent(nav: HTMLElement) {
+  const active = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+  const scroller = nav.parentElement;
+  if (!active || !scroller) return;
+  const a = active.getBoundingClientRect();
+  const s = scroller.getBoundingClientRect();
+  if (a.top < s.top || a.bottom > s.bottom) {
+    scroller.scrollTop += a.top - s.top - (s.height - a.height) / 2;
+  }
+}
+navs.forEach(revealCurrent);
+if (sheet) {
+  document
+    .querySelectorAll('[data-sheet-open]')
+    .forEach((b) =>
+      b.addEventListener('click', () =>
+        requestAnimationFrame(() =>
+          sheet.querySelectorAll<HTMLElement>('[data-nav]').forEach(revealCurrent),
+        ),
+      ),
+    );
+}
 // Enable the transitions only after the initial state is applied, so nothing animates on load.
 requestAnimationFrame(() => navs.forEach((n) => n.setAttribute('data-ready', '')));
 

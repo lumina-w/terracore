@@ -5,7 +5,7 @@ Guidance for Claude Code (claude.ai/code) in this repository.
 This repo has two things:
 
 - `docs/`: the internal product documentation (markdown), kept by the daily docs sync and by hand.
-- The root: the Astro site served at https://docs.terracoreapp.co, the customer guide for the TerraCore Semilla plan (`src/content/guide/`).
+- The root: the Astro site served at https://docs.terracoreapp.co, the customer guide for the whole TerraCore product (`src/content/guide/`).
 
 ## Commands
 
@@ -44,7 +44,7 @@ The look follows the TerraCore Design System (claude.ai/design project "@terraco
 
 ## Writing the guide
 
-Product level only, for non-technical customers, plan Semilla only (never Enterprise; Profesional, which is in presale with a waiting list, only where a limit needs explaining, linking to `/referencia/no-incluye-semilla/`). No prices in the guide. Use the module names exactly as the app shows them ("Panel Central", "Salud Animal"). Document the expected behavior, not audit bugs. Screenshots are empty `<Shot>` markers until they are added. Full rules and component usage: `docs/site-authoring.md`.
+Product level only, for non-technical customers. The guide covers the whole product (every module and feature, Herramientas, Compras, Proveedores, Rentabilidad, Pérdidas, the Colaborador role, CSV export) without saying which plan includes what: plan contents, limits and availability live only in the `Planes` section (`/planes/semilla/`, `/planes/profesional/`, `/planes/enterprise/`: Semilla available, Profesional on a waiting list, Enterprise tailored), and other pages link there when a limit needs explaining. No prices in the guide. Use the module names exactly as the app shows them ("Panel Central", "Salud Animal"). Document the expected behavior, not audit bugs. Screenshots are empty `<Shot>` markers until they are added. Full rules and component usage: `docs/site-authoring.md`.
 
 ## Markdown docs (`docs/`)
 

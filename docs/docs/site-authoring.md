@@ -1,4 +1,4 @@
-# Guía de redacción de la guía para clientes (plan Semilla)
+# Guía de redacción de la guía para clientes
 
 > Última actualización: 2026-11-13
 > Varias reglas de abajo (sede obligatoria, Producción sin conexión, Excel) describen comportamiento integrado en `dev` y en `stg`, pendiente de promoción a `main` (`product-2026-10-04.md`). Las del 2026-11-12 (stock de un lote, tarjeta, accesos por sede) y las del 2026-11-13 (dosis de una vacuna, recordatorios de próxima dosis, alerta de stock bajo, contraseña y sesiones, aceptación de los Términos, tarjeta y pagos del administrador, peso en la importación de Animales) están solo en `dev`. La guía se publica para clientes en producción: publica cada una cuando la función llegue a producción.
@@ -11,7 +11,7 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
 
 ## Quién lee esto y cómo hablarle
 
-- Cliente final del plan Semilla: dueño, administrador u operario de una finca en Colombia. No es técnico.
+- Cliente final de TerraCore (cualquier plan): dueño, administrador u operario de una finca en Colombia. No es técnico.
 - Solo nivel de producto: qué ve, qué toca, qué pasa. NADA técnico: nada de endpoints, tokens, JWT,
   bases de datos, IndexedDB, Celery, Wompi como API, 403/400, nombres de código, rutas de archivos, ramas ni
   commits. (Puedes decir "se cobra con tarjeta a través de Wompi" porque el cliente ve ese nombre, pero no más.)
@@ -25,11 +25,12 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
 - Documenta el comportamiento ESPERADO. Si el audit marca algo como bug, error probable o "[A CONFIRMAR EN
   NAVEGADOR]", NO lo documentes como funcionalidad ni lo menciones; describe lo que debería pasar. Si algo es
   "[NO VERIFICADO]", dilo con prudencia solo si el cliente necesita saberlo.
-- Solo plan Semilla. NUNCA menciones Enterprise. Profesional solo aparece cuando hace falta explicar un límite
-  ("Disponible en el plan Profesional") y con enlace a `/referencia/no-incluye-semilla/`.
+- La guía documenta el producto completo (decisión de la dueña, 2026-11-17): todos los módulos y funciones
+  (Herramientas, Compras, Proveedores, Rentabilidad, Pérdidas, rol Colaborador, varias sedes, exportar a CSV)
+  sin decir a qué plan pertenece cada cosa. Qué incluye cada plan, sus topes y su disponibilidad viven solo en
+  la sección Planes (`planes/semilla.mdx`, `planes/profesional.mdx`, `planes/enterprise.mdx`). Donde un número
+  depende del plan (usuarios, sedes), escríbelo neutro ("según tu plan") y enlaza a `/planes/`.
 - Decisiones de la dueña del producto que mandan sobre el audit:
-  - Semilla NO exporta CSV (ni habrá botón de exportar en Semilla). Dilo solo donde importe y enlaza a
-    `/referencia/no-incluye-semilla/`.
   - Salud Animal SÍ genera recordatorios automáticos: cuando el usuario registra la fecha de la próxima dosis, la
     vacuna aparece en Alertas y en el calendario (alertas de vencidas y próximas a 30 días). La app NO programa el
     refuerzo por ti ni cambia el estado de salud del animal. En `dev` desde el 2026-11-13 llega además un aviso a
@@ -100,7 +101,7 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
     decimales y sin unidad. Vive en `datos/importar-csv.mdx`.
   - Prueba gratuita de 14 días: es un beneficio temporal (sin fecha de retiro).
   - Profesional está en preventa, con lista de espera: formulario de https://terracoreapp.co/#demo o WhatsApp
-    +57 310 828 3088 (https://wa.me/573108283088). Vive en `referencia/no-incluye-semilla.mdx`; no prometas que el
+    +57 310 828 3088 (https://wa.me/573108283088). Vive en `planes/profesional.mdx`; no prometas que el
     cambio "queda activo" ni des más detalles del plan.
 
 ## Estructura recomendada de cada página

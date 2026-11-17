@@ -8,9 +8,9 @@ La pantalla **Suscripción** es donde el Administrador gestiona todo lo relacion
 
 ## Qué ves en Suscripción
 
-Solo el Administrador ve **Suscripción** en el menú. La tarjeta y los pagos son del Administrador: nadie más del equipo ve la marca ni los últimos dígitos de la tarjeta, ni el historial de pagos. El encabezado dice "Gestiona tu plan, método de pago e historial de facturación." y las secciones están en este orden:
+Solo el Administrador ve **Suscripción** en el menú. La tarjeta y los pagos son del Administrador: nadie más del equipo ve la marca ni los últimos dígitos de la tarjeta, ni el historial de pagos. La pantalla se titula **Tu suscripción** y las secciones están en este orden:
 
-1. **Estado del plan**: tu plan, tu estado y la fecha de fin de prueba o de próximo cobro.
+1. **Estado del plan**: tu plan, tu estado, la fecha de fin de prueba o de renovación, los usuarios y sedes que usas y lo que incluye tu plan.
 2. **Tipo de operación**: decide qué módulos ve tu equipo (ver [Recorrido por la app](/empezar/recorrido/)).
 3. **Método de pago**: tu tarjeta.
 4. **Código de referido**: aparece si ya hay un código o si puedes agregarlo.
@@ -24,13 +24,13 @@ Solo el Administrador ve **Suscripción** en el menú. La tarjeta y los pagos so
 
 Lo que esta pantalla no tiene:
 
-- No hay selector de plan, ni precios, ni botones de mejorar o bajar de plan. El plan Profesional está en preventa, con lista de espera (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/#el-plan-profesional-está-en-preventa)).
+- No hay selector de plan, ni precios, ni botones para cambiar de plan. Cuando hay un plan siguiente al tuyo, el Administrador ve un recuadro que lo invita a probarlo, con un enlace para conocerlo que abre el sitio de TerraCore. Qué incluye cada plan y cómo pedirlo está en [Planes](/planes/).
 - No hay factura ni recibo descargable. El historial muestra monto, fecha y estado de cada pago.
 - No muestra el monto del próximo cobro. Se cobra el valor de tu plan cada 30 días.
 
 ## Estado del plan
 
-Muestra una insignia con tu plan (Semilla) y otra con tu estado: **En prueba**, **Activo**, **Pago pendiente** o **Cancelado**. Si estás en prueba, ves "Tu prueba vence el" y la fecha. Si estás **Activo** y no hay cancelación programada, ves "Próximo cobro:" y la fecha. Qué significa cada estado: [Estado de tu cuenta](/suscripcion/estado-cuenta/).
+Muestra una insignia con el nombre de tu plan y otra con tu estado: **En prueba**, **Activo**, **Pago pendiente** o **Cancelado**. Si estás en prueba, ves "Prueba gratuita hasta el" con la fecha y los días que quedan. Si estás **Activo** y no hay cancelación programada, ves "Se renueva el" con la fecha "con un cobro automático a tu tarjeta." También muestra los **Usuarios** y **Sedes** en uso, lo que incluye tu plan y qué cambia cuando termina. Todas las frases y qué significa cada estado: [Estado de tu cuenta](/suscripcion/estado-cuenta/).
 
 ## Método de pago
 
@@ -38,7 +38,7 @@ TerraCore cobra con tarjeta a través de Wompi. Solo hay una tarjeta guardada a 
 
 - Sin tarjeta, ves "No tienes un método de pago registrado." y el botón **Agregar tarjeta**.
 - Con tarjeta, ves la marca y los últimos cuatro dígitos (por ejemplo, "•••• •••• •••• 1234"), y los botones **Actualizar tarjeta** y **Quitar**.
-- Si la app te pide ingresar la tarjeta otra vez, ves el aviso "Vuelve a ingresar tu tarjeta." y los botones **Ingresar tarjeta de nuevo** y **Quitar** (ver [Si la app te pide ingresar tu tarjeta de nuevo](#si-la-app-te-pide-ingresar-tu-tarjeta-de-nuevo)).
+- Si la app te pide ingresar la tarjeta otra vez, ves el aviso "Vuelve a ingresar tu tarjeta." y los botones **Actualizar tarjeta** y **Quitar** (ver [Si la app te pide ingresar tu tarjeta de nuevo](#si-la-app-te-pide-ingresar-tu-tarjeta-de-nuevo)).
 - Si no eres Administrador, la pantalla no te muestra esta sección ni la de **Historial de pagos**.
 
 ### Datos de la tarjeta
@@ -62,7 +62,7 @@ TerraCore cobra con tarjeta a través de Wompi. Solo hay una tarjeta guardada a 
   </Field>
 </Fields>
 
-Al pie del formulario dice que los datos se tokenizan con la pasarela de pago y que TerraCore no guarda el número de tu tarjeta.
+La ventana se titula **Método de pago** y dice "Cobro mensual en pesos colombianos." Al pie del formulario dice "Los datos se tokenizan con la pasarela de pago; TerraCore no guarda el número."
 
 ### Documentos de Wompi
 
@@ -71,7 +71,7 @@ Wompi es la empresa que procesa tus pagos, y para guardar una tarjeta te pide ac
 - "He leído y acepto los términos y condiciones de Wompi."
 - "He leído y acepto la autorización para el tratamiento de mis datos personales."
 
-El nombre de cada documento es un enlace que lo abre en una pestaña nueva para que lo leas con calma. Abrir el documento no marca la casilla: la marcas tú. El botón **Guardar tarjeta** queda apagado hasta que marques las dos.
+El nombre de cada documento es un enlace que lo abre en una pestaña nueva para que lo leas con calma. Abrir el documento no marca la casilla: la marcas tú. El botón **Guardar cambios** queda apagado hasta que marques las dos.
 
 - Mientras se cargan, ves "Cargando los documentos...".
 - Si no cargan, ves "No pudimos cargar los documentos de Wompi. Sin ellos no puedes guardar la tarjeta." y el botón **Reintentar**.
@@ -83,9 +83,9 @@ El nombre de cada documento es un enlace que lo abre en una pestaña nueva para 
   <Step title="Completa los datos">Escribe número, titular, vencimiento y CVV.</Step>
   <Step title="Acepta los documentos de Wompi">
     Abre cada documento con su enlace, léelo y marca las dos casillas. Hasta que marques las dos, el
-    botón **Guardar tarjeta** está apagado.
+    botón **Guardar cambios** está apagado. Si cambias de idea, toca **Cancelar**.
   </Step>
-<Step title="Toca Guardar tarjeta">
+<Step title="Toca Guardar cambios">
 
 El botón muestra "Verificando tarjeta..." y luego "Guardando...". Si el formulario llevaba mucho rato abierto, antes puede mostrar "Actualizando documentos...".
 
@@ -93,7 +93,8 @@ El botón muestra "Verificando tarjeta..." y luego "Guardando...". Si el formula
 - Si la pasarela no acepta los datos, ves su mensaje o "Error al procesar la tarjeta. Verifica los datos."
 - Si tu banco no acepta la tarjeta, ves "Tu banco no aceptó la tarjeta. Revisa los datos o usa otra tarjeta."
 - Si tu banco pide una verificación adicional, ves "Tu banco pide una verificación adicional (3-D Secure) que todavía no podemos hacer aquí. Usa otra tarjeta o escríbenos."
-- Si la tarjeta no se pudo registrar por otro motivo, ves "No pudimos registrar tu tarjeta. Revisa los datos e inténtalo de nuevo." o "No pudimos comunicarnos con la pasarela de pagos. Inténtalo de nuevo en unos minutos."
+- Si la tarjeta no se pudo registrar por otro motivo, ves "No pudimos registrar tu tarjeta. Revisa los datos e inténtalo de nuevo.", "No pudimos registrar tu tarjeta. Inténtalo de nuevo o usa otra tarjeta." o "No pudimos comunicarnos con la pasarela de pagos. Inténtalo de nuevo en unos minutos."
+- Si en ese momento no se pueden registrar tarjetas, ves "No podemos registrar tarjetas en este momento. Inténtalo más tarde o escríbenos si el problema sigue."
 - Si no hay internet, ves "Sin conexión. Verifica tu red."
 
 Si el intento falla, no se guarda nada: la tarjeta que ya tenías, si había una, sigue siendo la de tu cuenta.
@@ -103,7 +104,7 @@ Si el intento falla, no se guarda nada: la tarjeta que ya tenías, si había una
 
 <Shot
   title="Formulario de tarjeta"
-  hint="Ventana Método de pago con los campos Número de tarjeta, Nombre del titular, Vencimiento MM/AA y CVV, el bloque Documentos de Wompi con sus dos casillas marcadas, el texto de tokenización al pie y el botón Guardar tarjeta."
+  hint="Ventana Método de pago con los campos Número de tarjeta, Nombre del titular, Vencimiento MM/AA y CVV, el bloque Documentos de Wompi con sus dos casillas marcadas, el texto de tokenización al pie y los botones Cancelar y Guardar cambios."
 />
 
 <Notice tone="info">
@@ -115,31 +116,31 @@ Si el intento falla, no se guarda nada: la tarjeta que ya tenías, si había una
 
 TerraCore cambió la forma de guardar las tarjetas. Si guardaste la tuya antes de ese cambio, en **Método de pago** ves este aviso, con la marca y los últimos cuatro dígitos de tu tarjeta: "Vuelve a ingresar tu tarjeta. Cambiamos la forma de guardar las tarjetas y la que tenías (VISA terminada en 1234) ya no se puede cobrar. Hasta que la ingreses de nuevo no podemos cobrar tu plan."
 
-- Toca **Ingresar tarjeta de nuevo**. Se abre el mismo formulario: escribe los datos, acepta los dos documentos de Wompi y toca **Guardar tarjeta**. La tarjeta nueva reemplaza a la anterior.
+- Toca **Actualizar tarjeta**. Se abre el mismo formulario: escribe los datos, acepta los dos documentos de Wompi y toca **Guardar cambios**. La tarjeta nueva reemplaza a la anterior.
 - Puede ser la misma tarjeta. Lo que hace falta es guardarla otra vez.
 - Mientras no la ingreses, para el cobro es como si no tuvieras tarjeta. Si llega la fecha de tu cobro, la cuenta pasa a **Pago pendiente** y queda en solo lectura; si lo que termina es tu prueba, queda en solo lectura. Todo vuelve a la normalidad cuando ingresas la tarjeta y el cobro se aprueba (ver [Si un cobro falla](#si-un-cobro-falla)).
 - Hazlo con internet: ingresar la tarjeta siempre necesita conexión.
 
 <Shot
   title="Aviso para ingresar la tarjeta de nuevo"
-  hint="Sección Método de pago con el aviso 'Vuelve a ingresar tu tarjeta.' que muestra la marca y los últimos cuatro dígitos, y los botones Ingresar tarjeta de nuevo y Quitar."
+  hint="Sección Método de pago con el aviso 'Vuelve a ingresar tu tarjeta.' que muestra la marca y los últimos cuatro dígitos, y los botones Actualizar tarjeta y Quitar."
 />
 
 ### Quitar la tarjeta
 
-Toca **Quitar**. La app abre la ventana "Quitar tarjeta" con este aviso: "Se elimina la tarjeta guardada. Si tu plan sigue activo, tu cuenta pasa a pago pendiente hasta que agregues una tarjeta nueva."
+Toca **Quitar**. La app abre la ventana "Quitar tarjeta" con este aviso: "Se elimina la tarjeta guardada. Si tu plan sigue activo, tu cuenta pasa a pago pendiente hasta que agregues una tarjeta nueva." Toca **Quitar tarjeta** para confirmar o **Volver** para dejarla. Al quitarla ves "Tarjeta eliminada".
 
 - Si estás **Activo** y no tienes una cancelación programada, la cuenta pasa a **Pago pendiente** y queda en solo lectura.
 - Si estás en prueba, ya tienes pago pendiente o estás cancelado, quitar la tarjeta no cambia tu estado.
 
 ### Sin conexión
 
-Agregar, actualizar, ingresar de nuevo o quitar la tarjeta siempre necesita internet. Sin señal, al tocar esos botones se abre "Necesitas conexión para pagar": "Los pagos y medios de pago se procesan con Wompi y requieren internet. Tus demás datos siguen guardándose y se sincronizan al volver la conexión."
+Agregar, actualizar o quitar la tarjeta siempre necesita internet. Sin señal, al tocar esos botones se abre "Necesitas conexión para pagar": "Los pagos y medios de pago se procesan con Wompi y requieren internet. Tus demás datos siguen guardándose y se sincronizan al volver la conexión."
 
 ## Cuándo se cobra
 
 - **Primer cobro.** Si tienes una tarjeta guardada cuando termina la prueba, el primer cobro, por el valor de tu plan, se hace de forma automática en la madrugada siguiente al vencimiento (hora de Colombia). Sin tarjeta, no se cobra nada (ver [Prueba gratuita de 14 días](/suscripcion/prueba-gratuita/)).
-- **Cobros siguientes.** Después de un pago aprobado, el siguiente cobro se programa a 30 días. Ves esa fecha en **Próximo cobro**. Se cobra en la madrugada de ese día.
+- **Cobros siguientes.** Después de un pago aprobado, el siguiente cobro se programa a 30 días. Ves esa fecha en **Estado del plan** ("Se renueva el"). Se cobra en la madrugada de ese día.
 - **Durante una cancelación programada.** No se cobra mientras corren los 30 días de aviso.
 - **Sin descuentos ni prorrateo.** El cobro es el valor de tu plan, sin ciclo anual ni cupones.
 
@@ -149,7 +150,7 @@ Cuando un pago se aprueba o se rechaza, recibes una notificación en la campana 
 
 1. La cuenta pasa a **Pago pendiente** y queda en solo lectura. El Administrador ve una franja roja arriba y, si alguien intenta crear, editar o borrar, se abre la ventana **Acceso de solo lectura**, con el botón **Actualizar pago** (ver [Modo solo lectura](/flujos/solo-lectura/)).
 2. TerraCore vuelve a intentar el cobro cada día, en la madrugada, y cada intento aparece como un pago nuevo en el historial.
-3. Para acelerar la solución, el Administrador actualiza la tarjeta con **Actualizar tarjeta** (o con **Ingresar tarjeta de nuevo**, si la app se lo pide). Actualizarla no cobra en ese momento: el nuevo cobro se hace en la siguiente madrugada.
+3. Para acelerar la solución, el Administrador actualiza la tarjeta con **Actualizar tarjeta** . Actualizarla no cobra en ese momento: el nuevo cobro se hace en la siguiente madrugada.
 4. Cuando un cobro se aprueba, la cuenta vuelve a **Activo** y el siguiente cobro se programa a 30 días.
 5. Si un cobro queda pendiente varios días sin respuesta del banco, se da por fallido y se intenta de nuevo.
 
@@ -181,16 +182,16 @@ El código de referido sirve para que la persona que te recomendó TerraCore rec
 - Si no existe o está desactivado, ves "Código de referido inválido."
 - Si ya guardaste uno y escribes otro distinto, ves "Tu cuenta ya tiene un código de referido."
 - Si ya tienes pagos aprobados, ves "Ya tienes pagos aprobados: no puedes agregar un código de referido."
-- Si lo dejas vacío, ves "Escribe un código de referido." Al guardar bien, ves "Código de referido guardado."
+- El campo dice "¿Te recomendó alguien? Código de referido" y el botón **Guardar código** se activa cuando escribes algo. Al guardar bien, ves "Código de referido guardado." Después, la sección solo muestra el código.
 - Se convierte a mayúsculas. Puede tener hasta 50 caracteres.
 - Si lo guardas sin conexión, queda en espera y se envía al volver la señal.
 
 ## Quién puede qué
 
-| Acción                                                  | Administrador                    | Operario                                     |
-| ------------------------------------------------------- | -------------------------------- | -------------------------------------------- |
-| Ver Suscripción en el menú                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Ver la tarjeta guardada y el historial de pagos         | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Agregar, actualizar, ingresar de nuevo o quitar tarjeta | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Guardar código de referido                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Cancelar o revertir la cancelación                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Acción                                          | Administrador                    | Operario y Colaborador                       |
+| ----------------------------------------------- | -------------------------------- | -------------------------------------------- |
+| Ver Suscripción en el menú                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Ver la tarjeta guardada y el historial de pagos | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Agregar, actualizar o quitar la tarjeta         | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Guardar código de referido                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Cancelar o revertir la cancelación              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |

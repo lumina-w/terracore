@@ -1,32 +1,45 @@
 ---
 title: 'Crea tu cuenta e ingresa'
-summary: 'Crea tu cuenta, confirma tu correo, ingresa y recupera tu contraseña.'
+summary: 'Crea tu cuenta, confirma tu correo, ingresa y deja lista tu cuenta.'
 icon: 'user-plus'
 ---
 
-Tu cuenta es la puerta de entrada a TerraCore: al crearla también se crea el espacio de tu empresa. Si no activas un código de licencia, empieza una prueba gratuita de 14 días. Aquí puedes crear tu cuenta de forma manual o con Google, confirmar tu correo, ingresar, recuperar tu contraseña y cerrar sesión. Quien crea la cuenta queda como Administrador.
+Tu cuenta es la puerta de entrada a TerraCore: al crearla también se crea el espacio de tu empresa. Si no activas un código de licencia, empieza una prueba gratuita de 14 días. Aquí puedes crear tu cuenta con tu correo o con Google, confirmar tu correo, ingresar, dejar lista tu cuenta la primera vez, recuperar tu contraseña y cerrar sesión. Quien crea la cuenta queda como Administrador.
 
 ## Antes de empezar
 
-- Necesitas una conexión a internet. Registrarte, confirmar el correo, ingresar, ingresar con Google y cambiar o recuperar la contraseña no funcionan sin conexión. La primera vez que entras desde un dispositivo también hace falta internet.
-- Ten a la mano un correo al que tengas acceso (te llega un código), tu documento de identidad y los datos de tu empresa o finca (nombre legal, NIT y dirección).
+- Necesitas una conexión a internet para registrarte, confirmar el correo, ingresar con Google y cambiar o recuperar la contraseña. La primera vez que entras desde un dispositivo también hace falta internet: la app muestra "Preparando TerraCore para usarlo sin conexión..." y "Esto solo ocurre la primera vez."
+- Ten a la mano un correo al que tengas acceso (te llega un código), tu documento de identidad y los datos de tu empresa o finca (nombre legal, NIT con su dígito de verificación y dirección).
 - Puedes escribir tu correo con mayúsculas o minúsculas. TerraCore lo guarda en minúsculas.
-- En [terracoreapp.co](https://terracoreapp.co), el botón **Iniciar sesión** abre directamente [app.terracoreapp.co/ingresar](https://app.terracoreapp.co/ingresar). Allí puedes elegir la pestaña **Crear cuenta**.
+- En [terracoreapp.co](https://terracoreapp.co), el botón **Iniciar sesión** abre directamente [app.terracoreapp.co/ingresar](https://app.terracoreapp.co/ingresar).
 
 <Shot
-  title="Pantalla de ingreso"
-  hint="Pantalla de ingreso de TerraCore con las pestañas para ingresar y Crear cuenta, los campos Correo electrónico y Contraseña, el enlace ¿Olvidaste tu contraseña? y el botón Entrar a TerraCore."
-  src="/capturas/ingreso.webp"
-  alt="Pantalla de ingreso de TerraCore."
+  title="Página de inicio en terracoreapp.co"
+  hint="Página principal de terracoreapp.co con el botón Iniciar sesión en la barra superior."
+  src="/capturas/landing.webp"
+  alt="Página de inicio de TerraCore con el botón Iniciar sesión."
 />
+
+### La pantalla de ingreso
+
+La pantalla de ingreso es una tarjeta con el título "Bienvenid@ de vuelta". En el computador, a la izquierda ves fotos del campo; en el celular, arriba aparece el logo de TerraCore con la frase "Gestión inteligente para tu finca." En la tarjeta están:
+
+- Los campos **Correo electrónico** y **Contraseña** (con un botón para mostrarla u ocultarla).
+- El enlace **¿Olvidaste tu contraseña?**.
+- La casilla opcional **Compartir mi ubicación aproximada en este inicio de sesión** ("Es opcional y se usa para conocer dónde se consume TerraCore.").
+- El botón **Entrar a TerraCore** y, debajo de "o continúa con", el botón **Google**.
+- En el computador, el aviso "Tus datos quedan disponibles sin conexión en este dispositivo."
+- Al final, "¿Primera vez en TerraCore?" con el enlace **Crea tu cuenta**, que abre el registro.
+
+Al pie de la pantalla están los enlaces **Privacidad**, **Términos** y **Soporte** (la página de soporte de TerraCore). Los campos con asterisco son obligatorios: lo recuerda la nota "\* Campos obligatorios".
 
 ## Crea tu cuenta en 3 pasos
 
-En la pestaña **Crear cuenta** completas tres pasos cortos. El botón de cada paso se habilita cuando los datos obligatorios están completos y son válidos.
+Toca **Crea tu cuenta** en la pantalla de ingreso. Verás el título "Crea tu cuenta" y "Completa tus datos para comenzar con TerraCore." Son tres pasos cortos, y el botón de cada paso se habilita cuando los datos obligatorios están completos y son válidos. Debajo de cada campo la app te muestra, con una marca, si ya cumple su regla. Para volver atrás usa **Volver al paso anterior**, y si ya tienes cuenta toca **Inicia sesión** al final ("¿Ya tienes cuenta?").
 
 ### Paso 1: Datos de acceso
 
-Aquí pones los datos con los que vas a ingresar. Debajo del formulario hay un botón **Google** por si prefieres registrarte con tu cuenta de Google (ver más abajo).
+Aquí pones los datos con los que vas a ingresar. Debajo del botón **Continuar** está el botón **Google**, por si prefieres registrarte con tu cuenta de Google (ver más abajo).
 
 <Fields
   title="Paso 1 de 3: Datos de acceso"
@@ -36,9 +49,10 @@ Aquí pones los datos con los que vas a ingresar. Debajo del formulario hay un b
 >
   <Field name="Nombre completo" tag="Obligatorio">
     Tu nombre y apellido, como en tu documento. Mínimo 2 caracteres. Admite letras con tildes y ñ,
-    espacios, apóstrofes, guiones y puntos, pero no números. Ejemplo: María Fernanda Ríos.
+    espacios, apóstrofes, guiones y puntos; los números y los demás símbolos no se pueden escribir.
+    Ejemplo: María Fernanda Ríos.
   </Field>
-  <Field name="Correo" tag="Obligatorio">
+  <Field name="Correo electrónico" tag="Obligatorio">
     El correo donde recibirás el código de confirmación y los enlaces de recuperación. Debe tener
     formato válido. Ejemplo: maria@fincalaesperanza.co. No puede estar registrado ya en TerraCore.
   </Field>
@@ -47,11 +61,11 @@ Aquí pones los datos con los que vas a ingresar. Debajo del formulario hay un b
     sea letra ni número). Ejemplo: Cafe-Finca-2026.
   </Field>
   <Field name="Confirmar contraseña" tag="Obligatorio">
-    Escribe la misma contraseña otra vez. Deben coincidir.
+    Escribe la misma contraseña otra vez. Cuando coinciden ves "Las contraseñas coinciden".
   </Field>
 </Fields>
 
-Mientras escribes la contraseña ves las cuatro reglas: 10 caracteres o más, una mayúscula, una minúscula y un símbolo. Si alguna no se cumple, el servidor la devuelve como "Mínimo 10 caracteres.", "Al menos una mayúscula.", "Al menos una minúscula." o "Al menos un carácter especial."
+Mientras escribes la contraseña ves las cuatro reglas: "10 caracteres o más", "Una mayúscula", "Una minúscula" y "Un símbolo". Si alguna no se cumple, el servidor la devuelve como "Mínimo 10 caracteres.", "Al menos una mayúscula.", "Al menos una minúscula." o "Al menos un carácter especial."
 
 ### Paso 2: Datos de perfil
 
@@ -59,15 +73,21 @@ Este paso identifica a la persona que administra la cuenta. Se ve como "Paso 2 d
 
 <Fields title="Paso 2 de 3: Datos de perfil" subtitle="Quién eres" columns={2} tone="accent">
   <Field name="Teléfono" tag="Obligatorio">
-    Elige el país en el selector y escribe tu número. Queda guardado con el indicativo y un espacio,
-    por ejemplo +57 3001234567. Si el formato no es válido, la app te muestra "Escribe el teléfono
-    con indicativo y espacio, por ejemplo +57 3001234567."
+    Elige el país en el selector (viene Colombia) y escribe tu número. Queda guardado con el
+    indicativo y un espacio, por ejemplo +57 3001234567. En Colombia el número lleva entre 8 y 10
+    dígitos; si no, la app te dice "En Colombia el teléfono lleva entre 8 y 10 dígitos."
   </Field>
-  <Field name="Documento de identidad" tag="Obligatorio">
-    Elige el tipo y escribe el número. CC (cédula de ciudadanía): de 5 a 12 dígitos, sin puntos ni
-    símbolos. Ejemplo: 1020304050. CE (cédula de extranjería): de 4 a 15 letras o números. Ejemplo:
-    A1234567.
-  </Field>
+<Field name="Documento de identidad" tag="Obligatorio">
+
+Elige el tipo en la lista y escribe el número. Ejemplo: Cédula de ciudadanía 1020304050. Los tipos y sus reglas:
+
+- **Cédula de ciudadanía:** de 5 a 12 dígitos, sin puntos ni símbolos.
+- **Cédula de extranjería:** de 4 a 15 letras o números.
+- **Pasaporte:** de 5 a 20 letras o números.
+- **Permiso por Protección Temporal (PPT)** y **Permiso Especial de Permanencia (PEP):** de 4 a 20 dígitos.
+- **Documento de identificación extranjero:** de 4 a 20 letras o números.
+
+</Field>
   <Field name="Cargo" tag="Obligatorio">
     Tu rol en la empresa. Mínimo 2 caracteres. Ejemplo: Administrador de finca.
   </Field>
@@ -86,10 +106,13 @@ Este paso crea el espacio de tu empresa. Se ve como "Paso 3 de 3".
   tone="accent"
 >
   <Field name="Nombre legal de la empresa" tag="Obligatorio">
-    El nombre de tu empresa o finca. Mínimo 2 caracteres. Ejemplo: Agropecuaria La Esperanza S.A.S.
+    El nombre de tu empresa o finca. Mínimo 2 caracteres. Es también el nombre que verás en el menú.
+    Ejemplo: Agropecuaria La Esperanza S.A.S.
   </Field>
   <Field name="NIT" tag="Obligatorio">
-    De 8 a 12 caracteres, solo dígitos y guion. Ejemplo: 900123456-7.
+    Con su dígito de verificación después del guion, de 8 a 12 caracteres. Ejemplo: 900123456-8. Si
+    el dígito no corresponde, ves "El dígito de verificación del NIT no corresponde." Un NIT ya
+    registrado en otra cuenta no se acepta.
   </Field>
   <Field name="Dirección" tag="Obligatorio">
     Dónde queda la empresa o la finca. Mínimo 5 caracteres. Ejemplo: Vereda El Congal, Apartadó,
@@ -97,17 +120,15 @@ Este paso crea el espacio de tu empresa. Se ve como "Paso 3 de 3".
   </Field>
   <Field name="Acepto los Términos y la Política de privacidad" tag="Obligatorio">
     Casilla de aceptación. Sin marcarla, el botón **Crear mi cuenta** no se habilita. Los enlaces
-    abren los documentos completos. TerraCore guarda la fecha en que la aceptaste.
+    **Términos** y **Política de privacidad** abren los documentos completos. TerraCore guarda la
+    fecha en que la aceptaste.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    **Código de licencia:** si ya compraste un plan, actívalo aquí. Reemplaza la prueba gratuita.
-    **Código de referido:** reconoce a quien te recomendó TerraCore y no cambia tu precio. También
-    puedes marcar **Compartir mi ubicación aproximada al crear esta cuenta**. Es opcional y sirve
-    para conocer dónde se consume TerraCore.
+    Código de licencia, Código de referido, Compartir mi ubicación aproximada al crear esta cuenta.
   </Field>
 </Fields>
 
-Sin código de licencia, la prueba gratuita de 14 días empieza al crear la cuenta. Más abajo explicamos el código de referido.
+Debajo del **Código de licencia** la app te recuerda que, sin código, comienzas con 14 días de prueba gratis (qué incluye cada plan está en [Planes](/planes/)). Si ya compraste un plan, escribe aquí tu código: tu plan empieza de inmediato y reemplaza la prueba gratuita. El código de referido se explica al final de esta página.
 
 <Shot
   title="Registro, paso 3 de 3"
@@ -116,8 +137,8 @@ Sin código de licencia, la prueba gratuita de 14 días empieza al crear la cuen
   alt="Paso 3 de 3 del registro de TerraCore."
 />
 
-<Steps title="Crea tu cuenta manualmente" subtitle="Toma unos 3 minutos" tone="accent">
-  <Step title="Abre la pestaña Crear cuenta">Entra a la app y toca **Crear cuenta**.</Step>
+<Steps title="Crea tu cuenta con tu correo" subtitle="Toma unos 3 minutos" tone="accent">
+  <Step title="Abre el registro">En la pantalla de ingreso, toca **Crea tu cuenta**.</Step>
   <Step title="Completa el paso 1">
     Escribe tu nombre, correo y contraseña dos veces. Toca **Continuar**.
   </Step>
@@ -133,41 +154,19 @@ Sin código de licencia, la prueba gratuita de 14 días empieza al crear la cuen
 
 ### Si algo sale mal en el registro
 
-<DocTable title="Mensajes del registro" tone="accent">
-  <thead>
-    <tr>
-      <th>Mensaje</th>
-      <th>Qué significa</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>"Ya existe un usuario con ese email."</td>
-      <td>Ese correo ya tiene cuenta. Ingresa con él o usa otro.</td>
-    </tr>
-    <tr>
-      <td>"Ya existe una cuenta con este documento. Contáctanos si necesitas ayuda."</td>
-      <td>Ese documento ya está registrado. Escribe al equipo.</td>
-    </tr>
-    <tr>
-      <td>"Código de referido inválido."</td>
-      <td>El código no existe o está desactivado. Revísalo o déjalo vacío.</td>
-    </tr>
-    <tr>
-      <td>"Corrige los errores en los campos:" seguido de una lista</td>
-      <td>
-        Algún dato no pasó la validación. Revisa cada paso: el campo con error se marca en el paso
-        al que pertenece, que puede no ser el que estás viendo.
-      </td>
-    </tr>
-    <tr>
-      <td>"Sin conexión. Verifica tu red."</td>
-      <td>No hay internet. Conéctate y vuelve a intentar.</td>
-    </tr>
-  </tbody>
-</DocTable>
+| Mensaje                                                                    | Qué significa                                                                                                                             |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| "Ya existe un usuario con ese email."                                      | Ese correo ya tiene cuenta. Ingresa con él o usa otro.                                                                                    |
+| "Ya existe una cuenta con este documento. Contáctanos si necesitas ayuda." | Ese documento ya está registrado. Escribe al equipo.                                                                                      |
+| "Ya existe una empresa registrada con este NIT."                           | Esa empresa ya tiene cuenta en TerraCore. Revisa el NIT o escribe al equipo.                                                              |
+| "El dígito de verificación del NIT no corresponde."                        | El número después del guion no es el correcto para ese NIT. Revísalo en tu RUT.                                                           |
+| "Código de licencia inválido o ya utilizado."                              | El código no existe o ya se usó. Revísalo o déjalo vacío para empezar con la prueba.                                                      |
+| "Código de referido inválido."                                             | El código no existe o está desactivado. Revísalo o déjalo vacío.                                                                          |
+| "Corrige los errores en los campos:" seguido de una lista                  | Algún dato no pasó la validación. Revisa cada paso: el campo con error se marca en el paso al que pertenece, que puede no ser el que ves. |
+| "Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo."   | Hiciste muchos intentos seguidos. Espera un momento.                                                                                      |
+| "Sin conexión. Verifica tu red."                                           | No hay internet. Conéctate y vuelve a intentar.                                                                                           |
 
-Si el código de referido es inválido, la cuenta no se crea: corrige el código o déjalo vacío y vuelve a enviar.
+Si un código de licencia o de referido es inválido, la cuenta no se crea: corrige el código o déjalo vacío y vuelve a enviar.
 
 ## Confirma tu correo
 
@@ -179,7 +178,7 @@ Al terminar el paso 3, TerraCore te envía un correo con el asunto "Confirma tu 
   </Field>
 </Fields>
 
-- Toca **Confirmar**. Si el código es correcto, la app te lleva a la pantalla de ingreso con el mensaje "¡Cuenta activada! Inicia sesión para continuar."
+- El botón **Confirmar** se activa cuando escribes los 6 dígitos. Si el código es correcto, la app te lleva a la pantalla de ingreso con el mensaje "¡Cuenta activada! Inicia sesión para continuar."
 - Si el código es incorrecto, vencido o ya se usó, ves "Código inválido o expirado."
 - Con 5 intentos equivocados, el código se anula y necesitas pedir uno nuevo.
 - Revisa la carpeta de correo no deseado si el mensaje no llega.
@@ -193,17 +192,20 @@ Al terminar el paso 3, TerraCore te envía un correo con el asunto "Confirma tu 
 
 ### Reenvía el código
 
-1. Toca **Reenviar** (aparece como "¿No recibiste el código? Reenviar").
-2. Verás "Código reenviado a tu correo." El botón queda bloqueado 60 segundos y muestra "Reenviar en" con los segundos que faltan.
+1. Toca **¿No recibiste el código? Reenviar**.
+2. Verás "Código reenviado a tu correo." El enlace queda bloqueado 60 segundos y muestra "Reenviar en" con los segundos que faltan.
 3. El código nuevo reemplaza al anterior. Solo sirve el último que te llegó.
 4. Puedes pedir hasta 3 reenvíos por hora. Con el cuarto ves "Demasiados intentos. Espera 1 hora antes de volver a intentarlo."
 
 Si te equivocaste de correo al registrarte, toca **Volver al registro**.
 
+### Si cerraste la pantalla del código
+
+No pasa nada: tu cuenta queda creada, pendiente de confirmar. Abre la pantalla de ingreso, escribe tu correo y tu contraseña y toca **Entrar a TerraCore**. Como la cuenta aún no está confirmada, verás "Credenciales inválidas." y, debajo de **¿Olvidaste tu contraseña?**, el enlace **¿No confirmaste tu correo? Ingresa tu código**. Tócalo para volver a la pantalla **Confirma tu correo** (ahí puedes pedir un código nuevo con **Reenviar**). Para regresar, usa **Volver al inicio de sesión**.
+
 <Notice tone="warning">
-  Confirma tu correo apenas te registres. El código vale 15 minutos y la pantalla del código solo
-  está disponible justo después del registro. Si cierras la pestaña, pide ayuda al equipo en
-  contact@luminaw.co.
+  El código vale 15 minutos. Si se venció, pide uno nuevo con **Reenviar** en vez de escribir el
+  anterior.
 </Notice>
 
 ## Regístrate o ingresa con Google
@@ -211,15 +213,15 @@ Si te equivocaste de correo al registrarte, toca **Volver al registro**.
 El botón **Google** aparece en la pantalla de ingreso y en el paso 1 del registro. Abre una ventana de Google en la que eliges tu cuenta y aceptas los permisos (nombre, correo y teléfono). Si no aceptas compartir el teléfono, el ingreso funciona igual.
 
 - Si ya tienes cuenta en TerraCore con ese correo, entras directo al **Panel Central**.
-- Si es tu primera vez, se abre la pantalla **Aceptar los Términos para crear la cuenta**. Marca la casilla **Acepto los Términos y la Política de privacidad** (los enlaces abren los documentos) y toca **Continuar**. Si tocas **Cancelar**, no se crea ninguna cuenta.
-- Al continuar, TerraCore crea tu cuenta como Administrador y abre la pantalla **Completa tu perfil**. Si no activas después un código de licencia, la prueba gratuita dura 14 días.
+- Si es tu primera vez, se abre la pantalla **Aceptar los Términos para crear la cuenta**, con el texto "Google confirmó tu identidad. Para crear la cuenta necesitamos tu aceptación." Marca la casilla **Acepto los Términos y la Política de privacidad** (los enlaces abren los documentos) y toca **Continuar**. Si tocas **Cancelar**, no se crea ninguna cuenta.
+- Al continuar, TerraCore crea tu cuenta como Administrador y abre la pantalla **Completa tu perfil**. Si no activas un código de licencia, la prueba gratuita dura 14 días.
 - Si dejas esa ventana abierta mucho rato, puedes ver "Tu sesión de Google venció y no creamos la cuenta. Vuelve a entrar con Google." Toca **Google** otra vez.
 - Con Google no hay paso de confirmar correo ni contraseña propia.
-- Si cierras la ventana de Google ves "Google canceló la autenticación." y puedes volver a intentarlo.
+- Si cierras la ventana de Google ves "Google canceló la autenticación." Si se corta la conexión, ves "Error de conexión con Google." En los dos casos puedes volver a intentarlo.
 
 ### Pantalla Completa tu perfil
 
-Son dos pasos. Si Google te entregó tu nombre y tu teléfono, vienen escritos de antemano.
+Dice "Faltan unos datos para empezar." y tiene dos pasos. Si Google te entregó tu nombre y tu teléfono, vienen escritos de antemano y los puedes cambiar.
 
 <Fields
   title="Completa tu perfil, paso 1 de 2: Datos personales"
@@ -234,7 +236,8 @@ Son dos pasos. Si Google te entregó tu nombre y tu teléfono, vienen escritos d
     Con indicativo del país. Ejemplo: +57 3001234567. Si Google no lo entregó, debes escribirlo.
   </Field>
   <Field name="Documento de identidad" tag="Obligatorio">
-    Tipo CC (5 a 12 dígitos) o CE (4 a 15 letras o números). Ejemplo: 1020304050.
+    El tipo y el número, con las mismas reglas del registro. Ejemplo: Cédula de ciudadanía
+    1020304050.
   </Field>
   <Field name="Cargo" tag="Obligatorio">
     Mínimo 2 caracteres. Ejemplo: Administrador de finca.
@@ -247,21 +250,22 @@ Son dos pasos. Si Google te entregó tu nombre y tu teléfono, vienen escritos d
   columns={2}
   tone="accent"
 >
-  <Field name="Nombre legal" tag="Obligatorio">
-    Mínimo 2 caracteres. Ejemplo: Agropecuaria La Esperanza S.A.S.
+  <Field name="Nombre legal de la empresa / finca" tag="Obligatorio">
+    Mínimo 2 caracteres. Es también el nombre que verás en el menú. Ejemplo: Hacienda La Esperanza
+    S.A.S.
   </Field>
   <Field name="NIT" tag="Obligatorio">
-    De 8 a 12 caracteres, dígitos y guion. Ejemplo: 900123456-7.
+    Con su dígito de verificación, de 8 a 12 caracteres. Ejemplo: 900123456-8.
   </Field>
   <Field name="Dirección" tag="Obligatorio">
     Mínimo 5 caracteres. Ejemplo: Vereda El Congal, Apartadó, Antioquia.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Código de licencia y código de referido.
+    Código de licencia, Código de referido.
   </Field>
 </Fields>
 
-Toca **Empezar** para guardar. Aquí no hay casilla de Términos: ya los aceptaste en la pantalla **Aceptar los Términos para crear la cuenta**. Si el código de licencia o de referido falla, la app guarda tus datos, muestra qué código no pudo aplicar y te pide corregirlo o dejarlo vacío para continuar.
+Toca **Continuar** para pasar al paso 2, **Volver** para regresar y **Empezar** para guardar. Aquí no hay casilla de Términos: ya los aceptaste en la pantalla anterior. Si el código de licencia o de referido falla, la app guarda tus datos y te dice cuál no pudo aplicar, por ejemplo "Guardamos tus datos, pero no pudimos activar la licencia:" con el motivo; corrígelo o déjalo vacío y toca **Empezar** otra vez.
 
 <Shot
   title="Completa tu perfil"
@@ -271,11 +275,11 @@ Toca **Empezar** para guardar. Aquí no hay casilla de Términos: ya los aceptas
 />
 
 <Notice tone="warning">
-  Termina la pantalla Completa tu perfil la primera vez. Si sales antes de guardar, vuelve a entrar
-  con Google para continuar. Hasta que termines los datos, no puedes entrar al Panel Central.
+  Termina la pantalla Completa tu perfil la primera vez. Si sales antes de tocar **Empezar**, vuelve
+  a entrar con Google para continuar.
 </Notice>
 
-Una cuenta creada con Google no tiene contraseña. Si más adelante quieres ingresar con correo y contraseña, abre tu perfil, entra a la pestaña **Contraseña** y toca **Crear contraseña** (no te pide la actual). También puedes usar **¿Olvidaste tu contraseña?**. Mira [Mi perfil](/equipo/perfil/).
+Una cuenta creada con Google no tiene contraseña. Mientras no la tengas, debajo del encabezado ves la franja "Iniciaste sesión con Google. Agrega una contraseña en tu perfil para ingresar también con tu correo." con el botón **Agregar contraseña**, que abre tu perfil en la pestaña **Contraseña**. También puedes usar **¿Olvidaste tu contraseña?**. Mira [Mi perfil](/equipo/perfil/).
 
 ## Ingresa
 
@@ -292,12 +296,30 @@ Una cuenta creada con Google no tiene contraseña. Si más adelante quieres ingr
 
 - Si los datos no coinciden, ves "Credenciales inválidas." El mensaje es el mismo si el correo no existe, si la contraseña es incorrecta o si la cuenta aún no está confirmada.
 - Antes de enviar, la app te avisa "El correo es requerido.", "Correo electrónico no válido." o "La contraseña es requerida."
-- Si intentas ingresar muchas veces seguidas puedes ver "Error del servidor. Intenta más tarde." Espera un momento y vuelve a intentar.
+- Si intentas ingresar muchas veces seguidas ves "Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo." Espera un momento y vuelve a intentar.
 - La app mantiene tu sesión iniciada en ese dispositivo. No tienes que volver a entrar cada día.
-- Si una persona de tu equipo te desactivó, tu sesión se cierra y la app te lleva a la pantalla de ingreso.
+- Si la app cerró tu sesión por su cuenta (por ejemplo, porque una persona de tu equipo te desactivó o cambiaste tu contraseña en otro dispositivo), te lleva a la pantalla de ingreso con el aviso "Tu sesión terminó y debes iniciar sesión de nuevo. Si no puedes entrar, pide a la persona administradora de tu cuenta que revise tu usuario."
 - Si te invitaron a una cuenta, no te registras: usa el enlace del correo "Te invitaron a TerraCore" (ver [Aceptar una invitación](/flujos/aceptar-invitacion/)).
 
-### Acepta los Términos al entrar
+<Shot
+  title="Pantalla de ingreso"
+  hint="Pantalla de ingreso de TerraCore con los campos Correo electrónico y Contraseña, el enlace ¿Olvidaste tu contraseña?, el botón Entrar a TerraCore, el botón Google y el enlace Crea tu cuenta."
+  src="/capturas/ingreso.webp"
+  alt="Pantalla de ingreso de TerraCore."
+/>
+
+### Ingresar sin conexión
+
+Si cerraste sesión con el botón **Cerrar sesión** (sin borrar el dispositivo), puedes volver a entrar sin internet con tu correo y tu contraseña. Solo funciona para la última cuenta que inició sesión con contraseña en ese dispositivo.
+
+- Si la contraseña no coincide, ves "Correo o contraseña incorrectos."
+- Si intentas entrar con otra cuenta, o la última entró con Google, ves "Sin conexión. Sin internet solo puede entrar la última cuenta que inició sesión con contraseña en este dispositivo."
+
+### Si el dispositivo tiene cambios de otra cuenta
+
+Si entras con una cuenta distinta a la última que usó ese dispositivo y esa cuenta dejó cambios sin sincronizar, la app te avisa con la ventana **Hay cambios sin sincronizar de otra cuenta**. Si tocas **Descartar y entrar**, esos cambios se pierden. Para conservarlos, toca **Cancelar** y entra con la cuenta anterior, con internet, para que se sincronicen.
+
+### Aceptar los Términos al entrar
 
 Toda cuenta de TerraCore acepta los Términos y la Política de privacidad. Si creaste tu cuenta tú mismo, lo haces al registrarte (con correo o con Google). En dos casos la app te lo pide una sola vez, al entrar:
 
@@ -308,8 +330,7 @@ Verás la pantalla **Términos y Política de privacidad**, con el texto "Para s
 
 <Steps title="Acepta y sigue" subtitle="Toma unos segundos" tone="accent">
   <Step title="Lee los documentos">
-    Los enlaces **Términos** y **Política de privacidad** de la casilla abren cada documento en una
-    pestaña nueva.
+    Los enlaces **Términos** y **Política de privacidad** de la casilla abren cada documento.
   </Step>
   <Step title="Marca la casilla">
     Marca **Acepto los Términos y la Política de privacidad**. Hasta entonces el botón **Continuar**
@@ -318,7 +339,7 @@ Verás la pantalla **Términos y Política de privacidad**, con el texto "Para s
   <Step title="Toca Continuar">La app te lleva al **Panel Central** y no vuelve a pedírtelo.</Step>
 </Steps>
 
-- Mientras no aceptes, la app no abre ningún módulo. Si prefieres no aceptar ahora, usa **Cerrar sesión**.
+- Mientras no aceptes, la app no abre ningún módulo. Si prefieres no aceptar ahora, usa **Cerrar sesión** (la app te pregunta "¿Cerrar sesión?" antes de salir).
 - Si entraste con una contraseña temporal, primero la cambias y después aceptas (ver [Contraseña temporal](/flujos/contrasena-temporal/)).
 - Funciona sin internet: verás "Sin conexión. Puedes aceptar ahora y seguir trabajando: lo registramos cuando vuelva internet."
 - Si más adelante los documentos cambian, la app no te vuelve a mostrar esta pantalla.
@@ -326,54 +347,64 @@ Verás la pantalla **Términos y Política de privacidad**, con el texto "Para s
 <Shot
   title="Términos y Política de privacidad"
   hint="Pantalla Términos y Política de privacidad con el texto 'Para seguir usando TerraCore necesitamos que los aceptes. Solo te lo pedimos una vez.', la casilla Acepto los Términos y la Política de privacidad y los botones Continuar y Cerrar sesión."
+  src="/capturas/aceptar-terminos.webp"
+  alt="Pantalla de Términos y Política de privacidad de TerraCore."
+  aspectRatio="3 / 1"
 />
 
 ## Tu primer ingreso
 
-Para usar TerraCore necesitas tener una sede. En el primer ingreso, la app abre la guía **Deja lista tu cuenta**. Tiene dos pasos obligatorios y uno opcional.
+Para usar TerraCore necesitas tener una sede. La primera vez que entras como Administrador, el **Panel Central** abre la ventana **Deja lista tu cuenta**, con el contador de pasos obligatorios hechos (por ejemplo "1 de 2 pasos obligatorios completados"). Los pasos pendientes muestran la etiqueta **Obligatoria** y un botón; los hechos aparecen con una marca de verificación. La ventana no se puede cerrar mientras falte un paso obligatorio.
 
 <Steps title="Deja lista tu cuenta" subtitle="Dos pasos obligatorios y uno opcional" tone="accent">
 <Step title="Completa tu perfil">
 
-Revisa tus datos personales y los de tu empresa. Está en [Mi perfil](/equipo/perfil/).
+"Tu nombre, teléfono y la empresa o finca que administras." El botón **Completar perfil** abre [Mi perfil](/equipo/perfil/). Si te registraste con tu correo o terminaste **Completa tu perfil** con Google, este paso ya aparece hecho.
 
 </Step>
 <Step title="Crea tu sede">
 
-Registra el lugar de tu operación, por ejemplo Finca Santa Rosa. Está en [Sedes](/equipo/sedes/).
+"Obligatoria: todo registro y toda importación se guardan en una sede." El botón **Crear sede** abre el formulario **Nueva sede**, por ejemplo para Finca Santa Rosa. Al guardar vuelves al Panel Central. Está en [Sedes](/equipo/sedes/).
 
 </Step>
 <Step title="Agrega a tu equipo">
 
-Es opcional. Invita a las personas que trabajarán contigo y elige su rol. Está en [Usuarios e invitaciones](/equipo/usuarios/).
+"Opcional: invita a quienes registran o consultan datos contigo." El botón **Agregar usuarios** abre el formulario de invitación. Está en [Usuarios e invitaciones](/equipo/usuarios/).
 
 </Step>
 </Steps>
 
-Mientras falte tu perfil o una sede, la guía permanece abierta y no puedes usar los módulos. Cuando creas la sede, lo que registres queda asignado a ella. La regla completa está en [Tu sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+- Cuando terminas los dos pasos obligatorios, la ventana se cierra sola y empieza el recorrido guiado por la app (ver [Recorrido por la app](/empezar/recorrido/#ayuda-y-recorrido-guiado)).
+- Si todavía no invitaste a nadie, en todas las pantallas ves la franja "Agrega al menos una persona a tu equipo." con el botón **Agregar usuarios**. Desaparece cuando tu equipo tiene al menos otra persona.
+- Las personas que invitas no ven esta ventana: entran directo a la cuenta que tú preparaste.
+
+Mientras no tengas una sede, la app no deja crear registros ni importar archivos. Cuando creas la sede, lo que registres queda asignado a ella. La regla completa está en [Tu sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 
 ## Si olvidaste tu contraseña
 
 En la pantalla de ingreso toca **¿Olvidaste tu contraseña?**, escribe tu correo y toca **Enviar enlace**. Te llega un correo con un enlace de 1 hora para crear una contraseña nueva. Necesitas internet. Todos los pasos, los límites y los mensajes están en [Recuperar tu contraseña](/flujos/recuperar-contrasena/) y [Restablecer tu contraseña](/flujos/restablecer-contrasena/).
 
-Si ya estás dentro de la app y quieres cambiar tu contraseña, hazlo desde tu perfil (ver [Perfil](/equipo/perfil/)). Eso también necesita internet.
+Si ya estás dentro de la app y quieres cambiar tu contraseña, hazlo desde tu perfil (ver [Mi perfil](/equipo/perfil/)). Eso también necesita internet.
 
 ## Cierra sesión
 
-Cierra sesión cuando uses un dispositivo compartido. Está en la parte inferior del menú lateral en computador, y en el celular dentro de **Más**, con el botón **Cerrar sesión**.
+El botón **Cerrar sesión** está en la parte inferior del menú lateral en el computador (el ícono de salida junto a tu nombre) y en el celular dentro de **Más**. Lo que pasa depende de cómo entraste:
 
-- Con conexión y sin cambios pendientes, la sesión se cierra de inmediato.
-- Al cerrar sesión, la app borra los datos guardados en ese dispositivo. En otros dispositivos tu sesión sigue abierta.
-- Si tienes cambios sin enviar al servidor, la app te pide confirmar: "Aún tienes cambios sin sincronizar. Si cierras sesión ahora se perderán en este dispositivo."
-- Si estás sin conexión, la advertencia es: "Estás sin conexión. Si cierras sesión se borran los datos guardados en este dispositivo y no podrás volver a entrar hasta tener internet."
+- **Si entraste con correo y contraseña,** la app siempre te pregunta: "Tus datos se quedan en este dispositivo y podrás volver a entrar sin internet. Si otras personas usan este dispositivo, cierra sesión y bórralo." Tienes tres botones:
+  - **Cerrar sesión:** sales, pero tus datos se quedan guardados en el dispositivo y puedes volver a entrar aunque no haya señal.
+  - **Cerrar y borrar este dispositivo:** sales y la app borra los datos guardados en ese dispositivo. Úsalo en un celular o computador compartido. Si tienes cambios sin sincronizar, la ventana te dice cuántos se perderían.
+  - **Cancelar:** sigues dentro.
+- **Si entraste con Google,** al cerrar sesión la app borra los datos guardados en ese dispositivo. Con conexión y sin cambios pendientes sale de inmediato. Si tienes cambios sin enviar, te pide confirmar: "Aún tienes cambios sin sincronizar. Si cierras sesión ahora se perderán en este dispositivo." Si estás sin conexión, la advertencia es: "Estás sin conexión. Si cierras sesión se borran los datos guardados en este dispositivo y no podrás volver a entrar hasta tener internet."
+
+En otros dispositivos tu sesión sigue abierta.
 
 <Notice tone="error">
-  Antes de cerrar sesión, espera a que el indicador de sincronización diga "Sincronizado". Los
-  cambios pendientes se pierden al cerrar sesión.
+  Antes de borrar un dispositivo, espera a que el indicador de sincronización diga "Sincronizado".
+  Los cambios pendientes se pierden al borrarlo.
 </Notice>
 
 ## Código de referido
 
-Es el código de la persona que te recomendó TerraCore. No cambia las condiciones de tu plan.
+Es el código de la persona que te recomendó TerraCore. Sirve para que ella reciba su reconocimiento y no cambia tu precio ni las condiciones de tu plan.
 
-- **Código de referido (opcional).** Solo sirve para reconocer a quien te recomendó. Se guarda una sola vez. Si lo dejas vacío, puedes agregarlo luego en **Suscripción**, mientras no tengas pagos aprobados (ver [Tarjeta, cobros e historial](/suscripcion/tarjeta-pagos/)).
+- **Código de referido (opcional).** Se escribe en el paso 3 del registro (o en **Completa tu perfil** si entras con Google), por ejemplo DANI. Se guarda una sola vez. Si lo dejas vacío, puedes agregarlo luego en **Suscripción**, mientras no tengas pagos aprobados (ver [Tarjeta, cobros e historial](/suscripcion/tarjeta-pagos/)).

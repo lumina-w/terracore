@@ -11,39 +11,43 @@ Si decides dejar TerraCore, puedes cancelar tu suscripción tú mismo desde la a
 - Solo el Administrador puede cancelar y revertir la cancelación.
 - La cancelación toma efecto 30 días después de que la programas.
 - Durante esos 30 días conservas el servicio completo y no se hace ningún cobro.
-- Puedes cancelar estando en prueba, **Activo** o con **Pago pendiente**.
+- Puedes cancelar estando **Activo** o con **Pago pendiente**. Durante la prueba gratuita no hay nada que cancelar: el botón está apagado y la sección dice "Estás en la prueba gratuita: no hay una suscripción paga que cancelar."
 - Cancelar no borra tus datos. Al llegar la fecha, la cuenta pasa a solo lectura y todo sigue ahí para consultarlo.
 
 <Notice tone="info">
-  Antes de cancelar, revisa lo que necesites de tu información. Semilla no exporta datos a CSV (ver
-  [Qué no incluye Semilla](/referencia/no-incluye-semilla/)), pero podrás consultarlos en solo
-  lectura.
+  Antes de cancelar, revisa lo que necesites de tu información. Si tu plan incluye exportación, saca
+  tus registros a CSV antes de que la cancelación tome efecto (ver [Solicitud de
+  exportación](/flujos/solicitud-exportacion/)). En todo caso podrás consultarlos en solo lectura.
 </Notice>
 
 ## Cómo cancelar
 
 <Steps title="Cancelar tu suscripción" subtitle="Solo el Administrador">
   <Step title="Abre Suscripción">
-    En el menú lateral toca **Suscripción** y baja hasta la sección **Cancelar suscripción**.
+    En el menú lateral toca **Suscripción** y baja hasta la sección **Cancelar suscripción**. Dice
+    "Cancelar programa el cierre con 30 días de aviso. Sigues con acceso completo y sin cobros hasta
+    la fecha de efecto, y puedes revertirlo antes de que llegue."
   </Step>
   <Step title="Toca Cancelar suscripción">
-    Se abre una ventana con el mismo título que explica el plazo de 30 días.
+    Se abre una ventana con el mismo título: "La cancelación respeta un aviso de 30 días: tu
+    servicio sigue activo y sin cobros hasta la fecha de efecto, que te mostramos al confirmar." Si
+    te arrepientes, toca **Volver**.
   </Step>
   <Step title="Toca Confirmar cancelación">La app programa la cancelación.</Step>
   <Step title="Revisa la fecha">
-    Se abre la ventana **Cancelación programada** con la fecha exacta en que tu cuenta pasará a solo
-    lectura. Anótala.
+    Se abre la ventana **Cancelación programada**: "Conservas el acceso completo hasta el" y la
+    fecha exacta. Anótala y toca **Entendido**.
   </Step>
 </Steps>
 
 <Shot
   title="Cancelar suscripción"
-  hint="Ventana 'Cancelar suscripción' con la explicación del aviso de 30 días y los botones Confirmar cancelación y para cerrar."
+  hint="Ventana 'Cancelar suscripción' con la explicación del aviso de 30 días y los botones Volver y Confirmar cancelación."
 />
 
 <Shot
   title="Cancelación programada"
-  hint="Ventana 'Cancelación programada' con la fecha en que termina el servicio."
+  hint="Ventana 'Cancelación programada' con el texto 'Conservas el acceso completo hasta el' y una fecha, y el botón Entendido."
 />
 
 Si repites la solicitud, no se mueve la fecha. La fecha efectiva es siempre 30 días contados desde el día en que la programaste.
@@ -51,11 +55,10 @@ Si repites la solicitud, no se mueve la fecha. La fecha efectiva es siempre 30 d
 ## Qué pasa durante los 30 días
 
 - Sigues con lectura y escritura completas. Tu equipo trabaja con normalidad.
-- No se te cobra. El cobro mensual y el de fin de prueba se detienen mientras la cancelación esté programada.
+- No se te cobra. El cobro mensual se detiene mientras la cancelación esté programada.
 - En **Suscripción** ves el aviso: "Cancelación programada. Conservas el acceso completo hasta el" y la fecha, "y hasta entonces no se te cobra."
 - El botón cambia a **Revertir cancelación**.
-- En **Estado del plan** deja de mostrarse "Próximo cobro".
-- Si cancelas durante la prueba, esta sigue corriendo, pero al terminar no se cobra y la cuenta queda en solo lectura hasta la fecha de cancelación.
+- En **Estado del plan** la línea cambia a "Cancelación programada: tu suscripción termina el" con la fecha "y no se renueva."
 
 <Shot
   title="Cancelación programada en Suscripción"
@@ -69,12 +72,11 @@ Puedes arrepentirte mientras no llegue la fecha.
 <Steps title="Revertir la cancelación" subtitle="Antes de la fecha efectiva">
   <Step title="Abre Suscripción">Baja hasta la sección **Cancelar suscripción**.</Step>
   <Step title="Toca Revertir cancelación">
-    La app confirma "Cancelación revocada. Tu suscripción continúa con normalidad."
+    La app confirma "Cancelación revertida: tu suscripción sigue activa".
   </Step>
 </Steps>
 
 - Los cobros vuelven a su curso. Si durante los días de aviso pasó tu fecha de próximo cobro, el cobro se hace en la madrugada siguiente.
-- Si no hay una cancelación programada, ves "No tienes ninguna cancelación programada."
 - Si la fecha ya llegó, la cancelación ya no se puede revertir (ver abajo).
 
 ## Qué pasa cuando llega la fecha
@@ -84,27 +86,26 @@ En la madrugada del día de la fecha efectiva (hora de Colombia), tu cuenta pasa
 - La cuenta queda en solo lectura: todos pueden consultar sus datos, pero nadie puede crear, editar ni borrar.
 - Tus datos se conservan. No se borra nada.
 - En **Suscripción** ves "Tu suscripción está cancelada. Tus datos siguen disponibles en modo solo lectura." y ya no hay botón para revertir.
-- Si intentas cancelar de nuevo, ves "Tu suscripción ya está cancelada."
-- Si intentas revertir una cancelación que ya se aplicó, ves "Tu suscripción ya se canceló y no se puede revertir. Escríbenos para reactivarla."
 - Agregar o cambiar la tarjeta no reactiva la cuenta.
+- El Administrador ve, fuera de **Suscripción**, la pantalla **Tu suscripción está pausada** (ver [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/)). El resto del equipo consulta en solo lectura.
 
 Para volver a usar TerraCore, escribe al equipo por WhatsApp (+57 310 828 3088) o a contact@luminaw.co: te ayudan a reactivarla. Más detalle en [Estado de tu cuenta](/suscripcion/estado-cuenta/).
 
 ## Sin conexión
 
-- Cancelar y revertir se pueden hacer sin conexión: la app guarda tu solicitud y muestra "Guardamos tu solicitud. Se enviará cuando vuelva la conexión."
+- Cancelar y revertir se pueden hacer sin conexión: la app guarda tu solicitud y la envía cuando vuelve la conexión.
 - La fecha que ves sin conexión es solo un estimado (hoy más 30 días). Los 30 días reales empiezan a contar cuando TerraCore procesa tu solicitud, al volver la señal.
 - Cuando se sincronice, abre **Suscripción** y confirma la fecha definitiva en el aviso de cancelación programada.
 - Si el servidor no acepta la solicitud, aparece en "Cambios rechazados" en el encabezado.
 
 <Notice tone="warning">
-  Si cancelas sin conexión, no cierres sesión hasta que el indicador diga "Sincronizado". Cerrar
-  sesión borra las solicitudes pendientes de ese dispositivo.
+  Si cancelas sin conexión, espera a que el indicador diga "Sincronizado" antes de usar **Cerrar y
+  borrar este dispositivo**: borrar el dispositivo borra las solicitudes pendientes.
 </Notice>
 
 ## Quién puede qué
 
-| Acción                                  | Administrador                    | Operario                                     |
+| Acción                                  | Administrador                    | Operario y Colaborador                       |
 | --------------------------------------- | -------------------------------- | -------------------------------------------- |
 | Cancelar la suscripción                 | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Revertir la cancelación                 | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |

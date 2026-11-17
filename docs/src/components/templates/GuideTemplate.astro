@@ -1,11 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import Eyebrow from '@atoms/Eyebrow.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import Prose from '@organisms/Prose.astro';
 import TocPanel from '@organisms/TocPanel.astro';
 import PagerNav from '@organisms/PagerNav.astro';
-import { LAST_REVIEWED, longDate } from '@utils/constants';
 
 interface Props {
   title: string;
@@ -21,13 +19,7 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
 
 <div class="page">
   <article class="article">
-    <div class="eyebrow-row"><Eyebrow>{groupLabel}</Eyebrow></div>
-    <PageHeader
-      title={title}
-      description={summary}
-      eyebrow={`Actualizada el ${longDate(LAST_REVIEWED)}`}
-      eyebrowIcon="calendar-days"
-    />
+    <PageHeader category={groupLabel} title={title} description={summary} />
     <div class="toc-inline"><TocPanel headings={headings} /></div>
     <div class="body">
       <Prose><slot /></Prose>
@@ -47,9 +39,6 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
   }
   .article {
     min-width: 0;
-  }
-  .eyebrow-row {
-    margin-bottom: 8px;
   }
   .toc-inline {
     margin-top: 24px;

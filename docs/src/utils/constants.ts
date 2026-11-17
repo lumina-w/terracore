@@ -14,7 +14,7 @@ export const waLink = (text?: string) =>
     : `https://wa.me/${WHATSAPP_NUMBER}`;
 
 /** Date the guide content was last reviewed against the product (ISO). */
-export const LAST_REVIEWED = '2026-11-13';
+export const LAST_REVIEWED = '2026-11-17';
 
 export interface NavGroup {
   id: string;
@@ -34,7 +34,7 @@ export const GROUPS: NavGroup[] = [
     summary:
       'Guías esenciales para crear y preparar tu cuenta, ubicarte en la plataforma y comenzar a trabajar.',
     icon: 'rocket',
-    pages: ['empezar/crear-cuenta', 'empezar/recorrido', 'empezar/que-es-terracore'],
+    pages: ['empezar/que-es-terracore', 'empezar/crear-cuenta', 'empezar/recorrido'],
   },
   {
     id: 'finca',
@@ -47,6 +47,7 @@ export const GROUPS: NavGroup[] = [
       'finca/cultivos',
       'finca/salud-animal',
       'finca/insumos',
+      'finca/herramientas',
       'finca/produccion',
     ],
   },
@@ -54,9 +55,9 @@ export const GROUPS: NavGroup[] = [
     id: 'numeros',
     label: 'Tus números',
     summary:
-      'Consulta el Panel Central, revisa finanzas, rentabilidad, proveedores y compras, y gestiona notificaciones en la app y WhatsApp.',
+      'Consulta el Panel Central, registra ventas, gastos, compras y personal, revisa la rentabilidad y gestiona tus notificaciones.',
     icon: 'chart-column',
-    pages: ['numeros/panel', 'numeros/finanzas', 'numeros/notificaciones'],
+    pages: ['numeros/panel', 'numeros/finanzas', 'numeros/movimientos', 'numeros/notificaciones'],
   },
   {
     id: 'equipo',
@@ -105,17 +106,20 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: 'planes',
+    label: 'Planes',
+    summary:
+      'Conoce qué incluye cada plan de TerraCore, sus topes de usuarios y sedes, y cómo unirte a la lista de espera o conocer el plan a la medida.',
+    icon: 'layers',
+    pages: ['planes/semilla', 'planes/profesional', 'planes/enterprise'],
+  },
+  {
     id: 'referencia',
     label: 'Referencia',
     summary:
-      'Consulta guías completas de punta a punta, preguntas frecuentes, mensajes comunes del sistema y detalles de alcance.',
+      'Consulta guías completas de punta a punta, preguntas frecuentes y los mensajes comunes del sistema.',
     icon: 'book-open',
-    pages: [
-      'referencia/guias',
-      'referencia/preguntas-frecuentes',
-      'referencia/mensajes-comunes',
-      'referencia/no-incluye-semilla',
-    ],
+    pages: ['referencia/guias', 'referencia/preguntas-frecuentes', 'referencia/mensajes-comunes'],
   },
 ];
 

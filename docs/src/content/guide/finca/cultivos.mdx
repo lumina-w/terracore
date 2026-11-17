@@ -1,251 +1,398 @@
 ---
 title: 'Cultivos'
-summary: 'Registra tus cultivos con variedad, hectáreas, fecha de siembra y estado, y encuéntralos con búsqueda y filtros.'
+summary: 'Registra cada lote sembrado con su tipo, área, costos y ubicación, y cierra su ciclo cuando termina sin perder el historial.'
 icon: 'leaf'
 ---
 
-Aquí llevas el registro de lo que tienes sembrado: plátano, cacao, maíz, café u otros. Sirve para saber cuántos lotes sembrados tienes, de qué variedad, cuántas hectáreas ocupan, cuándo los sembraste y en qué estado están. Piensa en este módulo como tu libro de siembras: es el inventario de tus cultivos y de lo que cuesta sembrarlos y mantenerlos, no un cuaderno de cosechas.
+Aquí llevas el registro de lo que tienes sembrado: plátano, maíz, café, cacao, tomate, pasto de corte o lo que trabajes. Cada cultivo es un lote sembrado con su tipo, su variedad, sus hectáreas, sus costos y el lugar de la finca donde está. Piensa en este módulo como tu libro de siembras: sabes qué tienes en curso, cuánta área está produciendo y cómo terminó cada ciclo.
 
-Cultivos aparece en el menú lateral, en el grupo **Inventario**. Si tu operación es de tipo Ganadera, este módulo no se muestra (se explica más abajo).
+Un cultivo no se borra cuando termina: se **cierra su ciclo** con el motivo (cosecha final, pérdida total, renovación u otro) y queda guardado en el historial, con sus lotes de producción y sus costos. Cultivos aparece en el menú lateral, en el grupo **Operación**. Si tu operación es de tipo Ganadera, este módulo no se muestra.
 
 <Notice tone="info">
-  Para registrar cultivos necesitas tener tu sede creada: tus cultivos quedan en ella. Mira [Tu sede
-  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+  Para registrar cultivos necesitas tu sede y al menos una ubicación creadas: cada cultivo queda en
+  una sede y en un lugar de ella. Mira [Tu sede es
+  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
 ## Qué ves en la pantalla Cultivos
 
-Al entrar ves el título **Cultivos** y la frase "Lotes sembrados, área, variedad y estado de cada cultivo." Arriba a la derecha están los botones de acción. Debajo, las tarjetas de resumen, la búsqueda, los chips de estado y la tabla.
+Al entrar ves el título **Cultivos y lotes sembrados** y la frase "Cada lote con su tipo, variedad, área, sede y fecha de siembra. Cuando termina el ciclo, ciérralo con su motivo y queda guardado en el historial." Debajo están las tarjetas de resumen y la lista, con su búsqueda, sus chips y la tabla.
 
 <Shot
   title="Lista de cultivos"
-  hint="Pantalla Cultivos en escritorio: botones Importar CSV y Nuevo cultivo, tarjetas Total de cultivos, Estado de los cultivos y Área sembrada, caja de búsqueda, chips de estado y tabla con al menos 5 cultivos de distintos tipos y estados."
+  hint="Pantalla Cultivos y lotes sembrados en escritorio: botones Limpiar filtros, Importar CSV o Excel y Agregar cultivo; tarjetas Cultivos en curso, Ciclos de los cultivos y Área en producción; búsqueda, chips Todos, En curso, Ciclos cerrados y los motivos de cierre; tabla con al menos 5 cultivos, uno cerrado."
+  src="/capturas/cultivos-lista.webp"
+  alt="Pantalla Cultivos y lotes sembrados con tarjetas de resumen, chips de estado de ciclo y tabla de seis cultivos"
 />
 
 ### Botones de la cabecera
 
-| Botón             | Para qué sirve                                     | Quién lo ve              |
-| ----------------- | -------------------------------------------------- | ------------------------ |
-| **Nuevo cultivo** | Abre el formulario para registrar un cultivo.      | Administrador y Operario |
-| **Importar CSV**  | Carga varios cultivos de una vez desde un archivo. | Solo Administrador       |
+| Botón                    | Para qué sirve                                                              | Quién lo ve                                          |
+| ------------------------ | --------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Agregar cultivo**      | Abre el formulario **Nuevo cultivo**.                                       | Administrador y Operario                             |
+| **Importar CSV o Excel** | Carga varios cultivos de una vez desde un archivo.                          | Solo Administrador                                   |
+| **Exportar CSV**         | Descarga tus cultivos en un archivo, con la aprobación de un administrador. | Todos (solo Administrador y Operario pueden pedirla) |
+| **Limpiar filtros**      | Quita la búsqueda, los chips y los filtros de columna de una vez.           | Todos                                                |
+| **Eliminar N cultivos**  | Aparece cuando marcas cultivos en la tabla, para borrarlos de una vez.      | Solo Administrador                                   |
+
+Si todavía no tienes una sede activa o ninguna ubicación creada, el botón **Agregar cultivo** aparece desactivado y, al pasar por encima, te dice "Para agregar registros, primero crea al menos una ubicación." con el enlace **Crear ubicación**.
 
 ### Tarjetas de resumen
 
-Las tarjetas te dan el panorama sin abrir la tabla:
+Las tarjetas resumen la lista que tienes en pantalla, con la misma búsqueda y los mismos filtros de columna; los chips de ciclo no las cambian. Al tocarlas se despliega su detalle por tipo.
 
-- **Total de cultivos**, repartidos por tipo (por ejemplo 3 de plátano y 2 de cacao).
-- **Estado de los cultivos**: cuántos están Activos, Cosechados, Perdidos u Otro.
-- **Área sembrada**, en hectáreas, por tipo de cultivo.
+| Tarjeta                    | Qué muestra                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Cultivos en curso**      | Cuántos ciclos siguen abiertos y cuántos están cerrados. El detalle los reparte por tipo de cultivo.                          |
+| **Ciclos de los cultivos** | Todos los cultivos, en curso y cerrados, repartidos por cómo terminó su ciclo: En curso, Cosecha final, Pérdida total, etc.   |
+| **Área en producción**     | Las hectáreas de los ciclos en curso, sin las hectáreas de sus pérdidas parciales. El detalle muestra las hectáreas por tipo. |
+
+Ejemplo: tienes un lote de plátano de 2,5 ha y registraste una pérdida parcial de 0,5 ha por una plaga. **Área en producción** cuenta 2 ha para ese lote. Si cierras el ciclo, sus hectáreas dejan de contar.
 
 ### La tabla
 
-Las columnas son: **Código**, **Tipo**, **Variedad**, **Siembra**, **Área**, **Estado**, **Sede**, **Notas** y **Acciones**. El Administrador además ve una casilla de selección en cada fila. La tabla se pagina de 10, 25, 50 o 100 filas (por defecto 25) y muestra primero los cultivos más recientes.
+Las columnas, en este orden, son: **ID**, **Nombre**, **Tipo**, **Variedad**, **Siembra**, **Área**, **Costo siembra**, **Costo mant.**, **Ubicación**, **Sede**, **Estado**, **Motivo de cierre**, **Cierre**, **Causa pérdida**, **Nota de cierre**, **Pérdidas parciales**, **Fecha creación**, **Notas** y **Acciones**. El Administrador ve además una casilla de selección en cada fila. La columna **Área** muestra debajo, en rojo, las hectáreas perdidas cuando hay pérdidas parciales.
+
+La tabla muestra 25 cultivos por página y puedes cambiarlo a 10, 50 o 100. En el celular cada cultivo se ve como una tarjeta con su nombre, su ID, sus hectáreas y los botones **Editar**, **Cerrar ciclo** (o **Reabrir ciclo**) y **Eliminar**.
 
 Si aún no registraste ninguno verás "Sin cultivos registrados" y el texto "Agrega tu primer cultivo o impórtalos desde una plantilla."
 
+## Tipos de cultivo
+
+El **Tipo** es la categoría del cultivo, no la especie: la especie la escribes en el **Nombre**. El tipo decide el prefijo del ID y qué lotes de Producción puede dar el cultivo.
+
+| Tipo                     | Ejemplos                                     | Prefijo del ID |
+| ------------------------ | -------------------------------------------- | -------------- |
+| Cereales                 | maíz, arroz, trigo y sorgo                   | `CER`          |
+| Leguminosas de grano     | fríjol, lenteja, garbanzo y arveja seca      | `LEG`          |
+| Hortalizas               | tomate, lechuga, cebolla y zanahoria         | `HOR`          |
+| Frutales                 | plátano, banano, aguacate, mango y cítricos  | `FRU`          |
+| Raíces y tubérculos      | yuca, papa, ñame y arracacha                 | `RAI`          |
+| Oleaginosas              | palma de aceite, soya, girasol y ajonjolí    | `OLE`          |
+| Cultivos para bebidas    | café, cacao y té                             | `BEB`          |
+| Cultivos azucareros      | caña de azúcar y remolacha azucarera         | `AZU`          |
+| Forrajeros               | pasto de corte, alfalfa y maíz para ensilaje | `FOR`          |
+| Cultivos para fibra      | algodón, fique y sisal                       | `FIB`          |
+| Aromáticas y medicinales | menta, romero y manzanilla                   | `ARO`          |
+| Ornamentales             | rosas, claveles y orquídeas                  | `ORN`          |
+| Otro                     | cualquier cultivo que no esté en las demás   | `OTR`          |
+
+El formulario te recuerda los ejemplos del tipo elegido debajo del campo, por ejemplo "Ej.: plátano, banano, aguacate, mango y cítricos" para Frutales.
+
 ## Qué datos guardas de cada cultivo
 
-<Fields title="Datos del cultivo" subtitle="Lo que debes completar en cada ficha">
-  <Field name="Código" tag="Obligatorio">
-    Identifica el cultivo y no se repite en tu finca. Máximo 50 caracteres. TerraCore lo propone
-    según el tipo y no lo escribes a mano en el formulario. Ejemplos: `PLA-001` para el primer lote
-    de plátano, `CAC-002` para el segundo de cacao.
-  </Field>
-  <Field name="Tipo" tag="Obligatorio">
-    Qué estás cultivando: Plátano, Cacao, Maíz, Café u Otro. Define el prefijo del código. Lo eliges
-    con los chips del formulario y, a diferencia de Animales, sí puedes cambiarlo al editar.
-  </Field>
-  <Field name="Hectáreas" tag="Obligatorio">
-    La superficie sembrada. Debe ser mayor que 0 y admite hasta dos decimales. Ejemplos: 2,5 ha para
-    un lote de plátano en la ladera, 1,75 ha para un lote de cacao. El máximo es 99.999.999,99 ha.
-    Si la dejas en 0 verás "La superficie debe ser mayor a 0."
-  </Field>
-  <Field name="Fecha de siembra" tag="Obligatorio">
-    El día en que sembraste, para saber cuánto tiempo lleva sembrado. Ejemplo: 15 de enero de 2026.
-    No puede ser una fecha futura: si pones una posterior a hoy verás "La fecha de siembra no puede
-    ser una fecha futura."
-  </Field>
-  <Field name="Variedad" tag="Obligatorio">
-    La variedad que sembraste. Ejemplos: Hartón, CCN-51. Admite hasta 100 caracteres.
-  </Field>
-  <Field name="Costo de siembra (COP)" tag="Obligatorio">
-    Lo que te costó sembrar el lote (semilla, jornales, preparación). Ejemplo: $ 450.000. Escribe 0
-    si no tuvo costo: el 0 es un valor válido, un campo vacío no.
-  </Field>
-  <Field name="Costo de ciclo o mantenimiento (COP)" tag="Obligatorio">
-    Lo que cuesta mantener el lote durante el ciclo (abonos, control de plagas, jornales). Ejemplo:
-    $ 120.000. Escribe 0 si no tuvo costo.
-  </Field>
-  <Field name="Estado" tag="Obligatorio">
-    En qué punto está el cultivo: Activo (el valor inicial), Cosechado, Perdido u Otro. Lo cambias
-    tú a mano al editar. Ejemplo: cuando termines de recoger el maíz de un lote, pásalo a
-    **Cosechado**.
-  </Field>
-  <Field name="Campos opcionales" tag="Opcional">
-    Notas.
-  </Field>
+<Fields title="Datos del cultivo" subtitle="Lo que completas en el formulario Nuevo cultivo">
+<Field name="ID" tag="Automático">
+
+TerraCore lo asigna con el prefijo del tipo y el siguiente número libre, por ejemplo `FRU-001` para tu primer frutal y `CER-002` para tu segundo cereal. Lo ves en el formulario pero no lo escribes. Si cambias el tipo de un cultivo nuevo, el ID se recalcula. No se repite entre los cultivos vigentes de tu finca.
+
+</Field>
+<Field name="Nombre" tag="Obligatorio">
+
+Qué está sembrado, en tus palabras. Hasta 100 caracteres. Ejemplos: "Plátano", "Maíz amarillo", "Café castillo".
+
+</Field>
+<Field name="Tipo" tag="Obligatorio">
+
+La categoría del cultivo, de la lista de arriba. Ejemplo: Frutales para el plátano, Cultivos para bebidas para el café.
+
+</Field>
+<Field name="Variedad" tag="Obligatorio">
+
+La variedad que sembraste. Hasta 100 caracteres. Ejemplos: Hartón, CCN-51, Castillo.
+
+</Field>
+<Field name="Fecha de siembra" tag="Obligatorio">
+
+El día en que sembraste, por ejemplo 15 de enero de 2026. Abre el ciclo del cultivo y es el mes en que Finanzas cuenta sus costos. No puede ser una fecha futura ni posterior al cierre del ciclo.
+
+</Field>
+<Field name="Hectáreas" tag="Obligatorio">
+
+La superficie sembrada. Debe ser mayor que 0 y admite hasta dos decimales. Ejemplos: 2,5 ha para un lote de plátano en la ladera, 0,75 ha para una huerta de tomate.
+
+</Field>
+<Field name="Costo de siembra (COP)" tag="Obligatorio">
+
+Lo que te costó sembrar el lote: semilla o colinos, jornales, preparación del terreno. Ejemplo: $ 450.000. Escribe 0 si no tuvo costo: el 0 es un valor válido, un campo vacío no.
+
+</Field>
+<Field name="Costo de ciclo o mantenimiento (COP)" tag="Obligatorio">
+
+Lo que cuesta mantener el lote durante el ciclo: abonos, control de plagas, deshierbe. Ejemplo: $ 120.000. Escribe 0 si no tuvo costo.
+
+</Field>
+<Field name="Ubicación" tag="Obligatorio">
+
+El lugar de la sede donde está el cultivo, elegido de las ubicaciones de esa sede. Ejemplos: Lote 3, Ladera norte, Vivero. Si no está en la lista, toca **+** dentro de la lista para agregarla en la sede elegida.
+
+</Field>
+<Field name="Sede" tag="Obligatorio">
+
+La sede del cultivo. Con una sola sede activa aparece ya puesta y no se cambia. Si tienes varias, el cultivo nuevo queda en la sede que elegiste en el selector del encabezado (si estás en **Todas las sedes**, la app te pide escoger una), y al editarlo puedes cambiarla.
+
+</Field>
+<Field name="Estado" tag="Automático">
+
+Lo calcula TerraCore según el ciclo: **Activo** mientras está en curso, **Cosechado** si cerró por cosecha final, **Perdido** si cerró por pérdida total y **Otro** si cerró por renovación u otro motivo.
+
+</Field>
+<Field name="Fecha de creación" tag="Automático">
+
+La pone el sistema al guardar y no se edita.
+
+</Field>
+<Field name="Campos opcionales" tag="Opcional">
+  Motivo de cierre, Notas.
+</Field>
 </Fields>
 
-En un cultivo nuevo se piden todos los campos menos **Notas**. Al editar un cultivo antiguo, la app solo te exige lo que ya tenía lleno. Al guardar, TerraCore valida lo anterior. Por defecto el estado inicial es **Activo**, así que casi nunca lo cambias al crear.
+En un cultivo nuevo se piden todos los campos menos **Notas** y el **Motivo de cierre**, que empieza en "En curso (abierto)". Mientras falte algo, el botón **Guardar cambios** queda desactivado y, al pasar por encima, dice "Faltan datos por llenar." Al editar un cultivo antiguo, la app solo te exige lo que ya tenía lleno. **Notas** admite hasta 2.000 caracteres.
 
-### Tipos de cultivo y códigos sugeridos
+El formulario también muestra los campos del cierre (**Fecha de cierre**, **Causa de pérdida**, **Nota de cierre**), que se habilitan solo al elegir un motivo de cierre, y **Pérdidas parciales**, que solo muestra las ya registradas. Lo más claro es cerrar el ciclo y registrar pérdidas con sus propios botones, que se explican más abajo.
 
-| Tipo    | Código sugerido |
-| ------- | --------------- |
-| Plátano | `PLA-001`       |
-| Cacao   | `CAC-001`       |
-| Maíz    | `MAI-001`       |
-| Café    | `CAF-001`       |
-| Otro    | `OTR-001`       |
-
-El número es el siguiente libre que ve TerraCore. Si cambias de tipo en un cultivo nuevo, el código se recalcula con el prefijo del tipo elegido. Si el código ya existe verás "Ya existe un cultivo con este código en esta finca."
-
-**Notas** admite hasta 2.000 caracteres.
-
-## Paso a paso
+## Registrar y editar un cultivo
 
 <Steps title="Registrar un cultivo" subtitle="Toma 1 minuto">
-  <Step title="Abre Cultivos">
-    En el menú lateral, dentro de **Inventario**, toca **Cultivos**.
-  </Step>
-  <Step title="Toca Nuevo cultivo">Se abre el formulario. El **Código** ya viene sugerido.</Step>
-  <Step title="Elige el tipo">Toca el chip del tipo, por ejemplo **Plátano**.</Step>
-  <Step title="Completa los datos">
-    Escribe la **Variedad**, indica las **Hectáreas**, la **Fecha de siembra**, los dos costos
-    (**Costo de siembra** y **Costo de ciclo o mantenimiento**) y el **Estado**. Si quieres, agrega
-    una nota (por ejemplo "Lote de la ladera norte").
-  </Step>
-  <Step title="Guarda">
-    Toca **Guardar cultivo**. Verás el aviso "(código) agregado" y el cultivo aparece en la tabla.
-  </Step>
+<Step title="Abre Cultivos">En el menú lateral, dentro de **Operación**, toca **Cultivos**.</Step>
+<Step title="Toca Agregar cultivo">
+  Se abre **Nuevo cultivo**, con el texto "Completa los datos del cultivo a registrar."
+</Step>
+<Step title="Elige el tipo y escribe el nombre">
+  Por ejemplo, tipo **Frutales** y nombre "Plátano". El **ID** se asigna solo, por ejemplo
+  `FRU-001`.
+</Step>
+<Step title="Completa los datos">
+
+Escribe la **Variedad**, la **Fecha de siembra**, las **Hectáreas** y los dos costos, y elige la **Ubicación**. Si quieres, agrega una nota, por ejemplo "Colinos traídos de la finca vecina".
+
+</Step>
+<Step title="Guarda">
+  Toca **Guardar cambios**. Verás el aviso "Cultivo FRU-001 agregado" y el cultivo aparece en la
+  tabla, en curso.
+</Step>
 </Steps>
 
 <Shot
   title="Formulario Nuevo cultivo"
-  hint="Ventana Nuevo cultivo con Código de solo lectura (PLA-001), Variedad, chips de Tipo, Hectáreas, Fecha de siembra, Costo de siembra, Costo de ciclo o mantenimiento, Estado y Notas. Pie con el texto 'Se guarda aunque no tengas conexión.'"
+  hint="Ventana Nuevo cultivo con ID de solo lectura (FRU-001), Nombre, Tipo con el texto de ejemplos debajo, Variedad, Fecha de siembra, Hectáreas, Costo de siembra (COP), Costo de ciclo o mantenimiento (COP), Ubicación, Sede, Estado, Motivo de cierre en En curso (abierto), campos de cierre desactivados y Notas."
+  src="/capturas/cultivos-nuevo.webp"
+  alt="Ventana Nuevo cultivo con ID FRU-001 generado para Frutales, datos de siembra, costos, ubicación y campos de cierre desactivados"
 />
 
-El formulario dice abajo "Se guarda aunque no tengas conexión." Si estás en el lote sin señal, registra igual: se guarda en tu dispositivo y se envía al volver internet.
-
-<Steps title="Editar un cultivo" subtitle="Actualiza el estado o la variedad">
-  <Step title="Ubica el cultivo">Búscalo en la tabla o abre su ficha.</Step>
-  <Step title="Toca Editar">El **Código** se muestra pero no se cambia.</Step>
-  <Step title="Cambia lo que necesites">Por ejemplo, el **Estado** a Cosechado.</Step>
-  <Step title="Guarda">Toca **Guardar cambios**. Verás "(código) actualizado".</Step>
-</Steps>
-
-### Ficha o detalle del cultivo
-
-Al tocar un cultivo se abre un panel lateral con su ficha: el estado, el **Área**, el **Tiempo sembrado** ("menos de 1 mes", "N meses" o "N años y M meses"), la **Variedad**, la fecha de **Siembra**, la **Sede** y la **Nota**. Desde ahí puedes **Editar** y, si eres Administrador, **Eliminar**.
-
-<Shot
-  title="Detalle del cultivo"
-  hint="Panel lateral de un cultivo con estado, Área en hectáreas, Tiempo sembrado, Variedad, Siembra, Sede, Nota y botones Eliminar y Editar."
-/>
-
-## Buscar y filtrar
-
-- **Búsqueda**: escribe en "Buscar código, variedad o tipo…" y la tabla se reduce al instante.
-- **Chips de estado**: **Todos**, **Activo**, **Cosechado**, **Perdido** y **Otro**. Sirven, por ejemplo, para ver solo lo que sigue sembrado.
-- **Filtros por columna**: **Código**, **Tipo**, **Variedad**, **Siembra**, **Área** y **Estado**.
-- **Limpiar filtros**: vuelve a mostrar todo. Si los filtros no encuentran nada verás "Sin resultados".
-
-## Eliminar cultivos
-
-<Steps title="Eliminar un cultivo" subtitle="Solo el Administrador">
-  <Step title="Toca Eliminar">Desde la fila o desde la ficha.</Step>
-  <Step title="Confirma">
-    Aparece "Eliminar cultivo" con el texto "Esta acción no se puede deshacer." y la pregunta
-    "¿Seguro que quieres eliminar (tipo y variedad) ((código)) del registro?". Toca **Eliminar**.
+<Steps title="Editar un cultivo" subtitle="Corrige un dato o completa lo que faltaba">
+  <Step title="Abre la edición">
+    Toca el lápiz de la fila, **Editar** en la tarjeta del celular o **Editar** en la ficha del
+    cultivo.
+  </Step>
+  <Step title="Cambia lo que necesites">
+    Se abre **Editar FRU-001** con el texto "Modifica los campos y guarda los cambios." El ID no
+    cambia.
+  </Step>
+  <Step title="Guarda">
+    Toca **Guardar cambios**: se activa cuando cambiaste algo. Verás "Cultivo FRU-001 actualizado".
   </Step>
 </Steps>
 
-Para quitar varios, marca sus casillas y confirma. Verás "N cultivos eliminados". Si alguno no se puede eliminar, TerraCore te lo dice ("N eliminados, M no se pudieron eliminar") y deja marcados los que fallaron para que lo reintentes.
+<Shot
+  src="/capturas/cultivos-editar.webp"
+  alt="Formulario Editar FRU-001 con ID bloqueado, datos editables del cultivo y botón Guardar cambios"
+  title="Editar cultivo"
+  hint="Ventana Editar cultivo mostrando el ID bloqueado y los campos modificables."
+/>
 
-<Notice tone="error">
-  Eliminar un cultivo no se puede deshacer. Si el cultivo solo terminó su ciclo, es mejor editarlo y
-  cambiar su estado a **Cosechado** o **Perdido**: así conservas el registro.
-</Notice>
+Para cambiar solo la nota, toca la nota en la columna **Notas** de la tabla: se abre la ventana **Notas** del cultivo. Escribe y guarda; verás "Nota de FRU-001 guardada".
 
-## Importar cultivos desde un archivo CSV
+### Ficha del cultivo
 
-Si ya tienes tus lotes en una hoja de cálculo, el **Administrador** puede cargarlos con **Importar CSV**. El procedimiento general está en [Importar datos desde CSV](/datos/importar-csv/). Lo esencial para Cultivos:
+Al tocar el nombre de un cultivo se abre su ficha, con su estado de ciclo, **Área sembrada**, **Tiempo sembrado** (o **Duración del ciclo** si ya cerró), **Variedad**, **Siembra**, **Ubicación**, **Sede** y la **Nota**. Si tiene pérdidas parciales, muestra también **En producción** y **Perdido**, y la lista de cada pérdida. Si el ciclo cerró, muestra la sección **Cierre del ciclo** con el motivo, la fecha y la causa.
 
-- Descarga la plantilla "plantilla_cultivos.csv" desde la ventana de importación y tómala como modelo. También puedes tocar **Ver especificaciones de columnas**.
-- La ventana marca con un asterisco rojo las columnas obligatorias: **Codigo**, **Tipo**, **Variedad**, **Hectareas**, **Siembra**, **CostoSiembra** y **CostoMantenimiento**. Opcionales: **Estado** (vacío se toma como Activo), **Notas** y **Sede** (si va vacía, se usa tu sede).
-- **CostoSiembra** y **CostoMantenimiento**: número mayor o igual a 0, sin símbolo de pesos ni puntos de miles. Escribe 0 si no tuvo costo.
-- **Tipo**: Plátano, Cacao, Maíz, Café u Otro. **Estado**: Activo, Cosechado, Perdido u Otro.
-- **Hectareas**: con punto decimal y hasta dos decimales (2.50), mayor que 0.
-- **Siembra**: año-mes-día (2026-01-15) y no futura.
-- **Codigo**: no puede repetirse ni estar ya en uso.
-- Ves una vista previa, con las filas con problemas en rojo y su motivo. Solo se envían las filas correctas.
-- Si el servidor rechaza alguna fila, no se importa ningún cultivo y puedes descargar un archivo con los errores. Los números de fila corresponden a la línea de tu archivo.
-
-Al terminar verás "N cultivos importados" y el equipo recibe una sola notificación de resumen.
+Abajo están **Cerrar**, **Eliminar** (solo Administrador), **Editar** y la acción principal: **Cerrar ciclo** si está en curso o **Reabrir ciclo** si está cerrado.
 
 <Shot
-  title="Importar cultivos desde CSV"
-  hint="Ventana de importación de cultivos con archivo cargado, vista previa de filas con una fila en rojo y su motivo, y los botones Descargar plantilla, Ver especificaciones de columnas e Importar N filas."
+  title="Ficha del cultivo"
+  hint="Ficha de un cultivo en curso con insignia En curso, Área sembrada, Tiempo sembrado, Variedad, Siembra, Ubicación, Sede, Nota y botones Cerrar, Eliminar, Editar y Cerrar ciclo."
+  src="/capturas/cultivos-detalle.webp"
+  alt="Ficha del cultivo Plátano en curso con sus métricas de área, tiempo sembrado, ubicación, nota y botones de acción"
 />
+
+## El ciclo del cultivo
+
+Cada cultivo tiene un ciclo que empieza con la siembra y termina cuando lo cierras. Mientras está en curso cuenta en las tarjetas y puede recibir lotes de Producción. Al cerrarlo sale del área en producción, pero conserva todo su historial.
+
+### Cerrar el ciclo
+
+Usa **Cerrar ciclo** desde la fila de la tabla, la tarjeta del celular o la ficha. Se abre la ventana **Cerrar el ciclo de** (nombre del cultivo), con el texto "(ID): sale del área en producción sin borrar su historial."
+
+| Motivo                        | Cuándo usarlo                                                       | Estado que queda |
+| ----------------------------- | ------------------------------------------------------------------- | ---------------- |
+| **Cosecha final**             | El ciclo terminó con su última cosecha (maíz, fríjol, hortalizas).  | Cosechado        |
+| **Pérdida total**             | Se perdió todo el cultivo antes de cosecharlo.                      | Perdido          |
+| **Renovación o erradicación** | Un cultivo perenne (café, cacao, frutales) se renueva o se arranca. | Otro             |
+| **Otro**                      | Cualquier otro motivo: descríbelo en las notas.                     | Otro             |
+
+<Steps title="Cerrar el ciclo de un cultivo">
+<Step title="Elige el motivo">El **Motivo** empieza en **Cosecha final**; cámbialo si no aplica.</Step>
+<Step title="Revisa la fecha de cierre">
+  La **Fecha de cierre** empieza en hoy. No puede ser futura ni anterior a la siembra.
+</Step>
+<Step title="Completa lo que pide el motivo">
+
+- Con **Pérdida total**, elige la **Causa de la pérdida**: Clima, Plaga o enfermedad u Otra.
+- Con **Otro**, las **Notas** son obligatorias, por ejemplo "Se arrendó el lote". Con los demás motivos son opcionales. Admiten hasta 500 caracteres.
+
+</Step>
+<Step title="Confirma">
+  Toca **Cerrar ciclo**. Verás un aviso como "Ciclo de FRU-001 cerrado: Cosecha final".
+</Step>
+</Steps>
+
+La ventana te recuerda: "Lo que vendió sigue en sus lotes de Producción y sus costos en Finanzas: cerrar el ciclo no cambia ninguna cifra. Puedes reabrirlo si te equivocas."
+
+<Shot
+  title="Cerrar el ciclo"
+  hint="Ventana Cerrar el ciclo de Plátano con Motivo Pérdida total, Fecha de cierre, Causa de la pérdida en Clima, Notas y botones Cancelar y Cerrar ciclo."
+  src="/capturas/cultivos-cerrar.webp"
+  alt="Ventana Cerrar el ciclo de Plátano con motivo Pérdida total, causa Clima y notas"
+/>
+
+### Reabrir un ciclo
+
+Si cerraste un ciclo por error, toca **Reabrir ciclo**. La ventana te explica que el cultivo vuelve a estar en curso y que se borra su cierre (motivo y fecha). Confirma con **Reabrir ciclo** y verás "Ciclo de FRU-001 reabierto".
+
+### Registrar una pérdida parcial
+
+Cuando se pierde una parte del lote (una helada, una plaga, una inundación) pero el resto sigue produciendo, registra una pérdida parcial. En escritorio, toca el botón **Registrar pérdida parcial** (el de la nube con granizo) en la fila de un cultivo en curso.
+
+<Fields title="Registrar pérdida parcial" subtitle="Lo que pide la ventana">
+<Field name="Hectáreas perdidas" tag="Obligatorio">
+
+Cuánta área se perdió, mayor que 0. Debe ser menor que lo que queda en producción: si se perdió todo, la ventana te lo dice ("Quedan 2 ha en producción: si se perdió todo, cierra el ciclo con el motivo Pérdida total.").
+
+</Field>
+<Field name="Fecha" tag="Obligatorio">
+
+El día de la pérdida. Empieza en hoy, no puede ser futura ni anterior a la siembra.
+
+</Field>
+<Field name="Causa" tag="Obligatorio">
+
+Clima, Plaga o enfermedad u Otra.
+
+</Field>
+<Field name="Campos opcionales" tag="Opcional">
+  Notas.
+</Field>
+</Fields>
+
+Toca **Registrar pérdida** y verás un aviso como "Pérdida de 0,5 ha registrada en FRU-001". Esas hectáreas salen del **Área en producción** y el ciclo sigue abierto. Un cultivo admite hasta 100 pérdidas parciales.
+
+## Buscar y filtrar
+
+- **Búsqueda**: escribe en "Buscar ID, nombre, variedad o ubicación…" y la lista se reduce al instante. También encuentra por tipo y por notas.
+- **Chips de ciclo**: **Todos**, **En curso** y **Ciclos cerrados**, y luego un chip por cada motivo de cierre (**Cosecha final**, **Pérdida total**, **Renovación o erradicación**, **Otro**). Cada chip muestra cuántos cultivos tiene.
+- **Filtros por columna**: toca el encabezado de una columna para ordenar o filtrar. Por ejemplo, **Siembra** y **Cierre** filtran por rango de fechas, **Área** y los costos por mínimo y máximo, y **Tipo**, **Ubicación**, **Sede** o **Estado** con casillas.
+- **En el celular**: los botones de filtro de **Tipo** (y de **Estado** con Ciclos cerrados), el orden por ID, área o siembra, y el chip **Ciclos cerrados**.
+- **Limpiar filtros**: vuelve a mostrar todo. Si los filtros no encuentran nada verás "Sin resultados" con un resumen de lo que estás filtrando.
+
+## Eliminar cultivos
+
+Eliminar es solo para un cultivo que cargaste por error. Si el cultivo terminó, ciérralo: así conservas su historial.
+
+<Steps title="Eliminar un cultivo" subtitle="Solo el Administrador">
+<Step title="Toca Eliminar">Desde la fila, la tarjeta del celular o la ficha del cultivo.</Step>
+<Step title="Confirma">
+
+Aparece **Eliminar cultivo** con el texto "Esta acción no se puede deshacer." y la pregunta "¿Seguro que quieres eliminar (nombre · variedad) (ID) del registro?". Un recuadro te recuerda: "Úsalo solo si lo cargaste por error: también quita sus costos de siembra y mantenimiento del estado de resultados, y sus lotes de producción dejan de contar en su rentabilidad. Si el cultivo terminó, usa «Cerrar ciclo»." Toca **Eliminar**.
+
+</Step>
+</Steps>
+
+Verás "Cultivo FRU-001 eliminado". Para quitar varios, marca sus casillas y toca **Eliminar N cultivos** en la cabecera; al confirmar verás "N cultivos eliminados". Si alguno no se puede eliminar, TerraCore te lo dice ("N eliminados, M no se pudieron eliminar") y deja marcados los que fallaron para que lo intentes de nuevo. Un ID eliminado queda libre para volver a usarse.
+
+<Shot
+  src="/capturas/cultivos-eliminar.webp"
+  alt="Ventana de confirmación Eliminar cultivo mostrando el aviso sobre costos y rentabilidad"
+  title="Eliminar cultivo"
+  hint="Ventana Eliminar cultivo con la pregunta de confirmación y el aviso de usar Cerrar ciclo si el cultivo terminó."
+/>
+
+## Importar cultivos desde un archivo
+
+Si ya tienes tus lotes en una hoja de cálculo, el **Administrador** puede cargarlos con **Importar CSV o Excel**. Se abre la ventana **Importar cultivos desde CSV o Excel** ("Los cultivos importados empiezan en curso."), donde descargas la plantilla, ves las reglas de cada columna y revisas una vista previa antes de importar. Al terminar verás "N cultivos importados".
+
+El paso a paso y las columnas están en [Importar datos desde CSV](/datos/importar-csv/#cultivos).
+
+<Shot
+  src="/capturas/cultivos-importar.webp"
+  alt="Modal Importar cultivos desde CSV o Excel con vista previa de filas válidas y con error"
+  title="Importar cultivos desde CSV o Excel"
+  hint="Ventana Importar cultivos desde CSV o Excel con un archivo cargado, la vista previa de filas listas y con errores, y el botón Importar."
+/>
+
+## Exportar a CSV
+
+Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, con los filtros que tengas puestos y con su ciclo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N cultivos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
 
 ## Cómo se conecta con otros módulos
 
-Cultivos se conecta con estos módulos:
-
-- **Producción**: al registrar un lote de producción de la familia de cultivos (por ejemplo, café o hortalizas), puedes elegir en el campo opcional **Cultivo** de cuál salió, para saber de dónde viene cada cosecha. La lista muestra "código · tipo y variedad". Si el cultivo vinculado se elimina, el lote lo muestra como "Cultivo no visible en esta sede". Mira [Producción](/finca/produccion/).
-- **Notificaciones**: cada alta, edición o eliminación genera un aviso para el equipo ("Cultivo registrado", "Cultivo actualizado", "Cultivo eliminado"). Una edición que no cambia nada no genera aviso.
-- **Finanzas**: el costo de siembra y el costo de ciclo o mantenimiento de cada cultivo cuentan como gasto de **Cultivos** en el mes de la fecha de siembra. Además, la pestaña Rentabilidad muestra cuánto te deja cada cultivo. Mira [Finanzas](/numeros/finanzas/).
-- **Panel Central**: las hectáreas y el estado que registras aquí no cambian las cifras del Panel Central.
+- **Producción**: un lote de rama Agrícola sale de un ciclo de cultivo. El lote toma la sede y la ubicación del cultivo, y solo puedes elegir cultivos cuyo tipo dé ese producto (por ejemplo, un cultivo de Cereales da lotes de Cereales). Un lote no puede tener fecha posterior al cierre del ciclo: verás un mensaje como "FRU-001 cerró su ciclo el 30/04/2026: el lote no puede ser posterior." Mira [Producción](/finca/produccion/).
+- **Finanzas**: el costo de siembra y el de mantenimiento cuentan como gasto de **Cultivos** en el mes de la fecha de siembra. La pestaña **Rentabilidad** muestra el costo y el margen de cada lote de producción que sale del cultivo. Mira [Finanzas](/numeros/finanzas/).
+- **Sedes**: cada cultivo vive en una sede y en una de sus ubicaciones. Mira [Sedes](/equipo/sedes/).
+- **Notificaciones**: registrar, editar o eliminar un cultivo avisa a tu equipo. Una edición que no cambia nada no genera aviso. Mira [Notificaciones y actividad](/numeros/notificaciones/).
 
 ## Quién puede hacer qué
 
-| Acción                  | Administrador                    | Operario                                     |
-| ----------------------- | -------------------------------- | -------------------------------------------- |
-| Ver la lista y la ficha | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Crear y editar          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
-| Eliminar (uno o varios) | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Importar CSV            | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Acción                                | Administrador                    | Operario                                     | Colaborador                                  |
+| ------------------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Ver la lista, las tarjetas y la ficha | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>             |
+| Crear y editar cultivos               | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Cerrar y reabrir ciclos               | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Registrar pérdidas parciales          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Eliminar (uno o varios)               | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel                  | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Pedir una exportación                 | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). La exportación solo aplica al plan Profesional: mira [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). Si tu cuenta está en solo lectura, las acciones de escritura abren una ventana en lugar de guardar: **Plan requerido** con la prueba vencida o la cuenta cancelada, y **Acceso de solo lectura** con un pago pendiente. Mira [Modo solo lectura](/flujos/solo-lectura/).
 
 ## Sin conexión
 
-Cultivos funciona sin internet, igual que Animales:
+Cultivos funciona sin internet:
 
 - Ves, buscas y filtras tus cultivos con lo guardado en el dispositivo.
-- Crear, editar, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión. Los cambios pendientes llevan un punto amarillo con el texto "Pendiente de sincronizar".
-- Al importar sin conexión verás "N cultivos guardados en este dispositivo. Se sincronizarán al volver la conexión."
-- Si al sincronizar el código que usaste ya lo tiene otro cultivo (por ejemplo, otra persona registró uno igual sin conexión), TerraCore asigna el siguiente código libre del mismo tipo. Revisa la lista después de sincronizar por si tu cultivo quedó con otro número.
-- Si el servidor rechaza un cambio (por ejemplo, por permisos), se deshace en tu dispositivo y lo ves en **Cambios rechazados**, el botón con el triángulo rojo de la cabecera.
+- Crear, editar, cerrar o reabrir un ciclo, registrar pérdidas, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión. Los cambios pendientes llevan un punto con el texto "Pendiente de sincronizar".
+- Si al sincronizar el ID que usaste ya lo tiene otro cultivo (por ejemplo, otra persona registró uno sin conexión), TerraCore le asigna el siguiente libre del mismo tipo. Revisa la lista después de sincronizar.
+- Si el servidor rechaza un cambio, se deshace en tu dispositivo y lo ves en **Cambios rechazados**, en la cabecera.
 
 Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
 ## Avisos que puedes ver
 
-| Aviso                                                                      | Cuándo aparece                                                                                                                |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| "(código) agregado" / "(código) actualizado" / "(código) eliminado"        | Al guardar, editar o eliminar un cultivo.                                                                                     |
-| "N cultivos eliminados"                                                    | Después de un borrado de varios cultivos.                                                                                     |
-| "N cultivos importados"                                                    | Al terminar la importación.                                                                                                   |
-| "Ya existe un cultivo con este código en esta finca."                      | El código ya está en uso.                                                                                                     |
-| "La superficie debe ser mayor a 0."                                        | Dejaste las hectáreas en 0.                                                                                                   |
-| "La fecha de siembra no puede ser una fecha futura."                       | Elegiste una fecha posterior a hoy.                                                                                           |
-| "Plan requerido"                                                           | Tu prueba terminó o la cuenta está cancelada: "Esta acción requiere un plan activo. Compra un plan para continuar."           |
-| "Acceso de solo lectura"                                                   | Falló el último cobro: "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
-| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." | Entraste a Cultivos con una operación de tipo Ganadera.                                                                       |
+| Aviso                                                                             | Cuándo aparece                                                   |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| "Cultivo FRU-001 agregado" / "actualizado" / "eliminado"                          | Al guardar, editar o eliminar un cultivo.                        |
+| "Ciclo de FRU-001 cerrado: Cosecha final" / "Ciclo de FRU-001 reabierto"          | Al cerrar o reabrir el ciclo.                                    |
+| "Pérdida de 0,5 ha registrada en FRU-001"                                         | Al registrar una pérdida parcial.                                |
+| "N cultivos eliminados" / "N cultivos importados"                                 | Después de borrar varios o de importar.                          |
+| "Ya existe un cultivo con este código en esta finca."                             | El ID ya lo usa otro cultivo vigente.                            |
+| "La superficie debe ser mayor a 0."                                               | Las hectáreas quedaron en 0.                                     |
+| "La fecha de siembra no puede ser una fecha futura."                              | Elegiste una siembra posterior a hoy.                            |
+| "La fecha de siembra no puede ser posterior al cierre del ciclo."                 | Cambiaste la siembra de un cultivo cerrado a después del cierre. |
+| "La fecha de cierre no puede ser futura." / "No puede ser anterior a la siembra." | Al cerrar el ciclo con una fecha que no cabe.                    |
+| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."        | Entraste a Cultivos con una operación de tipo Ganadera.          |
 
 En **Suscripción**, el Administrador elige el tipo de operación (Ganadera, Agrícola o Mixta). Cambiarlo solo muestra u oculta módulos: no borra datos.
 
 ## Lo que Cultivos no hace
 
-- No lleva ciclos productivos, fechas de cosecha ni rendimiento. El estado **Cosechado** lo marcas tú a mano.
-- No registra cosechas parciales ni insumos por cultivo.
-- No calcula nada solo: ni el estado ni los tiempos de cosecha.
+- No registra las cosechas: lo que sale de cada cultivo se registra como lote en [Producción](/finca/produccion/).
+- No descuenta insumos: el consumo de insumos se registra en los lotes de Producción o con **Ajustar stock** en [Insumos](/finca/insumos/).
+- No cierra un ciclo solo: tú decides cuándo y por qué.
 - No tiene mapa ni ubicación geográfica.
-- No tiene botón para recuperar cultivos eliminados.
+- No recupera un cultivo eliminado.
 
 ## Consejos
 
-- Registra cada lote que manejes por separado (por ejemplo "plátano ladera norte" y "plátano zona baja"): así tus hectáreas y estados reflejan la realidad.
-- Usa las **Notas** para el dato que te ayuda a ubicar el lote, como el nombre del potrero o el sector.
-- Cuando termines de cosechar un lote, edítalo y pásalo a **Cosechado** para que tus tarjetas de resumen cuadren.
+- Registra cada lote por separado (por ejemplo "plátano ladera norte" y "plátano zona baja"), cada uno en su ubicación: así tus hectáreas y tus lotes de producción reflejan la realidad.
+- Cuando termine un ciclo, ciérralo con su motivo en vez de eliminarlo. Así conservas sus costos, sus lotes y su historia.
+- Registra las pérdidas parciales el mismo día. Tu **Área en producción** queda al día.

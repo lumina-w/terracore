@@ -1,0 +1,332 @@
+---
+title: 'Ventas, gastos y compras'
+summary: 'Registra en Finanzas tus ventas, gastos, compras, proveedores, trabajadores y pérdidas, con sus cobros y pagos.'
+icon: 'receipt'
+---
+
+Estas son las pestañas de [Finanzas](/numeros/finanzas/) donde anotas la plata que entra y sale de tu finca: lo que vendes, lo que gastas, lo que compras y a quién, tus trabajadores y sus horas, y lo que pierdes. Con estos registros, más lo que ya llevas en los demás módulos, TerraCore calcula el resultado de cada periodo.
+
+Cada pestaña tiene su botón en la cabecera de Finanzas (**Agregar venta**, **Agregar gasto**, **Agregar compra**, **Agregar proveedor**, **Agregar trabajador** o **Agregar pérdida**) y, salvo Proveedores, un selector de periodo con **Este mes**, **Mes anterior**, **Este semestre**, **Este año**, **Todo** y **Personalizado**. Las pestañas que ves dependen de tu plan: mira [Planes](/planes/). Cómo se calcula cada cifra, quién puede hacer qué y el uso sin conexión están en [Finanzas](/numeros/finanzas/).
+
+## Ventas
+
+Aquí registras lo que vendes, a su precio real: leche al acopio, queso en la plaza, un viaje de plátano. Una venta puede salir de un lote de Producción (y entonces descuenta lo que el lote tiene disponible) o ser una venta directa.
+
+<Shot
+  title="Finanzas, pestaña Ventas"
+  hint="Pestaña Ventas con las tarjetas Total vendido, Cobrado y Por cobrar, los gráficos Ventas y cobros y Ventas por producto, y la tabla de ventas con las columnas Fecha, Producto, Cliente, Lote, Cantidad, Precio unit., Total, Por cobrar, Estado, Sede, Notas y Acciones."
+/>
+
+- **Tarjetas:** **Total vendido** (con "Ventas por producto"), **Cobrado** (qué parte del total ya recibiste, con el porcentaje) y **Por cobrar** (lo que todavía te deben, con "Pendiente por producto").
+- **Gráficos:** **Ventas y cobros** compara lo vendido con el dinero recibido; **Ventas por producto** muestra qué vendes más.
+- **Tabla:** **Fecha**, **Producto**, **Cliente**, **Lote**, **Cantidad**, **Precio unit.**, **Total**, **Por cobrar**, **Estado** (**Pagada**, **Parcial** o **Pendiente**), **Sede**, **Notas** y **Acciones**. Usa **Buscar ventas…** o los filtros de cada columna, y **Limpiar filtros** para volver a ver todo.
+
+### Registrar una venta
+
+<Steps title="Agregar una venta">
+  <Step title="Abre la pestaña Ventas">En Finanzas, toca **Ventas**.</Step>
+  <Step title="Toca Agregar venta">Se abre la ventana **Nueva venta**.</Step>
+  <Step title="Completa los datos">
+    Si la venta salió de un lote, elígelo en **Lote de producción**: el producto y la unidad se
+    llenan solos y ves cuánto queda disponible.
+  </Step>
+  <Step title="Guarda">La app muestra "Venta de Queso registrada" (con tu producto).</Step>
+</Steps>
+
+También puedes llegar desde Producción: al registrar la salida de un lote con motivo **Venta**, el botón **Registrar venta** te trae aquí con la venta de ese lote lista para completar. Mira [Producción](/finca/produccion/).
+
+<Fields title="Datos de una venta">
+<Field name="Fecha" tag="Obligatorio">El día de la venta. Hoy, si no la cambias. Define en qué periodo cuenta el ingreso.</Field>
+<Field name="Producto" tag="Obligatorio">Lo que vendiste, por ejemplo "Leche" o "Queso campesino". Si eliges un lote, se llena con su producto y lo puedes cambiar.</Field>
+<Field name="Cantidad" tag="Obligatorio">
+
+Cuánto vendiste. Debe ser mayor que 0. Si la venta es de un lote, no puede pasar de lo que el lote tiene disponible: debajo ves "Disponible en el lote: 120 L". Ejemplo: un lote de 200 L del que ya vendiste 80 L te deja vender hasta 120 L.
+
+</Field>
+<Field name="Precio unitario" tag="Obligatorio">El precio de cada unidad, en pesos. No puede ser negativo. Ejemplo: $ 2.000 por litro.</Field>
+<Field name="Total" tag="Automático">Cantidad por precio unitario. Ejemplo: 50 L a $ 2.000 dan $ 100.000.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
+<Field name="Campos opcionales" tag="Opcional">Cliente, Lote de producción, Unidad, Notas.</Field>
+</Fields>
+
+Mensajes que puedes ver al guardar: "La fecha es obligatoria.", "El producto es obligatorio.", "La cantidad debe ser mayor que 0.", "El precio no puede ser negativo." y "El lote LOT-012 solo tiene 120 disponible para vender."
+
+### Editar o eliminar una venta
+
+En la columna **Acciones**, el lápiz abre **Editar venta** (la app confirma "Venta de Queso actualizada") y la papelera abre **Eliminar venta**: "¿Seguro que quieres eliminar la venta de Queso por $ 100.000?". Úsalo solo si la registraste por error: también quita sus cobros, su ingreso y lo que descontó del lote. Al confirmar verás "Venta de Queso eliminada".
+
+## Cobros y pagos
+
+Una venta se cobra, y un gasto o una compra se pagan, de una vez o en abonos. En las tablas de **Ventas**, **Gastos** y **Compras**, la columna **Por cobrar** o **Por pagar** muestra el saldo (o **Cobrada** / **Pagado** / **Pagada** cuando ya no queda nada). Tócala para abrir la ventana de cobros o pagos de ese registro, por ejemplo "Cobros · Venta: Queso".
+
+<Shot
+  title="Ventana de cobros de una venta"
+  hint="Ventana Cobros · Venta: Queso con Valor, Cobrado y Pendiente arriba, la lista de cobros con fecha, medio y valor, y el formulario Valor del cobro, Fecha, Medio y Notas."
+/>
+
+Arriba ves el **Valor** del registro, lo **Cobrado** o **Pagado** y lo **Pendiente**, y la lista de cobros o pagos ya hechos con su fecha y medio.
+
+<Fields title="Registrar un cobro o un pago">
+<Field name="Valor del cobro (o Valor del pago)" tag="Obligatorio">
+
+Cuánto recibiste o pagaste. Empieza en lo pendiente, así que para saldar todo solo guardas. Debe ser mayor que 0 y no puede pasar del saldo: "Supera el saldo pendiente ($ 80.000)." Ejemplo: una venta de $ 200.000 con un abono de $ 120.000 deja $ 80.000 por cobrar.
+
+</Field>
+<Field name="Fecha" tag="Obligatorio">El día en que entró o salió el dinero. Hoy, si no la cambias. Define en qué periodo cuenta en **Dinero que ya se movió**.</Field>
+<Field name="Medio" tag="Obligatorio">**Efectivo**, **Transferencia** u **Otro**.</Field>
+<Field name="Campos opcionales" tag="Opcional">Notas.</Field>
+</Fields>
+
+Al guardar verás, por ejemplo, "Cobro de $ 80.000 registrado". Cuando el saldo llega a 0, el formulario ya no aparece. El Administrador puede borrar un cobro o un pago con la papelera de su fila ("Cobro eliminado" o "Pago eliminado").
+
+## Gastos
+
+Aquí registras lo que pagas y no entra por otro módulo: salarios, jornales, contratistas, el veterinario, el laboratorio, el transporte y los gastos generales. Las compras de animales y los costos de siembra ya entran solos desde sus módulos, y lo que compras a un proveedor va en [Compras](#compras): no los registres aquí otra vez.
+
+- **Tarjetas:** **Total gastado** (con "Por categoría"), **Pagado** (con el porcentaje del total) y **Por pagar** (con "Pendiente por categoría").
+- **Gráficos:** **Gastos y pagos** compara lo registrado con lo pagado; **Gastos por categoría** muestra cuánto va a cada una.
+- **Tabla:** **Fecha**, **Periodo**, **Categoría**, **Descripción**, **Trabajador**, **Proveedor**, **Lote**, **Eventos de salud**, **Valor**, **Por pagar**, **Sede**, **Notas** y **Acciones**, con **Buscar gastos…** y filtros por columna.
+
+### Registrar un gasto
+
+Toca **Agregar gasto**, completa la ventana **Nuevo gasto** y guarda. La app confirma, por ejemplo, "Gasto Jornal de ordeño registrado".
+
+<Fields title="Datos de un gasto">
+<Field name="Categoría" tag="Obligatorio">
+
+**Salario**, **Jornal**, **Pago a contratista**, **Servicio veterinario**, **Diagnóstico y laboratorio**, **Transporte**, **Hospitalización** o **Gasto general**. Las tres primeras son gastos de personal y suman en **Personal**; las demás suman en **Otros gastos**.
+
+</Field>
+<Field name="Descripción" tag="Obligatorio">Qué pagaste, por ejemplo "Jornal de ordeño" o "Flete a la plaza".</Field>
+<Field name="Fecha" tag="Obligatorio">El día del gasto. Define en qué periodo cuenta.</Field>
+<Field name="Valor" tag="Obligatorio">Cuánto costó, mayor que 0. Ejemplo: $ 80.000.</Field>
+<Field name="Trabajador" tag="Obligatorio">
+
+Solo en **Salario**, **Jornal** y **Pago a contratista**: a quién le pagaste. Solo aparecen los trabajadores de **Personal** que tienen un usuario de TerraCore (mira [Personal](#personal)). En las demás categorías es opcional.
+
+</Field>
+<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
+<Field name="Campos opcionales" tag="Opcional">Período desde, Período hasta (solo en gastos de personal), Lote de producción, Eventos de salud atendidos, Notas.</Field>
+</Fields>
+
+Dos vínculos cambian dónde cuenta el gasto:
+
+- **Lote de producción:** "Ligado a un lote, entra en su costo y cuenta al vender el lote, no como gasto del mes." Ejemplo: el jornal de la cosecha de un lote de café se suma al costo de ese lote.
+- **Eventos de salud atendidos:** si una jornada del veterinario cubrió varios animales, registra el gasto una vez y elige sus vacunaciones: se reparte entre ellas para su costo directo.
+
+Mensajes que puedes ver al guardar: "La descripción es obligatoria.", "La fecha es obligatoria.", "El valor debe ser mayor que 0.", "Para un gasto de personal debes seleccionar el trabajador." y "El fin del período no puede ser anterior al inicio."
+
+Para editar o eliminar usa los botones de **Acciones**. Al eliminar, la app pregunta en **Eliminar gasto** y te recuerda: "Úsalo solo si lo registraste por error: también quita sus pagos del flujo de caja."
+
+## Compras
+
+Aquí registras lo que le compras a un proveedor, con su factura: diez bultos de concentrado, un lote de vacunas, la sal del mes. Cada compra puede tener varios ítems y, si un ítem es un insumo de tu inventario, al recibir la compra el insumo entra a tu stock solo.
+
+<Shot
+  title="Finanzas, pestaña Compras"
+  hint="Pestaña Compras con los gráficos Compras y pagos y Compras por proveedor, y la tabla de compras con las columnas Fecha, Proveedor, Factura, Ítems, Detalle, Total, Estado, Por pagar, Sede, Notas y Acciones."
+/>
+
+- **Gráficos:** **Compras y pagos** compara lo comprado con el dinero pagado; **Compras por proveedor** muestra a quién le compras más, con el valor y el número de compras.
+- **Tabla:** **Fecha**, **Proveedor**, **Factura**, **Ítems**, **Detalle** (cada línea con su cantidad y su costo), **Total**, **Estado**, **Por pagar**, **Sede**, **Notas** y **Acciones**, con **Buscar compras…** y filtros por columna.
+
+Comprar no es un gasto: lo que pagas sale de caja en la fecha de cada pago, y lo que falta queda en **Debes** del Resumen. El insumo cuenta como gasto cuando se consume. Mira [Cómo se calculan las cifras](/numeros/finanzas/#cómo-se-calculan-las-cifras).
+
+### Registrar una compra
+
+Para comprar necesitas al menos un proveedor activo: mientras no lo tengas, **Agregar compra** no se puede usar y la lista te dice "Registra primero un proveedor activo para poder cargar compras." Mira [Proveedores](#proveedores).
+
+<Steps title="Agregar una compra">
+  <Step title="Toca Agregar compra">
+    En la pestaña **Compras** se abre la ventana **Nueva compra**.
+  </Step>
+  <Step title="Elige el proveedor y escribe la factura">
+    Completa **Proveedor**, **Fecha** y **Número de factura**, y elige el **Estado**.
+  </Step>
+  <Step title="Agrega los ítems">
+    Por cada cosa que compraste escribe la **Descripción** (o elige el **Insumo vinculado**), la
+    **Cantidad** y el **Costo unitario**. Con **Agregar ítem** sumas otra línea y con **Quitar** la
+    borras. Abajo ves el **Total de la compra**.
+  </Step>
+  <Step title="Guarda">La app confirma "Compra registrada".</Step>
+</Steps>
+
+<Fields title="Datos de una compra">
+<Field name="Proveedor" tag="Obligatorio">A quién le compraste. Solo aparecen los proveedores activos.</Field>
+<Field name="Fecha" tag="Obligatorio">El día de la compra. Hoy, si no la cambias.</Field>
+<Field name="Número de factura" tag="Obligatorio">El número de la factura del proveedor, por ejemplo `FV-1024`.</Field>
+<Field name="Estado" tag="Obligatorio">
+
+**Pendiente** (aún no llega), **Recibida**, **Pagada** o **Cancelada**. Empieza en **Pendiente**. "Recibida o pagada, cada línea con insumo entra al inventario a su costo y ya no se puede cambiar. Pagada registra el pago de lo que falte, con fecha de hoy." Una compra **Cancelada** sigue en la lista, pero ya no queda por pagar.
+
+</Field>
+<Field name="Ítems de la compra" tag="Obligatorio">
+
+Cada línea lleva **Cantidad** (mayor que 0) y **Costo unitario**, y una **Descripción** si no la vinculas a un insumo. El **Subtotal** es cantidad por costo unitario. Ejemplo: 10 bultos a $ 40.000 y 2 bultos a $ 55.000 suman $ 510.000.
+
+</Field>
+<Field name="Insumo vinculado" tag="Opcional">
+
+El insumo de [Insumos](/finca/insumos/) que compraste. Al pasar la compra a **Recibida** o **Pagada**, su cantidad se suma al stock y su costo unitario pasa a ser el de la compra. Con **Sin vincular**, la línea no mueve el inventario.
+
+</Field>
+<Field name="Sede" tag="Automático">Empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
+<Field name="Campos opcionales" tag="Opcional">Notas.</Field>
+</Fields>
+
+Mensajes que puedes ver al guardar: "Selecciona el proveedor de la compra.", "La fecha de la compra es obligatoria.", "Número de factura: este campo es obligatorio.", "Descripción del ítem: este campo es obligatorio." y "Cada ítem necesita una cantidad mayor a cero y un costo unitario válido." Si la compra ya se recibió y quieres cambiar sus ítems, verás "La compra ya se recibió y sus líneas entraron al inventario: no se pueden cambiar. Registra un ajuste de stock si hace falta."
+
+### Pagar, editar o eliminar una compra
+
+- **Pagar:** toca el saldo de la columna **Por pagar** y registra el pago, completo o en abonos, como en [Cobros y pagos](#cobros-y-pagos). Al pasar la compra a **Pagada**, TerraCore registra solo el pago de lo que faltaba.
+- **Editar:** el lápiz abre **Editar compra** ("Compra actualizada").
+- **Eliminar:** la papelera abre **Eliminar compra**: "¿Seguro que quieres eliminar la compra de Agroinsumos El Llano por $ 510.000?". Úsalo solo si la registraste por error. Al confirmar verás "Compra eliminada".
+
+## Proveedores
+
+Aquí guardas a quién le compras: el almacén agropecuario, el laboratorio, el que te vende la sal. Los proveedores son de toda tu empresa, no de una sede: los ves igual en cualquier sede y esta lista no cambia con el periodo ni suma valores por sí sola.
+
+<Shot
+  title="Finanzas, pestaña Proveedores"
+  hint="Pestaña Proveedores con los gráficos Estado de proveedores y Compras por proveedor, y la tabla con las columnas Nombre, NIT, Contacto, Teléfono, Correo, Dirección, Estado, Notas y Acciones."
+/>
+
+- **Gráficos:** **Estado de proveedores** (activos e inactivos) y **Compras por proveedor**, con lo comprado frente a lo pagado a cada uno.
+- **Tabla:** **Nombre**, **NIT**, **Contacto**, **Teléfono**, **Correo**, **Dirección**, **Estado** (**Activo** o **Inactivo**), **Notas** y **Acciones**, con **Buscar proveedores…**.
+
+Toca **Agregar proveedor**, completa la ventana **Nuevo proveedor** y guarda. La app confirma "Proveedor Agroinsumos El Llano agregado".
+
+<Fields title="Datos de un proveedor">
+  <Field name="Nombre" tag="Obligatorio">
+    Cómo se llama, por ejemplo "Agroinsumos El Llano".
+  </Field>
+  <Field name="NIT" tag="Obligatorio">
+    El NIT del proveedor, por ejemplo 900123456-7.
+  </Field>
+  <Field name="Contacto" tag="Obligatorio">
+    La persona con la que hablas, por ejemplo "Marta Gómez".
+  </Field>
+  <Field name="Teléfono" tag="Obligatorio">
+    Su número, por ejemplo 310 555 1234.
+  </Field>
+  <Field name="Correo" tag="Obligatorio">
+    Su correo, por ejemplo ventas@agroinsumos.co.
+  </Field>
+  <Field name="Dirección" tag="Obligatorio">
+    Dónde queda, por ejemplo "Calle 10 # 5-20, Villavicencio".
+  </Field>
+  <Field name="Campos opcionales" tag="Opcional">
+    Notas, Proveedor activo.
+  </Field>
+</Fields>
+
+La casilla **Proveedor activo** viene marcada. Desmárcala cuando ya no le compres a ese proveedor: deja de aparecer al registrar compras nuevas, pero sus compras se conservan.
+
+Mensajes que puedes ver al guardar: "El nombre del proveedor es obligatorio." y, si falta otro dato, el nombre del campo seguido de "este campo es obligatorio", por ejemplo "NIT: este campo es obligatorio."
+
+Para editar usa el lápiz (**Editar proveedor**, "Proveedor Agroinsumos El Llano actualizado"). Para eliminar, la papelera abre **Eliminar proveedor**: "¿Seguro que quieres eliminar a Agroinsumos El Llano de tus proveedores?". Úsalo solo si lo creaste por error o ya no trabajas con él: las compras registradas con ese proveedor se conservan.
+
+## Personal
+
+Aquí llevas a las personas que trabajan en tu finca, las horas que trabajan y lo que te cuestan.
+
+<Shot
+  title="Finanzas, pestaña Personal"
+  hint="Pestaña Personal con las tarjetas Personal activo, Horas registradas y Costo de personal, los gráficos Horas trabajadas y Gastos de personal, la tabla Horas trabajadas con el botón Registrar horas y las tarjetas de Trabajadores con foto, cargo y acciones."
+/>
+
+- **Tarjetas:** **Personal activo** (activos e inactivos), **Horas registradas** (por trabajador) y **Costo de personal** (lo pagado en salarios, jornales y contratistas, por trabajador).
+- **Gráficos:** **Horas trabajadas** por mes y por trabajador, y **Gastos de personal** por trabajador.
+- **Horas trabajadas:** la tabla con **Fecha**, **Trabajador**, **Actividad**, **Lote**, **Evento de salud**, **Horas**, **Sede**, **Notas** y **Acciones**. Junta las horas que registras aquí con las que se anotaron en lotes de [Producción](/finca/produccion/) y en [Salud Animal](/finca/salud-animal/). Estas últimas se editan en su módulo.
+- **Trabajadores:** una tarjeta por persona, con su foto, su cargo, lo pagado y sus horas. Este listado no cambia con el periodo.
+
+Las horas son un dato de seguimiento: no suman como gasto. Lo que cuesta el trabajo es el pago que registras en **Gastos**.
+
+### Tus trabajadores
+
+Los usuarios activos de tu cuenta aparecen solos como trabajadores, con su nombre, documento y teléfono. Puedes agregar otro con **Agregar trabajador**: se abre **Nuevo trabajador**.
+
+<Fields title="Datos de un trabajador">
+<Field name="Usuario en TerraCore" tag="Obligatorio">
+
+La persona de [Usuarios](/equipo/usuarios/) que es este trabajador. Si no eliges uno, la app dice "Debes seleccionar un usuario registrado en Usuarios." Al elegirlo, el nombre se llena solo.
+
+</Field>
+<Field name="Nombre" tag="Obligatorio">Cómo lo llamas en la finca, por ejemplo "Don Luis".</Field>
+<Field name="Forma de pago" tag="Obligatorio">**Salario**, **Jornal** o **Contratista**.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
+<Field name="Campos opcionales" tag="Opcional">Pago acordado, Documento, Teléfono, Estado (Activo o Inactivo), Notas.</Field>
+</Fields>
+
+Al guardar verás "Trabajador Don Luis agregado" o "actualizado". Si eliminas un trabajador, sus gastos y sus horas registradas se conservan.
+
+### Registrar horas
+
+El botón **Registrar horas** aparece en la tabla de horas cuando ya tienes trabajadores. En la ventana completa:
+
+<Fields title="Datos de un registro de horas">
+  <Field name="Trabajador" tag="Obligatorio">
+    Quién trabajó.
+  </Field>
+  <Field name="Fecha" tag="Obligatorio">
+    El día que trabajó.
+  </Field>
+  <Field name="Horas" tag="Obligatorio">
+    Más de 0 y hasta 24. Ejemplo: 8.
+  </Field>
+  <Field name="Actividad" tag="Obligatorio">
+    Qué hizo, por ejemplo "Limpieza de potrero".
+  </Field>
+  <Field name="Sede" tag="Automático">
+    Con una sola sede, TerraCore la elige sola.
+  </Field>
+  <Field name="Campos opcionales" tag="Opcional">
+    Notas.
+  </Field>
+</Fields>
+
+La app confirma "Horas registradas".
+
+### Quién puede recibir horas y pagos
+
+Para registrarle horas o un gasto de personal, el trabajador tiene que cumplir cuatro condiciones. Si falta una, la app te dice cuál:
+
+| Condición                                                   | Mensaje si no se cumple                                                            |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Está vinculado a un usuario de TerraCore.                   | "El trabajador debe estar vinculado a un usuario registrado en Usuarios."          |
+| Ese usuario está activo.                                    | "El usuario vinculado no está activo o no existe en Usuarios."                     |
+| Ese usuario ya entró alguna vez a TerraCore.                | "Este usuario aún no ha ingresado al sistema (sin inicio de sesión registrado)."   |
+| Ya tiene horas registradas en Producción o en Salud Animal. | "Este usuario no tiene horas de trabajo registradas en Producción o Salud Animal." |
+
+## Pérdidas
+
+Aquí anotas lo que se perdió y cuánto calculas que te costó: un ternero que murió, leche que se dañó, un robo de herramienta, la cosecha que se llevó una granizada. Las pérdidas del periodo ya van incluidas en el total de gastos del Resumen y bajan tu resultado.
+
+<Shot
+  title="Finanzas, pestaña Pérdidas"
+  hint="Pestaña Pérdidas con los gráficos Pérdidas y Pérdidas por causa, y la tabla con las columnas Fecha, Causa, Descripción, Valor estimado, Cantidad, Vinculado a, Responsable, Sede y Acciones."
+/>
+
+- **Gráficos:** **Pérdidas**, con el valor estimado de cada mes, y **Pérdidas por causa**, con la participación, el valor y el número de registros de cada causa.
+- **Tabla:** **Fecha**, **Causa**, **Descripción**, **Valor estimado**, **Cantidad**, **Vinculado a** (el animal, el lote o el insumo que elegiste), **Responsable** (quién la registró), **Sede** y **Acciones**, con **Buscar pérdidas…**. Arriba ves cuántos registros hay y su total.
+
+Toca **Agregar pérdida**, completa la ventana **Nueva pérdida** y guarda. La app confirma "Pérdida registrada".
+
+<Fields title="Datos de una pérdida">
+<Field name="Causa" tag="Obligatorio">**Enfermedad**, **Mortalidad**, **Desperdicio**, **Robo**, **Clima** u **Otro**. Empieza en **Enfermedad**.</Field>
+<Field name="Fecha" tag="Obligatorio">El día en que ocurrió. Define en qué periodo cuenta.</Field>
+<Field name="Valor estimado" tag="Obligatorio">
+
+Lo que calculas que costó, mayor que 0. Ejemplo: tres terneros perdidos a $ 400.000 cada uno son $ 1.200.000.
+
+</Field>
+<Field name="Cantidad" tag="Obligatorio">Cuánto se perdió, por ejemplo 3 (terneros) o 40 (litros).</Field>
+<Field name="Sede" tag="Automático">Empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
+<Field name="Campos opcionales" tag="Opcional">Animal, Lote de producción, Insumo, Descripción.</Field>
+</Fields>
+
+Mensajes que puedes ver al guardar: "La fecha de la pérdida es obligatoria.", "Cantidad: este campo es obligatorio." y "El valor estimado debe ser mayor a cero."
+
+Vincular la pérdida a un animal, un lote o un insumo te sirve para saber de qué fue; no cambia el estado del animal ni el stock. Si un animal murió, dalo de baja en [Animales](/finca/animales/), y si se dañó un insumo, registra su salida en [Insumos](/finca/insumos/).
+
+Para editar usa el lápiz (**Editar pérdida**, "Pérdida actualizada"). Para eliminar, la papelera abre **Eliminar pérdida**: "¿Seguro que quieres eliminar la pérdida por Mortalidad de $ 1.200.000?". Úsalo solo si la registraste por error: también quita su valor del estado de resultados. Al confirmar verás "Pérdida eliminada".

@@ -9,7 +9,15 @@ interface Props {
   disabled?: boolean;
   class?: string;
 }
-const { href, icon, tone = 'accent', size = 'sm', disabled = false, class: className, ...rest } = Astro.props;
+const {
+  href,
+  icon,
+  tone = 'accent',
+  size = 'sm',
+  disabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
 const Tag = href ? 'a' : 'button';
 const external = href && /^https?:/.test(href);
 ---
@@ -60,5 +68,9 @@ const external = href && /^https?:/.test(href);
   .s-xs {
     font-size: var(--text-xs);
   }
-  .disabled { cursor: wait; opacity: 0.6; pointer-events: none; }
+  .disabled {
+    cursor: wait;
+    opacity: 0.6;
+    pointer-events: none;
+  }
 </style>

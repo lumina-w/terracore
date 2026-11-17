@@ -1,28 +1,27 @@
 ---
+import Eyebrow from '@atoms/Eyebrow.astro';
 import Icon from '@atoms/Icon.astro';
+import { LAST_REVIEWED, longDate } from '@utils/constants';
 
-// Astro port of the dashboard PageHeader: eyebrow, title, description and actions.
+// Astro port of the dashboard PageHeader. Every page uses it the same way: category,
+// title, short description and the date the guide was last reviewed, plus optional actions.
 interface Props {
+  category: string;
   title: string;
-  description?: string;
-  eyebrow?: string;
-  eyebrowIcon?: string;
+  description: string;
 }
-const { title, description, eyebrow, eyebrowIcon } = Astro.props;
+const { category, title, description } = Astro.props;
 ---
 
 <div class="head" data-tour-target="page-header">
   <div class="titles">
+    <span class="category"><Eyebrow>{category}</Eyebrow></span>
     <h1>{title}</h1>
-    {description && <p class="description">{description}</p>}
-    {
-      eyebrow && (
-        <span class="eyebrow">
-          {eyebrowIcon && <Icon name={eyebrowIcon} size={14} />}
-          {eyebrow}
-        </span>
-      )
-    }
+    <p class="description">{description}</p>
+    <span class="eyebrow">
+      <Icon name="calendar-days" size={14} />
+      {`Actualizada el ${longDate(LAST_REVIEWED)}`}
+    </span>
   </div>
   <div class="actions"><slot /></div>
 </div>
@@ -41,6 +40,9 @@ const { title, description, eyebrow, eyebrowIcon } = Astro.props;
     gap: 6px;
     min-width: 0;
     flex: 1;
+  }
+  .category {
+    margin-bottom: 2px;
   }
   .eyebrow {
     display: flex;

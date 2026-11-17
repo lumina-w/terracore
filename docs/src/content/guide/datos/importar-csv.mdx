@@ -1,35 +1,35 @@
 ---
-title: 'Importar datos desde CSV'
-summary: 'Carga de una vez tus animales, cultivos, insumos, lotes y vacunas desde un archivo CSV, con vista previa y revisión por fila.'
+title: 'Importar y exportar datos'
+summary: 'Carga de una vez tus registros desde un archivo CSV o Excel, con vista previa y revisión por fila, y exporta tus listados a CSV con la aprobación del administrador.'
 icon: 'file-up'
 ---
 
-Si ya llevas tu finca en Excel o en un cuaderno, no tienes que escribir todo de nuevo. La importación te deja cargar decenas o cientos de registros en un solo paso, usando un archivo CSV. Es la forma más rápida de arrancar con TerraCore el primer día.
+Si ya llevas tu finca en Excel o en un cuaderno, no tienes que escribir todo de nuevo. La importación te deja cargar decenas o cientos de registros en un solo paso, desde un archivo CSV o un libro de Excel (.xlsx). Es la forma más rápida de arrancar con TerraCore el primer día.
 
 Antes de guardar nada, la app te muestra una vista previa y te marca fila por fila qué está bien y qué hay que corregir. Así no pierdes tiempo ni ensucias tus datos.
 
 <Notice tone="info">
-  Hoy la importación solo acepta archivos **CSV**. Los archivos de Excel (.xlsx) todavía no se
-  pueden cargar directamente: primero guárdalos como CSV. Además, el plan Semilla no incluye
-  exportar datos a CSV (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
+  Puedes subir un **CSV** o un **Excel (.xlsx)**. Para sacar tus registros a un archivo, mira
+  [Exportar a CSV](#exportar-a-csv) al final de esta página.
 </Notice>
 
 <Notice tone="warning">
-  Necesitas tener tu sede creada para importar: sin sede, la app no te deja importar CSV en ningún
+  Necesitas tener tu sede creada para importar: sin sede, la app no te deja importar en ningún
   módulo. Mira [Tu sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
 ## Quién puede importar y dónde
 
-Solo el rol **Administrador** puede importar. El botón **Importar CSV** no aparece para el Operario. Cada módulo tiene su propio botón, en la parte de arriba de su pantalla:
+Solo el rol **Administrador** puede importar. El botón **Importar CSV o Excel** no aparece para el Operario ni para el Colaborador. Cada módulo tiene su propio botón, en la parte de arriba de su pantalla:
 
-| Módulo                                                         | ¿Se puede importar?              | Si hay filas con error                                                    |
-| -------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------- |
-| [Animales](/finca/animales/)                                   | <Badge tone="success">Sí</Badge> | Todo o nada: si el servidor encuentra un error, no se guarda ninguna fila |
-| [Cultivos](/finca/cultivos/)                                   | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
-| [Insumos](/finca/insumos/)                                     | <Badge tone="success">Sí</Badge> | Parcial: se guardan las filas válidas y se reportan las demás             |
-| [Producción](/finca/produccion/)                               | <Badge tone="success">Sí</Badge> | Parcial                                                                   |
-| [Salud Animal](/finca/salud-animal/) (historial de vacunación) | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
+| Módulo                                                        | ¿Se puede importar?              | Si hay filas con error                                                    |
+| ------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------- |
+| [Animales](/finca/animales/)                                  | <Badge tone="success">Sí</Badge> | Todo o nada: si el servidor encuentra un error, no se guarda ninguna fila |
+| [Cultivos](/finca/cultivos/)                                  | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
+| [Insumos](/finca/insumos/)                                    | <Badge tone="success">Sí</Badge> | Parcial: se guardan las filas válidas y se reportan las demás             |
+| [Herramientas](/finca/herramientas/)                          | <Badge tone="success">Sí</Badge> | Parcial                                                                   |
+| [Producción](/finca/produccion/)                              | <Badge tone="success">Sí</Badge> | Parcial                                                                   |
+| [Salud Animal](/finca/salud-animal/) (historiales sanitarios) | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
 
 No se importan: movimientos de stock, sedes, usuarios ni Finanzas.
 
@@ -41,24 +41,29 @@ No se importan: movimientos de stock, sedes, usuarios ni Finanzas.
 Entra al módulo donde quieres cargar datos, por ejemplo **Animales**.
 
 </Step>
-<Step title="Toca Importar CSV">
+<Step title="Toca Importar CSV o Excel">
 
-Se abre una ventana para elegir el archivo. También puedes arrastrarlo y soltarlo.
-
-</Step>
-<Step title="Descarga la plantilla">
-
-Toca **Descargar plantilla**: te baja un archivo con las columnas correctas y dos filas de ejemplo (por ejemplo `plantilla_animales.csv`). Ábrelo, borra las filas de ejemplo y llena las tuyas. Con **Ver especificaciones de columnas** ves, columna por columna, el tipo de dato, un ejemplo y la regla. Las columnas obligatorias llevan un asterisco rojo (\*) y el texto de arriba de la ventana también las nombra.
+Se abre la ventana de importación, por ejemplo **Importar animales desde CSV o Excel**. Arriba te dice qué columnas son obligatorias ("Columnas requeridas: todas excepto..."); las obligatorias llevan un asterisco (\*) con la nota **Columna obligatoria**.
 
 </Step>
-<Step title="Elige tu archivo y revisa la vista previa">
+<Step title="Descarga la plantilla y revisa las columnas">
 
-La app lee tu archivo y te muestra una tabla de 25 filas por página, con una columna de errores por fila. Activa la casilla **Solo errores** (con el número entre paréntesis) para ver solo lo que falla.
+Toca **Descargar plantilla**: te baja un archivo con las columnas en el orden correcto y filas de ejemplo (por ejemplo `plantilla_animales.csv`). Ábrelo, borra las filas de ejemplo y llena las tuyas. Con **Ver especificaciones de columnas** ves, columna por columna, el tipo de dato, la descripción, la regla y un ejemplo.
+
+</Step>
+<Step title="Arrastra o elige tu archivo">
+
+Arrastra el archivo a la zona **Arrastra tu CSV o Excel aquí** o toca **selecciona un archivo**. Verás una barra que dice "Leyendo archivo…" y luego "Validando N filas…".
+
+</Step>
+<Step title="Revisa la vista previa">
+
+La app te dice el nombre del archivo, cuántas filas están listas y cuántas tienen errores, y te muestra una tabla de 25 filas por página. Cada fila dice **OK** o **Error** con el motivo. Activa la casilla **Solo errores** (con el número entre paréntesis) para ver solo lo que falla.
 
 </Step>
 <Step title="Toca Importar N filas">
 
-El botón muestra cuántas filas válidas va a enviar, por ejemplo **Importar 2 filas**. Mientras trabaja dice **Importando…**. Al terminar verás un aviso, como "2 animales importados", y los registros aparecen en la lista.
+El botón muestra cuántas filas válidas va a enviar, por ejemplo **Importar 2 filas**. Mientras trabaja dice **Importando…**. Al terminar se cierra la ventana, verás un aviso como "2 animales importados" y los registros aparecen en la lista.
 
 </Step>
 </Steps>
@@ -70,260 +75,377 @@ El botón muestra cuántas filas válidas va a enviar, por ejemplo **Importar 2 
 
 Dos cosas importantes de la vista previa:
 
-- El botón **Importar N filas** envía **solo las filas válidas**. Las filas con error se quedan por fuera: si las cierras sin corregir, se pierden. Corrige el archivo y vuelve a cargarlo si las necesitas.
-- Si el archivo tiene una columna obligatoria que falta, verás "Falta columna" y el nombre, y no podrás importar hasta arreglarlo. Si está vacío verás "El archivo está vacío o sin datos."
+- El botón **Importar N filas** envía **solo las filas válidas**. Las filas con error se quedan por fuera: si cierras sin corregir, se pierden. Corrige el archivo y vuelve a cargarlo si las necesitas.
+- Si al archivo le falta una columna obligatoria verás, por ejemplo, "Falta columna 'Nombre'." y no podrás importar hasta arreglarlo. Si está vacío verás "El archivo está vacío o sin datos."
 
 ## Cómo debe estar el archivo
 
 Casi todos los problemas vienen de aquí. Revisa estos puntos antes de cargar:
 
-| Tema             | Qué hacer                                                                                                                          | Ejemplo                  |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| Separador        | Las columnas van separadas por **coma**. Un archivo con punto y coma no se entiende: todas las columnas aparecen como faltantes.   | `BOV-001,Lola,Bovino`    |
-| Codificación     | Guarda como **CSV UTF-8** para que las tildes se vean bien (Avícola, Plátano).                                                     | Avícola                  |
-| Fechas           | Formato **AAAA-MM-DD** (año, mes, día con guiones).                                                                                | 2026-03-21               |
-| Decimales        | **Cantidades** hasta 3 decimales y **peso** del animal hasta 2, con coma o punto. En dinero, solo números, sin separador de miles. | 0,5 · 445,5 · 2500000    |
-| Precios y costos | Escribe el número sin símbolo de pesos ni puntos.                                                                                  | 2500000 y no $ 2.500.000 |
-| Mayúsculas       | Los textos de lista (Tipo, Salud, Categoría) se escriben exactamente como la app los muestra.                                      | Bovino, no bovino        |
-| Primera fila     | Los nombres de las columnas, tal como están en la plantilla.                                                                       | ID,Nombre,Tipo,...       |
+| Tema             | Qué hacer                                                                                                                                                                              | Ejemplo                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Tipo de archivo  | **CSV** o **Excel (.xlsx)**. No se aceptan archivos .xls (Excel 97-2003) ni .xlsm (con macros).                                                                                        | animales.xlsx            |
+| Excel            | Se lee solo la primera hoja. Hasta 5 MB y 5.000 filas. Las fórmulas no se calculan: se toma el valor que Excel guardó.                                                                 | Hoja 1                   |
+| Separador en CSV | Las columnas van separadas por **coma**. Un archivo con punto y coma no se entiende: todas las columnas aparecen como faltantes.                                                       | `BOV-001,Lola,Bovino`    |
+| Codificación     | Guarda el CSV como **CSV UTF-8** para que las tildes se vean bien (Avícola, Plátano).                                                                                                  | Avícola                  |
+| Fechas           | Formato **AAAA-MM-DD** (año, mes, día con guiones), no DD/MM/AAAA.                                                                                                                     | 2026-03-21               |
+| Decimales        | Con **coma**, sin puntos de miles ni unidades. En un CSV, un número con decimales va entre comillas porque la coma también separa columnas. En Excel, escríbelo como un número normal. | "445,50" · 2500000       |
+| Precios y costos | Solo el número, sin símbolo de pesos ni puntos. Escribe 0 si no tuvo costo: una celda vacía no vale.                                                                                   | 2500000 y no $ 2.500.000 |
+| Listas           | Los textos de lista (Tipo, Salud, Unidad) se escriben como la app los muestra.                                                                                                         | Bovino                   |
+| Primera fila     | Los nombres de las columnas, tal como están en la plantilla.                                                                                                                           | ID,Nombre,Tipo,...       |
 
-Si trabajas en Excel con configuración de Colombia, "Guardar como" puede crear un CSV separado por punto y coma. Elige **CSV UTF-8 (delimitado por comas)**. Si no la ves, abre el archivo en un editor de texto y reemplaza los `;` por `,`.
+Si trabajas en Excel, lo más fácil es subir directamente el archivo .xlsx. Si prefieres CSV, en "Guardar como" elige **CSV UTF-8 (delimitado por comas)**.
+
+## Columnas que comparten todos los módulos
+
+- **ID**: el código del registro con el formato `PREFIJO-NNN` (tres letras, un guion y tres dígitos, por ejemplo `BOV-001`). El prefijo debe coincidir con la columna **Tipo**, y el código no puede existir ya ni repetirse en el archivo. En Animales, Cultivos e Insumos es obligatorio; en Producción la columna va vacía porque el código lo asigna el sistema. Los archivos que traen la columna con el nombre viejo **Código** también se leen.
+- **Sede**: el nombre exacto de una sede registrada (no importan mayúsculas ni tildes), que no esté desactivada. Si la dejas vacía se usa tu sede.
+- **Ubicación**: el lugar dentro de la sede (Potrero 1, Bodega 1, Lote 3). Si la sede todavía no tiene esa ubicación, se le agrega.
+- **Notas**: opcional.
+- **Fecha creación**: la asigna el sistema al importar. No la llenes.
 
 ## Qué columnas acepta cada módulo
-
-Todos los módulos tienen una columna opcional **Sede**: escribe el nombre exacto de una sede que ya hayas creado (no importan las mayúsculas). Si no coincide, la fila muestra el error "Columna Sede" con el nombre. Si la dejas vacía, se usa tu sede (ver [Sedes](/equipo/sedes/)).
 
 ### Animales
 
 Plantilla: `plantilla_animales.csv`. Es todo o nada.
 
-<Fields title="Columnas de Animales" subtitle="Escríbelas en este orden">
+<Fields title="Columnas de Animales" subtitle="En el orden de la plantilla">
+  <Field name="ID" tag="Obligatorio">
+    El código del animal, con el prefijo de su tipo: BOV (Bovino), POR (Porcino), OVI (Ovino), CAP
+    (Caprino), EQU (Equino), AVI (Avícola) u OTR (Otro). Ejemplo: `BOV-001`.
+  </Field>
   <Field name="Nombre" tag="Obligatorio">
-    Cómo llamas al animal. Ejemplo: Lola.
+    Hasta 255 caracteres. Es el nombre con el que otros módulos enlazan al animal (la Madre de otro
+    animal, Salud Animal y los lotes de Producción), así que conviene que no se repita. Ejemplo:
+    Lola.
   </Field>
   <Field name="Tipo" tag="Obligatorio">
-    Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro, con la primera letra en mayúscula.
-    Ejemplo: Bovino.
+    Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. Ejemplo: Bovino.
   </Field>
   <Field name="Raza" tag="Obligatorio">
-    La raza. Ejemplo: Holstein.
+    Una raza de la lista de su tipo (por ejemplo Holstein, Normando, Gyr, Brahman, Nelore, Cebú o
+    Shorthorn en Bovino). Solo el tipo Otro acepta texto libre, hasta 100 caracteres.
   </Field>
-  <Field name="Nacimiento" tag="Obligatorio">
-    Fecha de nacimiento en formato AAAA-MM-DD, que no sea futura. Ejemplo: 2024-03-21.
+  <Field name="Sexo" tag="Obligatorio">
+    Macho o Hembra.
+  </Field>
+  <Field name="Finalidad" tag="Obligatorio">
+    Una o varias, separadas por coma, de las que aplican a su tipo: Leche, Huevos para consumo,
+    Huevos fértiles, Reproducción, Carne o Fibra. Ejemplo: Leche, Reproducción.
   </Field>
   <Field name="Peso" tag="Obligatorio">
-    Peso en kg, con hasta 2 decimales. Puedes usar coma o punto: 445, 445,5 o 445.5. Escribe solo el
-    número, sin unidad ni texto (445 y no 445 kg).
+    En kg, de 0 a 99.999,99, con hasta 2 decimales y sin unidad. Ejemplo: 445,50.
+  </Field>
+  <Field name="Ubicación" tag="Obligatorio">
+    Dónde está el animal hoy dentro de la sede. Ejemplo: Potrero 1.
   </Field>
   <Field name="Salud" tag="Obligatorio">
-    Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido. También se acepta En_tratamiento.
-    Ejemplo: Saludable.
+    Saludable, En tratamiento, Enfermo o Cuarentena (también se acepta En_tratamiento). Fallecido no
+    se importa: la muerte se registra con **Dar de baja** y el motivo Muerte.
   </Field>
-  <Field name="Ubicacion" tag="Obligatorio">
-    Dónde está el animal. Ejemplo: Establo norte.
+  <Field name="Nacimiento" tag="Obligatorio">
+    En AAAA-MM-DD, que no sea futura. Ejemplo: 2024-03-21.
   </Field>
-  <Field name="Precio_adq" tag="Obligatorio">
-    Precio de adquisición en pesos. Escribe solo el número, sin signo de pesos ni separador de
-    miles. Ejemplo: 2500000.
+  <Field name="Precio adq." tag="Obligatorio">
+    Precio de adquisición en pesos. Escribe 0 si nació en la finca o no tuvo costo. Ejemplo:
+    2500000.
   </Field>
-  <Field name="Fecha_adq" tag="Obligatorio">
-    Fecha en que el animal entró a tu hato, en formato AAAA-MM-DD. No puede ser futura ni anterior
-    al nacimiento. Ejemplo: 2024-04-01.
+  <Field name="Fecha adq." tag="Obligatorio">
+    Cuándo entró a tu hato, en AAAA-MM-DD. No puede ser futura ni anterior al nacimiento. Ejemplo:
+    2024-04-01.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    ID (si lo dejas vacío, TerraCore asigna el código; si lo escribes, tres letras del tipo, un
-    guion y tres dígitos, como `BOV-001`, con el prefijo que corresponde al Tipo, sin repetirse ni
-    existir ya, ni siquiera de un animal eliminado), Notas, Sede.
+    Especie, Sede, Madre, Motivo baja, Fecha baja, Valor venta, Nota baja, Salud previa, Fecha
+    creación, Notas.
   </Field>
 </Fields>
+
+Reglas de las columnas opcionales que conviene saber:
+
+- **Especie** es obligatoria solo en Avícola: Gallina, Codorniz, Pato, Pavo o Ganso. En los demás tipos se ignora.
+- **Madre** es el nombre de una hembra del mismo tipo, nacida antes que la cría, que ya esté en Animales o en una fila anterior del mismo archivo.
+- Para importar un animal que ya salió del hato, llena **Motivo baja** (Venta, Muerte, Beneficio u Otro) junto con **Fecha baja**, **Valor venta** (0 si no fue venta) y **Nota baja**. Si el animal sigue en el hato, deja vacías todas las columnas de baja.
 
 ### Cultivos
 
-Plantilla: `plantilla_cultivos.csv`. Es todo o nada. Acepta los encabezados en español o en inglés, con o sin tildes.
+Plantilla: `plantilla-cultivos.csv`. Es todo o nada.
 
-<Fields title="Columnas de Cultivos" subtitle="Escríbelas en este orden">
-  <Field name="Codigo" tag="Obligatorio">
-    El código del cultivo. Máximo 50 caracteres y no puede repetirse. Ejemplo: `PLA-001`.
+<Fields title="Columnas de Cultivos" subtitle="En el orden de la plantilla">
+  <Field name="ID" tag="Obligatorio">
+    El código del cultivo, con el prefijo de su tipo (por ejemplo FRU para Frutales o BEB para
+    Cultivos para bebidas). Ejemplo: `FRU-001`.
+  </Field>
+  <Field name="Nombre" tag="Obligatorio">
+    Hasta 100 caracteres. Es el nombre con el que Producción enlaza sus lotes. Ejemplo: Plátano.
   </Field>
   <Field name="Tipo" tag="Obligatorio">
-    Plátano, Cacao, Maíz, Café u Otro. Se aceptan también sin tilde y en minúscula. Ejemplo:
-    Plátano.
+    Cereales, Leguminosas de grano, Hortalizas, Frutales, Raíces y tubérculos, Oleaginosas, Cultivos
+    para bebidas, Cultivos azucareros, Forrajeros, Cultivos para fibra, Aromáticas y medicinales,
+    Ornamentales u Otro. Se acepta sin tilde. Ejemplo: Frutales.
   </Field>
   <Field name="Variedad" tag="Obligatorio">
-    La variedad sembrada, hasta 100 caracteres. Ejemplo: Hartón.
-  </Field>
-  <Field name="Hectareas" tag="Obligatorio">
-    Área sembrada, mayor que 0, con punto y hasta 2 decimales. Ejemplo: 2.50.
+    Hasta 100 caracteres. Ejemplo: Hartón.
   </Field>
   <Field name="Siembra" tag="Obligatorio">
-    Fecha de siembra en formato AAAA-MM-DD, que no sea futura. Ejemplo: 2026-01-15.
+    En AAAA-MM-DD, que no sea futura. Ejemplo: 2026-01-15.
+  </Field>
+  <Field name="Hectareas" tag="Obligatorio">
+    Área sembrada, mayor que 0, con coma y hasta 2 decimales. Ejemplo: 2,50.
   </Field>
   <Field name="CostoSiembra" tag="Obligatorio">
-    Lo que costó sembrar el lote, en pesos. Mayor o igual a 0; escribe 0 si no tuvo costo. Ejemplo:
-    450000.
+    En pesos, desde 0. Ejemplo: 450000.
   </Field>
   <Field name="CostoMantenimiento" tag="Obligatorio">
-    El costo del ciclo o mantenimiento, en pesos. Mayor o igual a 0; escribe 0 si no tuvo costo.
-    Ejemplo: 120000.
+    En pesos, desde 0. Ejemplo: 120000.
+  </Field>
+  <Field name="Ubicación" tag="Obligatorio">
+    Dónde está el cultivo dentro de la sede, hasta 100 caracteres. Ejemplo: Lote 3.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Estado (Activo, Cosechado, Perdido u Otro; si lo dejas vacío queda Activo), Notas, Sede.
+    Sede, Estado, MotivoCierre, FechaCierre, CausaPerdida, NotasCierre, PerdidasParciales, Fecha
+    creación, Notas.
   </Field>
 </Fields>
+
+Para importar un ciclo ya cerrado, llena **MotivoCierre** (Cosecha final, Pérdida total, Renovación o erradicación, u Otro) y **FechaCierre**. Con Pérdida total, **CausaPerdida** es obligatoria (Clima, Plaga o enfermedad, u Otra); con Otro, **NotasCierre** es obligatoria. **Estado** vacío queda Activo. En **PerdidasParciales** cada pérdida va como `fecha|área|causa|nota` (por ejemplo `2026-03-02|0,25|Plaga o enfermedad|Sigatoka en la orilla`), varias separadas con punto y coma, y entre todas deben sumar menos que las Hectareas.
 
 ### Insumos
 
-Plantilla: `plantilla_insumos.csv`. Es parcial: se crean las filas válidas y se reportan las que fallan.
+Plantilla: `plantilla_insumos.csv`. Es parcial: se crean las filas válidas y se reportan las que fallan. Cada insumo entra con su stock.
 
-<Fields title="Columnas de Insumos" subtitle="Escríbelas en este orden">
-  <Field name="Nombre" tag="Obligatorio">
-    Ejemplo: Concentrado engorde.
+<Fields title="Columnas de Insumos" subtitle="En el orden de la plantilla">
+  <Field name="ID" tag="Obligatorio">
+    El código con el prefijo de su tipo, por ejemplo ALI (Alimento), MED (Medicamento) o VAC
+    (Vacuna). Ejemplo: `ALI-001`.
   </Field>
-  <Field name="Categoria" tag="Obligatorio">
+  <Field name="Nombre" tag="Obligatorio">
+    Hasta 255 caracteres, sin repetir el de otro insumo de la misma sede. Es el nombre con el que
+    Producción y Salud Animal enlazan el insumo. Ejemplo: Concentrado lechero 18%.
+  </Field>
+  <Field name="Tipo" tag="Obligatorio">
     Alimento, Medicamento, Vacuna, Fertilizante, Pesticida, Combustible, Forraje, Semillas,
-    Limpieza, Suplementos u Otro, exactamente así. Ejemplo: Alimento.
+    Limpieza, Suplementos u Otro. Ejemplo: Alimento.
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
-    Cuánto tienes hoy, con hasta 3 decimales. Ejemplo: 100, 12,5 o 0.125.
-  </Field>
-  <Field name="Minimo" tag="Obligatorio">
-    La cantidad por debajo de la cual quieres que te avise, con hasta 3 decimales. Ejemplo: 20.
+    Lo que tienes hoy, desde 0, con hasta 3 decimales. Queda como el movimiento "Inventario
+    inicial". Ejemplo: 1250,5.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
-    La unidad de medida. Ejemplo: kg.
+    L, kg, unidad, saco, caja, g o ml.
   </Field>
-  <Field name="Proveedor" tag="Obligatorio">
-    A quién se lo compras. Ejemplo: Agroinsumos del Valle.
+  <Field name="Mínimo" tag="Obligatorio">
+    La cantidad por debajo de la cual quieres que te avise, con hasta 3 decimales. Ejemplo: 500.
   </Field>
-  <Field name="UltimaCompra" tag="Obligatorio">
-    Fecha de la última compra en AAAA-MM-DD, que no sea futura. Ejemplo: 2026-09-15.
+  <Field name="Ubicación" tag="Obligatorio">
+    Dónde se guarda dentro de la sede. Ejemplo: Bodega 1.
   </Field>
-  <Field name="CostoUnitario" tag="Obligatorio">
-    Precio de una unidad, sin símbolo ni separador de miles, mayor o igual a 0. Ejemplo: 15000.
+  <Field name="Costo unit." tag="Obligatorio">
+    Costo de cada unidad en pesos, desde 0. Ejemplo: 15000.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    ID (el formato es `INS-001`; si lo dejas vacío, TerraCore asigna el código), Nota, Sede.
+    Proveedor, Contenido por unidad, Unidad del contenido, Sede, Última compra, Fecha creación,
+    Notas.
   </Field>
 </Fields>
 
-La cantidad que escribes se registra como el inventario inicial de ese insumo.
+**Contenido por unidad** y **Unidad del contenido** (ml, cc, ui o g) van juntas: por ejemplo, una caja de vacuna con 200 ml lleva 200 y ml. Así Salud Animal puede descontar una dosis en ml de un stock que guardas en cajas. **Última compra** no puede ser futura.
+
+### Herramientas
+
+Plantilla: `plantilla_herramientas.csv`. Es parcial: se crean las filas válidas y se reportan las que fallan.
+
+<Fields title="Columnas de Herramientas" subtitle="En el orden de la plantilla">
+  <Field name="ID" tag="Obligatorio">
+    El código con el prefijo HER, sin repetir. Ejemplo: `HER-016`.
+  </Field>
+  <Field name="Nombre" tag="Obligatorio">
+    Hasta 255 caracteres. Ejemplo: Tractor New Holland.
+  </Field>
+  <Field name="Condición" tag="Obligatorio">
+    Bueno, Regular, En mantenimiento o Fuera de servicio. Ejemplo: Bueno.
+  </Field>
+  <Field name="Último mantenimiento" tag="Obligatorio">
+    La fecha del último mantenimiento, que no puede ser futura. Ejemplo: 2026-04-01. Finanzas cuenta
+    el costo de ese mantenimiento en el mes de esta fecha.
+  </Field>
+  <Field name="Costo compra" tag="Obligatorio">
+    Lo que pagaste por la herramienta, en pesos. Ejemplo: 85000000.
+  </Field>
+  <Field name="Costo mantenimiento" tag="Obligatorio">
+    Lo que costó el último mantenimiento, en pesos. Ejemplo: 350000.
+  </Field>
+  <Field name="Campos opcionales" tag="Opcional">
+    Sede, Notas.
+  </Field>
+</Fields>
 
 ### Producción
 
-Plantilla: `plantilla_produccion.csv`. Es parcial. Cada fila es un lote de producción. TerraCore genera el código del lote por ti (por ejemplo `LCH-2026-05-01-001`); si tu archivo trae una columna Lote, se ignora.
+Plantilla: `plantilla_produccion.csv`. Es parcial. Cada fila es un lote, y TerraCore le asigna el código según el tipo (por ejemplo `LEC-001`).
 
-<Fields title="Columnas de Producción" subtitle="Escríbelas en este orden">
-  <Field name="Fecha" tag="Obligatorio">
-    El día de la producción en AAAA-MM-DD, que no sea futura. Ejemplo: 2026-05-01.
+<Fields title="Columnas de Producción" subtitle="En el orden de la plantilla">
+  <Field name="ID" tag="Obligatorio">
+    La columna debe estar, pero déjala vacía: el código lo asigna el sistema. Si traes uno, se
+    ignora.
+  </Field>
+  <Field name="Nombre" tag="Obligatorio">
+    Un nombre libre del lote. Ejemplo: Ordeño de la mañana.
+  </Field>
+  <Field name="Rama" tag="Obligatorio">
+    Pecuaria o Agrícola, que coincida con el Tipo.
+  </Field>
+  <Field name="Tipo" tag="Obligatorio">
+    Leche, Huevos, Carnes, Productos apícolas, Fibras animales, Cereales, Leguminosas de grano,
+    Frutas, Hortalizas, Raíces y tubérculos, Café y cacao, Oleaginosas, Cultivos azucareros,
+    Forrajes u Otro, según tu tipo de operación. Ejemplo: Leche.
   </Field>
   <Field name="Producto" tag="Obligatorio">
-    Leche, Huevos, Cultivo, Carne, Queso, Miel, Lana, Frutas, Hortalizas, Café u Otro. Se aceptan
-    con o sin tilde y en singular o plural. Ejemplo: Leche.
+    Lo que obtuviste dentro del tipo. Ejemplo: Leche cruda de vaca.
+  </Field>
+  <Field name="Fecha prod." tag="Obligatorio">
+    En AAAA-MM-DD. No puede ser posterior al cierre del cultivo. Ejemplo: 2026-05-01.
+  </Field>
+  <Field name="Ubicación" tag="Obligatorio">
+    Dónde se produjo dentro de la sede. Ejemplo: Sala de ordeño.
+  </Field>
+  <Field name="Sede" tag="Obligatorio">
+    La columna debe estar; vacía usa tu sede.
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
-    Cuánto produjiste, mayor que 0 y con hasta 3 decimales. Ejemplo: 180.
+    Mayor que 0, con hasta 3 decimales. Ejemplo: 85.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
-    La unidad de lo producido. Ejemplo: L.
+    Por ejemplo L, kg, unidades, saco, caja, g o ml.
+  </Field>
+  <Field name="Costo extra" tag="Obligatorio">
+    Costos del lote aparte de los insumos, en pesos. Escribe 0 si no tuvo. Ejemplo: 9000.
+  </Field>
+  <Field name="Precio venta" tag="Obligatorio">
+    Precio estimado de venta por unidad, en pesos. Escribe 0 si no se vende. Ejemplo: 3200.
   </Field>
   <Field name="Horas" tag="Obligatorio">
-    Horas de trabajo dedicadas. Ejemplo: 4.5.
-  </Field>
-  <Field name="Costo" tag="Obligatorio">
-    El costo extra del lote en pesos, sin contar los insumos. Mayor o igual a 0; escribe 0 si no
-    tuvo costo. Ejemplo: 80000.
-  </Field>
-  <Field name="PrecioVenta" tag="Obligatorio">
-    El precio de venta por unidad, en pesos. Mayor o igual a 0; escribe 0 si no se vende. Ejemplo:
-    3200.
+    Horas de trabajo, desde 0, con hasta 2 decimales. Ejemplo: 4,5.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Insumos, Responsable, Notas, Sede.
+    Animales, Cultivo, Área cosechada, Insumos, Responsable, Fecha creación, Notas.
   </Field>
 </Fields>
 
-Dos cosas que conviene saber de la importación de Producción:
+Lo que conviene saber de la importación de Producción:
 
-- La columna **Insumos** (por ejemplo "Concentrado 44 kg; Sal mineralizada 2 kg") es solo descriptiva. **Importar un lote no descuenta insumos** del inventario, a diferencia de registrar el lote a mano.
-- Como el archivo trae **Costo** y **PrecioVenta**, los lotes importados suman ingresos y gastos en [Finanzas](/numeros/finanzas/) igual que los lotes que registras a mano.
+- **El origen se enlaza por nombre.** En un lote pecuario, **Animales** lleva los nombres de los animales que aportaron, separados por coma (obligatoria salvo en Productos apícolas y Otro); deben estar en la sede y la ubicación del lote ese día. En un lote agrícola, **Cultivo** lleva el nombre del cultivo, y el lote toma su sede y su ubicación. En la vista previa, debajo de cada nombre ves el ID enlazado.
+- **Área cosechada** (hectáreas) no puede pasar del área sembrada del cultivo; déjala vacía si se cosechó todo.
+- La columna **Insumos** (por ejemplo "Concentrado 12 kg; Sal mineralizada 1,5 kg") queda como registro. **Importar un lote no descuenta insumos** del inventario, a diferencia de registrar el lote a mano.
 - En **Responsable** escribe el nombre o el correo de la persona tal como aparece en [Usuarios](/equipo/usuarios/), o deja la celda vacía.
+- Las columnas Disponible, Estado, Fecha anulación y Motivo anulación las calcula el sistema: si las traes, se ignoran.
 
-### Salud Animal (historial de vacunación)
+### Salud Animal (historiales sanitarios)
 
-Plantilla: `plantilla_historiales_sanitarios.csv`. Es todo o nada: si una fila falla en el servidor, no se guarda ninguna. Sirve para cargar vacunas ya aplicadas.
+Plantilla: `plantilla_historiales_sanitarios.csv`. Es todo o nada. Sirve para cargar eventos que ya pasaron: vacunaciones, tratamientos, revisiones y cambios de estado.
 
-<Fields title="Columnas de Salud Animal" subtitle="Escríbelas en este orden">
+<Fields title="Columnas de Salud Animal" subtitle="Las obligatorias siempre">
   <Field name="Animal" tag="Obligatorio">
-    El código de un animal que ya esté registrado en tu finca. Ejemplo: `BOV-001`. Si no existe, la
-    fila dice "Columna Animal" con el código y que no existe en tu finca.
+    El nombre de un animal registrado (también acepta su ID, como `BOV-001`). Si dos animales se
+    llaman igual, usa el ID. Ejemplo: Lola.
   </Field>
-  <Field name="Vacuna" tag="Obligatorio">
-    El nombre de la vacuna o tratamiento. Ejemplo: Aftosa.
-  </Field>
-  <Field name="Fecha_aplicacion" tag="Obligatorio">
-    Cuándo se aplicó, en AAAA-MM-DD. Ejemplo: 2025-03-14.
-  </Field>
-  <Field name="Fecha_vencimiento" tag="Obligatorio">
-    La fecha de la próxima dosis o vencimiento, en AAAA-MM-DD. Con ella la vacuna aparece en las
-    alertas y el calendario. Ejemplo: 2026-03-14.
-  </Field>
-  <Field name="Dosis" tag="Obligatorio">
-    La cantidad aplicada, con hasta 3 decimales. Ejemplo: 2 o 0,125.
-  </Field>
-  <Field name="Unidad" tag="Obligatorio">
-    La unidad de la dosis. Ejemplo: ml.
-  </Field>
-  <Field name="Resultado" tag="Obligatorio">
-    exitoso, reaccion (o reacción adversa) o pendiente. Ejemplo: exitoso.
+  <Field name="Aplicada" tag="Obligatorio">
+    Fecha del evento en AAAA-MM-DD. No puede ser futura ni posterior a la salida del animal del
+    hato. Ejemplo: 2025-03-14.
   </Field>
   <Field name="Costo" tag="Obligatorio">
-    El costo del tratamiento en pesos, mayor o igual a 0. Escribe 0 si no tuvo costo. Ejemplo:
-    25000.
+    Costo extra en pesos (mano de obra u otros gastos). Escribe 0 si no tuvo. Ejemplo: 25000.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Proxima_aplicada (Sí o No; vacía cuenta como No: la próxima dosis todavía no se aplicó).
+    Tipo de evento, Vacuna, Sede, Ubicación, Próxima dosis, Dosis, Unidad, Resultado, Próxima dosis
+    aplicada, Veterinario, Fecha creación, Notas, Lote, Hallazgos, Estado nuevo.
   </Field>
 </Fields>
 
-Importar historiales no descuenta insumos. Escribe **Dosis** con hasta 3 decimales (por ejemplo 2,5 o 0.125). El **Costo** suma al gasto de salud de tus [Finanzas](/numeros/finanzas/) del mes de la fecha de aplicación. Una fila repetida (mismo animal, vacuna y fecha) dentro del archivo se marca como duplicada.
+Las demás columnas dependen del **Tipo de evento** (Vacunación, Tratamiento, Revisión o Cambio de estado; vacía cuenta como Vacunación):
+
+- **Vacunación y Tratamiento:** piden **Vacuna**, **Dosis** (mayor que 0, hasta 3 decimales), **Unidad** (ml, cc, ui o g) y **Resultado** (exitoso o reacción). En Vacunación, la vacuna debe existir en Insumos con categoría Vacuna; en Tratamiento puede ser cualquier medicamento.
+- **Revisión:** pide **Hallazgos**.
+- **Cambio de estado:** pide **Estado nuevo** (Saludable, Enfermo, En tratamiento o Cuarentena).
+
+**Sede** y **Ubicación** vacías se toman del historial del animal en esa fecha. **Próxima dosis** no puede ser anterior a Aplicada; con ella el evento aparece en las alertas y el calendario. **Próxima dosis aplicada** es Sí o No (vacía cuenta como No). **Veterinario** es el nombre o el correo de un usuario con cargo Veterinario. Importar historiales no descuenta insumos: es historial, no un evento nuevo. Una fila repetida dentro del archivo se marca como duplicada.
 
 ## Errores por fila: cómo leerlos y corregirlos
 
-La vista previa explica cada problema en la columna de errores. Algunos ejemplos reales:
+La vista previa explica cada problema junto a la fila. Algunos ejemplos reales:
 
-| Mensaje                                                                      | Qué hacer                                                                        |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| "Columna Tipo" con el valor y la lista esperada (Bovino, Porcino...)         | Escribe el tipo exactamente como en la lista, con la primera letra en mayúscula. |
-| "Columna ID" con "duplicado"                                                 | Ese código ya existe o se repite en el archivo. Usa otro.                        |
-| "Columna ID" con "debe ser PREFIJO-NNN"                                      | Usa el formato BOV-001 con el prefijo del tipo.                                  |
-| "Fecha debe ser YYYY-MM-DD" o similares                                      | Escribe la fecha como 2026-03-21.                                                |
-| "Columna Siembra: no puede ser una fecha futura"                             | Corrige la fecha: no puede ser posterior a hoy.                                  |
-| "Columna Hectareas" con "un número mayor a 0, con punto y hasta 2 decimales" | Escribe 2.5, no 2,5.                                                             |
-| "Producto" con "no reconocido"                                               | Usa uno de los productos de la lista.                                            |
-| "Responsable" con "no coincide con ningún usuario"                           | Escribe el nombre o correo como está en Usuarios, o deja la celda vacía.         |
-| "Columna Sede" con "no coincide con ninguna sede"                            | Escribe el nombre exacto de tu sede, o deja la celda vacía para usar tu sede.    |
+| Mensaje                                                                         | Qué hacer                                                             |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| "Columna Tipo" con el valor y la lista esperada                                 | Escribe el tipo exactamente como en la lista.                         |
+| "Columna ID" con "duplicado: ya existe en el sistema o se repite en el archivo" | Ese código ya existe o se repite. Usa otro.                           |
+| "Columna ID" con "formato inválido: debe ser PREFIJO-NNN"                       | Usa el formato `BOV-001`.                                             |
+| "Columna ID: prefijo ... no corresponde al tipo"                                | Usa el prefijo que corresponde a la columna Tipo.                     |
+| "Columna Nacimiento: ... debe ser YYYY-MM-DD"                                   | Escribe la fecha como 2026-03-21.                                     |
+| "Columna Siembra: no puede ser una fecha futura"                                | Corrige la fecha: no puede ser posterior a hoy.                       |
+| "Columna Madre: ... no está registrada en Animales ni en una fila anterior"     | Carga primero a la madre, o ponla en una fila más arriba del archivo. |
+| "Columna Animales: ... no está registrado en Animales"                          | Escribe el nombre como está en Animales.                              |
+| "Columna Vacuna: ... no existe en Insumos con categoría Vacuna"                 | Registra primero la vacuna en Insumos.                                |
+| "Columna Sede: ... no es una sede registrada"                                   | Escribe el nombre exacto de tu sede, o deja la celda vacía.           |
 
-En Animales, Cultivos y Salud Animal, si el servidor rechaza el archivo, aparece el resumen con los errores por fila y el botón **Descargar CSV de errores**, que baja un archivo con las columnas Fila, Campo y Razón. El número de fila que muestra el servidor cuenta solo las filas que se enviaron, así que si no coincide con tu archivo, busca por el código del registro.
+En Animales, Cultivos y Salud Animal, si el servidor rechaza el archivo, la ventana muestra "El archivo contiene N errores", las **Filas afectadas** y la tabla **Errores encontrados** (Fila, Campo y Razón del error). Con **Descargar errores** bajas ese listado en un archivo.
 
-En Insumos y Producción, si se guardaron unas filas y otras no, el aviso dice, por ejemplo, "5 importados y 2 con error". Anota las filas con error de la pantalla, corrígelas en tu archivo y cárgalas de nuevo.
+En Insumos, Herramientas y Producción, si se guardaron unas filas y otras no, el aviso dice, por ejemplo, "5 de 7 filas importadas · 2 con error". Corrige las filas que fallaron en tu archivo y cárgalas de nuevo.
 
 ## Consejos para no fallar
 
-- **Empieza con la plantilla.** Descárgala siempre desde la ventana de importación y llénala; así las columnas y el orden son los correctos.
+- **Empieza con la plantilla.** Descárgala siempre desde la ventana de importación; así las columnas y el orden son los correctos.
 - **Prueba con pocas filas.** Carga 3 o 4 filas, revisa que se vean bien y luego sube el resto.
-- **No cargues dos veces el mismo archivo.** En Animales y Cultivos los códigos repetidos se rechazan. En Insumos, repetir la importación puede crear insumos duplicados.
-- **El ID es opcional.** En Animales e Insumos puedes dejarlo vacío para que TerraCore asigne el código, pero la columna debe existir en el archivo.
-- **Revisa las mayúsculas** en Tipo, Salud y Categoría, y evita espacios de más.
-- **Importa en este orden:** primero Animales, después Salud Animal (necesita que los animales ya existan).
+- **No cargues dos veces el mismo archivo.** Los códigos y los nombres de insumo repetidos se rechazan.
+- **Usa nombres únicos.** Producción y Salud Animal enlazan animales, cultivos e insumos por su nombre: si dos se llaman igual, no se pueden enlazar.
+- **Importa en este orden:** Insumos, Animales y Cultivos primero; después Producción y Salud Animal, que los necesitan.
 - **Guarda una copia** de tu archivo original: la importación no lo modifica.
 
 ## Sin conexión
 
-Puedes importar sin internet. Cada fila válida se guarda en tu dispositivo y la app te avisa, por ejemplo, "2 animales guardados en este dispositivo. Se sincronizarán al volver la conexión." Las filas aparecen marcadas como pendientes y el servidor las revisa una por una al sincronizar (aquí no aplica el todo o nada). Si alguna se rechaza, queda en **Cambios rechazados** con su motivo (ver [Trabajar sin conexión](/datos/sin-conexion/)). En Salud Animal, un código de animal que no esté en tu dispositivo hace que se rechace el archivo.
+Puedes importar sin internet. Las filas válidas se guardan en tu dispositivo, aparecen marcadas como pendientes y el servidor las revisa una por una al sincronizar (aquí no aplica el todo o nada). Si alguna se rechaza, queda en **Cambios rechazados** con su motivo (ver [Trabajar sin conexión](/datos/sin-conexion/)).
 
-Después de cada importación, TerraCore deja una sola nota en **Actividad**, "Importación CSV", con quién la hizo y cuántos registros se crearon.
+Después de cada importación, TerraCore deja una nota en **Actividad**, "Importación CSV", con quién la hizo y cuántos registros se crearon.
 
 <Notice tone="warning">
-  Si tu cuenta está en solo lectura (prueba terminada o cobro fallido), el botón **Importar CSV**
-  abre una ventana de **Plan requerido** o **Acceso de solo lectura** en lugar de la importación.
+  Si tu cuenta está en solo lectura (prueba terminada o cobro fallido), el botón **Importar CSV o
+  Excel** abre una ventana de **Plan requerido** o **Acceso de solo lectura** en lugar de la
+  importación.
 </Notice>
+
+## Exportar a CSV
+
+Exportar es sacar los registros de un módulo a un archivo CSV que abres en Excel o en cualquier hoja de cálculo, por ejemplo para entregarle el inventario a tu contador o guardar una copia. El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos**, **Herramientas**, **Producción** y **Salud Animal**. Que tu cuenta tenga exportación depende de tu plan (ver [Planes](/planes/)).
+
+Cada exportación necesita la aprobación de un administrador, también cuando la pide un Administrador. Así siempre queda claro quién sacó qué información de la finca.
+
+<Steps title="Exportar un listado" subtitle="Pedir, aprobar y descargar">
+<Step title="Toca Exportar CSV">
+
+En el módulo, toca **Exportar CSV**. Si todavía no tienes una aprobación, se abre la ventana **Solicitud de exportación** con el módulo y el número de registros, y el texto "Necesitas aprobación de un administrador para exportar estos datos."
+
+</Step>
+<Step title="Envía la solicitud">
+
+Toca **Solicitar exportación**. Ves "Solicitud enviada" y "El administrador recibirá una notificación para aprobar la exportación." Toca **Entendido** para cerrar.
+
+</Step>
+<Step title="El administrador aprueba o rechaza">
+
+Cada Administrador recibe en la campana el aviso **Solicitud de exportación pendiente** con quién la pidió, el módulo y cuántos registros. Al abrirlo ve los botones **Aprobar exportación** y **Rechazar**.
+
+</Step>
+<Step title="Descarga tu archivo">
+
+Te llega el aviso **Exportación aprobada** (o **Exportación rechazada**). Con la aprobación, vuelve al módulo y toca **Exportar CSV** otra vez: el archivo se descarga, por ejemplo `animales_2026-11-17.csv`, y ves un aviso con cuántos registros se exportaron.
+
+</Step>
+</Steps>
+
+- Cada aprobación sirve para una sola descarga de ese módulo. Para exportar otra vez, pides una nueva.
+- El botón queda apagado cuando el listado no tiene registros.
+- El Colaborador no puede exportar: al tocar el botón ve "Necesitas permiso del administrador para exportar datos."
+- Sin conexión, la solicitud queda guardada ("Solicitud guardada") y se envía al administrador al volver la señal. Si ya tenías una aprobación, puedes descargar el archivo sin internet.
+- Con un cobro pendiente o una cuenta cancelada puedes seguir exportando tus datos. Con la prueba gratuita terminada, el botón abre la ventana **Plan requerido**.
+- Cada exportación deja una nota en **Actividad**.
+
+El archivo de **Salud Animal** tiene las mismas columnas de su plantilla de importación (más el nombre del animal), así que puedes volver a importarlo. Todo el flujo, paso a paso, está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
