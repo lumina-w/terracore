@@ -116,7 +116,10 @@ if (sheet) {
     );
 }
 // Enable the transitions only after the initial state is applied, so nothing animates on load.
-requestAnimationFrame(() => navs.forEach((n) => n.setAttribute('data-ready', '')));
+requestAnimationFrame(() => {
+  shell?.setAttribute('data-sidebar-ready', '');
+  navs.forEach((n) => n.setAttribute('data-ready', ''));
+});
 
 navs.forEach((nav) => {
   nav.querySelectorAll<HTMLElement>('[data-group-toggle]').forEach((btn) => {

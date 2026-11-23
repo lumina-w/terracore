@@ -15,8 +15,10 @@ interface Props {
   aspectRatio?: string;
   /** Optional CSS object-position when aspectRatio is set (defaults to "top center"). */
   position?: string;
+  /** Optional MP4 shown with player controls; `src` becomes its poster image. */
+  video?: string;
 }
-const { title, hint, src, alt = title, aspectRatio, position = 'top center' } = Astro.props;
+const { title, hint, src, alt = title, aspectRatio, position = 'top center', video } = Astro.props;
 ---
 
 <figure
@@ -25,7 +27,19 @@ const { title, hint, src, alt = title, aspectRatio, position = 'top center' } = 
   style={aspectRatio ? `--shot-ratio: ${aspectRatio}; --shot-pos: ${position};` : undefined}
 >
   {
-    src ? (
+    video ? (
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={src}
+        aria-label={alt}
+        width="1920"
+        height="1080"
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+    ) : src ? (
       <img src={src} alt={alt} loading="lazy" decoding="async" />
     ) : (
       <EmptyState icon="image" framed>
@@ -41,14 +55,21 @@ const { title, hint, src, alt = title, aspectRatio, position = 'top center' } = 
 
 <style>
   .shot {
+    min-width: 0;
     margin: 16px 0;
   }
-  .shot img {
+  .shot img,
+  .shot video {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+  }
+  .shot video {
+    aspect-ratio: 16 / 9;
+    background: var(--color-muted);
   }
   .shot.cropped {
     aspect-ratio: var(--shot-ratio);

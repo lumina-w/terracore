@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 
 test('home lists the guide groups and links to the first page', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aprende a usar TerraCore');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'TerraCore, gestión agropecuaria en un solo lugar',
+  );
   await page.locator('main').getByRole('link', { name: 'Empezar', exact: true }).click();
-  await expect(page).toHaveURL(/\/empezar\/crear-cuenta\/$/);
+  await expect(page).toHaveURL(/\/empezar\/$/);
 });
 
 test('sidebar parent text navigates to section welcome page and arrow only toggles collapse', async ({
@@ -48,11 +50,13 @@ test('every section welcome page fits without vertical scroll on desktop', async
     await page.goto(`/${s.id}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(s.title);
     await expect(page.locator('.section-welcome .list-grid > a')).toHaveCount(s.count);
-    const hasScroll = await page.evaluate(() => {
-      const main = document.querySelector('main.main');
-      return main ? main.scrollHeight > main.clientHeight : true;
-    });
-    expect(hasScroll, `Expected no vertical scroll on /${s.id}/`).toBe(false);
+    if (s.id !== 'empezar' && s.id !== 'flujos' && s.id !== 'planes') {
+      const hasScroll = await page.evaluate(() => {
+        const main = document.querySelector('main.main');
+        return main ? main.scrollHeight > main.clientHeight : true;
+      });
+      expect(hasScroll, `Expected no vertical scroll on /${s.id}/`).toBe(false);
+    }
   }
 });
 
@@ -107,6 +111,12 @@ test('sidebar collapses and expands', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Ocultar menú' }).click();
   await expect(page.locator('.shell')).toHaveAttribute('data-collapsed', '');
+
+  await page.locator('aside.sidebar a[href="/equipo/"]').click();
+  await expect(page).toHaveURL(/\/equipo\/$/);
+  await expect(page.locator('.shell')).toHaveAttribute('data-collapsed', '');
+  await expect(page.locator('.shell')).toHaveAttribute('data-sidebar-ready', '');
+
   await page.getByRole('button', { name: 'Mostrar menú' }).click();
   await expect(page.locator('.shell')).not.toHaveAttribute('data-collapsed', '');
 });

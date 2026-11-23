@@ -74,6 +74,17 @@ const { group, groupHref, title } = Astro.props;
         data-tour-target="search-desktop"
       />
     </Tooltip>
+    <Tooltip tip="Guía sin conexión e instalar" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="cloud-download"
+        iconSize={18}
+        label="Guía sin conexión"
+        class="offline-trigger"
+        data-offline-trigger
+      />
+    </Tooltip>
     <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
       <IconButton
         variant="ghost"
@@ -116,6 +127,10 @@ const { group, groupHref, title } = Astro.props;
     gap: 8px;
     min-width: 0;
   }
+  .when-open {
+    display: inline-flex;
+    align-items: center;
+  }
   .when-collapsed {
     display: none;
   }
@@ -123,13 +138,15 @@ const { group, groupHref, title } = Astro.props;
     display: none;
   }
   :global(.shell[data-collapsed]) .when-collapsed {
-    display: block;
+    display: inline-flex;
+    align-items: center;
   }
   .crumbs {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: var(--text-sm);
+    line-height: 1;
     white-space: nowrap;
     min-width: 0;
   }

@@ -6,6 +6,7 @@ import MobileAppBar from '@organisms/MobileAppBar.astro';
 import NavSheet from '@organisms/NavSheet.astro';
 import DocsTour from '@organisms/DocsTour.astro';
 import GlobalSearchModal from '@organisms/GlobalSearchModal.astro';
+import OfflineModal from '@organisms/OfflineModal.astro';
 import StatusBanner from '@organisms/StatusBanner.astro';
 import TextAction from '@atoms/TextAction.astro';
 import Tooltip from '@atoms/Tooltip.astro';
@@ -30,6 +31,15 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
 <BaseLayout title={title} description={description}>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="shell">
+    <script is:inline>
+      try {
+        if (localStorage.getItem('tc-docs-sidebar') === '1') {
+          document.currentScript?.parentElement?.setAttribute('data-collapsed', '');
+        }
+      } catch {
+        // Storage can be blocked; render expanded.
+      }
+    </script>
     <Sidebar groups={groups} current={current} />
     <div class="col">
       <Topbar group={group} groupHref={groupHref} title={title} />
@@ -70,6 +80,7 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   </div>
   <NavSheet groups={groups} current={current} />
   <GlobalSearchModal groups={groups} />
+  <OfflineModal />
   <DocsTour />
   <Tooltip tip="Soporte por WhatsApp" side="left" always hoverOnly class="whatsapp-fab">
     <a
@@ -91,6 +102,7 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   import '../scripts/toc';
   import '../scripts/tour';
   import '../scripts/statusBanner';
+  import '../scripts/pwa';
 </script>
 
 <style>
@@ -125,6 +137,8 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   }
   .main {
     flex: 1;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     width: 100%;
     padding: var(--layout-page-pad-mobile);
@@ -132,7 +146,7 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   .content {
     width: 100%;
     max-width: 1600px;
-    margin: 0 auto;
+    margin: auto;
   }
   @media (min-width: 1000px) {
     .col {
@@ -148,8 +162,9 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   .foot {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px 24px;
-    padding: 20px var(--layout-page-pad-mobile) 28px;
+    padding: 24px var(--layout-page-pad-mobile);
     border-top: 1px solid var(--color-border);
     background: var(--color-card);
     font-size: var(--text-xs);
@@ -163,11 +178,12 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
   }
   @media (min-width: 1000px) {
     .foot {
-      padding: 20px var(--layout-page-pad) 28px;
+      padding: 24px var(--layout-page-pad);
     }
   }
   .links {
     display: flex;
+    align-items: center;
     gap: 16px;
   }
   :global(.tooltip.whatsapp-fab) {
@@ -207,5 +223,25 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
       right: 16px;
       bottom: 16px;
     }
+  }
+  :global(.offline-trigger) {
+    position: relative;
+  }
+  :global(.offline-trigger[data-offline-state='ready'])::after,
+  :global(.offline-trigger[data-offline-state='update'])::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-card);
+  }
+  :global(.offline-trigger[data-offline-state='ready'])::after {
+    background: var(--color-success);
+  }
+  :global(.offline-trigger[data-offline-state='update'])::after {
+    background: var(--color-accent);
   }
 </style>

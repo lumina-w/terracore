@@ -20,25 +20,29 @@ Las dos pantallas del Administrador se apartan en **Suscripción**: es el único
 
 Es una ventana de pantalla completa, sin botón de cerrar. Mientras dure, nadie de la cuenta puede consultar ni registrar datos.
 
-- Empieza con "Mientras siga así no podrás consultar ni registrar datos." y te invita a escribir al equipo para recuperar el acceso. Al Operario le sugiere además hablar con la persona administradora de la cuenta.
+- Para el Administrador empieza con "Mientras siga así no podrás consultar ni registrar datos. Ingresa un código de licencia para reactivarla o escríbenos para recuperar el acceso."
+- Para el Operario y el Colaborador dice "Mientras siga así no podrás consultar ni registrar datos. Pide a la persona administradora de tu cuenta que active una licencia, o escríbenos para recuperar el acceso."
 - Todos ven al final: "Cuando tu cuenta esté activa, vuelve a iniciar sesión."
 
 <Shot
   title="Tu cuenta está inactiva"
-  hint="Pantalla completa 'Tu cuenta está inactiva' con el texto 'Mientras siga así no podrás consultar ni registrar datos.', la línea 'Cuando tu cuenta esté activa, vuelve a iniciar sesión.' y los botones Cerrar sesión y Escribir al equipo."
+  hint="Pantalla completa del Administrador 'Tu cuenta está inactiva' con el texto 'Mientras siga así no podrás consultar ni registrar datos. Ingresa un código de licencia para reactivarla o escríbenos para recuperar el acceso.', la línea 'Cuando tu cuenta esté activa, vuelve a iniciar sesión.' y los botones Cerrar sesión, Escribir al equipo e Ingresar código de licencia."
 />
 
 <Fields title="Botones de la pantalla" subtitle="Qué hace cada uno">
+  <Field name="Ingresar código de licencia">
+    Solo lo ve el Administrador. Abre la ventana **Activar licencia** para canjear un código y
+    reactivar la cuenta de inmediato.
+  </Field>
   <Field name="Escribir al equipo">
-    Abre un correo a contact@luminaw.co con el asunto "Cuenta inactiva en TerraCore". También puedes
-    escribir por WhatsApp al +57 310 828 3088.
+    Abre un correo a contact@luminaw.co con el asunto "Cuenta inactiva en TerraCore".
   </Field>
   <Field name="Cerrar sesión">
     Cierra tu sesión en ese dispositivo y te lleva a la pantalla de ingreso.
   </Field>
 </Fields>
 
-Para reactivarla, escribe al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co). Los estados de la cuenta están en [Estado de tu cuenta](/suscripcion/estado-cuenta/).
+Para reactivarla, el Administrador puede ingresar un código de licencia desde esa misma pantalla o escribir al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co). Los estados de la cuenta están en [Estado de tu cuenta](/suscripcion/estado-cuenta/).
 
 ## Tu suscripción está pausada
 
@@ -49,18 +53,18 @@ El Administrador la ve cuando la suscripción quedó **Cancelado**. Muestra la i
   hint="Pantalla completa del Administrador con la insignia Pago pendiente, el título Tu suscripción está pausada, el texto 'Para continuar usando TerraCore, actualiza tu método de pago.' y el botón Actualizar tarjeta."
 />
 
-Aunque el texto hable del método de pago, agregar o cambiar la tarjeta no reactiva una suscripción cancelada. Para volver a usar TerraCore, escribe al equipo (contact@luminaw.co o WhatsApp +57 310 828 3088). Cómo se llega a ese estado está en [Cancelar tu suscripción](/suscripcion/cancelar/).
+Aunque el texto hable del método de pago, agregar o cambiar la tarjeta no reactiva una suscripción cancelada. Para volver a usar TerraCore, puedes activar un código de licencia desde **Suscripción** o escribir al equipo (contact@luminaw.co o WhatsApp +57 310 828 3088). Cómo se llega a ese estado está en [Cancelar tu suscripción](/suscripcion/cancelar/).
 
 ## Tu prueba gratuita terminó
 
-El Administrador ve esta pantalla completa, con el título **Tu prueba gratuita terminó**, cuando la prueba terminó y la cuenta no pudo seguir. El caso más común: tenías una tarjeta guardada, pero el primer cobro al terminar la prueba no se aprobó. Ofrece el botón **Ver planes**, que abre el sitio [terracoreapp.co](https://terracoreapp.co) en una pestaña nueva.
+El Administrador ve esta pantalla completa, con el título **Tu prueba gratuita terminó** y el texto "Elige un plan o ingresa tu código de licencia para seguir usando TerraCore.", cuando la prueba terminó y la cuenta no pudo seguir. El caso más común: tenías una tarjeta guardada, pero el primer cobro al terminar la prueba no se aprobó. Ofrece dos botones: **Ingresar código de licencia**, para canjear un código en la ventana **Activar licencia**, y **Ver planes**, que abre el sitio [terracoreapp.co](https://terracoreapp.co) en una pestaña nueva.
 
 <Shot
   title="Tu prueba gratuita terminó"
-  hint="Pantalla completa del Administrador con el título Tu prueba gratuita terminó y el botón Ver planes."
+  hint="Pantalla completa del Administrador con el título Tu prueba gratuita terminó, el texto 'Elige un plan o ingresa tu código de licencia para seguir usando TerraCore.' y los botones Ingresar código de licencia y Ver planes."
 />
 
-Para seguir, abre **Suscripción** desde el menú: allí la pantalla se aparta y puedes actualizar tu tarjeta en **Método de pago** (ver [Tarjeta, cobros e historial](/suscripcion/tarjeta-pagos/)). El cobro se vuelve a intentar en la siguiente madrugada y, si se aprueba, la cuenta pasa a **Activo**. También puedes escribir al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co).
+Para seguir, puedes canjear un código desde **Ingresar código de licencia** o abrir **Suscripción** desde el menú: allí la pantalla se aparta y puedes actualizar tu tarjeta en **Método de pago** (ver [Tarjeta, cobros e historial](/suscripcion/tarjeta-pagos/)). El cobro se vuelve a intentar en la siguiente madrugada y, si se aprueba, la cuenta pasa a **Activo**. También puedes escribir al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co).
 
 Si la prueba terminó sin ninguna tarjeta guardada, no ves esta pantalla: tu cuenta queda en solo lectura con una franja arriba (ver [Prueba gratuita](/suscripcion/prueba-gratuita/)).
 

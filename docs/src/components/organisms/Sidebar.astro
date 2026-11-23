@@ -46,6 +46,8 @@ const { groups, current } = Astro.props;
     flex-direction: column;
     overflow: hidden;
     border-radius: var(--radius-2xl);
+  }
+  :global(.shell[data-sidebar-ready]) .sidebar {
     transition: width var(--duration-base) var(--ease-standard);
   }
   :global(.shell[data-collapsed]) .sidebar {

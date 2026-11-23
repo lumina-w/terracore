@@ -17,7 +17,7 @@ Todo lo que ves aquí se calcula con los datos que ya registraste en los demás 
 
 El encabezado dice **Panel Central de** seguido del nombre de tu finca. Debajo te saluda según la hora ("Buenos días", "Buenas tardes" o "Buenas noches"), con tu nombre y la frase "Bienvenid@ a TerraCore.", y muestra la fecha de hoy. Si la dirección de tu sede permite ubicar tu finca, agrega una frase con el clima. Si no, te ofrece **Ver el clima de mi ubicación**, que le pide permiso a tu navegador para usar la ubicación del dispositivo.
 
-Mientras no completes los pasos obligatorios de tu cuenta, arriba aparece la guía **Deja lista tu cuenta** (perfil y sede). Lo explicamos en [Crear tu cuenta](/empezar/crear-cuenta/).
+Mientras el Administrador no complete los pasos obligatorios de la cuenta, aparece la ventana **Deja lista tu cuenta** (perfil y sede). Lo explicamos en [Crear tu cuenta](/empezar/crear-cuenta/).
 
 Después vienen, de arriba abajo:
 
@@ -27,7 +27,7 @@ Después vienen, de arriba abajo:
 
 ## Las tarjetas de resumen
 
-Cada tarjeta muestra una cifra, una línea corta que la explica y, debajo, un detalle con barras y fichas. El botón **Colapsar resumen** pliega el detalle de todas las tarjetas a la vez y **Ver resumen** lo vuelve a abrir. Cada tarjeta tiene un enlace al módulo de donde sale su cifra.
+Cada tarjeta muestra una cifra, una línea corta que la explica y, debajo, un detalle con barras y fichas. El botón **Colapsar resumen** pliega el detalle de todas las tarjetas (y también las tarjetas de **Sedes** y **Usuarios**) y **Ver resumen** lo vuelve a abrir. Cada tarjeta tiene un enlace al módulo de donde sale su cifra.
 
 <Fields title="Tarjetas de arriba" subtitle="En el orden en que aparecen">
 <Field name="Resultado del mes" tag="Automático">
@@ -42,27 +42,27 @@ Cuánto cambió tu resultado frente al mes pasado, en porcentaje. Ejemplo: "fren
 </Field>
 <Field name="Stock crítico" tag="Automático">
 
-Cuántos insumos están por debajo de su mínimo. Ejemplo: un insumo con mínimo 20 kg y 15 kg en bodega cuenta; uno con exactamente 20 kg no. La línea dice, por ejemplo, "bajo su mínimo · de 14 insumos". El detalle **Stock crítico por tipo** los agrupa por categoría. Enlace: **Ver alertas**, que abre Insumos filtrado por **Crítico**.
+Cuántos insumos están por debajo de su mínimo. Ejemplo: un insumo con mínimo 20 kg y 15 kg en bodega cuenta; uno con exactamente 20 kg no. La línea dice, por ejemplo, "bajo su mínimo · de 14 insumos". El detalle **Stock crítico por tipo** los agrupa por categoría (al pasar el cursor ves hasta 6 insumos de esa categoría). Enlace: **Ver alertas**, que abre Insumos filtrado por **Crítico**.
 
 </Field>
 <Field name="Refuerzos vencidos" tag="Automático">
 
-Cuántas próximas dosis ya pasaron de su fecha y siguen sin marcarse como aplicadas, y en cuántos animales. Ejemplo: "vencidos · en 3 animales". El detalle **Refuerzos vencidos por tipo** los agrupa por especie. Enlace: **Ver vacunas**, que abre [Salud Animal](/finca/salud-animal/).
+Cuántas próximas dosis ya pasaron de su fecha y siguen sin marcarse como aplicadas, y en cuántos animales. Ejemplo: "vencidos · en 3 animales". El detalle **Refuerzos vencidos por tipo** los agrupa por especie (al pasar el cursor ves hasta 6 vacunas y animales). Enlace: **Ver vacunas**, que abre [Salud Animal](/finca/salud-animal/).
 
 </Field>
 <Field name="Producción del mes" tag="Automático">
 
-La suma de las cantidades de tus lotes del mes en curso. Ejemplo: 180 L. La línea dice cuántos lotes y productos hay ("en 4 lotes · 2 productos") y la cifra se pinta en verde si va por encima del mes anterior y en rojo si va por debajo. Al pasar el cursor aparece el **Desglose del mes** por producto. Enlace: **Ver producción**, que abre Producción en el periodo de este mes.
+La suma de las cantidades de tus lotes del mes en curso. Ejemplo: 180 L. La línea dice cuántos lotes y productos hay ("en 4 lotes · 2 productos") y la cifra se pinta en verde si va por encima del mes anterior y en rojo si va por debajo. Al pasar el cursor aparece el **Desglose del mes** por producto, y en el detalle desplegable (**Productos de este mes**, o **Lotes de este mes por producto** cuando hay unidades distintas) puedes pasar el cursor por cada producto para ver su cantidad y número de lotes. Enlace: **Ver producción**, que abre Producción en el periodo de este mes.
 
 </Field>
 <Field name="Animales activos" tag="Automático">
 
-Los animales que siguen en tu finca y están vivos: no cuenta los dados de baja ni los fallecidos. La línea dice cuántas hembras y machos hay, por ejemplo "activos · 30 hembras, 12 machos". El detalle **Animales activos por tipo** los separa por especie. Enlace: **Ver animales**, que abre Animales sin los fallecidos.
+Los animales que siguen en tu finca y están vivos: no cuenta los dados de baja ni los fallecidos. La línea dice cuántas hembras y machos hay, por ejemplo "activos · 30 hembras, 12 machos". El detalle **Animales activos por tipo** los separa por especie (al pasar el cursor ves cuántas hembras y machos hay). Enlace: **Ver animales**, que abre Animales sin los fallecidos.
 
 </Field>
 <Field name="Cultivos en curso" tag="Automático">
 
-Los cultivos que siguen sembrados, con sus hectáreas. Ejemplo: "en curso · 2,5 ha". El detalle **Cultivos en curso por tipo** los separa por tipo de cultivo. Enlace: **Ver cultivos**.
+Los cultivos que siguen sembrados, con sus hectáreas. Ejemplo: "en curso · 2,5 ha". El detalle **Cultivos en curso por tipo** los separa por tipo de cultivo (al pasar el cursor ves ciclos en curso y hectáreas). Enlace: **Ver cultivos**.
 
 </Field>
 <Field name="Insumos registrados" tag="Automático">
@@ -86,8 +86,8 @@ Un aviso sobre las unidades: **Producción del mes** suma las cantidades sin con
 | Gráfico                                | Qué muestra                                                                                                                                                                                                                                                                                   | Enlace             |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | **Finanzas últimos 6 meses**           | Ingresos, gastos y resultado de cada mes, como en el Resumen de Finanzas. Eliges el periodo (**Este mes y el anterior**, **3 meses**, **6 meses** o **12 meses**), la serie (**Todas las series**, **Ingresos**, **Gastos** o **Resultado**) y una categoría de gasto o **Todos los gastos**. | **Ver finanzas**   |
-| **Animales activos por tipo**          | Una dona con tus animales activos. En **Agrupar por** eliges **Tipo**, **Sexo** o **Salud**, y en **Especie** puedes quedarte con una sola. Al tocar una porción se abre Animales filtrado por ella.                                                                                          | **Ver animales**   |
-| **Cultivos por tipo**                  | Una dona con tus cultivos. En **Agrupar por** eliges **Tipo** (ciclos en curso de cada tipo), **Área** (hectáreas en curso) o **Ciclo** (cuántos siguen en curso y cómo terminaron los demás).                                                                                                | **Ver cultivos**   |
+| **Animales activos por tipo**          | Una dona con tus animales activos. En **Agrupar por** eliges **Tipo**, **Sexo** o **Salud**, y en **Especie** puedes quedarte con una sola (al elegir una especie en **Tipo**, la dona se desglosa por raza). Al tocar una porción con valor definido se abre Animales filtrado por ella.     | **Ver animales**   |
+| **Cultivos por tipo**                  | Una dona con tus cultivos. En **Agrupar por** eliges **Tipo** (ciclos en curso de cada tipo), **Área** (hectáreas en curso) o **Ciclo** (cuántos siguen en curso y cómo terminaron los demás), y en **Tipo de cultivo** puedes filtrar por uno en particular.                                 | **Ver cultivos**   |
 | **Producción últimos 6 meses**         | Líneas con la cantidad producida cada mes, por producto y origen. Eliges el periodo (**3 meses**, **6 meses** o **12 meses**), los productos y el **Origen** (pecuario, agrícola, un tipo de animal o un cultivo).                                                                            | **Ver producción** |
 | **Consumo de insumos últimos 30 días** | Los insumos que usaron tus lotes de producción. Eliges el periodo (**7 días**, **30 días** o **90 días**), un **Lote** en particular y la categoría de insumo.                                                                                                                                | **Ver insumos**    |
 
@@ -101,8 +101,8 @@ Junto a los gráficos están dos tarjetas más:
 ## Las listas
 
 - **Próximos refuerzos:** hasta 5 vacunas cuya próxima dosis vence en los próximos 30 días y sigue sin marcarse como aplicada, con el animal y la fecha. Al tocar una se abre la ficha del animal, con el botón **Ir a Salud** para seguir en [Salud Animal](/finca/salud-animal/). Enlace: **Ver vacunas**. Si no hay ninguna verás "Sin refuerzos próximos" (o "Sin vacunas registradas" si todavía no registras vacunas).
-- **Stock bajo:** hasta 5 insumos que todavía están por encima de su mínimo pero ya cerca (hasta 1,5 veces el mínimo). Muestra el mínimo ("Mín: 20 kg") y la cantidad actual. Los que ya están por debajo del mínimo no salen aquí: están en la tarjeta **Stock crítico**. Al tocar uno se abre su detalle, con el botón **Ir a Insumos**. Enlace: **Ver insumos**, que abre Insumos filtrado por **Bajo**.
-- **Actividad reciente:** las últimas 5 acciones que todavía no has visto ("Últimas 5 acciones, primero las pendientes de sincronizar."). Lo que hiciste sin conexión y aún no se envió aparece primero con la marca **Pendiente**. Al tocar una acción se abre su detalle, queda leída y sale de la lista. Si eres Administrador ves la actividad de todo el equipo; si eres Operario, los avisos que te llegan a ti. Enlace: **Ver historial**, que abre el [centro de notificaciones](/numeros/notificaciones/).
+- **Stock bajo:** hasta 5 insumos que todavía están por encima de su mínimo pero ya cerca (hasta 1,5 veces el mínimo). Muestra el mínimo ("Mín: 20 kg") y la cantidad actual. Los que ya están por debajo del mínimo no salen aquí: están en la tarjeta **Stock crítico**. Al tocar uno se abre su detalle, con el botón **Ir a Insumos**. Enlace: **Ver insumos**, que abre Insumos filtrado por **Bajo**. Si no hay ninguno verás "Sin insumos con stock bajo" (o "Sin insumos registrados" si todavía no registras insumos).
+- **Actividad reciente:** las últimas 5 acciones que todavía no has visto ("Últimas 5 acciones, primero las pendientes de sincronizar."). Lo que hiciste sin conexión y aún no se envió aparece primero con la marca **Pendiente** (estas filas pendientes no abren ventana de detalle hasta sincronizarse). Al tocar una acción ya sincronizada se abre su detalle, queda leída y sale de la lista. Si eres Administrador ves la actividad de todo el equipo; si eres Operario o Colaborador, ves los avisos que te llegan a ti. Enlace: **Ver historial**, que abre el [centro de notificaciones](/numeros/notificaciones/).
 
 <Notice tone="brand">
   Lo que marcas como leído en el Panel Central, en la campana o en el centro de notificaciones se
@@ -117,14 +117,14 @@ Junto a los gráficos están dos tarjetas más:
 
 Puedes cambiar tu tipo de operación en [Estado de la cuenta](/suscripcion/estado-cuenta/) si lo necesitas.
 
-Si puedes elegir sede en el selector de la parte superior, en la esquina del encabezado ves el alcance de lo que muestra el Panel: el nombre de la sede elegida o **Todas las sedes**. Con una sola sede, todo lo que ves es de esa sede. Cuántas sedes puedes tener depende de tu plan: mira [Planes](/planes/) y [Sedes](/equipo/sedes/). **Actividad reciente** siempre muestra la actividad de toda la cuenta.
+Si puedes elegir sede en el selector de la parte superior, en la esquina del encabezado ves el alcance de lo que muestra el Panel: el nombre y tipo de la sede elegida o **Todas las sedes**. Con una sola sede, todo lo que ves es de esa sede. Puedes consultar cómo gestionarlas en [Sedes](/equipo/sedes/). **Actividad reciente** siempre muestra su propia insignia de **Todas las sedes** con la actividad de toda la cuenta.
 
 ## Sin conexión
 
 El Panel Central funciona sin internet. Se calcula con los datos guardados en tu dispositivo, así que se actualiza al instante cuando registras algo, incluso sin señal.
 
 - Si registras un insumo o un lote sin conexión, las tarjetas y los gráficos cambian de inmediato. En **Actividad reciente** verás esa acción marcada como **Pendiente** hasta que se sincronice.
-- El nombre de tu finca, el clima y **Actividad reciente** dependen de la última conexión.
+- El nombre de tu finca, el clima (visible hasta por 3 horas tras la última conexión) y el historial en línea de **Actividad reciente** dependen de la última conexión; si no hay datos recientes de actividad en línea, verás "Error al cargar actividad." encima de tus acciones pendientes.
 - Al volver la señal, lo pendiente se sincroniza solo.
 - La primera vez que usas TerraCore en un dispositivo necesitas internet. Verás "Necesitas conectarte a internet la primera vez para configurar TerraCore en este dispositivo."
 

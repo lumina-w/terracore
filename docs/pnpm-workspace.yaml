@@ -28,3 +28,26 @@ overrides:
   # cross-user cached responses. Reaches us only through astro; 4.2.1 is the first
   # patched release. Drop once astro moves off 4.2.0.
   'http-cache-semantics@<4.2.1': '>=4.2.1'
+  # compression (GHSA-vc2v-76pw-4v95), denial of service. Only through serve
+  # (E2E preview server), which pins 1.8.1. Drop once serve moves on.
+  'compression@<1.8.2': '>=1.8.2 <2'
+  # vite (GHSA-587h-7wmj-h5pm), dev-server file existence check. Through astro.
+  'vite@>=8.3.0 <8.3.3': '>=8.3.3 <9'
+  # zod (GHSA-mrhx-c7xc-m3w5), memory exhaustion on oversized input. Through astro.
+  'zod@<4.6.6': '>=4.6.6 <5'
+  # undici 8 (GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx,
+  # GHSA-qrxm-fqhp-jwvm). Through astro>unifont.
+  'undici@>=8.0.0 <8.12.2': '>=8.12.2 <9'
+
+auditConfig:
+  ignoreGhsas:
+    # picomatch ReDoS (GHSA-fc5q-39xc-vjpf), high. Reaches us only through astro,
+    # at build time on our own globs, never on user input. The fix (4.0.8) is not
+    # published yet (npm's latest is 4.0.7), so there is nothing to override to.
+    # Replace this entry with a 'picomatch@<4.0.8' override once 4.0.8 ships.
+    - GHSA-fc5q-39xc-vjpf
+
+packageExtensions:
+  '@astrojs/astro2tsx':
+    dependencies:
+      '@emnapi/runtime': '^1.11.3'

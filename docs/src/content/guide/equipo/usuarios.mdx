@@ -19,18 +19,18 @@ En el menú, grupo **Gestión**, toca **Usuarios** (en el celular, abre **Más**
 
 Debajo encuentras:
 
-- **Tarjetas de resumen:** **Equipo** (cuántas personas hay por rol, con lo que hace cada rol), **Acceso a la app** (activos, inactivos y "Sin enviar", las invitaciones hechas sin conexión que aún no salen) y **Cupo del plan**, con cuántos usuarios llevas de los que permite tu plan y cuántos te quedan disponibles, o "cupo lleno" cuando llegaste al tope. En el celular se resumen como Usuarios, Activos y Cupo del plan.
+- **Tarjetas de resumen:** **Equipo** (cuántas personas hay por rol, con administradores y operarios en el subtítulo y el detalle completo al desplegar), **Acceso a la app** (activos, inactivos y "Sin enviar", las invitaciones hechas sin conexión que aún no salen) y **Cupo del plan** (cuando tu cuenta tiene límite de usuarios, muestra cuántos llevas y cuántos quedan disponibles, o "cupo lleno"). En el celular se resumen como Usuarios, Activos e Inactivos.
 - **Buscador** "Buscar por nombre, correo, rol…": busca por ID, nombre, rol, correo y teléfono.
-- **Chips** **Todos**, **Administrador**, **Operario** y **Colaborador** (si tu plan incluye ese rol), con su número.
+- **Chips** **Todos**, **Administrador**, **Operario** y **Colaborador** (según los roles habilitados en tu cuenta), con su número.
 - **Filtros** por ID, Nombre, Cargo, Correo, Teléfono, Rol, Estado, Fecha de ingreso y Último acceso, y **Ordenar** por cualquiera de esos datos, en orden ascendente o descendente.
-- **Una tarjeta por persona**, con su foto o iniciales, su nombre (la tuya dice **Tú**), su cargo (o "Sin cargo"), las etiquetas de rol y estado (**Activo** o **Inactivo**), el correo, el teléfono, el ID, la fecha de ingreso y el último acceso. Los administradores se destacan con otro color y las personas inactivas se ven atenuadas.
+- **Una tarjeta por persona**, con su foto o iniciales, su nombre (la tuya dice **Tú**, y si tiene cambios sin conexión muestra el indicador de pendiente), su cargo (o "Sin cargo"), las etiquetas de rol y estado (**Activo** o **Inactivo**), el correo, el teléfono, el ID, **Ingreso** y el último acceso. Los administradores se destacan con otro color y las personas inactivas se ven atenuadas. En Operarios y Colaboradores aparece el menú **Acciones** (tres puntos); en tu tarjeta ves el lápiz **Editar mi perfil** y en la de otro administrador ves la llave **Restablecer contraseña**.
 - Al final, "N usuarios en total" o "Mostrando N de M usuarios" si filtraste.
 
 El **Último acceso** te dice cuándo entró la persona por última vez, con la fecha y la hora y, entre paréntesis, hace cuánto fue (por ejemplo, "hace 5 min" o "hace 3 d"). Se actualiza cada vez que la persona inicia sesión y, mientras usa la app, a lo sumo cada 15 minutos. Mientras alguien no haya aceptado su invitación y creado su contraseña, verás **Sin accesos**. La persona invitada aparece como **Activo** desde el primer momento, así que **Sin accesos** es tu señal de que aún no ha entrado.
 
 ## Cuántos usuarios puedes tener
 
-Cada plan permite un número máximo de usuarios en total (míralo en [Planes](/planes/)). Para saber si te queda cupo, mira la tarjeta **Cupo del plan**. Esto es lo que cuenta:
+Tu suscripción define el número máximo de usuarios en total. Para saber si te queda cupo, mira la tarjeta **Cupo del plan** (cuando tu cuenta tiene límite). Esto es lo que cuenta:
 
 | Situación                                       | ¿Ocupa un cupo?                                                 |
 | ----------------------------------------------- | --------------------------------------------------------------- |
@@ -44,7 +44,7 @@ No hay un tope por rol: puedes repartir el cupo entre administradores, operarios
 
 ### Qué pasa cuando llegas al límite
 
-El botón **Invitar usuario** no se apaga cuando completas tu cupo. Si llegas al tope de usuarios de tu plan, al tocarlo la app abre, en lugar del formulario, la ventana **Límite de usuarios alcanzado**, con un resumen del plan que permite más usuarios y los botones **Cerrar** y **Ver planes** (que te lleva a **Suscripción**). Mira [Planes](/planes/).
+El botón **Invitar usuario** no se apaga cuando completas tu cupo. Si llegas al tope de usuarios permitido, al tocarlo la app abre, en lugar del formulario, la ventana **Límite de usuarios alcanzado**, con la opción para ampliar tu capacidad y los botones **Cerrar** y **Ver planes** (que te lleva a **Suscripción**).
 
 <Shot
   title="Aviso de límite de usuarios"
@@ -94,22 +94,26 @@ El botón se activa solo cuando el formulario está completo y correcto. Al envi
     correo."
   </Field>
   <Field name="Teléfono" tag="Obligatorio">
-    Con el indicativo del país. Ejemplo: +57 3001234567. En Colombia lleva entre 8 y 10 dígitos.
-  </Field>
-  <Field name="Rol" tag="Obligatorio">
-    Define qué puede hacer. Opciones: **Administrador** ("Acceso total a la plataforma y gestión de
-    usuarios."), **Operario** ("Registra animales, producción, salud e insumos en campo.") y
-    **Colaborador** ("Solo puede consultar información, sin modificar datos."), este último si tu
-    plan lo incluye. Viene marcado **Operario**. Revisa [Roles y permisos](/equipo/roles-permisos/)
-    antes de elegir.
+    Elige el país y escribe el número con su indicativo. Ejemplo: +57 3001234567. En Colombia lleva
+    entre 8 y 10 dígitos.
   </Field>
   <Field name="Fecha de ingreso">
     El día en que la persona empezó a trabajar contigo. Viene con la fecha de hoy; la cambias en un
     calendario y no puede ser posterior a hoy. Ejemplo: 3 de octubre de 2026.
   </Field>
+  <Field name="Rol" tag="Obligatorio">
+    Define qué puede hacer. Opciones: **Administrador** ("Acceso total a la plataforma y gestión de
+    usuarios."), **Operario** ("Registra animales, producción, salud e insumos en campo.") y
+    **Colaborador** ("Solo puede consultar información, sin modificar datos."), según los roles
+    disponibles en tu cuenta. Viene marcado **Operario**. Revisa [Roles y
+    permisos](/equipo/roles-permisos/) antes de elegir.
+  </Field>
   <Field name="ID" tag="Automático">
     Un código tipo USR-002 que TerraCore asigna solo. En el formulario se muestra como referencia y
     no se puede cambiar.
+  </Field>
+  <Field name="Último acceso" tag="Automático">
+    Aparece como "-" hasta que la persona acepte su invitación e ingrese por primera vez.
   </Field>
 </Fields>
 
@@ -144,7 +148,7 @@ Al tocarlo, TerraCore envía a esa persona el mismo correo ("Te invitaron a Terr
 
 En el menú **Acciones** de la tarjeta tienes **Editar usuario**, **Cambiar rol**, **Restablecer contraseña**, **Accesos por sede**, **Desactivar** (o **Activar**) y **Eliminar usuario**. En el celular, ese menú se abre como una hoja desde abajo.
 
-Usa **Editar usuario** cuando cambió un dato: el cargo, el teléfono, el correo o el documento. La ventana "Editar (nombre)" dice "Modifica los datos del usuario." Puedes modificar nombre, cargo en la finca, correo, teléfono, documento de identidad (tipo y número), rol y estado (**Activo** o **Inactivo**); todos son obligatorios. Los campos **ID**, **Fecha de ingreso** y **Último acceso** solo se leen. El botón **Guardar cambios** se activa cuando cambias algo y todo está correcto. Al guardar verás "Usuario (nombre) actualizado".
+Usa **Editar usuario** cuando cambió un dato: el cargo, el teléfono, el correo o el documento. La ventana "Editar (nombre)" dice "Modifica los datos del usuario." Puedes modificar nombre, cargo en la finca, correo, teléfono, documento de identidad (tipo y número), rol y estado (**Activo** o **Inactivo**). El nombre, el correo, el rol y el estado son obligatorios; el cargo, el teléfono y el documento de identidad solo quedan obligatorios si ya tenían valor o si empiezas a editarlos. Los campos **ID**, **Fecha de ingreso** y **Último acceso** solo se leen. El botón **Guardar cambios** se activa cuando cambias algo y todo está correcto. Al guardar verás "Usuario (nombre) actualizado".
 
 Si cambias el correo de alguien, la persona seguirá entrando con el correo nuevo. TerraCore no le envía un mensaje de aviso, así que conviene que se lo comentes tú.
 
@@ -175,7 +179,7 @@ Eliminar es definitivo. Úsalo solo cuando estés seguro, por ejemplo si cargast
 
 ### Qué pasa con lo que esa persona había registrado
 
-La ventana lo explica en "Qué se elimina y qué se conserva": se eliminan su cuenta, sus accesos a sedes y sus notificaciones. Los registros donde figura (vacunas, lotes, compras, pérdidas y movimientos de insumos) **no se borran**, pero quedan sin responsable. Si lo que quieres es conservar el nombre en el historial, desactiva en lugar de eliminar.
+La ventana lo explica en "Qué se elimina y qué se conserva": se eliminan su cuenta y sus relaciones con los módulos: accesos a sedes, notificaciones y solicitudes de exportación. Los registros donde figura (vacunas, lotes, compras, pérdidas y movimientos de insumos) **no se borran**, pero quedan sin responsable. Si lo que quieres es conservar el nombre en el historial, desactiva en lugar de eliminar.
 
 Si más adelante quieres volver a invitar a esa misma persona con el mismo correo, puedes hacerlo, porque el correo queda libre.
 
@@ -223,7 +227,7 @@ Puedes invitar, editar, eliminar y reenviar accesos aunque no tengas internet. T
 Cuando la prueba gratuita terminó sin tarjeta, o un cobro falló, tu cuenta pasa a solo lectura. Puedes ver la lista de usuarios, pero al tocar **Invitar usuario**, **Editar usuario**, **Cambiar rol**, **Accesos por sede**, **Desactivar** o **Eliminar usuario** aparece una ventana (**Plan requerido** o **Acceso de solo lectura**) en lugar del formulario. Revisa [Estado de tu cuenta](/suscripcion/estado-cuenta/) para saber cómo reactivarla.
 
 <Notice tone="info">
-  Cada vez que invitas, editas o eliminas a un usuario, los usuarios de tu equipo reciben una nota
-  en la **Actividad**, con el nombre y el correo de la persona. Tenlo en cuenta si cargas correos
-  personales.
+  Cada vez que invitas, editas o eliminas a un usuario, los **Administradores** y **Operarios**
+  activos reciben una nota en la **Actividad**, con el nombre y el correo de la persona. Tenlo en
+  cuenta si cargas correos personales.
 </Notice>

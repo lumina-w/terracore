@@ -39,7 +39,7 @@ Si todavía no tienes una sede activa o ninguna ubicación creada, el botón **A
 
 ### Tarjetas de resumen
 
-Las tarjetas resumen la lista que tienes en pantalla, con la misma búsqueda y los mismos filtros de columna; los chips de ciclo no las cambian. Al tocarlas se despliega su detalle por tipo.
+Las tarjetas resumen la lista que tienes en pantalla, con la misma búsqueda y los mismos filtros de columna; los chips de ciclo no las cambian. Inician colapsadas y al tocar **Ver resumen** despliegas su desglose (por tipo en la primera y tercera tarjeta, y por estado/motivo de ciclo en la del centro).
 
 | Tarjeta                    | Qué muestra                                                                                                                   |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -53,7 +53,7 @@ Ejemplo: tienes un lote de plátano de 2,5 ha y registraste una pérdida parcial
 
 Las columnas, en este orden, son: **ID**, **Nombre**, **Tipo**, **Variedad**, **Siembra**, **Área**, **Costo siembra**, **Costo mant.**, **Ubicación**, **Sede**, **Estado**, **Motivo de cierre**, **Cierre**, **Causa pérdida**, **Nota de cierre**, **Pérdidas parciales**, **Fecha creación**, **Notas** y **Acciones**. El Administrador ve además una casilla de selección en cada fila. La columna **Área** muestra debajo, en rojo, las hectáreas perdidas cuando hay pérdidas parciales.
 
-La tabla muestra 25 cultivos por página y puedes cambiarlo a 10, 50 o 100. En el celular cada cultivo se ve como una tarjeta con su nombre, su ID, sus hectáreas y los botones **Editar**, **Cerrar ciclo** (o **Reabrir ciclo**) y **Eliminar**.
+La tabla muestra 25 cultivos por página y puedes cambiarlo a 10, 50 o 100. En el celular cada cultivo se ve como una tarjeta con su nombre, ID, tipo, variedad, estado del ciclo, hectáreas, ubicación, sede, fecha de siembra, indicador de pendiente si falta sincronizar y los botones **Editar**, **Cerrar ciclo** (o **Reabrir ciclo**) y **Eliminar**.
 
 Si aún no registraste ninguno verás "Sin cultivos registrados" y el texto "Agrega tu primer cultivo o impórtalos desde una plantilla."
 
@@ -158,9 +158,8 @@ El formulario también muestra los campos del cierre (**Fecha de cierre**, **Cau
 <Step title="Toca Agregar cultivo">
   Se abre **Nuevo cultivo**, con el texto "Completa los datos del cultivo a registrar."
 </Step>
-<Step title="Elige el tipo y escribe el nombre">
-  Por ejemplo, tipo **Frutales** y nombre "Plátano". El **ID** se asigna solo, por ejemplo
-  `FRU-001`.
+<Step title="Escribe el nombre y elige el tipo">
+  Escribe el **Nombre** (por ejemplo "Plátano") y elige el **Tipo** (empieza en **Cereales**, cámbialo por ejemplo a **Frutales**). El **ID** se asigna solo según el tipo elegido, por ejemplo `FRU-001`.
 </Step>
 <Step title="Completa los datos">
 
@@ -207,7 +206,7 @@ Para cambiar solo la nota, toca la nota en la columna **Notas** de la tabla: se 
 
 Al tocar el nombre de un cultivo se abre su ficha, con su estado de ciclo, **Área sembrada**, **Tiempo sembrado** (o **Duración del ciclo** si ya cerró), **Variedad**, **Siembra**, **Ubicación**, **Sede** y la **Nota**. Si tiene pérdidas parciales, muestra también **En producción** y **Perdido**, y la lista de cada pérdida. Si el ciclo cerró, muestra la sección **Cierre del ciclo** con el motivo, la fecha y la causa.
 
-Abajo están **Cerrar**, **Eliminar** (solo Administrador), **Editar** y la acción principal: **Cerrar ciclo** si está en curso o **Reabrir ciclo** si está cerrado.
+Abajo están **Cerrar**, **Editar**, **Eliminar** (solo Administrador) y, si el cultivo está en curso, **Más acciones** (con **Registrar pérdida parcial** y **Cerrar ciclo**); si está cerrado aparece directamente **Reabrir ciclo**.
 
 <Shot
   title="Ficha del cultivo"
@@ -262,7 +261,7 @@ Si cerraste un ciclo por error, toca **Reabrir ciclo**. La ventana te explica qu
 
 ### Registrar una pérdida parcial
 
-Cuando se pierde una parte del lote (una helada, una plaga, una inundación) pero el resto sigue produciendo, registra una pérdida parcial. En escritorio, toca el botón **Registrar pérdida parcial** (el de la nube con granizo) en la fila de un cultivo en curso.
+Cuando se pierde una parte del lote (una helada, una plaga, una inundación) pero el resto sigue produciendo, registra una pérdida parcial. En escritorio puedes tocar el botón **Registrar pérdida parcial** (el de la nube con granizo) en la fila de un cultivo en curso, o abrir su ficha (en escritorio o celular) y elegir **Más acciones → Registrar pérdida parcial**.
 
 <Fields title="Registrar pérdida parcial" subtitle="Lo que pide la ventana">
 <Field name="Hectáreas perdidas" tag="Obligatorio">
@@ -285,13 +284,13 @@ Clima, Plaga o enfermedad u Otra.
 </Field>
 </Fields>
 
-Toca **Registrar pérdida** y verás un aviso como "Pérdida de 0,5 ha registrada en FRU-001". Esas hectáreas salen del **Área en producción** y el ciclo sigue abierto. Un cultivo admite hasta 100 pérdidas parciales.
+Toca **Registrar pérdida** y verás un aviso como "Pérdida de 0,5 ha registrada en FRU-001". Esas hectáreas salen del **Área en producción** y el ciclo sigue abierto.
 
 ## Buscar y filtrar
 
 - **Búsqueda**: escribe en "Buscar ID, nombre, variedad o ubicación…" y la lista se reduce al instante. También encuentra por tipo y por notas.
 - **Chips de ciclo**: **Todos**, **En curso** y **Ciclos cerrados**, y luego un chip por cada motivo de cierre (**Cosecha final**, **Pérdida total**, **Renovación o erradicación**, **Otro**). Cada chip muestra cuántos cultivos tiene.
-- **Filtros por columna**: toca el encabezado de una columna para ordenar o filtrar. Por ejemplo, **Siembra** y **Cierre** filtran por rango de fechas, **Área** y los costos por mínimo y máximo, y **Tipo**, **Ubicación**, **Sede** o **Estado** con casillas.
+- **Filtros por columna**: toca el encabezado de una columna para ordenar o filtrar: texto en **ID** y **Fecha creación**; rango de fechas en **Siembra** y **Cierre**; mínimo y máximo en **Área** y costos; y casillas en **Nombre**, **Tipo**, **Variedad**, **Ubicación**, **Sede**, **Estado**, **Motivo de cierre** y **Causa pérdida**.
 - **En el celular**: los botones de filtro de **Tipo** (y de **Estado** con Ciclos cerrados), el orden por ID, área o siembra, y el chip **Ciclos cerrados**.
 - **Limpiar filtros**: vuelve a mostrar todo. Si los filtros no encuentran nada verás "Sin resultados" con un resumen de lo que estás filtrando.
 
@@ -332,7 +331,7 @@ El paso a paso y las columnas están en [Importar datos desde CSV](/datos/import
 
 ## Exportar a CSV
 
-Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, con los filtros que tengas puestos y con su ciclo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N cultivos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
+Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, con los filtros que tengas puestos y con su ciclo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N cultivos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
 
 ## Cómo se conecta con otros módulos
 

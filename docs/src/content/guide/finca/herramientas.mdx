@@ -6,16 +6,17 @@ icon: 'wrench'
 
 Herramientas es el inventario de tu equipo de trabajo: el tractor, la guadañadora, la fumigadora, la ordeñadora, la motobomba. Sirve para saber en qué estado está cada herramienta, cuánto te costó, cuándo fue su último mantenimiento y cuánto pagaste por él. Lo usas cuando compras un equipo, cuando lo mandas al taller y cuando quieres ver qué está pendiente de revisión.
 
-Herramientas aparece en el menú lateral, en el grupo **Recursos**, debajo de Insumos (en el celular, abre **Más**). Si no lo ves, revisa qué incluye tu plan en [Planes](/planes/).
+Herramientas aparece en el menú lateral, en el grupo **Recursos**, debajo de Insumos (en el celular, abre **Más**).
 
 <Notice tone="info">
-  Para crear herramientas necesitas tu sede creada: cada herramienta queda en una sede. Mira [Tu
-  sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+  Para crear herramientas necesitas tu sede y al menos una ubicación creadas (si aún no tienes
+  ubicaciones, **Agregar herramienta** aparece desactivado). Mira [Tu sede es
+  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
 </Notice>
 
 ## Qué ves en la pantalla
 
-Arriba ves el título **Herramientas y equipos** y la frase "El equipo agrícola de tu finca con su condición, sede y costo de compra. Registra cada mantenimiento con su fecha y costo para saber en qué estado está cada herramienta." A la derecha están **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar herramienta** (Administrador y Operario).
+Arriba ves el título **Herramientas y equipos** y la frase "El equipo agrícola de tu finca con su condición, sede y costo de compra. Registra cada mantenimiento con su fecha y costo para saber en qué estado está cada herramienta." A la derecha están el indicador de sede activa, **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador) y **Agregar herramienta** (Administrador y Operario).
 
 <Shot
   src="/capturas/herramientas-lista.webp"
@@ -38,13 +39,13 @@ Encima de la tabla, en escritorio, verás además **Valor total del equipo** y *
 
 ### La tabla
 
-Las columnas, en este orden, son: **ID**, **Herramienta**, **Condición**, **Último mant.**, **Costo compra**, **Costo mant.**, **Sede**, **Notas** y **Acciones**. La lista viene ordenada por nombre, de la A a la Z.
+Las columnas, en este orden, son: **ID**, **Herramienta**, **Condición**, **Último mant.**, **Costo compra**, **Costo mant.**, **Sede**, **Notas** y **Acciones** (oculta para Colaborador). La lista viene ordenada por nombre, de la A a la Z.
 
 - La **Condición** se ve como una etiqueta de color: **Bueno** en verde, **Regular** en amarillo, **En mantenimiento** en azul y **Fuera de servicio** en rojo. Las filas Fuera de servicio se resaltan en rojo claro.
 - Debajo de la fecha del **Último mant.** ves hace cuánto fue, por ejemplo "hace 45 días". Pasados 180 días el texto cambia de color para avisarte que ya toca revisión.
 - En **Acciones** están **Editar** y, solo para el Administrador, **Eliminar**.
 
-En el celular cada herramienta es una tarjeta con su nombre, su ID y su sede, la condición, la fecha del último mantenimiento y los botones **Editar** y **Eliminar**, según tu rol.
+En el celular cada herramienta es una tarjeta con su nombre, su ID y su sede, la condición, la fecha del último mantenimiento, el indicador de pendiente si fue creada o editada sin conexión y los botones **Editar** y **Eliminar**, según tu rol.
 
 Si aún no tienes herramientas verás "Sin herramientas registradas" y "Agrega tu primera herramienta o impórtalas desde una plantilla."
 
@@ -83,10 +84,10 @@ Lo que costó el último mantenimiento, en pesos. Ejemplo: $ 350.000 por el camb
 </Field>
 <Field name="Sede" tag="Obligatorio">
 
-La sede donde está la herramienta. Si tienes una sola sede activa, aparece bloqueada con su nombre. Si tienes varias, la herramienta nueva queda en la sede que elegiste en el selector del encabezado, y al editarla puedes cambiarla. Mira [Sedes](/equipo/sedes/#ver-una-sede-o-todas-el-selector-de-sede).
+La sede donde está la herramienta. Si tienes una sola sede activa, o si ya elegiste una en el selector del encabezado, aparece bloqueada con su nombre. Si tienes varias y el selector está en **Todas las sedes**, puedes elegirla en la ventana, y también cambiarla al editar. Mira [Sedes](/equipo/sedes/#ver-una-sede-o-todas-el-selector-de-sede).
 
 </Field>
-<Field name="Campos opcionales" tag="Opcional">Notas.</Field>
+<Field name="Campos opcionales" tag="Opcional">Notas (hasta 500 caracteres, con contador en vivo).</Field>
 </Fields>
 
 Todos los campos menos **Notas** son obligatorios, y el formulario lo recuerda con "Los campos marcados con asterisco son obligatorios."
@@ -189,11 +190,9 @@ Se abre **Eliminar herramienta** con "Esta acción no se puede deshacer." y la p
 
 Abajo eliges cuántas herramientas ver por página (10, 25, 50 o 100; por defecto 25).
 
-## Importar y exportar
+## Importar desde un archivo
 
-### Importar desde un archivo
-
-El **Administrador** puede cargar su equipo de una vez con **Importar CSV o Excel**. Se abre **Importar herramientas desde CSV o Excel**, donde descargas la plantilla `plantilla_herramientas.csv`, ves las reglas de cada columna y revisas una vista previa antes de importar. Las columnas son **ID**, **Nombre**, **Condición**, **Último mantenimiento**, **Costo compra**, **Costo mantenimiento**, **Sede** y **Notas**; todas son obligatorias menos **Notas**. Al terminar verás "N herramientas importadas". El detalle está en [Importar datos desde CSV](/datos/importar-csv/#herramientas).
+El **Administrador** puede cargar su equipo de una vez con **Importar CSV o Excel**. Se abre **Importar herramientas desde CSV o Excel**, donde descargas la plantilla `plantilla_herramientas.csv`, ves las reglas de cada columna y revisas una vista previa antes de importar. Las columnas son **ID**, **Nombre**, **Condición**, **Último mantenimiento**, **Costo compra**, **Costo mantenimiento**, **Sede** y **Notas**; todas son obligatorias menos **Notas** (y **Sede** también puede ir vacía si solo tienes una sede activa). Al terminar verás un aviso con el resumen de filas importadas (por ejemplo "N herramientas importadas"). El detalle está en [Importar datos desde CSV](/datos/importar-csv/#herramientas).
 
 <Shot
   src="/capturas/herramientas-importar.webp"
@@ -201,12 +200,6 @@ El **Administrador** puede cargar su equipo de una vez con **Importar CSV o Exce
   title="Importar herramientas desde CSV o Excel"
   hint="Sección Importar herramientas desde CSV o Excel con un archivo cargado, la vista previa de filas listas y con errores, y el botón Importar."
 />
-
-### Exportar a CSV
-
-Con **Exportar CSV** descargas en un archivo las herramientas que muestra la tabla, con los filtros que tengas puestos. El archivo tiene las mismas columnas de la plantilla, así que se puede volver a importar.
-
-Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación** ("Necesitas aprobación de un administrador para exportar estos datos."), tocas **Solicitar exportación** y verás "Solicitud enviada". Un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N herramientas exportadas a CSV". Cada aprobación sirve para una descarga. Mira [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
 
 ## Quién puede hacer qué
 
@@ -217,7 +210,6 @@ Antes de descargar, la app pide la aprobación de un administrador: la primera v
 | Registrar un mantenimiento    | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 | Eliminar una herramienta      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Importar CSV o Excel          | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Pedir una exportación         | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 
 Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
 
@@ -227,7 +219,6 @@ Herramientas funciona sin internet, siempre que ya hayas abierto TerraCore con c
 
 - Puedes consultar, agregar, editar, eliminar e importar. Cada cambio queda marcado como pendiente y se envía al volver la señal.
 - Si al sincronizar el servidor rechaza un cambio (por ejemplo, otra persona ya registró ese ID), lo verás en **Cambios rechazados**.
-- La exportación necesita una aprobación que se pide con conexión; sin internet la solicitud se guarda ("Solicitud guardada") y sale al volver la señal.
 
 Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
@@ -244,8 +235,7 @@ Más en [Trabajar sin conexión](/datos/sin-conexion/).
 | "Herramienta (nombre) agregada" / "Herramienta (nombre) actualizada" / "Herramienta (nombre) eliminada" | Al guardar, editar o eliminar una herramienta.                         |
 | "Usa el formato HER-NNN (ej: HER-016)"                                                                  | El ID no tiene el formato `HER-` con números.                          |
 | "Ya existe una herramienta con este código."                                                            | El ID ya está en uso.                                                  |
-| "N herramientas importadas" / "N herramientas exportadas a CSV"                                         | Al terminar una importación o una exportación.                         |
-| "Necesitas permiso del administrador para exportar datos."                                              | Un Colaborador tocó **Exportar CSV**.                                  |
+| "N herramientas importadas"                                                                             | Al terminar una importación.                                           |
 | "Plan requerido" / "Acceso de solo lectura"                                                             | Prueba terminada, cuenta cancelada o cobro vencido: no puedes guardar. |
 
 ## Lo que no hace

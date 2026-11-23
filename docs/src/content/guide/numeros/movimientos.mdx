@@ -6,7 +6,9 @@ icon: 'receipt'
 
 Estas son las pestañas de [Finanzas](/numeros/finanzas/) donde anotas la plata que entra y sale de tu finca: lo que vendes, lo que gastas, lo que compras y a quién, tus trabajadores y sus horas, y lo que pierdes. Con estos registros, más lo que ya llevas en los demás módulos, TerraCore calcula el resultado de cada periodo.
 
-Cada pestaña tiene su botón en la cabecera de Finanzas (**Agregar venta**, **Agregar gasto**, **Agregar compra**, **Agregar proveedor**, **Agregar trabajador** o **Agregar pérdida**) y, salvo Proveedores, un selector de periodo con **Este mes**, **Mes anterior**, **Este semestre**, **Este año**, **Todo** y **Personalizado**. Las pestañas que ves dependen de tu plan: mira [Planes](/planes/). Cómo se calcula cada cifra, quién puede hacer qué y el uso sin conexión están en [Finanzas](/numeros/finanzas/).
+Cada pestaña tiene su botón en la cabecera de Finanzas (**Agregar venta**, **Agregar gasto**, **Agregar compra**, **Agregar proveedor**, **Agregar trabajador** o **Agregar pérdida**) y, salvo Proveedores, un selector de periodo con **Este mes**, **Mes anterior**, **Este semestre**, **Este año**, **Todo** y **Personalizado**. Cómo se calcula cada cifra, quién puede hacer qué y el uso sin conexión están en [Finanzas](/numeros/finanzas/).
+
+Todas las ventanas de creación y edición muestran también la **Fecha de creación** (solo lectura), y las tablas permiten filtrar por **Fecha de creación**. En los módulos con sede, si tienes una sola sede activa TerraCore la asigna automáticamente; si tienes varias, empieza en la sede seleccionada y es obligatorio elegir una al crear.
 
 ## Ventas
 
@@ -27,8 +29,8 @@ Aquí registras lo que vendes, a su precio real: leche al acopio, queso en la pl
   <Step title="Abre la pestaña Ventas">En Finanzas, toca **Ventas**.</Step>
   <Step title="Toca Agregar venta">Se abre la ventana **Nueva venta**.</Step>
   <Step title="Completa los datos">
-    Si la venta salió de un lote, elígelo en **Lote de producción**: el producto y la unidad se
-    llenan solos y ves cuánto queda disponible.
+    Si la venta salió de un lote, elígelo en **Lote de producción**: si **Producto** y **Unidad**
+    están vacíos, se llenan solos con los del lote y ves cuánto queda disponible.
   </Step>
   <Step title="Guarda">La app muestra "Venta de Queso registrada" (con tu producto).</Step>
 </Steps>
@@ -45,7 +47,7 @@ Cuánto vendiste. Debe ser mayor que 0. Si la venta es de un lote, no puede pasa
 </Field>
 <Field name="Precio unitario" tag="Obligatorio">El precio de cada unidad, en pesos. No puede ser negativo. Ejemplo: $ 2.000 por litro.</Field>
 <Field name="Total" tag="Automático">Cantidad por precio unitario. Ejemplo: 50 L a $ 2.000 dan $ 100.000.</Field>
-<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede actual y puedes cambiarla.</Field>
 <Field name="Campos opcionales" tag="Opcional">Cliente, Lote de producción, Unidad, Notas.</Field>
 </Fields>
 
@@ -57,7 +59,7 @@ En la columna **Acciones**, el lápiz abre **Editar venta** (la app confirma "Ve
 
 ## Cobros y pagos
 
-Una venta se cobra, y un gasto o una compra se pagan, de una vez o en abonos. En las tablas de **Ventas**, **Gastos** y **Compras**, la columna **Por cobrar** o **Por pagar** muestra el saldo (o **Cobrada** / **Pagado** / **Pagada** cuando ya no queda nada). Tócala para abrir la ventana de cobros o pagos de ese registro, por ejemplo "Cobros · Venta: Queso".
+Una venta se cobra, y un gasto o una compra se pagan, de una vez o en abonos. En las tablas de **Ventas**, **Gastos** y **Compras**, la columna **Por cobrar** o **Por pagar** muestra el saldo (o **Cobrada** / **Pagado** / **Pagada** cuando ya no queda nada). Tócala para abrir la ventana de cobros o pagos de ese registro, por ejemplo "Cobros · Venta: Queso", "Pagos · Gasto: Jornal de ordeño" o "Pagos · Compra FV-1024".
 
 <Shot
   title="Ventana de cobros de una venta"
@@ -77,7 +79,7 @@ Cuánto recibiste o pagaste. Empieza en lo pendiente, así que para saldar todo 
 <Field name="Campos opcionales" tag="Opcional">Notas.</Field>
 </Fields>
 
-Al guardar verás, por ejemplo, "Cobro de $ 80.000 registrado". Cuando el saldo llega a 0, el formulario ya no aparece. El Administrador puede borrar un cobro o un pago con la papelera de su fila ("Cobro eliminado" o "Pago eliminado").
+Al guardar verás, por ejemplo, "Cobro de $ 80.000 registrado". Mensajes que puedes ver si falta algo: "El valor debe ser mayor que 0.", "La fecha es obligatoria." y "Supera el saldo pendiente ($ 80.000)." Cuando el saldo llega a 0, el formulario ya no aparece. El Administrador puede borrar un cobro o un pago con la papelera de su fila ("Cobro eliminado" o "Pago eliminado").
 
 ## Gastos
 
@@ -94,7 +96,7 @@ Toca **Agregar gasto**, completa la ventana **Nuevo gasto** y guarda. La app con
 <Fields title="Datos de un gasto">
 <Field name="Categoría" tag="Obligatorio">
 
-**Salario**, **Jornal**, **Pago a contratista**, **Servicio veterinario**, **Diagnóstico y laboratorio**, **Transporte**, **Hospitalización** o **Gasto general**. Las tres primeras son gastos de personal y suman en **Personal**; las demás suman en **Otros gastos**.
+**Salario**, **Jornal** (opción inicial), **Pago a contratista**, **Servicio veterinario**, **Diagnóstico y laboratorio**, **Transporte**, **Hospitalización** o **Gasto general**. Las tres primeras son gastos de personal y suman en **Personal**; las demás suman en **Otros gastos**.
 
 </Field>
 <Field name="Descripción" tag="Obligatorio">Qué pagaste, por ejemplo "Jornal de ordeño" o "Flete a la plaza".</Field>
@@ -102,17 +104,17 @@ Toca **Agregar gasto**, completa la ventana **Nuevo gasto** y guarda. La app con
 <Field name="Valor" tag="Obligatorio">Cuánto costó, mayor que 0. Ejemplo: $ 80.000.</Field>
 <Field name="Trabajador" tag="Obligatorio">
 
-Solo en **Salario**, **Jornal** y **Pago a contratista**: a quién le pagaste. Solo aparecen los trabajadores de **Personal** que tienen un usuario de TerraCore (mira [Personal](#personal)). En las demás categorías es opcional.
+Solo obligatorio en **Salario**, **Jornal** y **Pago a contratista**: a quién le pagaste. En las demás categorías es opcional (si eliges un trabajador, se validan las mismas condiciones de elegibilidad). Solo aparecen los trabajadores de **Personal** que tienen un usuario de TerraCore (mira [Personal](#personal)).
 
 </Field>
-<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede actual y puedes cambiarla.</Field>
 <Field name="Campos opcionales" tag="Opcional">Período desde, Período hasta (solo en gastos de personal), Lote de producción, Eventos de salud atendidos, Notas.</Field>
 </Fields>
 
 Dos vínculos cambian dónde cuenta el gasto:
 
 - **Lote de producción:** "Ligado a un lote, entra en su costo y cuenta al vender el lote, no como gasto del mes." Ejemplo: el jornal de la cosecha de un lote de café se suma al costo de ese lote.
-- **Eventos de salud atendidos:** si una jornada del veterinario cubrió varios animales, registra el gasto una vez y elige sus vacunaciones: se reparte entre ellas para su costo directo.
+- **Eventos de salud atendidos:** si una jornada cubrió varios animales, registra el gasto una vez y elige sus eventos: se reparte entre ellos para su costo directo.
 
 Mensajes que puedes ver al guardar: "La descripción es obligatoria.", "La fecha es obligatoria.", "El valor debe ser mayor que 0.", "Para un gasto de personal debes seleccionar el trabajador." y "El fin del período no puede ser anterior al inicio."
 
@@ -170,7 +172,7 @@ Cada línea lleva **Cantidad** (mayor que 0) y **Costo unitario**, y una **Descr
 El insumo de [Insumos](/finca/insumos/) que compraste. Al pasar la compra a **Recibida** o **Pagada**, su cantidad se suma al stock y su costo unitario pasa a ser el de la compra. Con **Sin vincular**, la línea no mueve el inventario.
 
 </Field>
-<Field name="Sede" tag="Automático">Empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
 <Field name="Campos opcionales" tag="Opcional">Notas.</Field>
 </Fields>
 
@@ -180,7 +182,7 @@ Mensajes que puedes ver al guardar: "Selecciona el proveedor de la compra.", "La
 
 - **Pagar:** toca el saldo de la columna **Por pagar** y registra el pago, completo o en abonos, como en [Cobros y pagos](#cobros-y-pagos). Al pasar la compra a **Pagada**, TerraCore registra solo el pago de lo que faltaba.
 - **Editar:** el lápiz abre **Editar compra** ("Compra actualizada").
-- **Eliminar:** la papelera abre **Eliminar compra**: "¿Seguro que quieres eliminar la compra de Agroinsumos El Llano por $ 510.000?". Úsalo solo si la registraste por error. Al confirmar verás "Compra eliminada".
+- **Eliminar:** la papelera abre **Eliminar compra**: "¿Seguro que quieres eliminar la compra de Agroinsumos El Llano por $ 510.000?". La ventana te recuerda: "Úsalo solo si la registraste por error: también quita su gasto del estado de resultados." Al confirmar verás "Compra eliminada".
 
 ## Proveedores
 
@@ -237,8 +239,8 @@ Aquí llevas a las personas que trabajan en tu finca, las horas que trabajan y l
 
 - **Tarjetas:** **Personal activo** (activos e inactivos), **Horas registradas** (por trabajador) y **Costo de personal** (lo pagado en salarios, jornales y contratistas, por trabajador).
 - **Gráficos:** **Horas trabajadas** por mes y por trabajador, y **Gastos de personal** por trabajador.
-- **Horas trabajadas:** la tabla con **Fecha**, **Trabajador**, **Actividad**, **Lote**, **Evento de salud**, **Horas**, **Sede**, **Notas** y **Acciones**. Junta las horas que registras aquí con las que se anotaron en lotes de [Producción](/finca/produccion/) y en [Salud Animal](/finca/salud-animal/). Estas últimas se editan en su módulo.
-- **Trabajadores:** una tarjeta por persona, con su foto, su cargo, lo pagado y sus horas. Este listado no cambia con el periodo.
+- **Horas trabajadas:** la tabla con **Fecha**, **Trabajador**, **Actividad**, **Lote**, **Evento de salud**, **Horas**, **Sede**, **Notas** y **Acciones**, con **Buscar horas…**. Junta las horas que registras aquí con las que se anotaron en lotes de [Producción](/finca/produccion/) y en [Salud Animal](/finca/salud-animal/). Estas últimas se editan en su módulo.
+- **Trabajadores:** una tarjeta por persona, con su foto, su cargo, correo, teléfono, lo pagado y sus horas, además del buscador **Buscar trabajadores…** (y el botón **Quitarme de trabajadores** si el Administrador también figura en la lista). Este listado no cambia con el periodo.
 
 Las horas son un dato de seguimiento: no suman como gasto. Lo que cuesta el trabajo es el pago que registras en **Gastos**.
 
@@ -249,13 +251,13 @@ Los usuarios activos de tu cuenta aparecen solos como trabajadores, con su nombr
 <Fields title="Datos de un trabajador">
 <Field name="Usuario en TerraCore" tag="Obligatorio">
 
-La persona de [Usuarios](/equipo/usuarios/) que es este trabajador. Si no eliges uno, la app dice "Debes seleccionar un usuario registrado en Usuarios." Al elegirlo, el nombre se llena solo.
+La persona de [Usuarios](/equipo/usuarios/) que es este trabajador. Si no eliges uno, la app dice "Debes seleccionar un usuario registrado en Usuarios." Al elegirlo, el nombre, documento, teléfono y estado se toman automáticamente de ese usuario.
 
 </Field>
-<Field name="Nombre" tag="Obligatorio">Cómo lo llamas en la finca, por ejemplo "Don Luis".</Field>
 <Field name="Forma de pago" tag="Obligatorio">**Salario**, **Jornal** o **Contratista**.</Field>
-<Field name="Sede" tag="Automático">Con una sola sede, TerraCore la elige sola.</Field>
-<Field name="Campos opcionales" tag="Opcional">Pago acordado, Documento, Teléfono, Estado (Activo o Inactivo), Notas.</Field>
+<Field name="Documento, Teléfono y Estado" tag="Automático">Se llenan solos desde el usuario elegido en TerraCore (solo lectura). Si al usuario le falta documento o teléfono, verás "El usuario seleccionado no tiene documento registrado." o "El usuario seleccionado no tiene teléfono registrado."</Field>
+<Field name="Sede" tag="Automático">Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede actual y puedes cambiarla.</Field>
+<Field name="Campos opcionales" tag="Opcional">Pago acordado, Notas.</Field>
 </Fields>
 
 Al guardar verás "Trabajador Don Luis agregado" o "actualizado". Si eliminas un trabajador, sus gastos y sus horas registradas se conservan.
@@ -266,7 +268,7 @@ El botón **Registrar horas** aparece en la tabla de horas cuando ya tienes trab
 
 <Fields title="Datos de un registro de horas">
   <Field name="Trabajador" tag="Obligatorio">
-    Quién trabajó.
+    Quién trabajó (solo aparecen trabajadores vinculados a un usuario de TerraCore).
   </Field>
   <Field name="Fecha" tag="Obligatorio">
     El día que trabajó.
@@ -278,14 +280,15 @@ El botón **Registrar horas** aparece en la tabla de horas cuando ya tienes trab
     Qué hizo, por ejemplo "Limpieza de potrero".
   </Field>
   <Field name="Sede" tag="Automático">
-    Con una sola sede, TerraCore la elige sola.
+    Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede
+    actual y puedes cambiarla.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
     Notas.
   </Field>
 </Fields>
 
-La app confirma "Horas registradas".
+La app confirma "Horas registradas" (o "Registro de horas actualizado" / "Registro de horas eliminado"). Mensajes que puedes ver si falta algo: "Elige el trabajador.", "La actividad es obligatoria." y "Las horas van de más de 0 a 24."
 
 ### Quién puede recibir horas y pagos
 
@@ -321,8 +324,8 @@ Lo que calculas que costó, mayor que 0. Ejemplo: tres terneros perdidos a $ 400
 
 </Field>
 <Field name="Cantidad" tag="Obligatorio">Cuánto se perdió, por ejemplo 3 (terneros) o 40 (litros).</Field>
-<Field name="Sede" tag="Automático">Empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
-<Field name="Campos opcionales" tag="Opcional">Animal, Lote de producción, Insumo, Descripción.</Field>
+<Field name="Sede" tag="Automático">Con una sola sede activa, TerraCore la asigna automáticamente; con varias, empieza en la sede en la que estás trabajando y la puedes cambiar.</Field>
+<Field name="Campos opcionales" tag="Opcional">Animal, Lote de producción, Insumo, Notas (se muestra como **Descripción** en la tabla).</Field>
 </Fields>
 
 Mensajes que puedes ver al guardar: "La fecha de la pérdida es obligatoria.", "Cantidad: este campo es obligatorio." y "El valor estimado debe ser mayor a cero."
