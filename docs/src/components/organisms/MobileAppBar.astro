@@ -29,6 +29,17 @@ const { title, scope = 'Guía de TerraCore' } = Astro.props;
       data-search-trigger
     />
   </Tooltip>
+  <Tooltip tip="Guía sin conexión e instalar" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="cloud-download"
+      iconSize={18}
+      label="Guía sin conexión"
+      class="offline-trigger"
+      data-offline-trigger
+    />
+  </Tooltip>
   <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
     <IconButton
       variant="ghost"

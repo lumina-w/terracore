@@ -34,9 +34,9 @@ Los botones de la cabecera, **Limpiar filtros**, **Importar CSV o Excel** (solo 
 | Tarjeta                | Qué cuenta                                                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Vacunas vencidas**   | Próximas dosis sin aplicar cuya fecha ya pasó, de animales que siguen en el hato. Muestra hasta tres de ellas. |
-| **Vencen en 5 días**   | Próximas dosis sin aplicar de hoy a 5 días.                                                                    |
+| **Vencen en 5 días**   | Próximas dosis sin aplicar de hoy a 5 días. Muestra hasta tres de ellas.                                       |
 | **Próximos 30 días**   | Próximas dosis sin aplicar de hoy a 30 días (el día 30 cuenta; el 31 no), agrupadas por vacuna.                |
-| **Aplicadas este mes** | Todos los registros con fecha en el mes en curso, agrupados por vacuna.                                        |
+| **Aplicadas este mes** | Todos los eventos con fecha en el mes en curso, agrupados por vacuna o detalle.                                |
 
 Las tres primeras tarjetas salen solo de la fecha de la **Próxima dosis** y de si esa dosis ya se aplicó (ver [Dos fechas, dos estados](#dos-fechas-dos-estados)): el resultado de la primera dosis no cambia esas cifras. Un animal dado de baja, muerto o eliminado deja de contar. Con **Colapsar resumen** ocultas las tarjetas y con **Ver resumen** las vuelves a mostrar.
 
@@ -82,8 +82,8 @@ El **Cambio de estado** es el único evento que cambia el estado de salud del an
   </Field>
   <Field name="Medicamento" tag="Obligatorio">
     Solo en un tratamiento. El nombre del medicamento, máximo 255 caracteres. Ejemplo: Ivermectina.
-    Si eliges el **Insumo del medicamento**, el nombre tiene que ser igual al del insumo (si lo
-    dejaste vacío, se llena solo con él).
+    Si eliges el **Insumo del medicamento** y el campo estaba vacío, se llena solo con el nombre del
+    insumo.
   </Field>
   <Field name="Hallazgos" tag="Obligatorio">
     Solo en una revisión. Lo que encontraste, hasta 2.000 caracteres. Ejemplo: "Cojera leve en la
@@ -119,16 +119,19 @@ El **Cambio de estado** es el único evento que cambia el estado de salud del an
     Escribe 0 si no hubo: el 0 es un valor válido, un campo vacío no. El producto consumido se suma
     aparte en [Finanzas](/numeros/finanzas/).
   </Field>
+  <Field name="Horas de trabajo" tag="Obligatorio">
+    Tiempo invertido en el evento, de 0 a 999,99 horas. Escribe 0 si no aplica.
+  </Field>
   <Field name="Fecha de creación" tag="Automático">
     La pone TerraCore sola con el día en que registraste el evento. No se edita.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Próxima dosis, Próxima dosis aplicada, Lote de la vacuna, Insumo del medicamento, Insumo usado,
-    Cantidad a descontar, Horas de trabajo, Aplicada por, Notas.
+    Próxima dosis (fecha y hora), Próxima dosis aplicada, Lote de la vacuna, Insumo del medicamento,
+    Insumo usado, Cantidad a descontar, Aplicada por, Notas.
   </Field>
 </Fields>
 
-Hasta que completes los obligatorios, el botón **Guardar cambios** queda apagado. Al editar un registro antiguo, la app solo te exige lo que ya tenía lleno. **Próxima dosis** (fecha y hora) y **Próxima dosis aplicada** solo aparecen en una vacunación o un tratamiento (**Próxima dosis aplicada**, solo en una vacunación); **Lote de la vacuna**, solo en una vacunación. **Horas de trabajo** admite de 0 a 999,99 y **Notas** hasta 500 caracteres.
+Hasta que completes los obligatorios, el botón **Guardar cambios** queda apagado. Al editar un registro antiguo, la app solo te exige lo que ya tenía lleno. **Próxima dosis** (fecha y hora) y **Próxima dosis aplicada** solo aparecen en una vacunación o un tratamiento (**Próxima dosis aplicada**, solo en una vacunación); **Lote de la vacuna**, solo en una vacunación. **Notas** admite hasta 500 caracteres. Al editar un registro existente también ves su **Código** (`VAC-001`), bloqueado porque lo asigna el sistema.
 
 ### La vacuna sale de tus Insumos
 
@@ -176,8 +179,8 @@ En una vacunación o un tratamiento puedes descontar además otro insumo que gas
   </Step>
   <Step title="Completa el resto">
     Elige el **Veterinario** (si eres Administrador), deja el **Resultado de la dosis aplicada** en
-    Exitoso o cámbialo a Reacción adversa, y escribe el **Costo extra (COP)** (0 si no hubo). Agrega
-    el lote, las horas, quién la aplicó o una nota si quieres.
+    Exitoso o cámbialo a Reacción adversa, escribe las **Horas de trabajo** y el **Costo extra
+    (COP)** (0 si no hubo). Agrega el lote, quién la aplicó o una nota si quieres.
   </Step>
   <Step title="Guarda">
     Toca **Guardar cambios**. Verás "Vacunación de (animal) registrada" y, si se descontó stock,
@@ -281,7 +284,7 @@ Sirve para revisar animal por animal cómo va su salud, y para registrar un even
   hint="Pestaña Por animal con los botones Limpiar filtros, Importar CSV o Excel y Agregar vacuna arriba, la caja Buscar nombre, código o especie y una fila por animal con vacunas aplicadas, vencidas, próxima vacuna, próxima dosis (en rojo o ámbar) y el icono Agregar vacuna."
 />
 
-Lista los animales que no están en estado Fallecido, con las columnas **Animal**, **Tipo / ID**, **Raza**, **Estado**, **Vacunas aplicadas** (todos los eventos del animal), **Vacunas vencidas**, **Próxima vacuna**, **Próxima dosis** (en rojo si hay una vencida, en ámbar si hay una por vencer), **Responsable**, **Notas** (la última nota) y **Acciones**. Tiene una caja de búsqueda ("Buscar nombre, código o especie…"), filtros por columna y columnas que se ordenan. Ejemplo: en la fila de Lola (`BOV-001`) tocas el icono **Agregar vacuna** y el formulario se abre con Lola ya elegida.
+Lista los animales que no están en estado Fallecido, con las columnas **Animal**, **Tipo / ID**, **Raza**, **Estado**, **Vacunas aplicadas** (todos los eventos del animal), **Vacunas vencidas**, **Próxima vacuna**, **Próxima dosis** (en rojo si hay una vencida, en ámbar si hay una por vencer), **Responsable**, **Notas** (la última nota) y **Acciones**. Tiene una caja de búsqueda ("Buscar nombre, código o especie…"), filtros por columna y columnas que se ordenan. En el celular cada tarjeta muestra el animal, su estado, sus contadores, **Próxima** y el botón **Registrar vacuna**; al tocar el nombre del animal (en escritorio o celular) se abre su ficha. Ejemplo: en la fila de Lola (`BOV-001`) tocas el icono **Agregar vacuna** y el formulario se abre con Lola ya elegida.
 
 Si no tienes animales verás "Sin animales registrados" y "Registra animales en el módulo Animales para llevar su salud."
 
@@ -300,7 +303,7 @@ Los registros van del más reciente al más antiguo según su fecha. Busca en "B
 
 Arriba de la tabla verás "N registros en total" o, con filtros, "N de M registros", y el botón **Limpiar filtros**. Sin coincidencias verás "Sin resultados". Si aún no hay registros: "Sin eventos registrados" y "Agrega tu primer evento o impórtalos desde una plantilla." Desde **Acciones** editas o eliminas un registro (ver [Editar y eliminar](#editar-y-eliminar)).
 
-En esta pestaña está **Exportar CSV**: con él descargas en un archivo los registros que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N registros exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)). El archivo tiene las mismas columnas de la plantilla de importación más el nombre del animal, así que se puede volver a importar.
+En esta pestaña está **Exportar CSV**: con él descargas en un archivo los registros que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N registros exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). El archivo tiene las mismas columnas de la plantilla de importación más el nombre del animal, así que se puede volver a importar.
 
 ## Calendario de vacunaciones
 
@@ -348,10 +351,11 @@ Al tocar un evento del calendario se abre la ficha del animal, para que veas su 
     registro."
   </Step>
   <Step title="Cambia lo que necesites">
-    Puedes cambiar el animal, la fecha, la dosis, la próxima dosis, el resultado, **Próxima dosis
-    aplicada**, el costo, las horas, el lote y las notas. El **Tipo de evento**, el estado nuevo de
-    un cambio de estado y los insumos no se pueden cambiar, y cambiar la vacuna o la dosis no mueve
-    el stock. El **Veterinario** solo lo cambia el Administrador.
+    Puedes cambiar el animal, la fecha y hora, la vacuna o el medicamento, los hallazgos (en
+    revisión), la dosis y unidad, la próxima dosis (fecha y hora), el resultado, **Próxima dosis
+    aplicada**, el costo, las horas, el lote, quién aplicó y las notas. El **Tipo de evento**, el
+    estado nuevo de un cambio de estado y los insumos no se pueden cambiar, y cambiar la vacuna o la
+    dosis no mueve el stock. El **Veterinario** solo lo cambia el Administrador.
   </Step>
   <Step title="Guarda">
     Toca **Guardar cambios** (se activa cuando algo cambió). Verás "Registro actualizado".
@@ -466,7 +470,6 @@ Más en [Trabajar sin conexión](/datos/sin-conexion/).
 | "El animal salió del hato el (fecha): la fecha no puede ser posterior."        | La fecha del evento quedó después de la baja del animal.     |
 | "La fecha de aplicación no puede ser una fecha futura."                        | La fecha del evento es posterior a hoy.                      |
 | "La fecha de la próxima dosis no puede ser anterior a la fecha de aplicación." | La próxima dosis quedó antes del día de la aplicación.       |
-| "El animal ya tiene ese estado de salud."                                      | Un cambio de estado al mismo estado que ya tiene el animal.  |
 | "Sin alertas activas"                                                          | No hay próximas dosis vencidas ni próximas.                  |
 | "Plan requerido" / "Acceso de solo lectura"                                    | Prueba terminada o cobro vencido; no puedes crear ni editar. |
 | "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."     | Entraste con una operación de tipo Agrícola.                 |

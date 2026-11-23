@@ -27,13 +27,13 @@ Al entrar ves el título **Registro de animales** y la frase "Cada animal de tu 
 
 ### Botones de la cabecera
 
-| Botón                                | Para qué sirve                                                                                                | Quién lo ve                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **Agregar animal**                   | Abre el formulario para registrar un animal.                                                                  | Administrador y Operario                 |
-| **Importar CSV o Excel**             | Carga muchos animales de una vez desde un archivo.                                                            | Solo Administrador                       |
-| **Exportar CSV**                     | Descarga tus animales en un archivo, con la aprobación de un administrador (ver "Exportar a CSV", más abajo). | Todos (el Colaborador no puede exportar) |
-| **Limpiar filtros**                  | Quita la búsqueda, los filtros, el orden y el chip **Dados de baja**.                                         | Todos                                    |
-| **Eliminar N animales** (o "animal") | Aparece al marcar casillas en la tabla y borra los animales marcados.                                         | Solo Administrador                       |
+| Botón                                | Para qué sirve                                                                                                                                            | Quién lo ve                                                                            |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **Agregar animal**                   | Abre el formulario para registrar un animal.                                                                                                              | Administrador y Operario                                                               |
+| **Importar CSV o Excel**             | Carga muchos animales de una vez desde un archivo.                                                                                                        | Solo Administrador                                                                     |
+| **Exportar CSV**                     | Descarga tus animales en un archivo, con la aprobación de un administrador (ver "Exportar a CSV", más abajo). Se deshabilita si no hay animales visibles. | Administrador y Operario (el Colaborador ve el botón, pero recibe un aviso de permiso) |
+| **Limpiar filtros**                  | Quita la búsqueda, los filtros, el orden y el chip **Dados de baja**.                                                                                     | Todos                                                                                  |
+| **Eliminar N animales** (o "animal") | Aparece al marcar casillas en la tabla y borra los animales marcados.                                                                                     | Solo Administrador                                                                     |
 
 En el celular los botones comparten una fila arriba de la lista y cada animal se muestra como una tarjeta con sus botones **Editar**, **Dar de baja** (o **Revertir baja**) y **Eliminar**, según tu rol.
 
@@ -41,7 +41,7 @@ Si todavía no hay ninguna ubicación en tu sede, **Agregar animal** se ve apaga
 
 ### Tarjetas de resumen
 
-Encima de la lista hay tres tarjetas que se actualizan solas con lo que registras. Con **Colapsar resumen** las ocultas y con **Ver resumen** las vuelves a mostrar.
+Encima de la lista hay tres tarjetas que se actualizan solas con lo que registras. Inician colapsadas mostrando los totales principales; con **Ver resumen** despliegas su desglose y con **Colapsar resumen** lo vuelves a ocultar.
 
 | Tarjeta                        | Qué muestra                                                                                                                                 |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -111,8 +111,8 @@ Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Ag
   <Field name="Sede" tag="Obligatorio">
     La sede donde queda el animal. Si tienes una sola sede activa, el campo aparece bloqueado con su
     nombre y no tienes que elegirla. Si tienes varias, el animal nuevo queda en la sede que elegiste
-    en el selector del encabezado (si estás en **Todas las sedes**, la app te pide escoger una), y
-    al editarlo puedes cambiarla, por ejemplo a Finca Santa Rosa. Mira [Tu sede es
+    en el selector del encabezado (el campo solo aparece al editar), y al editarlo puedes cambiarla,
+    por ejemplo a Finca Santa Rosa. Mira [Tu sede es
     obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
   </Field>
   <Field name="Salud" tag="Obligatorio">
@@ -144,9 +144,9 @@ Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Ag
   </Field>
 </Fields>
 
-El botón **Guardar cambios** queda apagado hasta que completes todos los campos obligatorios. Al editar un animal registrado antes de que existieran Sexo, Finalidad productiva o Fecha de adquisición, la app no te obliga a llenarlos. **Notas** admite hasta 500 caracteres. En **Madre** solo aparecen las hembras del mismo tipo nacidas antes que el animal, con la opción "Sin madre registrada".
+El botón **Guardar cambios** queda apagado hasta que completes todos los campos obligatorios. Al editar un animal registrado antes de que existieran Sexo, Finalidad productiva o Fecha de adquisición, la app no te obliga a llenarlos. **Notas** admite hasta 2.000 caracteres en el formulario (y hasta 500 al usar **Nota rápida**). En **Madre** solo aparecen las hembras del mismo tipo nacidas antes que el animal, con la opción "Sin madre registrada".
 
-El formulario también trae los campos de una baja (**Motivo de baja**, **Fecha de baja**, **Valor de venta (COP)**, **Nota de baja** y **Salud previa**). Quedan apagados hasta que eliges un motivo; si lo eliges, la fecha, el valor (0 si no es una venta) y la nota pasan a ser obligatorios. Para el día a día usa el botón **Dar de baja**, que se explica más abajo.
+El formulario también trae los campos de una baja (**Motivo de baja**, **Fecha de baja**, **Valor de venta (COP)**, **Nota de baja** y **Salud previa**). Quedan apagados hasta que eliges un motivo; si lo eliges, la fecha, el valor (0 si no es una venta) y la nota pasan a ser obligatorios. Para el día a día usa el botón **Dar de baja** (donde la nota solo es obligatoria si el motivo es **Otro**), que se explica más abajo.
 
 ### Tipos de animal, razas y finalidades
 
@@ -283,10 +283,10 @@ El estado de salud no cambia solo. Lo cambias editando el animal o registrando u
 
 ## Buscar y filtrar
 
-- **Búsqueda**: escribe en la caja "Buscar nombre, ID o raza…".
+- **Búsqueda**: escribe en la caja "Buscar nombre, ID o raza…" (también busca por ubicación).
 - **Chips de estado de salud**: **Todos**, **Saludable**, **En tratamiento**, **Enfermo**, **Cuarentena** y **Fallecido**. Cada chip muestra cuántos animales tiene. Puedes combinar varios.
 - **Dados de baja**: por defecto la lista muestra solo tu hato activo. Toca este chip para ver los animales que ya salieron (vendidos, muertos, beneficiados u otro motivo).
-- **Filtros por columna** (en escritorio): texto en ID y Nombre, selección múltiple en Tipo, Especie, Raza, Sexo, Finalidad, Ubicación, Sede, Salud, Madre, Motivo baja y Salud previa, rangos en Peso, Edad (años), Precio adq. y Valor venta, y rangos de fechas en Nacimiento, Fecha adq. y Fecha baja. También puedes ordenar tocando el encabezado de una columna.
+- **Filtros por columna** (en escritorio): texto en ID, Nombre y Fecha creación; selección múltiple en Tipo, Especie, Raza, Sexo, Finalidad, Ubicación, Sede, Salud, Madre, Motivo baja y Salud previa; rangos en Peso, Edad (años), Precio adq. y Valor venta; y rangos de fechas en Nacimiento, Fecha adq. y Fecha baja. También puedes ordenar tocando el encabezado de una columna.
 - **Celular**: filtros de **Tipo** y **Salud**, el chip **Dados de baja** y orden por nombre, peso y nacimiento.
 - **Limpiar filtros**: quita todo y vuelve a la lista completa.
 
@@ -426,7 +426,7 @@ Los roles se explican en [Roles y permisos](/equipo/roles-permisos/).
 
 ### Exportar a CSV
 
-Con **Exportar CSV** descargas tus animales en un archivo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N animales exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/). Si tu plan no incluye la exportación, no ves el botón (mira [Planes](/planes/)).
+Con **Exportar CSV** descargas tus animales en un archivo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N animales exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
 
 ## Sin conexión
 
@@ -436,7 +436,7 @@ Animales funciona sin internet:
 - Crear, editar, registrar nacimientos, dar de baja, escribir notas, eliminar e importar se guardan en el dispositivo y se envían solos al volver la conexión.
 - Los cambios pendientes se marcan con un punto con el texto "Pendiente de sincronizar".
 - Si, mientras estabas sin conexión, otra persona registró un animal con el mismo código, tu cambio se rechaza al sincronizar. Lo verás en **Cambios rechazados**, con el texto "Ya existe un animal con este código en esta finca.", y puedes volver a registrarlo.
-- Las tarjetas de resumen y el historial sanitario de la ficha necesitan haberse cargado antes con internet. Sin conexión pueden verse vacíos.
+- Las tarjetas **Total de animales** y **Estado de salud** se calculan con los datos del dispositivo; **Refuerzos próximos 30 días** y el historial sanitario de la ficha necesitan haberse cargado antes con internet. Sin conexión pueden verse vacíos.
 
 La primera vez que abres TerraCore en un dispositivo necesitas internet. Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
@@ -452,7 +452,7 @@ La primera vez que abres TerraCore en un dispositivo necesitas internet. Más en
 | "Nota de (nombre) guardada"                                                              | Al guardar una nota rápida.                                                                                                   |
 | "Ya existe un animal con este código en esta finca."                                     | El código ya está en uso.                                                                                                     |
 | "La fecha de nacimiento no puede ser una fecha futura."                                  | Elegiste una fecha posterior a hoy.                                                                                           |
-| "Para registrar una muerte usa Dar de baja con el motivo Muerte."                        | Intentaste marcar un animal como Fallecido sin darlo de baja.                                                                 |
+| "Figura como fallecido. Si murió, usa Dar de baja → Muerte."                             | Aviso en el formulario si el animal ya venía marcado como Fallecido.                                                          |
 | "Plan requerido"                                                                         | Tu prueba terminó o la cuenta está cancelada: "Esta acción requiere un plan activo. Compra un plan para continuar."           |
 | "Acceso de solo lectura"                                                                 | Falló el último cobro: "Tu último cobro falló. Actualiza tu método de pago para volver a crear, editar y eliminar registros." |
 | "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."               | Entraste a Animales con una operación de tipo Agrícola.                                                                       |

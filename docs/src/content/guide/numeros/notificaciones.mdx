@@ -22,10 +22,10 @@ Además hay alertas especiales:
 | **Stock crítico**       | Un resumen diario, a las 8:00 (hora de Colombia), de los insumos que siguen por debajo del mínimo.                                                                                                                                           | Crítica                                                         |
 | **Vacuna mañana**       | La noche anterior (10:00 p. m., hora de Colombia) a una **Próxima dosis** que todavía no está marcada como aplicada.                                                                                                                         | Operacional                                                     |
 | **Vacuna vencida**      | Cada madrugada, mientras una **Próxima dosis** siga vencida y sin marcarse como aplicada.                                                                                                                                                    | Crítica                                                         |
-| **Prueba por vencer**   | Cuando faltan 10 días, 5 días y cuando termina tu prueba gratuita. Al terminar llega también una recomendación de plan.                                                                                                                      | Informativa a 10 días, operacional a 5 días y crítica al vencer |
+| **Prueba por vencer**   | Cuando faltan 10 días, 5 días y cuando termina tu prueba gratuita.                                                                                                                                                                           | Informativa a 10 días, operacional a 5 días y crítica al vencer |
 | **Exportaciones**       | Cuando alguien pide exportar un módulo (le llega al Administrador), cuando se aprueba o se rechaza la solicitud (le llega a quien la pidió) y cuando se exporta un archivo. Mira [Solicitud de exportación](/flujos/solicitud-exportacion/). | Operacional; crítica si se rechaza                              |
 | **Verificación**        | Cuando se aprueba o se rechaza la verificación de identidad y NIT de tu empresa.                                                                                                                                                             | Informativa; crítica si se rechaza                              |
-| **Pagos**               | Cuando se aprueba o se rechaza un cobro, se actualiza tu método de pago o cambia tu plan.                                                                                                                                                    | Informativa; crítica si el pago se rechaza                      |
+| **Pagos**               | Cuando se aprueba o se rechaza un cobro, se actualiza tu método de pago o cambia tu suscripción.                                                                                                                                             | Informativa; crítica si el pago se rechaza                      |
 
 Toda eliminación de un registro es un aviso de prioridad crítica, para que tu equipo se entere. Las ventas, gastos, cobros, pagos, trabajadores y horas de [Finanzas](/numeros/finanzas/) no generan avisos; los proveedores, las compras y las pérdidas sí.
 
@@ -64,8 +64,8 @@ Las prioridades son tres:
 | Prioridad         | Qué incluye                                                                                                                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Críticas**      | Eliminaciones, acceso a una sede retirado, animal enfermo, stock bajo, stock crítico, lote con sobrecosto, vacuna vencida, exportación rechazada, verificación rechazada, pago rechazado y prueba terminada. |
-| **Operacionales** | Altas y ediciones de registros, importaciones, solicitudes y aprobaciones de exportación, el aviso de vacuna para mañana, el aviso de 5 días de prueba y el cambio de plan.                                  |
-| **Informativas**  | Pagos aprobados, método de pago actualizado, verificación aprobada, archivo exportado, cambio de tipo de operación, el aviso de 10 días de prueba, la recomendación de plan y otras confirmaciones.          |
+| **Operacionales** | Altas y ediciones de registros, importaciones, solicitudes y aprobaciones de exportación, el aviso de vacuna para mañana, el aviso de 5 días de prueba y cambios de suscripción.                             |
+| **Informativas**  | Pagos aprobados, método de pago actualizado, verificación aprobada, archivo exportado, cambio de tipo de operación, el aviso de 10 días de prueba y otras confirmaciones.                                    |
 
 ## El Centro de notificaciones
 
@@ -80,9 +80,9 @@ Para encontrar lo que buscas:
 
 - **Tarjetas Críticas, Operacionales e Informativas:** cuántos avisos hay de cada prioridad, cuántos siguen sin leer y de qué módulos. **Filtrar** deja solo esa prioridad y **Ver todas** quita el filtro.
 - **Buscador:** escribe en "Buscar en notificaciones…" parte del texto, como el nombre de un insumo o de una persona.
-- **Todas** o **No leídas:** deja solo lo que aún no has revisado.
+- **Todas** o **No leídas (X):** deja solo lo que aún no has revisado.
 - **Módulo:** elige uno, como Animales o Insumos, o **Todos los módulos**.
-- **Usuario:** ve solo lo que hizo una persona, o **Todos los usuarios**.
+- **Usuario:** ve solo lo que hizo una persona, o **Todos los usuarios** (aparece cuando hay usuarios con actividad registrada).
 - **Fecha:** elige desde y hasta qué día.
 - **Limpiar filtros:** vuelve a mostrar todo.
 
@@ -116,9 +116,8 @@ Si tu navegador o dispositivo lo permite (lo más seguro es [instalar TerraCore 
 - Animales enfermos
 - Lotes con costo mayor al ingreso
 - Prueba gratis y pagos rechazados
-- Resultado de la verificación de identidad y NIT
 
-La actividad de rutina (altas, ediciones y eliminaciones) no llega al dispositivo: sigue solo en la campana. Puedes apagar el interruptor cuando quieras. Si tu navegador no es compatible, la ventana te dice que instales TerraCore o uses un navegador compatible con notificaciones push.
+La actividad de rutina (altas, ediciones y eliminaciones) no llega al dispositivo: sigue solo en la campana. Puedes apagar el interruptor cuando quieras. Si tu navegador no es compatible, la ventana te dice que instales TerraCore o uses un navegador compatible con notificaciones en este dispositivo.
 
 ### WhatsApp
 
@@ -135,7 +134,7 @@ Puedes abrir la campana y el Centro de notificaciones sin internet. Verás los a
 - Marcar como leído y borrar funcionan sin conexión: se ven al instante y se aplican cuando vuelve la señal.
 - Los avisos nuevos de tu equipo llegan al reconectar. Lo que tú hiciste sin conexión aparece primero en **Actividad reciente** del Panel Central con la marca **Pendiente**, y luego se vuelve un aviso normal.
 - Si nunca abriste el Centro de notificaciones con internet en ese dispositivo, no hay avisos guardados para mostrar.
-- Los cambios en **Preferencias** sin conexión se guardan y se aplican al volver la señal: "Guardamos el cambio. Se aplicará cuando vuelva la conexión."
+- Los cambios en **Preferencias** sin conexión se guardan y la ventana te avisa: "Guardamos el cambio. Se aplicará cuando vuelva la conexión."
 
 Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida), puedes ver los avisos, pero marcar como leído o borrar queda bloqueado. Revisa [Estado de la cuenta](/suscripcion/estado-cuenta/).
 

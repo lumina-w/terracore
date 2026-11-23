@@ -14,7 +14,7 @@ export const waLink = (text?: string) =>
     : `https://wa.me/${WHATSAPP_NUMBER}`;
 
 /** Date the guide content was last reviewed against the product (ISO). */
-export const LAST_REVIEWED = '2026-11-17';
+export const LAST_REVIEWED = '2026-11-22';
 
 export interface NavGroup {
   id: string;
