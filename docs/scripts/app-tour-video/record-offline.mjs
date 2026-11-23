@@ -53,14 +53,19 @@ const search = page.getByPlaceholder(/Buscar nombre/);
 const centre = (b) => [b.x + b.width / 2, b.y + b.height / 2];
 
 async function token() {
-  return page.evaluate(() => localStorage.getItem('tc_access') ?? sessionStorage.getItem('tc_access'));
+  return page.evaluate(
+    () => localStorage.getItem('tc_access') ?? sessionStorage.getItem('tc_access'),
+  );
 }
 
 async function deleteSupplies(name) {
   const t = await token();
-  const res = await fetch(`${APP}/api/v1/inventory/supplies/?search=${encodeURIComponent(name)}&page_size=500`, {
-    headers: { Authorization: `Bearer ${t}` },
-  });
+  const res = await fetch(
+    `${APP}/api/v1/inventory/supplies/?search=${encodeURIComponent(name)}&page_size=500`,
+    {
+      headers: { Authorization: `Bearer ${t}` },
+    },
+  );
   const body = await res.json();
   const rows = Array.isArray(body) ? body : (body.results ?? body.data);
   if (!Array.isArray(rows)) throw new Error(`supplies list: ${res.status} ${JSON.stringify(body)}`);
@@ -171,7 +176,11 @@ await click(field('Mínimo'), { ms: 600 });
 await typeSlow('10', 110);
 zoom(1.3, dBox.x + dBox.width / 2, dBox.y + dBox.height - 360);
 await pickOption(
-  dialog.locator('label', { hasText: 'Ubicación' }).first().locator('xpath=..').locator('[data-cs-trigger]'),
+  dialog
+    .locator('label', { hasText: 'Ubicación' })
+    .first()
+    .locator('xpath=..')
+    .locator('[data-cs-trigger]'),
 );
 await click(field('Costo unitario'), { ms: 600 });
 await typeSlow('3500', 110);

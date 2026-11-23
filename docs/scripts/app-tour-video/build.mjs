@@ -139,18 +139,8 @@ async function renderAssets(captions) {
     await p.waitForLoadState('networkidle');
     await p.screenshot({ path: file, omitBackground: kind === 'caption' });
   };
-  await render(
-    'card',
-    CARD_CSS,
-    card(...SPEC.intro),
-    path.join(dir, 'intro.png'),
-  );
-  await render(
-    'card',
-    CARD_CSS,
-    card(...SPEC.outro),
-    path.join(dir, 'outro.png'),
-  );
+  await render('card', CARD_CSS, card(...SPEC.intro), path.join(dir, 'intro.png'));
+  await render('card', CARD_CSS, card(...SPEC.outro), path.join(dir, 'outro.png'));
   for (const c of captions) {
     const label = c.label ? `<div class="label">${c.label}</div>` : '';
     await render(

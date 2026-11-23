@@ -64,7 +64,13 @@ export function createRecorder(page, cdp, work, { width = 1920, height = 1080 } 
     fs.writeFileSync(
       path.join(s.dir, 'timeline.json'),
       JSON.stringify(
-        { name: s.name, duration: s.duration, frames: s.frames, captions: s.captions, zooms: s.zooms },
+        {
+          name: s.name,
+          duration: s.duration,
+          frames: s.frames,
+          captions: s.captions,
+          zooms: s.zooms,
+        },
         null,
         1,
       ),
