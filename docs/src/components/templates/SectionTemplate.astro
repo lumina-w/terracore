@@ -40,10 +40,13 @@ const PLAN_COMPARISON: { feature: string; cells: [Cell, Cell, Cell] }[] = [
     cells: [true, true, true],
   },
   { feature: 'Herramientas', cells: [false, true, true] },
-  { feature: 'Finanzas: Compras, Proveedores y Rentabilidad', cells: [false, true, true] },
+  {
+    feature: 'Finanzas: Compras, Proveedores, Rentabilidad y Pérdidas',
+    cells: [false, true, true],
+  },
   { feature: 'Gasto de herramientas en el estado de resultados', cells: [false, true, true] },
-  { feature: 'Finanzas: Pérdidas', cells: [false, false, true] },
-  { feature: 'Exportar a CSV con aprobación', cells: [false, true, true] },
+  { feature: 'Exportar a CSV', cells: [false, true, true] },
+  { feature: 'Finanzas: Costos fijos y variables', cells: [false, false, true] },
 ];
 ---
 

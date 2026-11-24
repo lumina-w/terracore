@@ -19,8 +19,9 @@ En el menú, grupo **Gestión**, toca **Usuarios** (en el celular, abre **Más**
 
 Debajo encuentras:
 
-- **Tarjetas de resumen:** **Equipo** (cuántas personas hay por rol, con administradores y operarios en el subtítulo y el detalle completo al desplegar), **Acceso a la app** (activos, inactivos y "Sin enviar", las invitaciones hechas sin conexión que aún no salen) y **Cupo del plan** (cuando tu cuenta tiene límite de usuarios, muestra cuántos llevas y cuántos quedan disponibles, o "cupo lleno"). En el celular se resumen como Usuarios, Activos e Inactivos.
-- **Buscador** "Buscar por nombre, correo, rol…": busca por ID, nombre, rol, correo y teléfono.
+- **Tarjetas de resumen:** **Equipo** (total de miembros, o `N de M` cuando tu plan tiene tope, cuántos están activos e inactivos, y cuántos hay por rol y cupos disponibles al desplegar), **Acceso a la app** (cuántos están **Activos** y cuántos **Inactivos**; si tienes cambios hechos sin conexión, una nota al pie indica cuántos están sin enviar al servidor) y **Cupo del plan** (cuando tu cuenta tiene límite de usuarios, muestra cuántos cupos quedan disponibles del tope de tu plan y cuántos están usados, o "cupo lleno"). En el celular se resumen en tres recuadros: **Usuarios**, **Activos** y **Cupos libres** (o **Inactivos** cuando tu plan no tiene tope).
+- **Roles del equipo:** un bloque que resume qué puede hacer cada rol habilitado en tu plan (**Administrador**, **Operario** y, desde Profesional, **Colaborador**).
+- **Buscador** "Buscar por nombre, correo, rol…": busca por ID, nombre, rol, correo y teléfono. Si en el selector del encabezado tienes elegida una sede específica, la lista muestra a los administradores, a quienes tienen acceso a todas las sedes y a quienes tienen permiso en esa sede.
 - **Chips** **Todos**, **Administrador**, **Operario** y **Colaborador** (según los roles habilitados en tu cuenta), con su número.
 - **Filtros** por ID, Nombre, Cargo, Correo, Teléfono, Rol, Estado, Fecha de ingreso y Último acceso, y **Ordenar** por cualquiera de esos datos, en orden ascendente o descendente.
 - **Una tarjeta por persona**, con su foto o iniciales, su nombre (la tuya dice **Tú**, y si tiene cambios sin conexión muestra el indicador de pendiente), su cargo (o "Sin cargo"), las etiquetas de rol y estado (**Activo** o **Inactivo**), el correo, el teléfono, el ID, **Ingreso** y el último acceso. Los administradores se destacan con otro color y las personas inactivas se ven atenuadas. En Operarios y Colaboradores aparece el menú **Acciones** (tres puntos); en tu tarjeta ves el lápiz **Editar mi perfil** y en la de otro administrador ves la llave **Restablecer contraseña**.
@@ -44,7 +45,7 @@ No hay un tope por rol: puedes repartir el cupo entre administradores, operarios
 
 ### Qué pasa cuando llegas al límite
 
-El botón **Invitar usuario** no se apaga cuando completas tu cupo. Si llegas al tope de usuarios permitido, al tocarlo la app abre, en lugar del formulario, la ventana **Límite de usuarios alcanzado**, con la opción para ampliar tu capacidad y los botones **Cerrar** y **Ver planes** (que te lleva a **Suscripción**).
+El botón **Invitar usuario** no se apaga cuando completas tu cupo. Si llegas al tope de usuarios permitido, al tocarlo la app abre, en lugar del formulario, la ventana **Límite de usuarios alcanzado**, con tu uso actual y qué plan sigue. Mientras **Profesional** está en preventa, te invita a unirte a la lista de espera con los botones **Cerrar** y **Unirme a la lista de espera** (o **Ver planes** cuando hay un plan disponible para contratar).
 
 <Shot
   title="Aviso de límite de usuarios"
@@ -68,7 +69,7 @@ Se abre el formulario **Invitar nuevo usuario**. Si ya llegaste al tope de usuar
 </Step>
 <Step title="Completa los datos">
 
-Llena el nombre, el cargo, el correo y el teléfono, revisa la fecha de ingreso y elige el rol. El subtítulo del formulario te recuerda qué va a pasar: "Recibirá un enlace para crear su contraseña."
+Llena el nombre, el cargo, el correo, el teléfono y el documento de identidad, elige el rol y el estado y, si quieres, agrega notas. El subtítulo del formulario te recuerda qué va a pasar: "Recibirá un enlace para crear su contraseña."
 
 </Step>
 <Step title="Toca Enviar invitación">
@@ -97,9 +98,10 @@ El botón se activa solo cuando el formulario está completo y correcto. Al envi
     Elige el país y escribe el número con su indicativo. Ejemplo: +57 3001234567. En Colombia lleva
     entre 8 y 10 dígitos.
   </Field>
-  <Field name="Fecha de ingreso">
-    El día en que la persona empezó a trabajar contigo. Viene con la fecha de hoy; la cambias en un
-    calendario y no puede ser posterior a hoy. Ejemplo: 3 de octubre de 2026.
+  <Field name="Documento de identidad" tag="Obligatorio">
+    Eliges el tipo (**Cédula de ciudadanía**, **Cédula de extranjería**, **Pasaporte**, **Permiso
+    por Protección Temporal (PPT)**, **Permiso Especial de Permanencia (PEP)** o **Documento de
+    identificación extranjero**) y escribes el número al lado.
   </Field>
   <Field name="Rol" tag="Obligatorio">
     Define qué puede hacer. Opciones: **Administrador** ("Acceso total a la plataforma y gestión de
@@ -108,12 +110,23 @@ El botón se activa solo cuando el formulario está completo y correcto. Al envi
     disponibles en tu cuenta. Viene marcado **Operario**. Revisa [Roles y
     permisos](/equipo/roles-permisos/) antes de elegir.
   </Field>
+  <Field name="Estado" tag="Obligatorio">
+    **Activo** o **Inactivo** (viene **Activo**). Si eliges **Inactivo**, la cuenta se crea pero la
+    persona no podrá iniciar sesión hasta que un Administrador la active.
+  </Field>
   <Field name="ID" tag="Automático">
     Un código tipo USR-002 que TerraCore asigna solo. En el formulario se muestra como referencia y
     no se puede cambiar.
   </Field>
+  <Field name="Fecha de ingreso" tag="Automático">
+    Muestra la fecha de hoy en formato largo como referencia y no se puede cambiar. Ejemplo: 3 de
+    octubre de 2026.
+  </Field>
   <Field name="Último acceso" tag="Automático">
     Aparece como "-" hasta que la persona acepte su invitación e ingrese por primera vez.
+  </Field>
+  <Field name="Notas (opcional)" tag="Opcional">
+    Notas internas del usuario, de hasta 500 caracteres.
   </Field>
 </Fields>
 
@@ -148,7 +161,7 @@ Al tocarlo, TerraCore envía a esa persona el mismo correo ("Te invitaron a Terr
 
 En el menú **Acciones** de la tarjeta tienes **Editar usuario**, **Cambiar rol**, **Restablecer contraseña**, **Accesos por sede**, **Desactivar** (o **Activar**) y **Eliminar usuario**. En el celular, ese menú se abre como una hoja desde abajo.
 
-Usa **Editar usuario** cuando cambió un dato: el cargo, el teléfono, el correo o el documento. La ventana "Editar (nombre)" dice "Modifica los datos del usuario." Puedes modificar nombre, cargo en la finca, correo, teléfono, documento de identidad (tipo y número), rol y estado (**Activo** o **Inactivo**). El nombre, el correo, el rol y el estado son obligatorios; el cargo, el teléfono y el documento de identidad solo quedan obligatorios si ya tenían valor o si empiezas a editarlos. Los campos **ID**, **Fecha de ingreso** y **Último acceso** solo se leen. El botón **Guardar cambios** se activa cuando cambias algo y todo está correcto. Al guardar verás "Usuario (nombre) actualizado".
+Usa **Editar usuario** cuando cambió un dato: el cargo, el teléfono, el correo, el documento o las notas. La ventana "Editar (nombre)" dice "Modifica los datos del usuario." y muestra arriba un resumen con su foto o iniciales, nombre, rol, cargo y correo. Puedes modificar nombre, cargo en la finca, correo, teléfono, documento de identidad (tipo y número), rol, estado (**Activo** o **Inactivo**) y **Notas** (opcional, hasta 500 caracteres). El nombre, el correo, el rol y el estado son obligatorios; el cargo, el teléfono y el documento de identidad solo quedan obligatorios si ya tenían valor o si empiezas a editarlos. Los campos **ID**, **Fecha de ingreso** y **Último acceso** solo se leen. El botón **Guardar cambios** se activa cuando cambias algo y todo está correcto. Al guardar verás "Usuario (nombre) actualizado".
 
 Si cambias el correo de alguien, la persona seguirá entrando con el correo nuevo. TerraCore no le envía un mensaje de aviso, así que conviene que se lo comentes tú.
 
@@ -219,7 +232,7 @@ El Operario ve una lista reducida de compañeros (nombre, cargo y rol) solo para
 
 Puedes invitar, editar, eliminar y reenviar accesos aunque no tengas internet. TerraCore guarda la acción y la envía cuando vuelva la señal:
 
-- Al invitar sin conexión aparece la ventana "Invitación guardada para" con el correo y la nota "Aparece como pendiente en la lista hasta que se sincronice." La tarjeta queda marcada como pendiente y cuenta como "Sin enviar" en **Acceso a la app**. El correo sale cuando vuelve la conexión.
+- Al invitar sin conexión aparece la ventana "Invitación guardada para" con el correo y la nota "Aparece como pendiente en la lista hasta que se sincronice." La tarjeta queda marcada como pendiente y una nota en **Acceso a la app** indica cuántos cambios están sin enviar al servidor. El correo sale cuando vuelve la conexión.
 - El tope de usuarios de tu plan se revisa con lo que la app tiene guardado. Si al sincronizar el servidor encuentra que ya no hay cupo o que el correo ya existe, rechaza la invitación y la deja en el panel **Cambios rechazados** (ver [Trabajar sin conexión](/datos/sin-conexion/)).
 
 ## Si tu cuenta está en solo lectura

@@ -97,7 +97,7 @@ El botón se activa cuando el nombre y la dirección están escritos. Al guardar
   hint="Ventana Nueva sede con los campos Nombre (placeholder 'Ej. Finca Santa Rosa'), Tipo, Dirección y Estado de la sede, y los botones Cancelar y Guardar cambios."
 />
 
-Arriba de la pantalla ves las tarjetas **Sedes** (activas e inactivas), **Ubicaciones** y, cuando tu cuenta tiene límite de sedes, **Cupo del plan** (cuántas sedes llevas de las permitidas, o "cupo de sedes lleno"). En el celular se resumen como Sedes, Activas y Ubicaciones. Debajo está el buscador "Buscar sede, tipo o dirección…". Cada sede aparece como una tarjeta con su nombre, su dirección (o "Sin dirección"), su tipo, sus **Ubicaciones** (cada una con cuántos registros tiene, o "Sin registros") y su estado (**Activa** / **Inactiva**); si eres Administrador, ves además los **Usuarios con acceso**, el interruptor para activarla o desactivarla y el botón **Gestionar**. Debajo de la lista verás cuántas sedes permite tu cuenta cuando tiene límite.
+Arriba de la pantalla ves las tarjetas **Sedes** (activas e inactivas), **Ubicaciones** y, cuando tu cuenta tiene límite de sedes, **Cupo del plan** (cuántas sedes llevas de las permitidas, o "cupo de sedes lleno"). En el celular se resumen como Sedes, Activas y Ubicaciones. Debajo están el buscador "Buscar por nombre, tipo o dirección…", los chips por tipo (**Todos**, **Finca**, **Sala**, **Corral** y **Otro**) y el filtro **Estado** (**Activa** o **Inactiva**). Cada sede aparece como una tarjeta con su nombre, su dirección (o "Sin dirección"), su tipo, sus **Ubicaciones** (cada una con cuántos registros tiene, o "Sin registros") y su estado (**Activa** / **Inactiva**); si eres Administrador, ves además los **Usuarios con acceso**, el interruptor para activarla o desactivarla y el botón **Gestionar** (que abre la ficha de la sede con su dirección, ubicaciones, usuarios con acceso y los botones **Editar** y **Eliminar**). Debajo de la lista verás cuántas sedes permite tu cuenta cuando tiene límite.
 
 ## Ubicaciones de tu sede
 
@@ -144,7 +144,7 @@ Si tocas una ubicación en la tarjeta de la sede, ves cuántos registros tiene e
 
 ## El tope de sedes
 
-Mientras te quede cupo, **Agregar sede** abre el formulario **Nueva sede** cuantas veces lo necesites. El botón no se apaga cuando completas tu cupo: si llegas al tope de sedes permitido, al tocarlo la app abre, en vez del formulario, la ventana **Límite de sedes alcanzado**, con los botones **Cerrar** y, cuando aplica ampliar capacidad, **Ver planes** (que te lleva a **Suscripción**).
+Mientras te quede cupo, **Agregar sede** abre el formulario **Nueva sede** cuantas veces lo necesites. El botón no se apaga cuando completas tu cupo: si llegas al tope de sedes permitido, al tocarlo la app abre, en vez del formulario, la ventana **Límite de sedes alcanzado**, con los botones **Cerrar** y, mientras **Profesional** está en preventa, **Unirme a la lista de espera** (o **Ver planes** cuando hay un plan disponible para contratar).
 
 <Shot
   title="Aviso de límite de sedes"
@@ -153,14 +153,16 @@ Mientras te quede cupo, **Agregar sede** abre el formulario **Nueva sede** cuant
 
 ## Ver una sede o todas: el selector de sede
 
-Cuando tienes **2 o más sedes activas**, en el encabezado de la app aparece el selector de sede, con el ícono de ubicación. Sirve para decidir qué estás mirando: toda la operación junta o una sede sola. Con una sola sede activa el selector no aparece, porque no hay nada que elegir, y todas las pantallas muestran tu sede.
+En el encabezado de la app, a la izquierda del indicador de sincronización, está el botón **Sede activa** con el ícono de ubicación. Sirve para saber y decidir qué estás mirando: una sede específica o toda la operación junta.
 
-- **Todas las sedes** (la opción que viene elegida) muestra el consolidado: los registros de todas tus sedes juntos.
-- **Una sede**, por ejemplo "Finca Santa Rosa (Finca)", muestra solo los registros de esa sede en Animales, Cultivos, Insumos, Herramientas, Producción, Salud Animal, el Panel Central y Finanzas. El selector se resalta en verde para recordarte que estás viendo una sola sede.
+- **Con una sola sede activa** (por ejemplo, en el plan Semilla o cuando una persona solo tiene acceso a una sede), el botón queda fijo en esa sede y, al pasar el cursor o tocarlo, muestra `"Sede: (nombre). Tu cuenta tiene una sola sede activa."`
+- **Con 2 o más sedes activas** (en Profesional y Enterprise), al tocar el botón se abre la ventana **Elige la sede** ("La app muestra los datos de la sede que elijas."), donde puedes escoger:
+  - **Todas las sedes**, que muestra el consolidado: los registros de todas las sedes a las que tienes acceso juntos.
+  - **Una sede**, con su tipo a la derecha (por ejemplo `Finca Santa Rosa` · `Finca`), que muestra solo los registros de esa sede en Animales, Cultivos, Insumos, Herramientas, Producción, Salud Animal, el Panel Central, Finanzas y Usuarios. Si tienes más de 8 sedes activas, arriba aparece un buscador ("Buscar sede…").
 - Las sedes inactivas no aparecen en el selector.
-- La app recuerda tu elección en ese dispositivo hasta que la cambies. Si desactivas o eliminas la sede elegida (o quedas con menos de dos sedes activas), vuelve automáticamente a **Todas las sedes**.
+- En Profesional y Enterprise la app abre por defecto en tu primera sede activa; si eliges **Todas las sedes**, la app recuerda esa elección en tu dispositivo hasta que la cambies. Si desactivas o eliminas la sede elegida, vuelve a otra sede activa o a **Todas las sedes**.
 
-En **Panel Central** y **Finanzas** aparece una etiqueta con la sede que estás viendo (`Nombre · Tipo` o **Todas las sedes**), para que no confundas el total de una sede con el de toda la operación.
+En los módulos, el **Panel Central** y **Finanzas** aparece una insignia junto al título con el alcance que estás viendo (**Viendo (nombre)** en verde cuando filtras por una sede, o **Todas las sedes (N)** cuando ves el consolidado), para que no confundas el total de una sede con el de toda la operación.
 
 <Shot
   title="Selector de sede"
@@ -254,7 +256,7 @@ Los accesos por sede no cambian el rol de nadie: Carlos sigue siendo Operario.
 
 ## Sin conexión
 
-Puedes ver tus sedes sin internet. Crear, editar, activar, desactivar, eliminar y gestionar ubicaciones (crear, renombrar, cambiar de sede o eliminar) también funciona sin conexión: queda marcado como pendiente y se envía al volver la señal. En cambio, **dar o quitar accesos por sede** requiere conexión a internet. Si al sincronizar el servidor rechaza un cambio (por ejemplo, por tope de sedes), lo verás en **Cambios rechazados** (ver [Trabajar sin conexión](/datos/sin-conexion/)).
+Puedes ver tus sedes sin internet. Crear, editar, activar, desactivar, eliminar, gestionar ubicaciones (crear, renombrar, cambiar de sede o eliminar) y dar o quitar accesos por sede también funciona sin conexión: queda marcado como pendiente y se envía al volver la señal. Si al sincronizar el servidor rechaza un cambio (por ejemplo, por tope de sedes), lo verás en **Cambios rechazados** (ver [Trabajar sin conexión](/datos/sin-conexion/)).
 
 ## Quién puede hacer qué
 

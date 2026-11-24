@@ -292,7 +292,7 @@ Plantilla: `plantilla_herramientas.csv`. Es parcial: se crean las filas válidas
     activa.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Notas.
+    Notas, Motivo salida, Fecha salida, Valor venta, Nota salida.
   </Field>
 </Fields>
 
@@ -439,17 +439,17 @@ Después de cada importación, TerraCore deja una nota en **Actividad**, "Import
 
 ## Exportar a CSV
 
-Exportar es sacar los registros de un módulo a un archivo CSV que abres en Excel o en cualquier hoja de cálculo, por ejemplo para entregarle el inventario a tu contador o guardar una copia. El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos**, **Producción** y **Salud Animal**.
+Exportar es sacar los registros de un módulo a un archivo CSV que abres en Excel o en cualquier hoja de cálculo, por ejemplo para entregarle el inventario a tu contador o guardar una copia. Esta función está disponible en los planes **Profesional** y **Enterprise** (en Semilla aparece con candado). El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos**, **Herramientas** (y su pestaña **Mantenimientos**), **Producción** y **Salud Animal** (dentro de **Historial**).
 
-Cada exportación necesita la aprobación de un administrador, también cuando la pide un Administrador. Así siempre queda claro quién sacó qué información de la finca.
+El **Administrador** confirma y descarga directamente sin pedir aprobación. El **Operario** envía una solicitud que debe aprobar un administrador, así siempre queda claro quién sacó qué información de la finca.
 
-<Steps title="Exportar un listado" subtitle="Pedir, aprobar y descargar">
+<Steps title="Exportar un listado" subtitle="Directa para Administrador; con solicitud para Operario">
 <Step title="Toca Exportar CSV">
 
-En el módulo, toca **Exportar CSV**. Si todavía no tienes una aprobación, se abre la ventana **Solicitud de exportación** con el módulo y el número de registros, y el texto "Necesitas aprobación de un administrador para exportar estos datos."
+En el módulo, toca **Exportar CSV**. Si eres **Administrador**, se abre **Confirmar exportación** y descargas de inmediato. Si eres **Operario** y todavía no tienes una aprobación, se abre **Solicitud de exportación** con el módulo y el número de registros, y el texto "Necesitas aprobación de un administrador para exportar estos datos."
 
 </Step>
-<Step title="Envía la solicitud">
+<Step title="Envía la solicitud (Operario)">
 
 Toca **Solicitar exportación**. Ves "Solicitud enviada" y "El administrador recibirá una notificación para aprobar la exportación." Toca **Entendido** para cerrar.
 
@@ -466,11 +466,12 @@ Te llega el aviso **Exportación aprobada** (o **Exportación rechazada**). Con 
 </Step>
 </Steps>
 
-- Cada aprobación sirve para una sola descarga de ese módulo. Para exportar otra vez, pides una nueva.
+- Cada aprobación del Operario sirve para una sola descarga de ese módulo. Para exportar otra vez, pide una nueva.
 - El botón queda apagado cuando el listado no tiene registros.
 - El Colaborador no puede exportar: al tocar el botón ve "Necesitas permiso del administrador para exportar datos."
-- Sin conexión, la solicitud queda guardada ("Solicitud guardada") y se envía al administrador al volver la señal. Si ya tenías una aprobación, puedes descargar el archivo sin internet.
-- Con un cobro pendiente o una cuenta cancelada puedes seguir exportando tus datos. Con la prueba gratuita terminada, el botón abre la ventana **Plan requerido**.
+- Sin conexión, el Administrador puede descargar directamente desde los datos guardados en el dispositivo; la solicitud del Operario queda guardada ("Solicitud guardada") y se envía al administrador al volver la señal (si ya tenía una aprobación, puede descargar sin internet).
+- En Semilla, el botón aparece con candado y abre **Exportar a CSV es parte de Profesional**.
+- Con un cobro pendiente o una cuenta cancelada puedes seguir exportando tus datos (si tu plan incluye exportación). Con la prueba gratuita terminada, el botón abre la ventana **Plan requerido**.
 - Cada exportación deja una nota en **Actividad**.
 
 El archivo de **Salud Animal** tiene las mismas columnas de su plantilla de importación (más el nombre del animal), así que puedes volver a importarlo. Todo el flujo, paso a paso, está en [Solicitud de exportación](/flujos/solicitud-exportacion/).

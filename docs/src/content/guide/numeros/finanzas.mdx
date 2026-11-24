@@ -8,6 +8,8 @@ Finanzas es donde llevas la plata de tu finca: registras lo que vendes, gastas, 
 
 Los valores son estimados: se calculan con los precios y costos que registraste. Esta página explica las pestañas de cifras y, cifra por cifra, de dónde sale cada valor. Cómo registrar ventas, gastos, compras, proveedores, trabajadores y pérdidas está en [Ventas, gastos y compras](/numeros/movimientos/). Finanzas aparece en el menú del Administrador.
 
+Las pestañas dependen de tu plan. **Semilla** incluye Resumen, Ventas, Gastos, Personal, Histórico y Recursos. **Profesional** y **Enterprise** agregan Compras, Proveedores, Rentabilidad y Pérdidas. Consulta [Semilla](/planes/semilla/), [Profesional](/planes/profesional/) y [Enterprise](/planes/enterprise/) para ver el detalle.
+
 ## Qué ves en la pantalla
 
 <Shot
@@ -59,23 +61,23 @@ Estas reglas valen para todas las pestañas:
 
 ### De dónde sale cada dato
 
-| Cifra                             | Viene de                                  | Cómo se calcula                                                                                      |
-| --------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Ventas registradas**            | Finanzas > Ventas                         | Cantidad por precio unitario de cada venta con fecha en el periodo.                                  |
-| **Ventas de animales**            | [Animales](/finca/animales/)              | Valor de venta de los animales dados de baja por venta en el periodo.                                |
-| **Animales**                      | [Animales](/finca/animales/)              | Precio de compra de los animales adquiridos en el periodo, según su fecha de adquisición.            |
-| **Insumos consumidos**            | [Insumos](/finca/insumos/)                | Salidas de stock que no fueron a un lote ni a una vacunación, por el costo unitario del insumo.      |
-| **Salud animal**                  | [Salud Animal](/finca/salud-animal/)      | Insumos que consumieron las vacunaciones del periodo más el costo que escribiste en cada registro.   |
-| **Cultivos**                      | [Cultivos](/finca/cultivos/)              | Costo de siembra más costo de ciclo de los cultivos sembrados en el periodo.                         |
-| **Costo de lo vendido**           | [Producción](/finca/produccion/) y Ventas | Lo que costó producir las unidades de los lotes que vendiste en el periodo.                          |
-| **Personal**                      | Finanzas > Gastos                         | Salarios, jornales y pagos a contratistas del periodo que no están ligados a un lote.                |
-| **Otros gastos**                  | Finanzas > Gastos                         | Los demás gastos del periodo que no están ligados a un lote.                                         |
-| **Mantenimiento de herramientas** | Herramientas                              | El costo del último mantenimiento de cada herramienta cuya fecha de mantenimiento cae en el periodo. |
-| **Pérdidas**                      | Finanzas > Pérdidas                       | El valor estimado de cada pérdida ocurrida en el periodo.                                            |
-| **Inventario**                    | [Insumos](/finca/insumos/)                | Cantidad actual por costo unitario de cada insumo. Es una foto de hoy.                               |
-| **Equipos**                       | Herramientas                              | Lo que costó adquirir las herramientas que tienes vigentes. Es una foto de hoy.                      |
-| **Hato**                          | [Animales](/finca/animales/)              | Precio de adquisición de los animales que siguen en tu finca. Es una foto de hoy.                    |
-| **Producción en stock**           | [Producción](/finca/produccion/)          | Unidades que aún tienes en tus lotes por el costo por unidad de cada lote. Es una foto de hoy.       |
+| Cifra                             | Viene de                                  | Cómo se calcula                                                                                    |
+| --------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Ventas registradas**            | Finanzas > Ventas                         | Cantidad por precio unitario de cada venta con fecha en el periodo.                                |
+| **Ventas de animales**            | [Animales](/finca/animales/)              | Valor de venta de los animales dados de baja por venta en el periodo.                              |
+| **Animales**                      | [Animales](/finca/animales/)              | Precio de compra de los animales adquiridos en el periodo, según su fecha de adquisición.          |
+| **Insumos consumidos**            | [Insumos](/finca/insumos/)                | Salidas de stock que no fueron a un lote ni a una vacunación, por el costo unitario del insumo.    |
+| **Salud animal**                  | [Salud Animal](/finca/salud-animal/)      | Insumos que consumieron las vacunaciones del periodo más el costo que escribiste en cada registro. |
+| **Cultivos**                      | [Cultivos](/finca/cultivos/)              | Costo de siembra más costo de ciclo de los cultivos sembrados en el periodo.                       |
+| **Costo de lo vendido**           | [Producción](/finca/produccion/) y Ventas | Lo que costó producir las unidades de los lotes que vendiste en el periodo.                        |
+| **Personal**                      | Finanzas > Gastos                         | Salarios, jornales y pagos a contratistas del periodo que no están ligados a un lote.              |
+| **Otros gastos**                  | Finanzas > Gastos                         | Los demás gastos del periodo que no están ligados a un lote.                                       |
+| **Mantenimiento de herramientas** | Herramientas                              | El costo de cada mantenimiento registrado con fecha dentro del periodo.                            |
+| **Pérdidas**                      | Finanzas > Pérdidas                       | El valor estimado de cada pérdida ocurrida en el periodo.                                          |
+| **Inventario**                    | [Insumos](/finca/insumos/)                | Cantidad actual por costo unitario de cada insumo. Es una foto de hoy.                             |
+| **Equipos**                       | Herramientas                              | Lo que costó adquirir las herramientas que tienes vigentes. Es una foto de hoy.                    |
+| **Hato**                          | [Animales](/finca/animales/)              | Precio de adquisición de los animales que siguen en tu finca. Es una foto de hoy.                  |
+| **Producción en stock**           | [Producción](/finca/produccion/)          | Unidades que aún tienes en tus lotes por el costo por unidad de cada lote. Es una foto de hoy.     |
 
 **El costo de un lote** son los insumos que consumió, su costo adicional y los gastos que ligaste a él. Ese costo espera en el lote hasta que lo vendes. Ejemplo (cifras de ejemplo): un lote de 100 litros costó $ 100.000, es decir $ 1.000 por litro. Si vendes 40 litros, el **Costo de lo vendido** es $ 40.000 y los otros $ 60.000 siguen en **Producción en stock**.
 
@@ -237,7 +239,6 @@ La última tabla es **Rentabilidad por cultivo**, con cada uno de tus [cultivos]
 | **Cultivo**  | El cultivo.                                                           |
 | **Ingresos** | Las ventas registradas de los lotes de producción ligados al cultivo. |
 | **Costos**   | La siembra, el mantenimiento y los insumos consumidos en esos lotes.  |
-| **Utilidad** | Ingresos menos costos.                                                |
 | **Margen**   | Cuánto de cada peso vendido es ganancia, en porcentaje.               |
 
 Si no tienes cultivos verás "Sin cultivos: Los cultivos aparecerán aquí."

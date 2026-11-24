@@ -4,18 +4,18 @@ summary: 'Cómo pedir una exportación a CSV, cómo la aprueba o rechaza el admi
 icon: 'file-down'
 ---
 
-Exportar es sacar los registros de un módulo a un archivo CSV, por ejemplo para entregarle el inventario a tu contador o guardar una copia de tu hato. En TerraCore cada exportación pasa por la aprobación de un administrador, así siempre sabes quién sacó qué información de la finca. Esta página explica la solicitud, la aprobación y la descarga. Si tu cuenta tiene exportación habilitada, lo puedes revisar en **Suscripción**.
+Exportar es sacar los registros de un módulo a un archivo CSV, por ejemplo para entregarle el inventario a tu contador o guardar una copia de tu hato. Esta función está disponible en los planes **Profesional** y **Enterprise**. El **Administrador** confirma y descarga directamente; el **Operario** envía una solicitud que aprueba un administrador, así siempre sabes quién sacó qué información de la finca. Esta página explica la solicitud, la aprobación y la descarga. Si tu cuenta tiene exportación habilitada, lo puedes revisar en **Suscripción**.
 
 ## Dónde se exporta
 
-El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos** y **Producción**, y dentro de la pestaña **Historial** en **Salud Animal**. Herramientas, Finanzas, Sedes y Usuarios no se exportan desde pantalla. El botón queda apagado cuando el listado no tiene registros.
+El botón **Exportar CSV** está arriba en **Animales**, **Cultivos**, **Insumos**, **Herramientas** (y su pestaña **Mantenimientos**) y **Producción**, y dentro de la pestaña **Historial** en **Salud Animal**. Finanzas, Sedes y Usuarios no se exportan desde pantalla. El botón queda apagado cuando el listado no tiene registros.
 
 ## Pedir la exportación
 
-<Steps title="Enviar una solicitud" subtitle="Administrador u Operario">
+<Steps title="Enviar una solicitud" subtitle="Operario (el Administrador descarga directo)">
 <Step title="Toca Exportar CSV">
 
-En el módulo, toca **Exportar CSV**. Si no tienes una aprobación pendiente de usar, se abre la ventana **Solicitud de exportación** con el módulo y cuántos registros tiene, por ejemplo "Animales · 120 registros", y el texto "Necesitas aprobación de un administrador para exportar estos datos. Se enviará una solicitud que un administrador podrá aprobar o rechazar."
+En el módulo, toca **Exportar CSV**. Si eres **Administrador**, se abre **Confirmar exportación** y descargas de inmediato. Si eres **Operario** y no tienes una aprobación pendiente de usar, se abre la ventana **Solicitud de exportación** con el módulo y cuántos registros tiene, por ejemplo "Animales · 120 registros", y el texto "Necesitas aprobación de un administrador para exportar estos datos. Se enviará una solicitud que un administrador podrá aprobar o rechazar."
 
 </Step>
 <Step title="Toca Solicitar exportación">
@@ -34,7 +34,7 @@ Si el envío falla, la ventana dice "No se pudo enviar la solicitud. Intenta de 
 
 ## Aprobar o rechazar
 
-Cada Administrador de la cuenta recibe en la campana el aviso **Solicitud de exportación pendiente**, con el texto de quién la pidió, qué módulo y cuántos registros, por ejemplo "Ana Gómez solicitó exportar animales (120 registros)". La exportación la pide también un Administrador: en ese caso la aprueba él mismo u otro Administrador.
+Cada Administrador de la cuenta recibe en la campana el aviso **Solicitud de exportación pendiente**, con el texto de quién la pidió, qué módulo y cuántos registros, por ejemplo "Ana Gómez solicitó exportar animales (120 registros)".
 
 <Steps title="Revisar una solicitud" subtitle="Solo Administrador">
 <Step title="Abre el aviso">En la campana o en **Actividad**, toca el aviso de la solicitud.</Step>
@@ -73,10 +73,10 @@ El archivo de **Salud Animal** trae las mismas columnas de su plantilla de impor
 
 ## Quién puede hacer qué
 
-| Qué                              | Administrador                    | Operario                                     | Colaborador                                  |
-| -------------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| Pedir una exportación            | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
-| Aprobar o rechazar exportaciones | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Importar CSV o Excel             | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Qué                              | Administrador                         | Operario                                     | Colaborador                                  |
+| -------------------------------- | ------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Exportar a CSV (Profesional+)    | <Badge tone="success">Directa</Badge> | <Badge tone="success">Solicita</Badge>       | <Badge tone="neutral" dot={false}>No</Badge> |
+| Aprobar o rechazar exportaciones | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV o Excel             | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 El Colaborador ve el botón, pero al tocarlo aparece "Necesitas permiso del administrador para exportar datos."
