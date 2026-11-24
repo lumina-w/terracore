@@ -128,6 +128,8 @@ En tu primer ingreso, además, la app te guía para completar tu perfil, crear t
 
 ## Qué ve cada rol en el menú
 
+Esta tabla muestra una cuenta Profesional o Enterprise con operación mixta. Semilla solo tiene los roles Administrador y Operario, y no incluye Herramientas.
+
 | Módulo        | Administrador                    | Operario                                     | Colaborador                                  |
 | ------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
 | Panel Central | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>             |
@@ -142,7 +144,7 @@ En tu primer ingreso, además, la app te guía para completar tu perfil, crear t
 | Usuarios      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Suscripción   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Esta tabla muestra la operación mixta. El grupo **Gestión** completo desaparece del menú del Operario y del Colaborador, y el buscador tampoco les ofrece esos módulos. El Colaborador ve los mismos módulos que el Operario, pero solo consulta: no crea, no edita ni borra registros.
+El grupo **Gestión** completo desaparece del menú del Operario y del Colaborador, y el buscador tampoco les ofrece esos módulos. El Colaborador, disponible en Profesional y Enterprise, ve los mismos módulos que el Operario, pero solo consulta: no crea, no edita ni borra registros.
 
 - Si tu rol cambia, el menú se actualiza cuando vuelves a iniciar sesión. Si te promovieron o te quitaron permisos y no ves el cambio, cierra sesión y entra de nuevo.
 - Si un Operario o un Colaborador intenta abrir **Usuarios**, por ejemplo escribiendo la dirección, la app lo devuelve al Panel Central con el aviso "Esta sección es solo para administradores."
@@ -159,7 +161,7 @@ El tipo de operación decide qué módulos ve tu equipo, según lo que hace tu f
 | **Agrícola** | Cultivos                | Animales y Salud Animal |
 | **Mixta**    | Todos                   | Ninguno                 |
 
-Panel Central, Insumos, Herramientas, Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo.
+Panel Central, Insumos, Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo. Herramientas también se ve con cualquier tipo, pero solo en Profesional y Enterprise.
 
 - Toda cuenta nueva empieza en **Mixta**, porque el registro no te lo pregunta.
 - Solo el Administrador lo cambia, en **Suscripción**, sección **Tipo de operación**, con tres botones: **Ganadera**, **Agrícola** y **Mixta**. Los demás roles ven "Tu operación es" y el tipo, con "Solo un administrador puede cambiarla."

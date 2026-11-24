@@ -44,12 +44,16 @@ const { category, title, description } = Astro.props;
   .category {
     margin-bottom: 2px;
   }
+  .category :global(.eyebrow) {
+    color: var(--color-accent);
+  }
   .eyebrow {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: var(--text-sm);
     color: var(--color-muted-foreground);
+    font-style: italic;
   }
   h1 {
     margin: 0;
@@ -57,12 +61,13 @@ const { category, title, description } = Astro.props;
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-title);
     line-height: var(--type-page-title-leading);
-    color: var(--color-foreground);
+    color: var(--color-primary);
   }
   .description {
     margin: 0;
-    max-width: 768px;
+    max-width: 900px;
     font-size: var(--text-md);
+    line-height: 1.7;
     color: var(--color-muted-foreground);
   }
   .actions {

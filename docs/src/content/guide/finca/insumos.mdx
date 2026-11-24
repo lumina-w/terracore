@@ -16,7 +16,7 @@ El módulo tiene **dos vistas**: **Inventario**, que es la foto de lo que tienes
 
 ## Qué ves en la pantalla
 
-Arriba ves el título **Inventario de insumos** y la frase "Alimentos, medicamentos y demás suministros con su stock, costo y proveedor. Cada entrada o salida queda en Movimientos, y el nivel de stock te avisa cuando un insumo baja de su mínimo." A la derecha están **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar insumo** (Administrador y Operario). Cuando marcas insumos en la tabla aparece **Eliminar N insumos** (solo Administrador).
+Arriba ves el título **Inventario de insumos** y la frase "Alimentos, medicamentos y demás suministros con su stock, costo y proveedor. Cada entrada o salida queda en Movimientos, y el nivel de stock te avisa cuando un insumo baja de su mínimo." A la derecha están **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar insumo** (Administrador y Operario). Exportar CSV está disponible en Profesional y Enterprise: el Administrador exporta directamente y el Operario solicita aprobación. Cuando marcas insumos en la tabla aparece **Eliminar N insumos** (solo Administrador).
 
 Debajo están las tarjetas de resumen y la lista, con el buscador, las pestañas **Inventario** y **Movimientos** en el centro y los chips de stock a la derecha.
 
@@ -245,7 +245,7 @@ El **Administrador** puede cargar su inventario con **Importar CSV o Excel**. Se
 
 ## Exportar a CSV
 
-Con **Exportar CSV** descargas en un archivo los insumos que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N insumos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
+Con **Exportar CSV** descargas en un archivo los insumos que muestra la tabla, con los filtros que tengas puestos. Esta función está disponible en Profesional y Enterprise. El Administrador confirma y descarga directamente. El Operario abre **Solicitud de exportación**, toca **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelve a tocar **Exportar CSV** y se descarga el archivo. Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
 
 ## Quién puede hacer qué
 
@@ -257,7 +257,8 @@ Con **Exportar CSV** descargas en un archivo los insumos que muestra la tabla, c
 | Invertir o eliminar movimientos     | <Badge tone="success">Todos, siempre</Badge> | <Badge tone="warning">Solo los suyos, en 10 minutos</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Eliminar insumos (uno o varios)     | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                | <Badge tone="neutral" dot={false}>No</Badge> |
 | Importar CSV o Excel                | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge>                | <Badge tone="neutral" dot={false}>No</Badge> |
-| Pedir una exportación               | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>                            | <Badge tone="neutral" dot={false}>No</Badge> |
+| Exportar CSV (Profesional y Enterprise) | <Badge tone="success">Directa</Badge> | <Badge tone="success">Solicita</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Aprobar o rechazar solicitudes de exportación | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
 

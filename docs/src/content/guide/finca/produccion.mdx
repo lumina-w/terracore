@@ -15,7 +15,7 @@ Después, cada lote lleva su existencia: lo que vendes, consumes, regalas o pier
 
 ## Qué ves en la pantalla
 
-Arriba ves el título **Lotes de producción** y, a la derecha, **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar lote**. Cuando marcas lotes aparece **Eliminar N lotes** (solo Administrador). Debajo están las tarjetas, el selector de periodo, los gráficos y la lista de lotes.
+Arriba ves el título **Lotes de producción** y, a la derecha, **Limpiar filtros**, **Importar CSV o Excel** (solo Administrador), **Exportar CSV** y **Agregar lote**. Exportar CSV está disponible en Profesional y Enterprise: el Administrador exporta directamente y el Operario solicita aprobación. Cuando marcas lotes aparece **Eliminar N lotes** (solo Administrador). Debajo están las tarjetas, el selector de periodo, los gráficos y la lista de lotes.
 
 <Shot
   src="/capturas/produccion-activos.webp"
@@ -289,7 +289,7 @@ El **Administrador** puede cargar lotes con **Importar CSV o Excel**, en la vent
 
 ## Exportar a CSV
 
-Con **Exportar CSV** descargas en un archivo los lotes que muestra la tabla, con los filtros que tengas puestos. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N lotes exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
+Con **Exportar CSV** descargas en un archivo los lotes que muestra la tabla, con los filtros que tengas puestos. Esta función está disponible en Profesional y Enterprise. El Administrador confirma y descarga directamente. El Operario abre **Solicitud de exportación**, toca **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelve a tocar **Exportar CSV** y se descarga el archivo. Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
 
 ## Quién puede hacer qué
 
@@ -301,7 +301,8 @@ Con **Exportar CSV** descargas en un archivo los lotes que muestra la tabla, con
 | Elegir o cambiar el responsable           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 | Anular y eliminar lotes                   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 | Importar CSV o Excel                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
-| Pedir una exportación                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>                         | <Badge tone="neutral" dot={false}>No</Badge> |
+| Exportar CSV (Profesional y Enterprise)   | <Badge tone="success">Directa</Badge> | <Badge tone="success">Solicita</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Aprobar o rechazar solicitudes de exportación | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 Si tu cuenta está en solo lectura, las acciones de escritura abren **Plan requerido** o **Acceso de solo lectura** en lugar de guardar. Mira [Modo solo lectura](/flujos/solo-lectura/).
 

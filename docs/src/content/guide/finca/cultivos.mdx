@@ -31,7 +31,7 @@ Al entrar ves el título **Cultivos y lotes sembrados** y la frase "Cada lote co
 | ------------------------ | --------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Agregar cultivo**      | Abre el formulario **Nuevo cultivo**.                                       | Administrador y Operario                             |
 | **Importar CSV o Excel** | Carga varios cultivos de una vez desde un archivo.                          | Solo Administrador                                   |
-| **Exportar CSV**         | Descarga tus cultivos en un archivo, con la aprobación de un administrador. | Todos (solo Administrador y Operario pueden pedirla) |
+| **Exportar CSV**         | Descarga tus cultivos en un archivo. Está disponible en Profesional y Enterprise; el Administrador exporta directamente y el Operario solicita aprobación. | Administrador y Operario |
 | **Limpiar filtros**      | Quita la búsqueda, los chips y los filtros de columna de una vez.           | Todos                                                |
 | **Eliminar N cultivos**  | Aparece cuando marcas cultivos en la tabla, para borrarlos de una vez.      | Solo Administrador                                   |
 
@@ -331,7 +331,7 @@ El paso a paso y las columnas están en [Importar datos desde CSV](/datos/import
 
 ## Exportar a CSV
 
-Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, con los filtros que tengas puestos y con su ciclo. Antes de descargar, la app pide la aprobación de un administrador: la primera vez se abre **Solicitud de exportación**, tocas **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelves a tocar **Exportar CSV**, se descarga el archivo y ves "N cultivos exportados a CSV". Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
+Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, con los filtros que tengas puestos y con su ciclo. Esta función está disponible en Profesional y Enterprise. El Administrador confirma y descarga directamente. El Operario abre **Solicitud de exportación**, toca **Solicitar exportación** y un administrador la aprueba desde la notificación con **Aprobar exportación**. Con la aprobación, vuelve a tocar **Exportar CSV** y se descarga el archivo. Cada aprobación sirve para una descarga. El paso a paso está en [Solicitud de exportación](/flujos/solicitud-exportacion/).
 
 ## Cómo se conecta con otros módulos
 
@@ -350,7 +350,8 @@ Con **Exportar CSV** descargas en un archivo los cultivos que muestra la tabla, 
 | Registrar pérdidas parciales          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
 | Eliminar (uno o varios)               | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Importar CSV o Excel                  | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
-| Pedir una exportación                 | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+| Exportar CSV (Profesional y Enterprise) | <Badge tone="success">Directa</Badge> | <Badge tone="success">Solicita</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Aprobar o rechazar solicitudes de exportación | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 Los roles se explican en [Roles y permisos](/equipo/roles-permisos/). Si tu cuenta está en solo lectura, las acciones de escritura abren una ventana en lugar de guardar: **Plan requerido** con la prueba vencida o la cuenta cancelada, y **Acceso de solo lectura** con un pago pendiente. Mira [Modo solo lectura](/flujos/solo-lectura/).
 

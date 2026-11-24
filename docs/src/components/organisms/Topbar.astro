@@ -12,6 +12,8 @@ interface Props {
   title: string;
 }
 const { group, groupHref, title } = Astro.props;
+const onEmpezar = group === 'Empezar';
+const onReferencia = group === 'Referencia';
 ---
 
 <header class="topbar">
@@ -95,6 +97,28 @@ const { group, groupHref, title } = Astro.props;
         data-tour-open
         data-tour-target="tour-help-desktop"
       />
+    </Tooltip>
+    <Tooltip tip="Ya estás en Referencia" side="bottom" always={onReferencia} hoverOnly>
+      <Button
+        href={onReferencia ? undefined : '/referencia/'}
+        variant="outline"
+        icon="book-open"
+        size="md"
+        disabled={onReferencia}
+      >
+        Referencia
+      </Button>
+    </Tooltip>
+    <Tooltip tip="Ya estás en Empezar" side="bottom" always={onEmpezar} hoverOnly>
+      <Button
+        href={onEmpezar ? undefined : '/empezar/'}
+        variant="secondary"
+        icon="rocket"
+        size="md"
+        disabled={onEmpezar}
+      >
+        Empezar
+      </Button>
     </Tooltip>
     <Button href={APP_URL} icon="log-in" size="md">Abrir TerraCore</Button>
   </div>
