@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('home lists the guide groups and links to the first page', async ({ page }) => {
+test('home shows the title and the topbar links to the first page', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'TerraCore, gestión agropecuaria en un solo lugar',
   );
-  await page.locator('main').getByRole('link', { name: 'Empezar', exact: true }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'Empezar', exact: true }).click();
   await expect(page).toHaveURL(/\/empezar\/$/);
 });
 
