@@ -38,6 +38,8 @@ overrides:
   # undici 8 (GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx,
   # GHSA-qrxm-fqhp-jwvm). Through astro>unifont.
   'undici@>=8.0.0 <8.12.2': '>=8.12.2 <9'
+  # cross-spawn (GHSA-ghv9-86vm-4v8m), command injection on Windows. Through eslint.
+  'cross-spawn@>=7.0.0 <7.1.0': '>=7.1.0 <8'
 
 auditConfig:
   ignoreGhsas:
