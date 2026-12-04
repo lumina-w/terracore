@@ -2,10 +2,10 @@
 
 Guidance for Claude Code (claude.ai/code) in this repository.
 
-This repo has two things:
+This repo holds the public customer guide for TerraCore, served at https://docs.terracoreapp.co (`src/content/guide/`).
 
-- `docs/`: the internal product documentation (markdown), kept by the daily docs sync and by hand.
 - The root: the Astro site served at https://docs.terracoreapp.co, the customer guide for the whole TerraCore product (`src/content/guide/`).
+- `docs/`: technical documentation for this repository only (`docs/site-authoring.md` and `docs/roadmap-2026-12-03.md`). Internal and commercial product documentation lives in `lumina-w/luminaw-os` (`docs/products/terracore/`).
 
 ## Commands
 
@@ -46,17 +46,13 @@ The look follows the TerraCore Design System (claude.ai/design project "@terraco
 
 Product level only, for non-technical customers. The guide covers the whole product (every module and feature, Herramientas, Compras, Proveedores, Rentabilidad, Pérdidas, the Colaborador role, CSV export) without saying which plan includes what: plan contents, limits and availability live only in the `Planes` section (`/planes/semilla/`, `/planes/profesional/`, `/planes/enterprise/`: Semilla available, Profesional on a waiting list, Enterprise tailored), and other pages link there when a limit needs explaining. No prices in the guide. Use the module names exactly as the app shows them ("Panel Central", "Salud Animal"). Document the expected behavior, not audit bugs. Screenshots are empty `<Shot>` markers until they are added. Full rules and component usage: `docs/site-authoring.md`.
 
-## Markdown docs (`docs/`)
-
-One current file per type, named `<type>-YYYY-MM-DD.md`. Each fact lives in one document only; the others link to it. `docs/brand.md` and `docs/commercial.md` have no date in the name. The daily sync (`.github/workflows/docs-daily-sync.yml` calling `lumina-w/agents` `docs-sync.yml`) expects the dated markdown in the repo root, not in `docs/`: until `docs-sync.yml` supports a docs folder, its runs will not find or validate these files.
-
 ## Git
 
 ### Shared git flow
 
 @.claude/shared-git-flow.md
 
-This repo follows the same flow as the product repos: `dev -> stg -> main`, work on `<type>/<short-kebab-case-description>` branches cut from `dev`, Conventional Commits with a mandatory scope, PR into `dev`. Workflows copied from `terracore-page` (`automerge-dev`, `commit-lint`, `pr-title`, `validate-pr-base`, `delete-merged-branches`, `promote-dev-to-stg`) are byte-identical in every repo. Branch protection, `PROMOTE_TOKEN` and the other secrets are configured in GitHub settings, not here. `docs-daily-sync.yml` is specific to this repo.
+This repo follows the same flow as the product repos: `dev -> stg -> main`, work on `<type>/<short-kebab-case-description>` branches cut from `dev`, Conventional Commits with a mandatory scope, PR into `dev`. Workflows copied from `terracore-page` (`automerge-dev`, `commit-lint`, `pr-title`, `validate-pr-base`, `delete-merged-branches`, `promote-dev-to-stg`) are byte-identical in every repo. Branch protection, `PROMOTE_TOKEN` and the other secrets are configured in GitHub settings, not here.
 
 ## Never do
 
