@@ -8,3 +8,6 @@ docs/
 README.md
 CLAUDE.md
 .github/
+
+# Byte-for-byte copy of lumina-w/engineering-standards docs/agent-standard.md.
+.agents/agent-standard.md
