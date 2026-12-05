@@ -440,9 +440,12 @@ function initOfflineModal(): void {
           });
         });
 
+        // Reload only when an update replaces a running worker; the first install
+        // claiming this page must not reload a visitor mid-read.
+        const hadController = navigator.serviceWorker.controller !== null;
         let reloaded = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (reloaded) return;
+          if (reloaded || !hadController) return;
           reloaded = true;
           window.location.reload();
         });
