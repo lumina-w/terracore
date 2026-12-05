@@ -29,7 +29,7 @@ pnpm run test:coverage # Vitest with the coverage gate CI runs
 pnpm run test:e2e     # Playwright (builds and serves the site first)
 ```
 
-Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. CI (`.github/workflows/ci.yml`) delegates to the shared `shared-ci-astro.yml`, `shared-security-audit-node.yml` and `shared-gitleaks.yml` workflows of `lumina-w/agents`, like `terracore-page`. Run `test:e2e` if you touch markup, navigation or search.
+Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. CI (`.github/workflows/ci.yml`) delegates to the shared `shared-ci-astro.yml`, `shared-security-audit-node.yml` and `shared-gitleaks.yml` workflows of `lumina-w/engineering-standards`, like `terracore-page`. Run `test:e2e` if you touch markup, navigation or search.
 
 ## Architecture
 
