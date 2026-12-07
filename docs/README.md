@@ -18,4 +18,4 @@ Los documentos transversales de la organización (`git-flow`, `secrets-organizac
 
 ## Desarrollo y verificación
 
-Consulta `CLAUDE.md` para los comandos de desarrollo (`pnpm run dev`, `format:check`, `lint`, `typecheck`, `test`, `build`, `test:e2e`), reglas del design system y flujo de git.
+Consulta `AGENTS.md` para los comandos de desarrollo (`pnpm run dev`, `format:check`, `lint`, `typecheck`, `test`, `build`, `test:e2e`) y las reglas del design system, y `.claude/shared-git-flow.md` para el flujo de git.
