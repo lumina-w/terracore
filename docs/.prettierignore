@@ -7,7 +7,8 @@ pnpm-lock.yaml
 docs/
 README.md
 CLAUDE.md
+AGENTS.md
 .github/
 
-# Byte-for-byte copy of lumina-w/engineering-standards docs/agent-standard.md.
-.agents/agent-standard.md
+# Byte-for-byte copies from lumina-w/engineering-standards.
+.agents/
