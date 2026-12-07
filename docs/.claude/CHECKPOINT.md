@@ -2,25 +2,32 @@
 
 ## Current state
 
-- Branch `chore/adopt-engineering-standards-v1-9-0`, cut from `dev` at
-  `f69d2e8`, PR into `dev` for issue #119 (adopt engineering-standards v1.9.0).
+- Branch `docs/adopt-contributing-guide`, cut from `dev` at `b1619e3`, draft
+  PR #135 into `dev` for issue #132 (adopt engineering-standards, v1.7.0
+  section).
 - `format:check`, `lint`, `typecheck`, `test` and `build` pass.
 
 ## What this change did
 
-- `renovate.json`: replaced with `templates/renovate/renovate.json` of v1.9.0.
-  The removed keys (`ignoreUnstable`, `ignoreTests`, `automerge`) are already
-  set by the shared preset; there were no repo-specific `customManagers`.
-- `.agents/agent-standard.md`: recopied from v1.9.0 (byte-for-byte, new
-  bullets under "Documentation").
+- `CONTRIBUTING.md`: created from `templates/docs/CONTRIBUTING.md`. The
+  "Branches and commits" section is copied unchanged; setup, making a change
+  (base `dev`), checks and review are filled in for this repo. Table of
+  contents written by hand (`docs_toc.py` could not be run in the agent
+  environment).
+- `.prettierignore`: `CONTRIBUTING.md` added next to the other root Markdown
+  files, so Prettier keeps the template's tables byte-for-byte.
 
-## Pending
+## Pending (issue #132)
 
-- Delete `.github/dependabot.yml`: already done by open PR #45
-  (`chore/remove-dependabot`), left out here to avoid overlapping it.
-- Docs check (adoption step 2): the repo has no `shared-docs-check.yml`
-  caller yet, so there is no `enforce` input to set. Needs a `docs` job in
-  `ci.yml` (pinned to v1.9.0 once PR #118 merges), after running
-  `python3 scripts/docs_check.py --enforce` and fixing its findings. The agent
-  environment could not run the script, so the findings are unknown.
-- Workflow refs to v1.9.0: PR #118.
+- v1.4.0 and v1.6.0 (recopy `.agents/agent-standard.md`): superseded by the
+  v1.9.0 recopy in #119. Close those sections.
+- v1.9.0 step 1: `renovate.json` done in #119; deleting
+  `.github/dependabot.yml` is open PR #45.
+- v1.9.0 step 2 (docs check): run `python3 scripts/docs_check.py --enforce`
+  from v1.9.0 and fix its findings (likely missing `SECURITY.md`, `LICENSE`,
+  `CHANGELOG.md`, README title and description), then add a `docs` job in
+  `ci.yml` calling `shared-docs-check.yml` with `enforce: true`. Needs code
+  owner review (workflow change). The agent environment could not run the
+  script.
+- The `dev-agent` label does not exist in this repo; PR #135 was opened
+  without it.
