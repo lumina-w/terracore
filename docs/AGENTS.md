@@ -33,7 +33,7 @@ The git flow of this repo is in `.claude/shared-git-flow.md`.
 The public customer guide for TerraCore, served at https://docs.terracoreapp.co:
 a static Astro site (no React, no adapter) deployed on Vercel. It is the docs
 repository of the TerraCore product. `docs/` holds technical documentation for
-this repository only (`docs/site-authoring.md`, `docs/roadmap-2026-12-03.md`).
+this repository only (`docs/site-authoring.md`, `docs/roadmap.md`).
 
 ## Commands
 
