@@ -1,0 +1,928 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'intro.js/introjs.css';
+
+@theme {
+  /* ── Brand: forest green ── */
+  --color-primary: #1b4332;
+  --color-primary-hover: #285a44;
+  --color-primary-active: #0f3d2a;
+  --color-primary-foreground: #ffffff;
+  --color-primary-50: #eef5f1;
+  --color-primary-100: #dcebe2;
+  --color-primary-200: #bfd9cb;
+  --color-primary-300: #8fbda3;
+  --color-primary-400: #5c9a78;
+  --color-primary-500: #3a7556;
+  --color-primary-600: #285a44;
+  --color-primary-700: #1b4332;
+  --color-primary-800: #0f3d2a;
+  --color-primary-900: #0d2a1f;
+
+  /* ── Brand: amber ── */
+  --color-accent: #d97706;
+  --color-accent-hover: #b36110;
+  --color-accent-active: #92500b;
+  --color-accent-foreground: #ffffff;
+  --color-accent-50: #fef6e8;
+  --color-accent-100: #fdebd0;
+  --color-accent-500: #ed8b1f;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b36110;
+
+  /* ── Surfaces ── */
+  --color-background: #f9f7f4;
+  --color-foreground: #0f3d2a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f3d2a;
+  --color-muted: #f4f2ee;
+  --color-muted-foreground: #5a615c;
+  --color-border: #e5e7e1;
+  --color-input: #e5e7e1;
+  --color-border-strong: #cfd2cc;
+  --color-placeholder: #8a918c;
+  --color-ring: rgba(27, 67, 50, 0.12);
+  --color-ring-error: rgba(244, 67, 54, 0.12);
+
+  /* ── Sidebar ── */
+  --color-sidebar: #0d2a1f;
+  --color-sidebar-foreground: rgba(255, 255, 255, 0.92);
+  --color-sidebar-muted: rgba(255, 255, 255, 0.62);
+  --color-sidebar-active: rgba(217, 119, 6, 0.16);
+  --color-sidebar-accent: #d97706;
+
+  /* ── Semantic states, the same in every module: success is positive (active,
+     available, up to date), warning is to watch, destructive is negative
+     (inactive, expired, critical), info only informs, pending is waiting to sync
+     or to be approved, idle is a zero or the remainder of a bar. None of them
+     uses the brand green or amber. ── */
+  --color-success: #10b981;
+  --color-success-100: #ecfdf5;
+  --color-success-300: #6ee7b7;
+  --color-success-foreground: #065f46;
+
+  --color-warning: #eab308;
+  --color-warning-100: #fefce8;
+  --color-warning-300: #fde047;
+  --color-warning-foreground: #854d0e;
+  --color-warning-dot: #ca8a04;
+
+  --color-destructive: #ef4444;
+  --color-destructive-100: #fef2f2;
+  --color-destructive-300: #fca5a5;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-900: #991b1b;
+
+  --color-info: #3b82f6;
+  --color-info-100: #eff6ff;
+  --color-info-300: #93c5fd;
+  --color-info-foreground: #1e40af;
+
+  --color-pending: #8b5cf6;
+  --color-pending-100: #f5f3ff;
+  --color-pending-300: #c4b5fd;
+  --color-pending-foreground: #5b21b6;
+
+  --color-idle: #94a3b8;
+  --color-idle-100: #f8fafc;
+  --color-idle-300: #cbd5e1;
+  --color-idle-foreground: #475569;
+
+  /* ── Categorical: parts that are neither good nor bad (roles, types). No green,
+     red or yellow, so a part never reads as a state. ── */
+  --color-cat-1: #6366f1;
+  --color-cat-1-100: #eef2ff;
+  --color-cat-1-foreground: #3730a3;
+  --color-cat-2: #14b8a6;
+  --color-cat-2-100: #f0fdfa;
+  --color-cat-2-foreground: #115e59;
+  --color-cat-3: #06b6d4;
+  --color-cat-3-100: #ecfeff;
+  --color-cat-3-foreground: #155e75;
+  --color-cat-4: #d946ef;
+  --color-cat-4-100: #fdf4ff;
+  --color-cat-4-foreground: #86198f;
+  --color-cat-5: #0ea5e9;
+  --color-cat-5-100: #f0f9ff;
+  --color-cat-5-foreground: #075985;
+  --color-cat-6: #ec4899;
+  --color-cat-6-100: #fdf2f8;
+  --color-cat-6-foreground: #9d174d;
+  --color-cat-7: #64748b;
+  --color-cat-7-100: #f1f5f9;
+  --color-cat-7-foreground: #334155;
+  --color-cat-8: #78716c;
+  --color-cat-8-100: #f5f5f4;
+  --color-cat-8-foreground: #44403c;
+
+  /* ── Animal types: the chip next to an animal's name (soft fill, deep icon) ── */
+  --color-animal-bovino: #f3ebe4;
+  --color-animal-bovino-foreground: #7a4a2a;
+  --color-animal-porcino: #fdecef;
+  --color-animal-porcino-foreground: #a83f63;
+  --color-animal-ovino: #eaf0f7;
+  --color-animal-ovino-foreground: #3f5f86;
+  --color-animal-caprino: #eff3e3;
+  --color-animal-caprino-foreground: #5a6a1f;
+  --color-animal-equino: #fdf0e3;
+  --color-animal-equino-foreground: #9a4f16;
+  --color-animal-avicola: #fdf6d8;
+  --color-animal-avicola-foreground: #7d6000;
+  --color-animal-otro: #e9f4f3;
+  --color-animal-otro-foreground: #2f6a63;
+
+  /* ── Crop categories: the chip next to a crop's name (soft fill, deep icon) ── */
+  --color-crop-cereales: #fdf6d8;
+  --color-crop-cereales-foreground: #7d6000;
+  --color-crop-leguminosas: #f6ebe6;
+  --color-crop-leguminosas-foreground: #83402a;
+  --color-crop-hortalizas: #e8f5e4;
+  --color-crop-hortalizas-foreground: #2f6b1f;
+  --color-crop-frutales: #fdeaea;
+  --color-crop-frutales-foreground: #a3333d;
+  --color-crop-raices: #fdeee3;
+  --color-crop-raices-foreground: #9a4a12;
+  --color-crop-oleaginosas: #f1f3df;
+  --color-crop-oleaginosas-foreground: #5d6417;
+  --color-crop-bebidas: #f1e9e3;
+  --color-crop-bebidas-foreground: #6b3f24;
+  --color-crop-azucareros: #fbe9f3;
+  --color-crop-azucareros-foreground: #a03673;
+  --color-crop-forrajeros: #e6f4ec;
+  --color-crop-forrajeros-foreground: #1f6a45;
+  --color-crop-fibra: #ebeff6;
+  --color-crop-fibra-foreground: #3f5578;
+  --color-crop-aromaticas: #e6f3f1;
+  --color-crop-aromaticas-foreground: #256a62;
+  --color-crop-ornamentales: #f3ebf8;
+  --color-crop-ornamentales-foreground: #7342a0;
+  --color-crop-otro: #e9f4f3;
+  --color-crop-otro-foreground: #2f6a63;
+
+  /* ── Supply types: the chip next to a supply's name (soft fill, deep icon) ── */
+  --color-supply-alimento: #fdf6d8;
+  --color-supply-alimento-foreground: #7d6000;
+  --color-supply-medicamento: #eaf0f7;
+  --color-supply-medicamento-foreground: #3f5f86;
+  --color-supply-vacuna: #e6f3f1;
+  --color-supply-vacuna-foreground: #256a62;
+  --color-supply-fertilizante: #e8f5e4;
+  --color-supply-fertilizante-foreground: #2f6b1f;
+  --color-supply-pesticida: #fdeaea;
+  --color-supply-pesticida-foreground: #a3333d;
+  --color-supply-combustible: #fdeee3;
+  --color-supply-combustible-foreground: #9a4a12;
+  --color-supply-forraje: #e6f4ec;
+  --color-supply-forraje-foreground: #1f6a45;
+  --color-supply-semillas: #f6ebe6;
+  --color-supply-semillas-foreground: #83402a;
+  --color-supply-limpieza: #ebeff6;
+  --color-supply-limpieza-foreground: #3f5578;
+  --color-supply-suplementos: #f3ebf8;
+  --color-supply-suplementos-foreground: #7342a0;
+  --color-supply-otro: #e9f4f3;
+  --color-supply-otro-foreground: #2f6a63;
+
+  /* ── Money figures in tables: one bold, vivid colour per meaning ── */
+  --color-money-income: #087a4b;
+  --color-money-expense: #c2560c;
+  --color-money-positive: #1d6fd8;
+  --color-money-negative: #c81e1e;
+
+  /* ── Tool families: the chip next to a tool's name, picked from its name (soft fill, deep icon) ── */
+  --color-tool-corte: #fdeaea;
+  --color-tool-corte-foreground: #a3333d;
+  --color-tool-suelo: #f6ebe6;
+  --color-tool-suelo-foreground: #83402a;
+  --color-tool-maquinaria: #eaf0f7;
+  --color-tool-maquinaria-foreground: #3f5f86;
+  --color-tool-riego: #e6f3f1;
+  --color-tool-riego-foreground: #256a62;
+  --color-tool-fumigacion: #eff3e3;
+  --color-tool-fumigacion-foreground: #5a6a1f;
+  --color-tool-medicion: #f3ebf8;
+  --color-tool-medicion-foreground: #7342a0;
+  --color-tool-ordeno: #e8f2fb;
+  --color-tool-ordeno-foreground: #2c5f8f;
+  --color-tool-cercado: #fdf0e3;
+  --color-tool-cercado-foreground: #9a4f16;
+  --color-tool-transporte: #fdf6d8;
+  --color-tool-transporte-foreground: #7d6000;
+  --color-tool-limpieza: #ebeff6;
+  --color-tool-limpieza-foreground: #3f5578;
+  --color-tool-avicola: #fbe9f3;
+  --color-tool-avicola-foreground: #a03673;
+  --color-tool-otro: #e9f4f3;
+  --color-tool-otro-foreground: #2f6a63;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom font sizes (overrides v4 defaults) */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
+  /* ── Border radius (overrides v4 defaults) ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-pill: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(13, 42, 31, 0.06), 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 42, 31, 0.08), 0 2px 4px rgba(13, 42, 31, 0.04);
+  --shadow-lg: 0 12px 32px rgba(13, 42, 31, 0.1), 0 4px 8px rgba(13, 42, 31, 0.04);
+  --shadow-xl: 0 24px 64px rgba(13, 42, 31, 0.16);
+  --shadow-fab: 0 12px 32px rgba(13, 42, 31, 0.25);
+
+  /* ── Motion ── */
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+/* ── Hero gradients (login, marketing panels) ── */
+:root {
+  --gradient-hero: radial-gradient(120% 90% at 15% 110%, #1b4332 0%, #0d2a1f 62%);
+  --gradient-hero-glow: radial-gradient(
+    closest-side,
+    rgba(217, 119, 6, 0.22),
+    rgba(217, 119, 6, 0)
+  );
+}
+
+@keyframes tc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tc-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes tc-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tc-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Modals (`ModalLayer`): the layer fades in and the card grows in from small, the same
+   soft motion as the module actions folding in and out. */
+@keyframes tc-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Growth from the card's own centre, no slide, with the timing of the module actions fold
+   (300ms ease-out); `ModalLayer` shrinks it back into that centre with the same scale. */
+@keyframes tc-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  /* The card is opaque halfway, before the dim behind it settles: a card still see-through
+     while the dim comes in lets the screen darken through it, a flicker. */
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tc-modal-layer {
+  animation: tc-backdrop-in 300ms ease-out backwards;
+}
+
+.tc-modal-layer > :first-child,
+.introjs-tooltip.tc-tour-tooltip {
+  transform-origin: center;
+  animation: tc-modal-in 300ms ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-modal-layer,
+  .tc-modal-layer > :first-child,
+  .introjs-tooltip.tc-tour-tooltip {
+    animation: none;
+  }
+}
+
+/* Loading placeholder: a gray block with a light sweep (`Skeleton`). */
+@keyframes tc-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.tc-skeleton {
+  background-color: var(--color-muted);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: tc-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-skeleton {
+    animation: none;
+  }
+}
+
+@theme {
+  --animate-tc-fade-up: tc-fade-up 180ms cubic-bezier(0.2, 0, 0.1, 1) backwards;
+  --animate-tc-float: tc-float 3.6s ease-in-out infinite;
+  --animate-tc-slide-in-right: tc-slide-in-right 280ms ease-out backwards;
+  --animate-tc-slide-in-left: tc-slide-in-left 280ms ease-out backwards;
+}
+
+/* ── Global resets ── */
+html {
+  scroll-behavior: smooth;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+}
+
+/* ── Typography roles (design system) ── */
+@utility tc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+@utility tc-page-title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+@utility tc-page-title-mobile {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+@utility tc-kpi {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@utility tc-display {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+#root {
+  min-height: 100svh;
+}
+
+/* ── Global interaction transitions ── */
+button,
+a,
+[role='button'],
+label[for] {
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease,
+    transform 100ms ease;
+}
+
+button:active:not(:disabled),
+[role='button']:active {
+  transform: scale(0.97);
+}
+
+input,
+textarea,
+select {
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+/* Subtle lift on card-like clickable elements */
+[data-clickable],
+.hover\:shadow-md {
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+[data-clickable]:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Scrollbar global ───────────────────────────────── */
+
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 9999px;
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+/* Room for the bottom menu (MobileNav) under <main>. Tailwind drops the `+` of a
+   calc() arbitrary value, so it lives here. From `lg` the sidebar replaces the
+   bottom menu and there is no gap. */
+.tc-main-pad {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .tc-main-pad {
+    padding-bottom: 0;
+  }
+}
+
+/* A module list on full screen (`useListFullscreen`, from `lg`): <main> covers the window
+   and only the page header, the page's section tabs (`PageTabs`) and the `ListPanel`
+   (`data-fs-keep`) stay visible, with the
+   wrappers that hold them, at the full width of the window (no 1600px cap, less padding);
+   summary cards, notices and the rest of the page are hidden. Inside the panel only the
+   part that holds the table scrolls, both ways: the bar above it (search, filters, tabs,
+   the toggle) and the one below it (pagination) stay put, and the sticky table header
+   stays on top. Modals and toasts are portaled to <body> and stay above it. */
+@media (min-width: 1024px) {
+  /* Concave fillets joining the tab ears to the ListPanel card below them. */
+  [data-list-tabs]:has([data-list-tab-ear]) + [data-list-panel] {
+    border-top-left-radius: 0;
+  }
+  [data-list-tab-ear]::after,
+  [data-list-actions-ear]::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  [data-list-actions-ear]::before {
+    left: -12px;
+    background: radial-gradient(
+      circle at 0 0,
+      transparent 10.75px,
+      var(--color-border) 11.25px,
+      var(--color-border) 11.75px,
+      #ffffff 12.25px
+    );
+  }
+  [data-list-tab-ear]::after {
+    right: -12px;
+    background: radial-gradient(
+      circle at 12px 0,
+      transparent 10.75px,
+      var(--color-border) 11.25px,
+      var(--color-border) 11.75px,
+      #ffffff 12.25px
+    );
+  }
+
+  html[data-list-fullscreen] main {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-background);
+  }
+  html[data-list-fullscreen] main :not([data-fs-keep], [data-fs-keep] *):not(:has([data-fs-keep])) {
+    display: none !important;
+  }
+  html[data-list-fullscreen] main :has([data-fs-keep]):not([data-fs-keep], [data-fs-keep] *) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-list-fullscreen] main :has([data-fs-keep]):not([data-fs-keep], [data-fs-keep] *) > * {
+    margin: 0;
+  }
+  /* The panel's own parts (`ListPanel`: toolbar, `data-list-body`, `data-list-footer`):
+     the content is the one scroll box, both ways, so the toolbar above it and the
+     pagination below it stay put. Scroll boxes a module draws inside the content open
+     up, so the sticky table header sticks to the content box. */
+  html[data-list-fullscreen] [data-fs-keep='panel'] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-list-fullscreen] [data-list-panel] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html[data-list-fullscreen] [data-list-panel] > *,
+  html[data-list-fullscreen] [data-list-body] > * {
+    flex-shrink: 0;
+  }
+  html[data-list-fullscreen] [data-list-panel] > [data-list-body] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  html[data-list-fullscreen] [data-list-body] :is(.overflow-x-auto, .overflow-auto) {
+    overflow: visible;
+  }
+}
+
+/* Going in and out of full screen the table panel morphs between its two boxes
+   (`document.startViewTransition` in `useListFullscreen`) and the page header (title,
+   subtitle, actions) slides and widens to its new box as one piece (no cross-fade of
+   its two snapshots); the rest of the page cross-fades. */
+[data-list-panel] {
+  view-transition-name: tc-list-panel;
+}
+[data-fs-keep='header'] {
+  view-transition-name: tc-page-header;
+}
+[data-fs-keep='tabs'] {
+  view-transition-name: tc-page-tabs;
+}
+::view-transition-group(tc-list-panel),
+::view-transition-group(tc-page-header),
+::view-transition-group(tc-page-tabs),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(tc-list-panel),
+::view-transition-new(tc-list-panel) {
+  height: 100%;
+  animation-duration: 280ms;
+}
+::view-transition-new(tc-page-header),
+::view-transition-new(tc-page-tabs) {
+  animation: none;
+}
+::view-transition-old(tc-page-header),
+::view-transition-old(tc-page-tabs) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Sidebar scrollbar en blanco suave sobre fondo oscuro */
+aside ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+aside ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+aside {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Summary card badge area thumb color driven by --sb-thumb CSS var */
+.badges-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb, var(--color-primary)) rgba(0, 0, 0, 0.08);
+}
+.badges-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.badges-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+}
+.badges-scroll::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb, var(--color-primary));
+  border-radius: 9999px;
+}
+
+/* ── Guided tour (intro.js) ───────────────────────────────────
+   The tooltip is drawn like the app's modals (ModalShell): a white card, the step's
+   icon in a tinted chip next to the title, and a footer row of the standard buttons
+   (TourFooter: Cerrar, Anterior outline, Siguiente primary). Both come from lib/tourDecor.ts. */
+.tc-tour-tooltip.introjs-tooltip {
+  background-color: var(--color-card);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-width: 380px;
+  max-width: 480px;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  overflow: hidden;
+  transition: none;
+}
+
+.tc-tour-tooltip .introjs-tooltip-header {
+  padding: 28px 28px 0;
+  min-height: 0;
+}
+
+.tc-tour-tooltip .introjs-tooltip-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: var(--color-foreground);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.tc-tour-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--color-primary-50);
+  color: var(--color-primary);
+}
+
+.tc-tour-icon--logo {
+  background-color: var(--color-primary-50);
+  padding: 6px;
+}
+
+.tc-tour-icon--logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The welcome's line under the greeting. */
+.tc-tour-tagline {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tc-tour-tooltip .introjs-tooltiptext {
+  color: var(--color-muted-foreground);
+  padding: 16px 28px 0;
+  font-size: 15px;
+}
+
+.tc-tour-tooltip .introjs-tooltiptext strong {
+  color: var(--color-foreground);
+}
+
+/* Progress bar (no bullets: too many steps for one row) */
+.tc-tour-tooltip .introjs-progress {
+  height: 4px;
+  margin: 24px 28px 0;
+  background-color: var(--color-muted);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.tc-tour-tooltip .introjs-progressbar {
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+  transition: width 200ms ease;
+}
+
+/* Footer: intro.js's own buttons stay hidden (TourFooter clicks them); the row only frames
+   TourFooter, the app's Buttons. */
+.tc-tour-tooltip .introjs-tooltipbuttons {
+  display: block;
+  border-top: 1px solid var(--color-border);
+  padding: 18px 28px 22px;
+  margin-top: 24px;
+  white-space: normal;
+}
+
+.tc-tour-tooltip .introjs-tooltipbuttons > .introjs-button,
+.tc-tour-tooltip .introjs-skipbutton {
+  display: none;
+}
+
+.introjs-overlay {
+  background-color: rgba(13, 42, 31, 0.55) !important;
+}
+
+.introjs-helperLayer {
+  border-radius: 10px;
+  box-shadow:
+    rgba(13, 42, 31, 0.55) 0 0 0 9999px,
+    0 0 0 3px var(--color-primary-300) !important;
+}
+
+/* Offline step: highlighted as a feature */
+.tc-tour-tooltip--feature .tc-tour-icon {
+  background-color: var(--color-accent-50);
+  color: var(--color-accent);
+}
+
+.tc-tour-badge {
+  /* Its own line: the step text starts below it, not next to it. */
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-50);
+  color: var(--color-accent-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tc-tour-legend {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-foreground);
+  background-color: var(--color-muted);
+  border-radius: 10px;
+}
+
+.tc-tour-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tc-tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.tc-tour-dot--ok {
+  background-color: #22c55e;
+}
+
+.tc-tour-dot--pending {
+  background-color: var(--color-pending);
+}
+
+.tc-tour-dot--off {
+  background-color: #ef4444;
+}
+
+/* Outline, not box-shadow: the helper layer's shadow is the dimmed overlay */
+.introjs-helperLayer.tc-tour-highlight--feature {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  animation: tc-tour-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tc-tour-pulse {
+  0%,
+  100% {
+    outline-color: rgba(217, 119, 6, 1);
+    outline-offset: 2px;
+  }
+  50% {
+    outline-color: rgba(217, 119, 6, 0.2);
+    outline-offset: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introjs-helperLayer.tc-tour-highlight--feature {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tc-tour-tooltip.introjs-tooltip {
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+  }
+  .tc-tour-tooltip .introjs-tooltip-header {
+    padding: 20px 16px 0;
+  }
+  .tc-tour-tooltip .introjs-tooltiptext {
+    padding: 12px 16px 0;
+  }
+  .tc-tour-tooltip .introjs-progress {
+    margin: 16px 16px 0;
+  }
+  .tc-tour-tooltip .introjs-tooltipbuttons {
+    padding: 14px 16px 18px;
+  }
+  .tc-tour-footer button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Recharts line fade transition */
+.recharts-line {
+  transition: opacity 200ms ease;
+}

@@ -1,0 +1,32 @@
+name: CI
+
+# Thin caller. Logic in lumina-w/engineering-standards (shared-ci-vite-react.yml, shared-gitleaks.yml).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: lumina-w/engineering-standards/.github/workflows/shared-ci-vite-react.yml@v1.15.8
+    with:
+      runner-label: ubuntu-latest
+
+  gitleaks:
+    uses: lumina-w/engineering-standards/.github/workflows/shared-gitleaks.yml@v1.15.8
+    # gitleaks-action lists the PR's commits to scan only the diff, which
+    # needs pull-requests: read. GITLEAKS_LICENSE has to exist in both the
+    # Actions and the Dependabot secret stores (see shared-gitleaks.yml).
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      runner-label: ubuntu-latest
+    secrets:
+      GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
