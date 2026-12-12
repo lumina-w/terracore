@@ -1,12 +1,11 @@
 {
-  "name": "lp-terracore-app",
+  "name": "page",
   "type": "module",
   "version": "0.0.1",
   "private": true,
   "license": "UNLICENSED",
-  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": ">=22 <23"
+    "node": ">=24 <25"
   },
   "scripts": {
     "dev": "astro dev",
@@ -23,7 +22,10 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "test:unit": "vitest run",
+    "clean": "rm -rf dist .astro coverage playwright-report test-results",
+    "test:integration": "echo 'page test:integration: not applicable'"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

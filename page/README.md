@@ -35,7 +35,7 @@ cp .env.example .env
 
 # 3. Iniciar servidor de desarrollo
 pnpm run dev
-# → http://localhost:4321
+# → http://localhost:4323
 ```
 
 ### Variables de entorno requeridas
@@ -57,7 +57,7 @@ CONTACT_WHATSAPP=573108283088            # Número de WhatsApp de contacto, solo
 ## Comandos
 
 ```bash
-pnpm run dev           # Servidor de desarrollo (localhost:4321)
+pnpm run dev           # Servidor de desarrollo (localhost:4323)
 pnpm run build         # Build de producción → dist/
 pnpm run preview       # Servir dist/ localmente
 pnpm run typecheck     # Astro check (TS + tipos de templates)
@@ -72,7 +72,7 @@ pnpm run test:e2e       # Tests E2E (Playwright; hace build + preview automátic
 pnpm run test:e2e:ui    # Playwright en modo UI
 ```
 
-`typecheck`, tests unitarios y E2E son los gates de corrección antes de hacer merge (los tres corren en CI, ver `.github/workflows/ci.yml`).
+`typecheck`, tests unitarios y E2E son los gates de corrección antes de hacer merge (los tres corren en CI, job `page / verify` del `.github/workflows/ci.yml` de la raíz).
 
 ---
 
@@ -140,7 +140,7 @@ public/
 - **Unit (Vitest)**: colocados como `*.test.ts` junto al archivo que prueban. Si algún día hay que testear algo bajo `src/pages/`, no lo coloques como `*.test.ts` hermano: Astro trata cualquier archivo suelto en `src/pages/` como una ruta y lo compilaría como página. Usa una carpeta `__tests__/` (empieza con `_`, que Astro ignora al enrutar).
 - Los tests que tocan `window`/`document` necesitan el pragma `// @vitest-environment jsdom` al inicio del archivo (el entorno por defecto es `node`).
 - **E2E (Playwright)**: en `e2e/*.spec.ts`. `playwright.config.ts` levanta el sitio solo (`pnpm run build && pnpm run preview:e2e`, no `pnpm run preview`: `astro preview` sirve su propia página 404 genérica en vez de `dist/404.html`, `preview:e2e` usa `serve` que sí sirve el 404 real, igual que Vercel en producción), no hace falta un servidor corriendo a mano. Antes de correrlos una vez: `pnpm exec playwright install chromium`.
-- CI corre ambas suites en `.github/workflows/ci.yml`: unitarios dentro del job `quality`, E2E en su propio job `e2e`.
+- CI corre ambas suites en el job `page / verify` del `.github/workflows/ci.yml` de la raíz.
 
 ---
 

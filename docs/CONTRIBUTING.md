@@ -121,7 +121,7 @@ The exact commands are in [`AGENTS.md`, Commands](/AGENTS.md#commands).
 
 | Check | What it verifies |
 |---|---|
-| `ci / Format & Lint`, `ci / Build`, `ci / E2E (Playwright)` | Formatting, lint, types, unit tests with coverage, build and end-to-end tests (`ci.yml`) |
+| `gate` | Every job of the root `ci.yml` the change needed passed; for this component, `docs / verify` (lint, formatting, types, unit tests, build and end-to-end tests) and `workspace / audit` |
 | `audit / pnpm-audit` | No high or critical vulnerability in dependencies |
 | `gitleaks / Secret scan (gitleaks)` | No secret in the pushed commits |
 | Commit lint and PR title | Commits and the PR title follow the format above |

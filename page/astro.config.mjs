@@ -7,6 +7,8 @@ import sitemap from '@astrojs/sitemap';
 const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://terracoreapp.co';
 
 export default defineConfig({
+  // Port of rules/environments.json in engineering-standards.
+  server: { port: 4323 },
   output: 'static',
   trailingSlash: 'always',
   integrations: [

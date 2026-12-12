@@ -9,6 +9,8 @@ import pwaOffline from './src/integrations/pwa-offline';
 const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://docs.terracoreapp.co';
 
 export default defineConfig({
+  // Port of rules/environments.json in engineering-standards.
+  server: { port: 4404 },
   output: 'static',
   trailingSlash: 'always',
   integrations: [icon({ include: { lucide: ['*'] } }), mdx(), sitemap(), pwaOffline()],

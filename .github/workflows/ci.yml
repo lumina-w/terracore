@@ -34,7 +34,9 @@ jobs:
       # so a change there re-runs them.
       api: ${{ steps.filter.outputs.api == 'true' || steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
       deploy: ${{ steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
-      web: ${{ steps.filter.outputs.web == 'true' || steps.filter.outputs.root == 'true' }}
+      web: ${{ steps.filter.outputs.web == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
+      page: ${{ steps.filter.outputs.page == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
+      docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
     steps:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
@@ -49,6 +51,11 @@ jobs:
               - 'deploy/**'
             web:
               - 'web/**'
+            page:
+              - 'page/**'
+            docs:
+              - 'docs/**'
+            workspace:
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -191,6 +198,68 @@ jobs:
           cache-from: type=gha,scope=cd-web
           cache-to: type=gha,mode=max,scope=cd-web
 
+  page-verify:
+    name: page / verify
+    needs: changes
+    if: needs.changes.outputs.page == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter page run lint
+      - run: pnpm --filter page run format:check
+      - run: pnpm --filter page run typecheck
+      - run: pnpm --filter page run test
+      - run: pnpm --filter page run build
+      # The Playwright webServer builds and previews the site itself.
+      - run: pnpm --filter page exec playwright install --with-deps chromium
+      - run: pnpm --filter page run test:e2e
+
+  docs-verify:
+    name: docs / verify
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter docs run lint
+      - run: pnpm --filter docs run format:check
+      - run: pnpm --filter docs run typecheck
+      - run: pnpm --filter docs run test
+      - run: pnpm --filter docs run build
+      # The Playwright webServer builds and previews the site itself.
+      - run: pnpm --filter docs exec playwright install --with-deps chromium
+      - run: pnpm --filter docs run test:e2e
+
+  # pnpm audit of the whole workspace (high and critical), blocking: one
+  # lockfile, so one audit covers web, page and docs.
+  audit:
+    name: workspace / audit
+    needs: changes
+    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.page == 'true' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm audit --audit-level=high
+
   deploy:
     name: deploy / scripts
     needs: changes
@@ -226,7 +295,7 @@ jobs:
   gate:
     name: gate
     if: always()
-    needs: [changes, api-test, api-image, web-verify, web-image, deploy, gitleaks]
+    needs: [changes, api-test, api-image, web-verify, web-image, page-verify, docs-verify, audit, deploy, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

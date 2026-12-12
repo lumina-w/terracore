@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-pnpm run dev          # start dev server (localhost:4321)
+pnpm run dev          # start dev server (localhost:4323)
 pnpm run build        # production build → dist/
 pnpm run preview      # serve dist/ locally
 pnpm run typecheck    # astro check (TS + Astro template types)
@@ -20,7 +20,7 @@ pnpm run test:e2e      # Playwright E2E (builds + previews the site first)
 pnpm run test:e2e:ui   # Playwright E2E in UI mode
 ```
 
-Typecheck, unit tests and E2E are all correctness gates. CI (`.github/workflows/ci.yml`) delegates the checks to the shared `shared-ci-astro.yml` workflow of `lumina-w/engineering-standards` (`ci` job) and adds the `audit` and `gitleaks` jobs; the steps inside the shared workflow live in that repo, not here.
+Typecheck, unit tests and E2E are all correctness gates. `page/` is a package of the TerraCore pnpm workspace: install at the repository root (`pnpm install`) and run these from `page/` or with `pnpm --filter page run <script>`. CI is the root `.github/workflows/ci.yml`: its `page / verify` job runs `lint`, `format:check`, `typecheck`, `test`, `build` and `test:e2e`, and `workspace / audit` runs `pnpm audit --audit-level=high`; the one required check is `gate`. Git flow, branches and commits: the root `CLAUDE.md`.
 
 ## Architecture
 
@@ -95,11 +95,11 @@ Vercel Web Analytics and Speed Insights render as the `<Analytics />` and `<Spee
 - If a test ever needs to cover a file under `src/pages/` (there are currently none there worth unit testing), don't colocate it as a sibling `*.test.ts`: Astro treats every file under `src/pages/` as a route, so a sibling test file gets built as a page and breaks the build. Put it in a `__tests__/` subfolder instead, Astro ignores paths starting with `_`.
 - DOM-dependent tests (anything touching `window`/`document`, e.g. `src/scripts/reveal.test.ts`) need a `// @vitest-environment jsdom` pragma at the top of the file; the default environment is `node`.
 - E2E tests (Playwright, `playwright.config.ts`) live in `e2e/*.spec.ts`. The config's `webServer` runs `pnpm run build && pnpm run preview:e2e` automatically (see Build & Deploy below for why not plain `pnpm run preview`), no need to start a server manually. Desktop-viewport specs run on the `chromium` project; `e2e/mobile-nav.spec.ts` is scoped to the `mobile-chromium` project (`testMatch`/`testIgnore` in the config) since the hamburger menu only exists below the `1280px` breakpoint (phones and tablets).
-- Locally, `pnpm run test:e2e` needs Chromium (`playwright install --with-deps chromium`). In CI, `.github/workflows/ci.yml` runs its checks through the `ci` job (shared workflow in `lumina-w/engineering-standards`); which steps it runs, and under which job names, is defined there and is not visible from this repo.
+- Locally, `pnpm run test:e2e` needs Chromium (`playwright install --with-deps chromium`). In CI, the `page / verify` job of the root `ci.yml` installs Chromium and runs it.
 
 ## Build & Deploy
 
-Hosted on Vercel, Astro preset (`pnpm run build`, output `dist`), Node from `engines` in `package.json`. No Astro adapter: Vercel serves `dist/` as static files. `vercel.json` carries the security headers, including the CSP. `@astrojs/sitemap` generates `dist/sitemap-index.xml` during build. Set env vars in Vercel (Project → Settings → Environment Variables), for Production and Preview. Package manager is pnpm (`pnpm-lock.yaml`, `packageManager` field in `package.json`); native build scripts (esbuild, sharp, @parcel/watcher) are allowlisted in `pnpm-workspace.yaml`.
+Hosted on Vercel, Astro preset (`pnpm run build`, output `dist`), Node from `engines` in `package.json`. The Vercel project sets **Root Directory** to `page` and installs from the workspace root. No Astro adapter: Vercel serves `dist/` as static files. `vercel.json` carries the security headers, including the CSP. `@astrojs/sitemap` generates `dist/sitemap-index.xml` during build. Set env vars in Vercel (Project → Settings → Environment Variables), for Production and Preview. Package manager is pnpm (the `pnpm-lock.yaml`, `packageManager` field and `pnpm-workspace.yaml` of the repository root, where the native build scripts and the audit overrides are listed).
 
 The Playwright E2E `webServer` runs `pnpm run build && pnpm run preview:e2e`, **not** `pnpm run preview`: `astro preview` serves its own generic 404 page for unmatched routes instead of the site's actual `dist/404.html`, so `preview:e2e` serves the static `dist/` with the `serve` package (`serve dist -l 4321`) instead, which streams the real `dist/404.html` the way Vercel serves it in production.
 
@@ -135,7 +135,7 @@ None. All page content is typed data in `src/utils/constants.ts`.
 - Secret scanning (`gitleaks` job, shared-gitleaks.yml from lumina-w/engineering-standards,
   the same scanner as terracore-back and terracore-front) and
   `pnpm audit --audit-level=high` (`audit` job, shared-security-audit-node.yml
-  from lumina-w/engineering-standards) run in `.github/workflows/ci.yml` on every PR to
+  from lumina-w/engineering-standards) run in the root `.github/workflows/ci.yml` on every PR to
   `main`/`stg`/`dev`.
 - Only env vars prefixed `PUBLIC_*` reach the client bundle; everything else stays
   server/build-side. `.env` is gitignored; only `.env.example` (no real values) is
@@ -164,7 +164,7 @@ read-only git commands (`status`, `log`, `diff`, `branch -a`), `gh pr view|check
 **Done criteria:** `pnpm run format:check`, `pnpm run lint`, `pnpm run typecheck`,
 `pnpm run test` and `pnpm run build` all pass locally; run `pnpm run test:e2e` too
 if the change touches markup or navigation. CI runs the shared checks
-through the `ci` job (shared-ci-astro.yml) on the PR.
+through the `page / verify` job on the PR.
 
 ## Governance
 
@@ -189,10 +189,5 @@ can only run there if it needs no Docker daemon (`services:`, `container:`, acti
 
 ## Git
 
-<!-- shared-git-flow:start -->
-
-### Shared git flow
-
-@.claude/shared-git-flow.md
-
-<!-- shared-git-flow:end -->
+`page/` is a component of the TerraCore monorepo: branches, commits, pull requests
+and CI follow the `CLAUDE.md` at the repository root.

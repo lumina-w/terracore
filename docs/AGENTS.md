@@ -19,14 +19,14 @@ each section is in the Documentation Standard of `lumina-w/engineering-standards
 
 ## Mandatory standard
 
-Before any change, read `.agents/agent-standard.md` and follow it. It is the
+Before any change, read `.agents/agent-standard.md` at the repository root and follow it. It is the
 Lúmina W agent standard, a byte-for-byte copy of `docs/agent-standard.md` in
 `lumina-w/engineering-standards`: branches, commits, verification, collision
-checks, pull requests, merging limits and documentation. Never edit the copy
-here; change the canonical file and recopy it. This file adds only what is
+checks, pull requests, merging limits and documentation. Never edit the copy; change the canonical file and recopy it. This file adds only what is
 specific to this repository and wins over the standard where they overlap.
 
-The git flow of this repo is in `.claude/shared-git-flow.md`.
+The git flow is in `.claude/shared-git-flow.md` at the repository root; `docs/` is a
+component of the TerraCore monorepo and has no workflows of its own.
 
 ## Project
 
@@ -48,7 +48,7 @@ This table is the only place they are written; the README links here.
 | Lint | `pnpm run lint` |
 | Format | `pnpm run format` (check: `pnpm run format:check`; `docs/` and root Markdown are ignored) |
 | Build | `pnpm run build` (output in `dist/`; `pnpm run preview` serves it) |
-| Run locally | `pnpm run dev` (localhost:4321) |
+| Run locally | `pnpm run dev` (localhost:4404; from `docs/`, after `pnpm install` at the repository root) |
 | Tables of contents | `python3 <engineering-standards>/scripts/docs_toc.py --fix` |
 
 Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test`

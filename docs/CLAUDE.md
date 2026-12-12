@@ -1,8 +1,6 @@
-# CLAUDE.md: terracore-docs
+# CLAUDE.md: docs (TerraCore user guide)
 
 @AGENTS.md
-
-@.agents/agent-standard.md
 
 ### Critical
 
@@ -14,10 +12,7 @@
 - Never commit secrets or a filled-in `.env` (`.env.example` lists the
   build-time variables).
 
-### Shared git flow
+### Git flow
 
-<!-- shared-git-flow:start -->
-
-@.claude/shared-git-flow.md
-
-<!-- shared-git-flow:end -->
+`docs/` is a component of the TerraCore monorepo: branches, commits, pull requests
+and CI follow the `CLAUDE.md` at the repository root.

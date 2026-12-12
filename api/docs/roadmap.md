@@ -198,11 +198,11 @@ Read-only audit of this repository against engineering-standards v1.14.1, taken 
 
 TerraCore becomes one repository with `api/`, `web/`, `ui/`, `page/`, `docs/` and `deploy/` (`docs/engineering-standard/monorepo-standard.md` in `lumina-w/engineering-standards`). All of it lands on the branch `chore/monorepo-prep` and in one pull request, opened only when every phase is done. Started 2026-12-12 by the owner's decision.
 
-Done on the branch: api on uv (`api/pyproject.toml`, `api/uv.lock`), `backend/` renamed to `api/`, deploy files gathered in `deploy/`, unified `ci.yml` with `gate`, `cd.yml` and `release.yml`, workspace root (pnpm 11, Turborepo, lefthook, root scripts), `web/` imported from `terracore-front` (tip `27fff86` of `dev`, history since 2026-11-12) on pnpm and Node 24, image `terracore-web` built and deployed by `cd.yml` next to the api, `deploy-on-dispatch.yml` removed.
+Done on the branch: api on uv (`api/pyproject.toml`, `api/uv.lock`), `backend/` renamed to `api/`, deploy files gathered in `deploy/`, unified `ci.yml` with `gate`, `cd.yml` and `release.yml`, workspace root (pnpm 11, Turborepo, lefthook, root scripts), `web/` imported from `terracore-front` (tip `27fff86` of `dev`, history since 2026-11-12) on pnpm and Node 24, image `terracore-web` built and deployed by `cd.yml` next to the api, `deploy-on-dispatch.yml` removed; `page/` and `docs/` imported from `terracore-page` (tip `f72a3b3`) and `terracore-docs` (tip `4042cf8`) into the same workspace and lockfile, with `page / verify`, `docs / verify` and `workspace / audit` in CI.
 
 - [ ] **`web/` follow-ups**: its docs still call the api `terracore-back` in places; `web/Dockerfile` has no non-root user or `HEALTHCHECK`; `pnpm-lock.yaml` was resolved from the version ranges of `web/package.json`, not converted from `package-lock.json`, so some transitive versions differ from the last npm build.
 - [ ] **`ui/`**: `@terracore/ui` 0.1.0 from the generic components of `web/src/components`, Storybook on port 6019, axe WCAG 2.2 AA in CI.
-- [ ] **Import `page/` and `docs/`** from `terracore-page` and `terracore-docs`.
+- [ ] **`page/` and `docs/` follow-ups**: the Lighthouse workflow of `terracore-page` was not carried over; `pnpm-lock.yaml` was resolved again for the whole workspace, so versions can differ from each repository's own lockfile; "edit this page" and `repository` links still to check against the new repository name.
 - [ ] **Versions**: `api-v0.1.0` on the commit of `v0.1.0-backend-stable` (1.0.0 on its first release to `main`), `web-v0.1.0`, `page-v0.0.1`, `docs-v0.0.1`, `ui-v0.1.0`.
 
 Inventory of what the merge has to carry over:
@@ -220,5 +220,6 @@ Depends on the owner (GitHub settings and the VPS, nothing an agent can do):
 
 - [ ] Required checks on `dev`, `stg` and `main`: replace `ci / Lint & test (pytest)`, `ci / Docker build (backend)` and `ci / gate` with `gate`.
 - [ ] Before the first push to `stg`: the four steps of `deploy/DEPLOYMENT.md § Deploy runner` ("Moving to the monorepo layout").
+- [ ] Vercel: point the `terracore-page` and `terracore-docs` projects at this repository with Root Directory `page` / `docs` (install runs at the workspace root; "Ignored Build Step": `npx turbo-ignore`).
 - [ ] Close or rebase the open pull requests of the four repositories and turn Renovate off in the three that are archived.
 - [ ] Rename the repository to `terracore` once the pull request reaches `main`; archive `terracore-front`, `terracore-page` and `terracore-docs`.
