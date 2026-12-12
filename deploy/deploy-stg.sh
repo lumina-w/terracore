@@ -39,12 +39,16 @@ HEALTH_INTERVAL=5
 # is still used automatically when terracore-stg-web doesn't exist yet.
 FIRST_DEPLOY=0
 BACK_DIGEST=""
+# web=sha256:<digest> also deploys that image of the web component (CD passes it).
+# Without it the front container is left on the image recorded in FRONT_IMAGE_TAG_STG.
+WEB_DIGEST=""
 for arg in "$@"; do
   case "$arg" in
     --first-deploy) FIRST_DEPLOY=1 ;;
     sha256:*) BACK_DIGEST="$arg" ;;
+    web=sha256:*) WEB_DIGEST="${arg#web=}" ;;
     *)
-      echo "❌ Unknown argument '$arg'. Usage: bash deploy/deploy-stg.sh [--first-deploy] [sha256:<digest>]" >&2
+      echo "❌ Unknown argument '$arg'. Usage: bash deploy/deploy-stg.sh [--first-deploy] [sha256:<digest>] [web=sha256:<digest>]" >&2
       exit 1
       ;;
   esac
@@ -58,15 +62,15 @@ if [ ! -f "$ENV_FILE" ]; then
   echo "❌ $ENV_FILE not found. Create it from deploy/.env.stg.example." >&2
   exit 1
 fi
-if ! grep -qE '^FRONT_IMAGE_TAG_STG=.+' "$ENV_FILE"; then
+if [ -z "$WEB_DIGEST" ] && ! grep -qE '^FRONT_IMAGE_TAG_STG=.+' "$ENV_FILE"; then
   echo "❌ FRONT_IMAGE_TAG_STG is empty in $ENV_FILE. Set it to the front image" >&2
-  echo "   digest (sha256:...) or trigger a stg front-image-updated dispatch." >&2
+  echo "   digest (sha256:...) or pass web=sha256:<digest>." >&2
   exit 1
 fi
 
 # set_env_var FILE NAME VALUE: set NAME=VALUE in FILE without replacing the file, so it
-# keeps its inode, owner, mode and ACL (the front image deploy runs as another user and
-# relies on that ACL). The line is added when it is missing.
+# keeps its inode, owner, mode and ACL (set on the VPS for the
+# deploy user). The line is added when it is missing.
 set_env_var() {
   local file="$1" name="$2" value="$3" tmp
   tmp="$(mktemp)"
@@ -98,6 +102,10 @@ if ! [[ "$BACK_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ "$BACK_DIGEST" =~ ^sha2
   echo "   BACK_IMAGE_TAG_STG in $ENV_FILE. Nothing was changed." >&2
   exit 1
 fi
+if [ -n "$WEB_DIGEST" ] && { ! [[ "$WEB_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ "$WEB_DIGEST" =~ ^sha256:0{64}$ ]]; }; then
+  echo "❌ web= must be sha256:<64 hex>. Nothing was changed." >&2
+  exit 1
+fi
 if [ -n "${DEPLOY_SHA:-}" ] && ! [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]; then
   echo "❌ DEPLOY_SHA must be a full 40 hex commit sha. Nothing was changed." >&2
   exit 1
@@ -107,11 +115,19 @@ fi
 # compose call below uses this digest even though .env.stg only records it once the
 # migration has succeeded (see "Restarting containers").
 export BACK_IMAGE_TAG_STG="$BACK_DIGEST"
+# Same for the web image. FRONT is the list of services to pull and recreate next to
+# the app: empty when no web digest was passed.
+FRONT=()
+if [ -n "$WEB_DIGEST" ]; then
+  export FRONT_IMAGE_TAG_STG="$WEB_DIGEST"
+  FRONT=(front)
+fi
 
 cd "$REPO"
 
 echo "🚀 TerraCore Deploy from GitHub (staging)"
 echo "      image: ghcr.io/lumina-w/terracore-api@$BACK_DIGEST"
+[ -z "$WEB_DIGEST" ] || echo "      image: ghcr.io/lumina-w/terracore-web@$WEB_DIGEST"
 
 echo "[1/4] Pulling backend..."
 git fetch origin stg
@@ -121,6 +137,7 @@ if [ "$FIRST_DEPLOY" = "1" ]; then
   echo "[2/4] First deploy: pulling every image..."
   "${DC[@]}" pull db redis front web scheduler celery celery-beat nginx
   set_env_var "$ENV_FILE" BACK_IMAGE_TAG_STG "$BACK_DIGEST"
+  [ -z "$WEB_DIGEST" ] || set_env_var "$ENV_FILE" FRONT_IMAGE_TAG_STG "$WEB_DIGEST"
 
   echo "[3/4] Bringing up the full stack..."
   "${DC[@]}" up -d
@@ -161,7 +178,7 @@ else
   # in to GHCR as this user, a digest that does not exist) aborts via set -e with the
   # stack untouched.
   echo "[3/4] Pulling the image and restarting containers..."
-  "${DC[@]}" pull web scheduler celery celery-beat nginx
+  "${DC[@]}" pull web scheduler celery celery-beat nginx "${FRONT[@]}"
 
   "${DC[@]}" up -d --no-deps db
   sleep 10
@@ -169,11 +186,12 @@ else
 
   # Record the digest only now that the migration went through, and before the app is
   # recreated: if anything above fails, .env.stg still names the image that is serving
-  # traffic, so a front image deploy that runs `up -d` meanwhile cannot recreate the
+  # traffic, so another deploy that runs `up -d` meanwhile cannot recreate the
   # app on an image whose migration did not run.
   set_env_var "$ENV_FILE" BACK_IMAGE_TAG_STG "$BACK_DIGEST"
+  [ -z "$WEB_DIGEST" ] || set_env_var "$ENV_FILE" FRONT_IMAGE_TAG_STG "$WEB_DIGEST"
 
-  "${DC[@]}" up -d --no-deps web scheduler celery celery-beat
+  "${DC[@]}" up -d --no-deps web scheduler celery celery-beat "${FRONT[@]}"
 
   # `up -d` recreates nginx only when its definition changed (image digest,
   # ports, mounts, networks) and leaves it running otherwise. The old check

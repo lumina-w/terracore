@@ -32,9 +32,9 @@ test: {
 ## Comandos
 
 ```bash
-npm run test            # Corre todos los tests una vez (CI mode)
-npm run test:watch      # Modo watch: re-corre al guardar
-npm run test:coverage   # Genera reporte de cobertura en coverage/
+pnpm run test            # Corre todos los tests una vez (CI mode)
+pnpm run test:watch      # Modo watch: re-corre al guardar
+pnpm run test:coverage   # Genera reporte de cobertura en coverage/
 ```
 
 ## Tamaño de la suite
@@ -42,7 +42,7 @@ npm run test:coverage   # Genera reporte de cobertura en coverage/
 **289 archivos de test y 2718 tests**. 285 viven en `src/test/`, junto a
 los ayudantes que no son tests (`setup.ts`, `fakeDexie.ts`, `liveQuery.ts`, `fakeSupplyServer.ts`,
 `xlsxFixture.ts`); los otros 4 van junto a su componente (`components/dashboard/*.test.ts`,
-`components/molecules/page-header.test.tsx`). Regenera el conteo con `npm run test`: la tabla de
+`components/molecules/page-header.test.tsx`). Regenera el conteo con `pnpm run test`: la tabla de
 abajo lista los archivos por tema, no cada uno.
 
 ## Archivos de test
@@ -131,7 +131,7 @@ va dentro de un `MemoryRouter`. Ver `src/test/accountBanner.test.tsx` para el `T
 ## Cobertura
 
 ```bash
-npm run test:coverage
+pnpm run test:coverage
 # Abre coverage/index.html para ver el reporte visual
 ```
 

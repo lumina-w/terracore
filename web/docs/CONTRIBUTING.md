@@ -45,11 +45,11 @@ Las reglas de diseño (componentes compartidos, chips de tipo, tarjetas KPI, est
 ### Linting
 
 ```bash
-npm run lint    # Debe pasar con 0 errores y 0 warnings
+pnpm run lint    # Debe pasar con 0 errores y 0 warnings
 ```
 
-Prettier está configurado (`.prettierrc`): `npm run format` formatea `src/` a mano y
-`npm run format:check` es el que corre el CI. No hay hook local que lo dispare.
+Prettier está configurado (`.prettierrc`): `pnpm run format` formatea `src/` a mano y
+`pnpm run format:check` es el que corre el CI. No hay hook local que lo dispare.
 
 ## Branches and commits
 
@@ -142,10 +142,10 @@ push, `pr-title.yml` en el título del PR).
    ```
 2. Hacer cambios. Correr lint y tests antes del commit:
    ```bash
-   npm run format:check
-   npm run lint
-   npm run test
-   npm run build
+   pnpm run format:check
+   pnpm run lint
+   pnpm run test
+   pnpm run build
    ```
 3. Abrir PR a `dev` (no draft). El CI (`ci.yml`) debe pasar.
 4. No hay paso de merge manual: `automerge-dev.yml` arma el auto-merge con merge commit en
@@ -182,12 +182,12 @@ Si el módulo requiere un plan específico, usar `PlanRoute` en lugar de `Protec
 
 ## CI
 
-GitHub Actions (`ci.yml`) corre en cada pull request, llamando al workflow compartido
-`shared-ci-vite-react.yml` de `lumina-w/engineering-standards`, más un build de Docker de comprobación y un
-escaneo de secretos con gitleaks. Los pasos del frontend son los cuatro scripts:
+GitHub Actions (`.github/workflows/ci.yml`, en la raíz del repositorio) corre en cada pull request
+que toca `web/` o la raíz del workspace: el job `web / verify` ejecuta los scripts de abajo y
+`web / production image` construye la imagen. Además hay un escaneo de secretos con gitleaks.
 
 ```
-npm run format:check → npm run lint → npm run test → npm run build
+pnpm run lint → pnpm run format:check → pnpm run typecheck → pnpm run test → pnpm run build
 ```
 
-Un PR no debe romperse si estos cuatro pasos pasan localmente.
+Un PR no debe romperse si estos pasos pasan localmente.

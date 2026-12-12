@@ -97,19 +97,13 @@ Read-only audit of this repository against engineering-standards v1.14.1, taken 
 
 - [ ] **Promotion merging**: Run `47946089995` failed (Claude Code Review fail); PR #365 still open.
 - [ ] **stg/main workflows**: stg `engineering-standards@v0.26.0`, main `agents@v4`.
-- [ ] **release.yml + images job**: Missing; no tags.
 
 ### 6. Delivery
 
-- [ ] **CD via `shared-cd-docker-publish.yml`**: `cd-production.yml` calls it (tag-prefix main, dispatch to back) but `cd-staging.yml` is a local copy with Trivy `CRITICAL` only. Neither passes `target: runtime` (no such stage).
-- [ ] **CD reruns tests on host**: Both CD files run `npm ci`, format, lint, test, build on the runner (`lint-build-test`), against container standard rule 6.
-- [ ] **CD health**: `cd-production.yml` failed on main in 3 of the last 4 runs at audit time (`47554165540`, `47550416418`, `46723441222`); `47554165540` ends with "API rate limit exceeded".
-- [ ] **Deploy on VPS, DEPLOY_ENABLED gating**: Deploy happens in back via `repository_dispatch`; no `DEPLOY_ENABLED_*` gating there.
 
 ### 7. Container dependencies
 
 - [ ] **Four stages**: `Dockerfile` has `build` and `final` only.
-- [ ] **pnpm + `pnpm-lock.yaml`**: `npm ci`, `package-lock.json`, no `packageManager`.
 - [ ] **Non-root + HEALTHCHECK**: No `USER`, no `HEALTHCHECK`.
 - [ ] **CI in `dev` image**: No `test-image-target`; `ci / Checks (in image)` skipped.
 - [ ] **devcontainer**: Missing.
@@ -120,7 +114,6 @@ Read-only audit of this repository against engineering-standards v1.14.1, taken 
 
 ### 10. Environment
 
-- [ ] **Ports/hostnames**: `vite.config.ts` sets no `server.port` (default 5173; standard app port 5176) and proxies `/api` to `127.0.0.1:8000` (api is 8003).
 
 ### Documentation standard
 

@@ -1,0 +1,19 @@
+# Read by BuildKit for web/Dockerfile, whose context is the repository root.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!web/
+web/node_modules
+web/dist
+web/dev-dist
+web/coverage
+web/.vite
+web/.vitest
+web/.env
+web/.env.*
+web/docs
+web/**/*.md
+web/.claude
+web/Dockerfile
+web/Dockerfile.dockerignore

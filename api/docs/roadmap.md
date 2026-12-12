@@ -138,7 +138,7 @@ Read-only audit of this repository against engineering-standards v1.14.1, taken 
 
 - [ ] **`AGENTS.md` points to `.agents/agent-standard.md`**: No `AGENTS.md`; only lowercase `agents.md` (Spanish) with no reference to `.agents/agent-standard.md`. Create `AGENTS.md` from `templates/agents/AGENTS.md`.
 - [ ] **`CLAUDE.md` imports `@AGENTS.md` and `@.claude/shared-git-flow.md`**: `CLAUDE.md` imports only `@.claude/shared-git-flow.md`; no `@AGENTS.md`, no `@.agents/agent-standard.md`; not the template shape (Critical / Claude Code / Shared git flow).
-- [ ] **Language English**: `CLAUDE.md`, `agents.md` and workflow comments (`codeql.yml`, `security.yml`, `deploy-on-dispatch.yml`) are in Spanish (agent standard "Language and writing").
+- [ ] **Language English**: `CLAUDE.md`, `agents.md` and workflow comments (`codeql.yml`, `security.yml`, ) are in Spanish (agent standard "Language and writing").
 
 ### 2. Enforcement layers
 
@@ -198,9 +198,9 @@ Read-only audit of this repository against engineering-standards v1.14.1, taken 
 
 TerraCore becomes one repository with `api/`, `web/`, `ui/`, `page/`, `docs/` and `deploy/` (`docs/engineering-standard/monorepo-standard.md` in `lumina-w/engineering-standards`). All of it lands on the branch `chore/monorepo-prep` and in one pull request, opened only when every phase is done. Started 2026-12-12 by the owner's decision.
 
-Done on the branch: api on uv (`api/pyproject.toml`, `api/uv.lock`), `backend/` renamed to `api/`, deploy files gathered in `deploy/`, unified `ci.yml` with `gate`, `cd.yml` and `release.yml`, workspace root (pnpm 11, Turborepo, lefthook, root scripts).
+Done on the branch: api on uv (`api/pyproject.toml`, `api/uv.lock`), `backend/` renamed to `api/`, deploy files gathered in `deploy/`, unified `ci.yml` with `gate`, `cd.yml` and `release.yml`, workspace root (pnpm 11, Turborepo, lefthook, root scripts), `web/` imported from `terracore-front` (tip `27fff86` of `dev`, history since 2026-11-12) on pnpm and Node 24, image `terracore-web` built and deployed by `cd.yml` next to the api, `deploy-on-dispatch.yml` removed.
 
-- [ ] **Import `web/`** from `terracore-front` (`dev`, last month of history): npm to pnpm, Node 24, `web/Dockerfile` with the repository root as context, image `ghcr.io/lumina-w/terracore-web`, `cd.yml` deploys both digests and `deploy-on-dispatch.yml` goes away.
+- [ ] **`web/` follow-ups**: its docs still call the api `terracore-back` in places; `web/Dockerfile` has no non-root user or `HEALTHCHECK`; `pnpm-lock.yaml` was resolved from the version ranges of `web/package.json`, not converted from `package-lock.json`, so some transitive versions differ from the last npm build.
 - [ ] **`ui/`**: `@terracore/ui` 0.1.0 from the generic components of `web/src/components`, Storybook on port 6019, axe WCAG 2.2 AA in CI.
 - [ ] **Import `page/` and `docs/`** from `terracore-page` and `terracore-docs`.
 - [ ] **Versions**: `api-v0.1.0` on the commit of `v0.1.0-backend-stable` (1.0.0 on its first release to `main`), `web-v0.1.0`, `page-v0.0.1`, `docs-v0.0.1`, `ui-v0.1.0`.
@@ -209,8 +209,8 @@ Inventory of what the merge has to carry over:
 
 | What | terracore-back | terracore-front | In the monorepo |
 |---|---|---|---|
-| Actions secrets | `AUTOMERGE_APP_PRIVATE_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `GITLEAKS_LICENSE` (organization) | the same three, plus `TERRACORE_BACK_DISPATCH_TOKEN`, `VITE_API_URL`, `VITE_GOOGLE_OAUTH_CLIENT_ID`, `VITE_WOMPI_PUBLIC_KEY`, `VITE_WOMPI_BASE_URL` | The `VITE_*` values move here (per branch); `TERRACORE_BACK_DISPATCH_TOKEN` is deleted with the dispatch. `RELEASE_APP_PRIVATE_KEY` (organization) is new for `release.yml` |
-| Actions variables | `TERRACORE_REPO_PATH`, `TERRACORE_STG_REPO_PATH` | none | Kept while `deploy-on-dispatch.yml` exists |
+| Actions secrets | `AUTOMERGE_APP_PRIVATE_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `GITLEAKS_LICENSE` (organization) | the same three, plus `TERRACORE_BACK_DISPATCH_TOKEN`, `VITE_API_URL`, `VITE_GOOGLE_OAUTH_CLIENT_ID`, `VITE_WOMPI_PUBLIC_KEY`, `VITE_WOMPI_BASE_URL` | The `VITE_*` values move to the `staging` and `production` Environments here; `TERRACORE_BACK_DISPATCH_TOKEN` is deleted with the dispatch. `RELEASE_APP_PRIVATE_KEY` (organization) is new for `release.yml` |
+| Actions variables | `TERRACORE_REPO_PATH`, `TERRACORE_STG_REPO_PATH` | none | No longer read by any workflow: delete |
 | Environments | `staging`, `production` | `Staging`, `production` | `staging`, `production` |
 | VPS env files | `BACK_IMAGE_TAG(_STG)`, `FRONT_IMAGE_TAG(_STG)` in `deploy/.env(.stg)` | none | Same names; no collision |
 | Images | `ghcr.io/lumina-w/terracore-back` | `ghcr.io/lumina-w/terracore-front` | `terracore-api`, `terracore-web` (new packages: Actions write access and the `deploy` read token) |

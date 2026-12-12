@@ -10,7 +10,6 @@
 
 Last updated: 2026-11-17
 
-[![Frontend Repo](https://img.shields.io/badge/Frontend-repo-lightgrey)](https://github.com/lumina-w/terracore-front)
 
 API reference (staff only: sign in at the admin first): `https://app.terracoreapp.co/api/v1/docs/`.
 
@@ -381,13 +380,9 @@ terracore-back/
 │   ├── automerge-dev.yml       # every non-draft PR into dev except Dependabot's gets
 │   │                           # merge-commit auto-merge armed; required checks gate it
 │   ├── cd.yml                  # push to stg / main: build, Trivy scan and push
-│   │                           # ghcr.io/lumina-w/terracore-api, then deploy by
-│   │                           # digest from the terracore-vps runner
-│   ├── release.yml             # component releases (tags api-vX.Y.Z)
-│   └── deploy-on-dispatch.yml  # repository_dispatch from terracore-front:
-│                               # writes the received digest into FRONT_IMAGE_TAG(_STG)
-│                               # and runs docker compose up -d for that stack.
-│                               # workflow_dispatch re-applies a digest by hand
+│   │                           # ghcr.io/lumina-w/terracore-api and terracore-web,
+│   │                           # then deploy both by digest from the terracore-vps runner
+│   └── release.yml             # component releases (tags api-vX.Y.Z, web-vX.Y.Z)
 └── README.md
 ```
 

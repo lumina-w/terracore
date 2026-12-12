@@ -4,9 +4,9 @@
 # The runner user (gh-runner) cannot write the checkouts, which belong to
 # deploy. A sudoers rule (deploy/runner/sudoers) lets it run only this script,
 # as deploy:
-#   sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <commit sha> <sha256:digest>
+#   sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <commit sha> <sha256:api digest> <sha256:web digest>
 # The script resets the environment's checkout to the commit and runs
-# deploy/deploy-stg.sh or deploy/deploy.sh there with the image digest. It refuses a commit
+# deploy/deploy-stg.sh or deploy/deploy.sh there with both image digests. It refuses a commit
 # that is not on the environment's branch, so the runner can only deploy what
 # reached stg or main.
 #
@@ -14,9 +14,9 @@
 # for tests only; sudo resets the environment, so it cannot be set from a job.
 set -euo pipefail
 
-usage="usage: terracore-deploy <stg|prod> <40-hex commit sha> <sha256:64-hex digest>"
-[ $# -eq 3 ] || { echo "$usage" >&2; exit 2; }
-ENVIRONMENT="$1" SHA="$2" DIGEST="$3"
+usage="usage: terracore-deploy <stg|prod> <40-hex commit sha> <sha256:64-hex api digest> <sha256:64-hex web digest>"
+[ $# -eq 4 ] || { echo "$usage" >&2; exit 2; }
+ENVIRONMENT="$1" SHA="$2" DIGEST="$3" WEB_DIGEST="$4"
 
 case "$ENVIRONMENT" in
   stg) LONG=staging BRANCH=stg SCRIPT=deploy/deploy-stg.sh PATH_VAR=TERRACORE_STG_REPO_PATH ;;
@@ -25,6 +25,7 @@ case "$ENVIRONMENT" in
 esac
 [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "$usage" >&2; exit 2; }
 [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$usage" >&2; exit 2; }
+[[ "$WEB_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$usage" >&2; exit 2; }
 
 CHECKOUT="${TERRACORE_ROOT:-/opt/terracore}/$LONG"
 cd "$CHECKOUT"
@@ -35,4 +36,4 @@ git merge-base --is-ancestor "$SHA" "origin/$BRANCH" \
 # not the one left over from the previous deploy.
 git reset -q --hard "$SHA"
 export "$PATH_VAR=$CHECKOUT" DEPLOY_SHA="$SHA"
-exec bash "$SCRIPT" "$DIGEST"
+exec bash "$SCRIPT" "$DIGEST" "web=$WEB_DIGEST"

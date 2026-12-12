@@ -20,6 +20,7 @@ DEPLOY = Path(__file__).resolve().parents[2] / "deploy"
 OLD = "sha256:" + "a" * 64
 NEW = "sha256:" + "b" * 64
 FRONT = "sha256:" + "f" * 64
+WEB = "sha256:" + "e" * 64
 SHA = "c" * 40
 
 STACKS = {
@@ -29,6 +30,7 @@ STACKS = {
         "var": "BACK_IMAGE_TAG_STG",
         "path_var": "TERRACORE_STG_REPO_PATH",
         "web": "terracore-stg-web",
+        "front_var": "FRONT_IMAGE_TAG_STG",
         "base_env": f"DB_NAME=terracore_stg\nFRONT_IMAGE_TAG_STG={FRONT}\n",
     },
     "prod": {
@@ -37,6 +39,7 @@ STACKS = {
         "var": "BACK_IMAGE_TAG",
         "path_var": "TERRACORE_REPO_PATH",
         "web": "terracore-web",
+        "front_var": "FRONT_IMAGE_TAG",
         "base_env": f"DB_NAME=terracore\nFRONT_IMAGE_TAG={FRONT}\n",
     },
 }
@@ -331,3 +334,46 @@ def test_env_file_is_rewritten_in_place(stack):
     assert result.returncode == 0, result.stderr
     assert stack["env_path"].stat().st_ino == before
     assert recorded(stack) == NEW
+
+
+def front_recorded(stack):
+    for line in stack["env_path"].read_text().splitlines():
+        if line.startswith(stack["front_var"] + "="):
+            return line.split("=", 1)[1]
+    return None
+
+
+def test_web_digest_pulls_and_recreates_front_and_is_recorded_after_the_migration(stack):
+    write_env(stack, f"{stack['var']}={OLD}\n")
+    result, lines, _ = run(stack, NEW, f"web={WEB}")
+    assert result.returncode == 0, result.stderr
+    calls = compose_calls(lines)
+    assert any("pull" in c and c.rstrip().endswith("front") for c in calls)
+    assert any("up -d --no-deps web" in c and c.rstrip().endswith("front") for c in calls)
+    at_migrate = Path(f"{stack['repo'] / 'calls.log'}.at-migrate").read_text()
+    assert f"{stack['front_var']}={FRONT}" in at_migrate
+    assert front_recorded(stack) == WEB
+
+
+def test_without_a_web_digest_front_is_left_alone(stack):
+    write_env(stack, f"{stack['var']}={OLD}\n")
+    result, lines, _ = run(stack, NEW)
+    assert result.returncode == 0, result.stderr
+    assert not any("front" in c for c in compose_calls(lines))
+    assert front_recorded(stack) == FRONT
+
+
+def test_failed_migration_keeps_the_old_web_digest(stack):
+    write_env(stack, f"{stack['var']}={OLD}\n")
+    result, _, _ = run(stack, NEW, f"web={WEB}", fail_on="migrate")
+    assert result.returncode != 0
+    assert front_recorded(stack) == FRONT
+
+
+@pytest.mark.parametrize("arg", ["web=sha256:abc", "web=sha256:" + "0" * 64])
+def test_unusable_web_digest_fails_before_touching_docker(stack, arg):
+    write_env(stack, f"{stack['var']}={OLD}\n")
+    result, lines, _ = run(stack, NEW, arg)
+    assert result.returncode != 0
+    assert compose_calls(lines) == []
+    assert front_recorded(stack) == FRONT

@@ -12,67 +12,33 @@ wins.
 
 ## Commands
 
+`web/` is a package of the TerraCore pnpm workspace (repository root: Node 24,
+pnpm 11). Install once at the root with `pnpm install`; run the scripts from
+`web/` or with `pnpm --filter web run <script>` from the root.
+
 ```bash
-npm run dev          # Vite dev server (http://localhost:5173)
-npm run build        # tsc -b && vite build
-npm run lint         # ESLint flat config
-npm run test         # vitest run
-npm run type-check   # tsc -b --force (tsc --noEmit checks nothing here)
-npm run preview      # Preview built dist/
+pnpm run dev          # Vite dev server (http://localhost:5176)
+pnpm run build        # tsc -b && vite build
+pnpm run lint         # ESLint flat config
+pnpm run test         # vitest run
+pnpm run typecheck    # tsc -b --force (tsc --noEmit checks nothing here)
+pnpm run format:check # Prettier on src/
+pnpm run preview      # Preview built dist/
 ```
 
-CI (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `test` and `build`,
-plus a build-only Docker check and a gitleaks secret scan, on every pull
-request. Run the four scripts locally before pushing. Since `ci.yml`'s `ci`
-job calls `lumina-w/engineering-standards`' `shared-ci-vite-react.yml`, its checks report as
-`ci / Lint, build & test` and `ci / Docker build (frontend)`, plus a new
-`ci / gate` (green only when both of the above are); branch protection's
-required checks list must use these names, not the bare ones from before
-this moved to the shared workflows. `cd-staging.yml` re-runs the same four scripts as a
-gate (`lint-build-test`), then its inline `docker-publish` job builds the
-image, scans it with Trivy (fails on any fixable CRITICAL) and only then pushes
-it to GHCR tagged `stg-<full commit sha>`, on every push to `stg`, and
-dispatches `front-image-updated` to `terracore-back`. `cd-production.yml` does
-the same through `lumina-w/engineering-standards`' `shared-cd-docker-publish.yml`, tagged
-`main-<full commit sha>`, on every push to `main`. Each image gets exactly one
-tag, no floating `staging`/`latest`/short-sha tags. `cd-staging.yml`'s
-`docker-publish` job runs in the `staging` GitHub Environment, so its `VITE_*`
-build-args and `TERRACORE_BACK_DISPATCH_TOKEN` resolve through that
-environment's own secrets. That is why it stays inline: a job that calls a
-reusable workflow with `uses:` cannot set `environment:` (GitHub rejects the
-whole workflow file, and every push then shows a failed run with no jobs, named
-after the file path), and the `secrets:` mapping of such a caller would resolve
-the repo-level `VITE_*` values instead of the staging ones. Don't migrate it to
-the reusable workflow until that workflow reads the staging secrets itself.
-`cd-production.yml`'s `docker-publish` job does **not** set `environment:
-production` (neither on the caller job nor the `with: environment` input): the
-`production` Environment has a protection rule that rejects the job outright
-(fails in 0s, no runner assigned), unlike `staging`, which works fine pinned.
-Its secrets already come from the repo-level ones regardless of any
-environment pin, so the pin only cost an outage. Don't re-add it without first
-fixing or confirming that rule in Settings → Environments → production.
+CI is the root `.github/workflows/ci.yml`: its `web / verify` job runs `lint`,
+`format:check`, `typecheck`, `test` and `build`, and `web / production image`
+builds `web/Dockerfile` (repository root as context), whenever `web/` or the
+workspace root changed. The one required check is `gate`. The root `cd.yml`
+(push to `stg` / `main`) builds, scans and pushes
+`ghcr.io/lumina-w/terracore-web` in its `web-publish` job, bound to the GitHub
+Environment of the branch (`staging` / `production`), whose secrets hold the
+four `VITE_*` build arguments; its `deploy` job then deploys the api and web
+digests together (`deploy/DEPLOYMENT.md § Web image deploys`). Git flow,
+branches and commits: the root `CLAUDE.md`.
 
-## CI runner: GitHub-hosted `ubuntu-latest`
-
-CI and automation jobs of the app repos (`*-back`, `*-front`) run on GitHub-hosted
-`ubuntu-latest` runners. The shared workflows in `lumina-w/engineering-standards` get it through
-`runner-label: ubuntu-latest`. Only the `*-docs` and `*-page` repos stay on the org's
-ephemeral `[self-hosted, build, lumina-w]` runner, which runs one job at a time for every
-repo in the org: an app job there would queue behind them (and deadlock when a job waits
-for checks that need the same runner).
-
-## Git
-
-<!-- shared-git-flow:start -->
-
-### Shared git flow
-
-@.claude/shared-git-flow.md
-
-<!-- shared-git-flow:end -->
-
-There is no database in this repo (pure SPA client); all data lives behind
-the Django API in `terracore-back`, except the offline cache in IndexedDB via
+There is no database in this component (pure SPA client); all data lives behind
+the Django API in `api/`, except the offline cache in IndexedDB via
 Dexie, which is client-local and has no migrations of its own.
 
 ## Security
@@ -81,7 +47,7 @@ Dexie, which is client-local and has no migrations of its own.
   (`VITE_API_URL`, `VITE_GOOGLE_OAUTH_CLIENT_ID`, `VITE_WOMPI_PUBLIC_KEY`,
   `VITE_WOMPI_BASE_URL`); real values stay in `.env` (gitignored) or CI/deploy
   secrets.
-- CI runs a gitleaks scan on every PR (`.github/workflows/ci.yml`); do not
+- CI runs a gitleaks scan on every PR (root `.github/workflows/ci.yml`); do not
   bypass or weaken it.
 - The access token (`tc_access`) lives in `localStorage`: do not log it or send
   it anywhere but the `Authorization` header via `getAuthHeader()`. The refresh
@@ -92,7 +58,7 @@ Dexie, which is client-local and has no migrations of its own.
 
 ## Working here
 
-**Allowed without asking:** `npm run dev|build|lint|test|type-check|preview|format:check`, `git status|diff|log|fetch|branch -vv`, `gh pr view|checks`, reading files.
+**Allowed without asking:** `pnpm run dev|build|lint|test|typecheck|preview|format:check`, `git status|diff|log|fetch|branch -vv`, `gh pr view|checks`, reading files.
 
 **Never do:** push directly to `main`, `dev` or `stg`, or merge anything into
 `stg` or `main` yourself (the merge into `dev` is `automerge-dev.yml`'s job,
@@ -100,15 +66,15 @@ not Claude's); commit `.env` or real secrets/keys; run destructive git commands
 (`reset --hard`, `push --force` to a shared branch) without explicit
 confirmation; deploy or trigger the GHCR image build/push manually.
 
-**Done criteria:** `npm run format:check`, `npm run lint`, `npm run test` and
-`npm run build` all pass locally (matches CI's `lint-build-test` job); no new
-TypeScript errors from `npm run type-check`.
+**Done criteria:** `pnpm run format:check`, `pnpm run lint`, `pnpm run typecheck`,
+`pnpm run test` and `pnpm run build` all pass locally (the same commands as
+CI's `web / verify` job).
 
 ## Architecture
 
 **Stack:** React 19 + TypeScript + Vite + Tailwind v4 + React Router v7, Dexie (IndexedDB) for offline-first data, Vitest + Testing Library for tests.
 
-**API proxy:** Dev `/api` and `/media` → `http://127.0.0.1:8000` (configured in `vite.config.ts`). Prod uses `VITE_API_URL` env var.
+**API proxy:** Dev `/api` and `/media` → `http://127.0.0.1:8003` (configured in `vite.config.ts`). Prod uses `VITE_API_URL` env var.
 
 ### Folder structure
 

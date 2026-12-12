@@ -2,6 +2,7 @@
 # docs), each one in the same commit as its folder.
 packages:
   - api
+  - web
 
 minimumReleaseAge: 1440
 
@@ -9,3 +10,12 @@ minimumReleaseAge: 1440
 # included; `pnpm run setup` installs them on purpose through setup.sh.
 allowBuilds:
   lefthook: false
+  # esbuild's postinstall verifies its platform binary; sharp's installs the
+  # native binary web/scripts/generate-icons.mjs uses.
+  esbuild: true
+  sharp: true
+
+# Carried over from web's npm "overrides": vite-plugin-pwa's workbox-build
+# pins a glob with known advisories.
+overrides:
+  'workbox-build>glob': ^14.0.6

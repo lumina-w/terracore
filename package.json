@@ -47,8 +47,8 @@
     "api:openapi": "pnpm --filter api run openapi",
     "api:openapi:check": "pnpm --filter api run openapi:check",
     "build": "turbo run build",
-    "docker:build": "docker build --target runtime --build-arg PYTHON_VERSION=$(cat api/.python-version) --file api/Dockerfile --tag terracore-api:local . && docker build --file deploy/Dockerfile.nginx --tag terracore-nginx:local deploy",
-    "docker:scan": "trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed terracore-api:local",
+    "docker:build": "docker build --target runtime --build-arg PYTHON_VERSION=$(cat api/.python-version) --file api/Dockerfile --tag terracore-api:local . && docker build --file deploy/Dockerfile.nginx --tag terracore-nginx:local deploy && docker build --file web/Dockerfile --tag terracore-web:local .",
+    "docker:scan": "trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed terracore-api:local && trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed terracore-web:local",
     "release:dry": "gh workflow run release.yml --ref stg"
   },
   "scripts-help": {
@@ -91,8 +91,8 @@
     "api:openapi": "Regenerate api/openapi.yaml.",
     "api:openapi:check": "Fail when api/openapi.yaml is out of date.",
     "build": "Build every component.",
-    "docker:build": "Build the runtime image of api and the nginx image.",
-    "docker:scan": "Scan the local api image with Trivy.",
+    "docker:build": "Build the runtime images of api and web, and the nginx image.",
+    "docker:scan": "Scan the local api and web images with Trivy.",
     "release:dry": "Ask the release workflow on stg for a dry run (needs the GitHub CLI)."
   },
   "devDependencies": {

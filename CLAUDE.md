@@ -489,13 +489,14 @@ api/
 ## Estructura del Repositorio
 
 Monorepo (`docs/engineering-standard/monorepo-standard.md` in `lumina-w/engineering-standards`). Components join
-as they are imported: today `api/` and `deploy/`; `web/`, `ui/`, `page/` and `docs/` follow
+as they are imported: today `api/`, `web/` and `deploy/`; `ui/`, `page/` and `docs/` follow
 (`api/docs/roadmap.md § Monorepo migration`).
 
 ```
 terracore-back/
   api/                # Django project (see "Estructura de Apps"): Dockerfile (uv, repo-root context) + Dockerfile.dockerignore, pyproject.toml + uv.lock (only lockfile), .python-version, openapi.yaml (committed, CI checks drift), contract/ (vendored catalog contract), package.json (wrapper: every script runs in the api container), CHANGELOG.md
   api/docs/           # API.md (response contract and endpoints), PRODUCTION_READINESS.md, roadmap.md (pending work)
+  web/                # React 19 + Vite PWA (imported from terracore-front): its own CLAUDE.md, docs/, Dockerfile (repo-root context) + Dockerfile.dockerignore, nginx.conf, CHANGELOG.md; dev server on 5176, proxy to the api on 8003
   deploy/             # deploy.sh / deploy-stg.sh, docker-compose.prod.yml / docker-compose.stg.yml, nginx/ + Dockerfile.nginx, ops/ (backups, restore, install-cron.sh), runner/ (terracore-deploy entry point + sudoers), tests/runner/, DEPLOYMENT.md, .env.stg.example
   compose.yml         # local stack only: db, api, redis, worker (ports from rules/environments.json: api 8003, db 55430, redis 55431)
   compose.os.yml      # joins the local Lúmina OS network as `terracore-api`
@@ -503,29 +504,29 @@ terracore-back/
   package.json, pnpm-workspace.yaml, pnpm-lock.yaml, turbo.json, lefthook.yml, .nvmrc, scripts/   # workspace root: pnpm 11, Node 24, Turborepo; scripts/api-container.sh runs a command in the api service
   CONTRIBUTING.md     # branches, commits and checks
   renovate.json       # engineering-standards preset + python image digest manager + repo-specific version caps
-  .github/workflows/  # ci.yml (PRs: `changes` + `api / lint and tests` + `api / production image` + `deploy / scripts` + gitleaks + `gate`), cd.yml (push to stg / main: build, Trivy, push ghcr.io/lumina-w/terracore-api, deploy by digest from the terracore-vps runner), release.yml (component tags `api-vX.Y.Z`), deploy-on-dispatch.yml (front image from terracore-front, until web/ is imported), security.yml (pip-audit on uv.lock + bandit), codeql.yml, claude.yml / qa.yml / claude-code-review.yml (agents), and the shared flow callers (validate-pr-base, commit-lint, pr-title, promote-dev-to-stg, automerge-dev, delete-merged-branches, update-behind-prs) pinned to `lumina-w/engineering-standards@v3.1.1`
+  .github/workflows/  # ci.yml (PRs: `changes` + `api / lint and tests` + `api / production image` + `web / verify` + `web / production image` + `deploy / scripts` + gitleaks + `gate`), cd.yml (push to stg / main: build, Trivy, push ghcr.io/lumina-w/terracore-api and terracore-web, deploy both by digest from the terracore-vps runner), release.yml (component tags `api-vX.Y.Z`, `web-vX.Y.Z`), security.yml (pip-audit on uv.lock + bandit), codeql.yml, claude.yml / qa.yml / claude-code-review.yml (agents), and the shared flow callers (validate-pr-base, commit-lint, pr-title, promote-dev-to-stg, automerge-dev, delete-merged-branches, update-behind-prs) pinned to `lumina-w/engineering-standards@v3.1.1`
 ```
 
 ## Deploy: Environments and the self-hosted runner
 
-`cd.yml` runs on push to `stg` and `main` (and by hand). Its `api-publish` job builds the `runtime`
-stage of `api/Dockerfile` with the repository root as context, scans it with Trivy and pushes
-`ghcr.io/lumina-w/terracore-api` (tag `<branch>-<sha>`); it has no `environment:` because the build uses
-no secrets. Its `deploy` job is bound to the GitHub Environment of the branch (`staging` for `stg`,
-`production` for `main`) and runs on `[terracore-vps]`, where it runs only
-`sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <sha> <digest>`
+`cd.yml` runs on push to `stg` and `main` (and by hand). When `api/`, `web/`, `deploy/` or the
+workspace root changed it builds both images in the same run: `api-publish` builds the `runtime`
+stage of `api/Dockerfile` and `web-publish` builds `web/Dockerfile`, both with the repository root as
+context; each scans with Trivy and pushes `ghcr.io/lumina-w/terracore-api` /
+`ghcr.io/lumina-w/terracore-web` (tag `<branch>-<sha>`). `api-publish` has no `environment:` (the
+build uses no secrets); `web-publish` is bound to the GitHub Environment of the branch because the
+bundle bakes in the four `VITE_*` secrets. The `deploy` job is bound to the same Environment
+(`staging` for `stg`, `production` for `main`) and runs on `[terracore-vps]`, where it runs only
+`sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <sha> <api digest> <web digest>`
 (`deploy/runner/terracore-deploy`, allowed by `deploy/runner/sudoers`). The entry point refuses a
 commit that is not on `origin/stg` / `origin/main`, resets the checkout (`/opt/terracore/staging`,
-`/opt/terracore/production`) to it and runs `deploy/deploy-stg.sh` / `deploy/deploy.sh` with the
-digest. The scripts pull the image, migrate, and only then record the digest in `BACK_IMAGE_TAG_STG`
-(`deploy/.env.stg`) / `BACK_IMAGE_TAG` (`deploy/.env`); the VPS builds nothing. The env files lived
-in `backend/` before the monorepo layout: the scripts move them once. Install steps in
-`deploy/DEPLOYMENT.md § Deploy runner`.
-
-`deploy-on-dispatch.yml` (front image, `repository_dispatch` from terracore-front or a manual run)
-also deploys from `terracore-vps`, with the same concurrency group as `cd.yml`'s `deploy` job
-(`staging-deploy` / `production-deploy`), so the two never run at once against the same stack. It
-goes away when `web/` is imported and `cd.yml` deploys both images.
+`/opt/terracore/production`) to it and runs `deploy/deploy-stg.sh` / `deploy/deploy.sh` with the api
+digest and `web=<web digest>`. The scripts pull the images, migrate, and only then record the
+digests in `BACK_IMAGE_TAG_STG` / `FRONT_IMAGE_TAG_STG` (`deploy/.env.stg`) or `BACK_IMAGE_TAG` /
+`FRONT_IMAGE_TAG` (`deploy/.env`); the VPS builds nothing. The env files lived in `backend/` before
+the monorepo layout: the scripts move them once. Install steps in `deploy/DEPLOYMENT.md § Deploy
+runner`. There is no separate front deploy: `deploy-on-dispatch.yml` and the `repository_dispatch`
+from terracore-front are gone.
 
 `terracore-vps` is an organization-level runner in the runner group `terracore-deploy` on the
 production VPS (user `gh-runner`, in the `docker` group, which **equals root on the VPS**). The
@@ -534,7 +535,7 @@ group admits only the allowlisted workflows of this repo on `stg` and `main`
 or on any job that runs for `pull_request`: an outside PR on that runner would control production.
 No workflow uses SSH.
 
-`ci.yml` neither deploys nor publishes: `api / production image` is a check build. Every other job
+`ci.yml` neither deploys nor publishes: `api / production image` and `web / production image` are check builds. Every other job
 of every workflow runs on GitHub-hosted `ubuntu-latest` (the shared workflows get
 `runner-label: ubuntu-latest`).
 
@@ -559,8 +560,8 @@ Un tope nuevo va en `packageRules` con su motivo.
 
 Branch protection (GitHub settings, not in the repo) on `dev`, `stg` and `main`: PR required
 (0 approvals), `enforce_admins` on, no force-push, no deletion. `ci.yml` reports `changes`,
-`api / lint and tests`, `api / production image`, `deploy / scripts`,
-`gitleaks / Secret scan (gitleaks)` and `gate`. `gate` needs all of them and fails when one failed
+`api / lint and tests`, `api / production image`, `web / verify`, `web / production image`,
+`deploy / scripts`, `gitleaks / Secret scan (gitleaks)` and `gate`. `gate` needs all of them and fails when one failed
 or was cancelled, while a component job skipped because its folder did not change passes: it is the
 one check of `ci.yml` to require, next to `validate-base / PR base must follow dev -> stg -> main`.
 The required list still names the checks of the old `shared-ci-django` caller
@@ -617,6 +618,7 @@ container (`scripts/api-container.sh`, which needs `.env.local`, a copy of `.env
 | OpenAPI | `pnpm run api:openapi` regenerates `api/openapi.yaml`; `pnpm run api:openapi:check` fails on drift (CI runs the same check) |
 | Auditoría de dependencias | `pnpm run audit` |
 | Dependencias de Python | edit `api/pyproject.toml`, then `pnpm --filter api run deps:lock` |
+| Web | `pnpm --filter web run dev` (5176) and `lint`, `format:check`, `typecheck`, `test`, `build`; details in `web/CLAUDE.md` |
 | Scripts de deploy | `bash deploy/tests/runner/terracore-deploy.test.sh` |
 
 No hay typecheck configurado (sin mypy/django-stubs): `ruff` + el Django system check cubren ese

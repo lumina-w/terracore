@@ -119,7 +119,7 @@ done criteria): `pnpm run lint`, `pnpm run format:check`, `pnpm test`,
 | Check | What it verifies |
 |---|---|
 | `validate-base / PR base must follow dev -> stg -> main` | The PR base and head follow the branch flow |
-| `gate` | Every job of `ci.yml` the change needed passed: api lint, migrations, OpenAPI drift, tests and image build, the deploy script tests and the gitleaks secret scan. A component whose folder did not change is skipped |
+| `gate` | Every job of `ci.yml` the change needed passed: api lint, migrations, OpenAPI drift, tests and image build, the web lint, typecheck, tests and image build, the deploy script tests and the gitleaks secret scan. A component whose folder did not change is skipped |
 
 ## Review
 

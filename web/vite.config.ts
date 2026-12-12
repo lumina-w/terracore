@@ -94,14 +94,17 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, './src') },
   },
   server: {
+    // Ports of rules/environments.json in engineering-standards: web 5176, api 8003.
+    port: 5176,
+    strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8000',
+        target: 'http://127.0.0.1:8003',
         changeOrigin: true,
       },
       // Profile photos: Django serves /media/ itself in DEBUG.
       '/media': {
-        target: 'http://127.0.0.1:8000',
+        target: 'http://127.0.0.1:8003',
         changeOrigin: true,
       },
     },

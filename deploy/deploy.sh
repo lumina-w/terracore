@@ -37,12 +37,16 @@ HEALTH_INTERVAL=5
 # redeploy path and silently skip redis/celery/celery-beat/scheduler/front.
 FIRST_DEPLOY=0
 BACK_DIGEST=""
+# web=sha256:<digest> also deploys that image of the web component (CD passes it).
+# Without it the front container is left on the image recorded in FRONT_IMAGE_TAG.
+WEB_DIGEST=""
 for arg in "$@"; do
   case "$arg" in
     --first-deploy) FIRST_DEPLOY=1 ;;
     sha256:*) BACK_DIGEST="$arg" ;;
+    web=sha256:*) WEB_DIGEST="${arg#web=}" ;;
     *)
-      echo "❌ Unknown argument '$arg'. Usage: bash deploy/deploy.sh [--first-deploy] [sha256:<digest>]" >&2
+      echo "❌ Unknown argument '$arg'. Usage: bash deploy/deploy.sh [--first-deploy] [sha256:<digest>] [web=sha256:<digest>]" >&2
       exit 1
       ;;
   esac
@@ -64,8 +68,8 @@ if [ -n "$STACK_PROJECT" ] && [ "$STACK_PROJECT" != "terracore-prod" ]; then
 fi
 
 # set_env_var FILE NAME VALUE: set NAME=VALUE in FILE without replacing the file, so it
-# keeps its inode, owner, mode and ACL (the front image deploy runs as another user and
-# relies on that ACL). The line is added when it is missing.
+# keeps its inode, owner, mode and ACL (set on the VPS for the
+# deploy user). The line is added when it is missing.
 set_env_var() {
   local file="$1" name="$2" value="$3" tmp
   tmp="$(mktemp)"
@@ -102,6 +106,10 @@ if ! [[ "$BACK_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ "$BACK_DIGEST" =~ ^sha2
   echo "   BACK_IMAGE_TAG in $ENV_FILE. Nothing was changed." >&2
   exit 1
 fi
+if [ -n "$WEB_DIGEST" ] && { ! [[ "$WEB_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ "$WEB_DIGEST" =~ ^sha256:0{64}$ ]]; }; then
+  echo "❌ web= must be sha256:<64 hex>. Nothing was changed." >&2
+  exit 1
+fi
 if [ -n "${DEPLOY_SHA:-}" ] && ! [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]; then
   echo "❌ DEPLOY_SHA must be a full 40 hex commit sha. Nothing was changed." >&2
   exit 1
@@ -111,11 +119,19 @@ fi
 # compose call below uses this digest even though .env only records it once the
 # migration has succeeded (see "Restarting containers").
 export BACK_IMAGE_TAG="$BACK_DIGEST"
+# Same for the web image. FRONT is the list of services to pull and recreate next to
+# the app: empty when no web digest was passed.
+FRONT=()
+if [ -n "$WEB_DIGEST" ]; then
+  export FRONT_IMAGE_TAG="$WEB_DIGEST"
+  FRONT=(front)
+fi
 
 cd "$REPO"
 
 echo "🚀 TerraCore Deploy from GitHub"
 echo "      image: ghcr.io/lumina-w/terracore-api@$BACK_DIGEST"
+[ -z "$WEB_DIGEST" ] || echo "      image: ghcr.io/lumina-w/terracore-web@$WEB_DIGEST"
 
 echo "[1/5] Pulling backend..."
 git fetch origin main
@@ -133,6 +149,7 @@ if [ "$FIRST_DEPLOY" = "1" ]; then
   echo "[2/5] First deploy: pulling every image..."
   docker compose -f "$COMPOSE" pull db redis front web scheduler celery celery-beat nginx
   set_env_var "$ENV_FILE" BACK_IMAGE_TAG "$BACK_DIGEST"
+  [ -z "$WEB_DIGEST" ] || set_env_var "$ENV_FILE" FRONT_IMAGE_TAG "$WEB_DIGEST"
 
   echo "[3/5] First deploy has nothing to back up yet, skipping."
 
@@ -174,7 +191,7 @@ else
   # celery-beat run the same image (see docker-compose.prod.yml). nginx is the
   # official image pinned by digest; nothing is built on this host.
   echo "[3/5] Pulling the image (old stack still serving)..."
-  docker compose -f "$COMPOSE" pull web scheduler celery celery-beat nginx
+  docker compose -f "$COMPOSE" pull web scheduler celery celery-beat nginx "${FRONT[@]}"
 
   # Migrations are destructive and irreversible. Take a dump first, while the
   # current db container is still up. Set SKIP_PRE_MIGRATION_BACKUP=1 to
@@ -203,9 +220,10 @@ else
 
   # Record the digest only now that the migration went through, and before the app
   # is recreated: if anything above fails, .env still names the image that is
-  # serving traffic, so a front image deploy that runs `up -d` meanwhile cannot
+  # serving traffic, so another deploy that runs `up -d` meanwhile cannot
   # recreate the app on an image whose migration did not run.
   set_env_var "$ENV_FILE" BACK_IMAGE_TAG "$BACK_DIGEST"
+  [ -z "$WEB_DIGEST" ] || set_env_var "$ENV_FILE" FRONT_IMAGE_TAG "$WEB_DIGEST"
 
   # Targeted restart: web plus the Celery workers and the scheduler come down so
   # they pick up the pulled image and the current .env; nginx only when
@@ -214,7 +232,7 @@ else
   # queued work stays in Redis and is redelivered on restart, and this is the
   # only way these containers stop running a stale image/.env after a deploy
   # (`docker restart` would not reload the env file).
-  docker compose -f "$COMPOSE" up -d --no-deps web scheduler celery celery-beat
+  docker compose -f "$COMPOSE" up -d --no-deps web scheduler celery celery-beat "${FRONT[@]}"
 
   # `up -d` recreates nginx only when its definition changed (image digest,
   # ports, mounts, networks) and leaves it running otherwise. The old check

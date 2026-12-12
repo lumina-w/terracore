@@ -34,6 +34,7 @@ jobs:
       # so a change there re-runs them.
       api: ${{ steps.filter.outputs.api == 'true' || steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
       deploy: ${{ steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
+      web: ${{ steps.filter.outputs.web == 'true' || steps.filter.outputs.root == 'true' }}
     steps:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
@@ -46,6 +47,12 @@ jobs:
               - '.env.example'
             deploy:
               - 'deploy/**'
+            web:
+              - 'web/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'turbo.json'
             root:
               - '.commitlintrc.json'
               - '.gitignore'
@@ -143,6 +150,47 @@ jobs:
           cache-from: type=gha,scope=cd-api-runtime
           cache-to: type=gha,mode=max,scope=cd-api-runtime
 
+  web-verify:
+    name: web / verify
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web run lint
+      - run: pnpm --filter web run format:check
+      - run: pnpm --filter web run typecheck
+      - run: pnpm --filter web run test
+      - run: pnpm --filter web run build
+
+  # Check build of the image CD publishes. The VITE_* build arguments are
+  # left empty: the secrets do not reach pull requests and the bundle is
+  # thrown away.
+  web-image:
+    name: web / production image
+    needs: [changes, web-verify]
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: web/Dockerfile
+          push: false
+          tags: terracore-web:ci
+          cache-from: type=gha,scope=cd-web
+          cache-to: type=gha,mode=max,scope=cd-web
+
   deploy:
     name: deploy / scripts
     needs: changes
@@ -178,7 +226,7 @@ jobs:
   gate:
     name: gate
     if: always()
-    needs: [changes, api-test, api-image, deploy, gitleaks]
+    needs: [changes, api-test, api-image, web-verify, web-image, deploy, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

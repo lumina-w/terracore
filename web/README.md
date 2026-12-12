@@ -45,30 +45,30 @@ Tailwind v4 is configured via `@tailwindcss/vite`: no `tailwind.config.js`.
 ## Local Setup
 
 ```bash
-git clone git@github.com:lumina-w/TerraCore-App-Frontend.git
-cd TerraCore-App-Frontend
-npm ci
+# from the repository root
+pnpm install
+cd web
 cp .env.example .env.local
 # edit .env.local with your values
-npm run dev   # http://localhost:5173
+pnpm run dev   # http://localhost:5176
 ```
 
-Node ≥ 20. Backend must be running at the address set in `vite.config.ts` proxy target.
+Node 24 and pnpm 11. The api must be running (`pnpm run dev:stack` at the root) at the address set in `vite.config.ts` proxy target.
 
-### npm Scripts
+### Scripts
 
 | Script                  | What it does                                |
 | ----------------------- | ------------------------------------------- |
-| `npm run dev`           | Vite dev server with HMR                    |
-| `npm run build`         | tsc type-check + vite build → `dist/`       |
-| `npm run lint`          | ESLint, zero-warnings target                |
-| `npm run preview`       | Serve production build locally              |
-| `npm run test`          | Vitest: run all tests once                  |
-| `npm run test:watch`    | Vitest: watch mode                          |
-| `npm run test:coverage` | Vitest: coverage report (V8)                |
-| `npm run type-check`    | `tsc -b --force`: verifica tipos sin emitir |
-| `npm run format`        | Prettier: formatea `src/`                   |
-| `npm run format:check`  | Prettier check (CI runs it)                 |
+| `pnpm run dev`           | Vite dev server with HMR                    |
+| `pnpm run build`         | tsc typecheck + vite build → `dist/`       |
+| `pnpm run lint`          | ESLint, zero-warnings target                |
+| `pnpm run preview`       | Serve production build locally              |
+| `pnpm run test`          | Vitest: run all tests once                  |
+| `pnpm run test:watch`    | Vitest: watch mode                          |
+| `pnpm run test:coverage` | Vitest: coverage report (V8)                |
+| `pnpm run typecheck`    | `tsc -b --force`: verifica tipos sin emitir |
+| `pnpm run format`        | Prettier: formatea `src/`                   |
+| `pnpm run format:check`  | Prettier check (CI runs it)                 |
 
 ## Product rules worth knowing
 
@@ -91,7 +91,7 @@ All client-exposed vars must be `VITE_`-prefixed (Vite-enforced).
 | `VITE_WOMPI_PUBLIC_KEY`       | Yes      | `pub_test_...`                   | Wompi key for card tokenization (`pub_prod_*` in production) |
 | `VITE_WOMPI_BASE_URL`         | Yes      | `https://sandbox.wompi.co/v1`    | Wompi API base URL                                           |
 
-Copy `.env.example` to `.env.local` for local overrides. In dev, `/api` requests are proxied by Vite to `http://127.0.0.1:8000` (see `vite.config.ts`).
+Copy `.env.example` to `.env.local` for local overrides. In dev, `/api` requests are proxied by Vite to `http://127.0.0.1:8003` (see `vite.config.ts`).
 
 ## Architecture
 
@@ -196,10 +196,10 @@ Route guards (full table in `docs/ARCHITECTURE.md`):
 
 Automatic on every push to `stg` (staging) and `main` (production), to the Hostinger VPS.
 
-1. `cd-staging.yml` / `cd-production.yml` gate on format, lint, test and build, then build the Docker image (`Dockerfile`, nginx serving `dist/`), scan it with Trivy and push it to GHCR
-2. `terracore-back`'s `deploy-on-dispatch.yml` pulls that image digest and restarts the container on the VPS
-3. The four `VITE_` vars from the table above are GitHub Actions secrets passed as Docker build-args
-4. SPA fallback and cache rules live in `nginx.conf`; the CSP and other security headers in the VPS proxy config (`terracore-back/backend/nginx/nginx.prod.conf`)
+1. The root `cd.yml` builds the Docker image (`web/Dockerfile`, nginx serving `dist/`) in its `web-publish` job, scans it with Trivy and pushes `ghcr.io/lumina-w/terracore-web` to GHCR
+2. Its `deploy` job deploys the api and web digests together on the VPS (`deploy/DEPLOYMENT.md`)
+3. The four `VITE_` vars from the table above are secrets of the `staging` and `production` GitHub Environments, passed as Docker build-args
+4. SPA fallback and cache rules live in `web/nginx.conf`; the CSP and other security headers in the VPS proxy config (`deploy/nginx/nginx.prod.conf`)
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for full details and troubleshooting.
 

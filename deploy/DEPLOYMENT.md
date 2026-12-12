@@ -15,7 +15,7 @@ PostgreSQL, Nginx, and Let's Encrypt SSL.
 | Docker Compose | `deploy/docker-compose.prod.yml` |
 | Services | `db` (PostgreSQL 16), `web` (Gunicorn), `nginx` (reverse proxy + SSL), `scheduler` (`manage.py runscheduler`), `redis`, `celery` (worker), `celery-beat`, `front` (static SPA server) |
 | Backend image | `ghcr.io/lumina-w/terracore-api@${BACK_IMAGE_TAG}`: built, scanned and pushed by CD, pulled by `deploy.sh`, never built on the VPS. `web`, `scheduler`, `celery` and `celery-beat` run it |
-| Frontend | `ghcr.io/lumina-w/terracore-front:${FRONT_IMAGE_TAG}`, pulled by `deploy.sh`. Nginx proxies `/` to it over the compose network |
+| Frontend | `ghcr.io/lumina-w/terracore-web@${FRONT_IMAGE_TAG}` (the `web/` component): built, scanned and pushed by CD, pulled by `deploy.sh`. Nginx proxies `/` to it over the compose network |
 
 ### Isolation from other projects
 
@@ -114,7 +114,7 @@ flow tested there is only meaningful if nothing in it points at production. Befo
 trusting a test, check:
 
 - **The front bundle talks to staging.** `VITE_API_URL` comes from the `staging` GitHub
-  Environment of `terracore-front` and is baked into the bundle at build time. It must
+  Environment of this repository (job `web-publish` of `cd.yml`) and is baked into the bundle at build time. It must
   be `https://stg.terracoreapp.co/api/v1` (same origin as the front). A value of
   `https://terracoreapp.co/api/v1` makes the staging UI call the production API.
   Verify on the VPS, printing only domains and key prefixes:
@@ -176,19 +176,14 @@ On this VPS every TerraCore environment has its own directory under
 `main`) and `/opt/terracore/staging` (branch `stg`). The path is this VPS's
 convention, not a requirement. If `deploy.sh` is ever invoked from outside the repo
 directory (for example a cron job with its own working directory), set
-`TERRACORE_REPO_PATH` to override the self-located path. The `deploy` job in
-`.github/workflows/deploy-on-dispatch.yml` reads the same path from the
-`TERRACORE_REPO_PATH` GitHub Actions variable, with no default: if the variable
-is unset or empty the job fails explicitly instead of falling back to a guessed
-path. The staging equivalent (`deploy-stg.sh`) reads
-`TERRACORE_STG_REPO_PATH` the same way, also with no default. The `deploy` job
-of `.github/workflows/cd.yml` does not use them: the entry point
+`TERRACORE_REPO_PATH` to override the self-located path (`deploy-stg.sh` reads
+`TERRACORE_STG_REPO_PATH` the same way). The `deploy` job of
+`.github/workflows/cd.yml` sets neither: the entry point
 `terracore-deploy` exports the right one for the checkout it deploys.
 
 Both variables point at the **repo root**, not at `deploy/`. The `.env` /
 `.env.stg` files and the compose files live under `deploy/`, so anything
-reading them (`deploy.sh`, `deploy-stg.sh`,
-`.github/workflows/deploy-on-dispatch.yml`) appends `/deploy` itself. On this
+reading them (`deploy.sh`, `deploy-stg.sh`) appends `/deploy` itself. On this
 VPS: `TERRACORE_REPO_PATH=/opt/terracore/production` and
 `TERRACORE_STG_REPO_PATH=/opt/terracore/staging`. If a Deployment
 Environment (`staging`, `production`) also defines one of them, that value wins
@@ -337,7 +332,7 @@ Setup, as root on the VPS, from an up-to-date checkout:
 2. `visudo -cf deploy/runner/sudoers && install -o root -g root -m 0440 deploy/runner/sudoers /etc/sudoers.d/terracore-deploy`
 3. `sudo -u gh-runner sudo -n -l` lists only `/usr/local/sbin/terracore-deploy` as `deploy`.
 4. The runner group `terracore-deploy` allows `cd.yml@refs/heads/stg` and
-   `cd.yml@refs/heads/main` (and `deploy-on-dispatch.yml` while it exists).
+   `cd.yml@refs/heads/main`.
 
 Reinstall the entry point after any change to `deploy/runner/`. Tests:
 `bash deploy/tests/runner/terracore-deploy.test.sh` (CI job `deploy / scripts`).
@@ -352,15 +347,18 @@ Before the first push to `stg` with this layout:
    root, which no longer exist: it fails before touching the stack.
 2. Change the runner group allowlist (step 4): `cd-staging.yml` and
    `cd-production.yml` are gone.
-3. Give the new GHCR package `terracore-api` the same access as `terracore-back`:
-   Actions of this repository (write) and the read-only token `deploy` logs in with.
-4. Nothing to do for the env files: on its first run each deploy script moves
+3. Give the new GHCR packages `terracore-api` and `terracore-web` the same access
+   as `terracore-back` and `terracore-front`: Actions of this repository (write)
+   and the read-only token `deploy` logs in with.
+4. Copy the four `VITE_*` secrets of `terracore-front` into the `staging` and
+   `production` Environments of this repository (see "Web image deploys").
+5. Nothing to do for the env files: on its first run each deploy script moves
    `backend/.env` (`backend/.env.stg`) to `deploy/.env` (`deploy/.env.stg`), a
    rename that keeps owner, mode and ACL. `deploy.sh` also reinstalls the backup
    cron when its line still points at `ops/` (`deploy/ops/install-cron.sh`).
 
-The first deploy of each stack has no rollback digest in the new package: the
-digest recorded in the env file belongs to `terracore-back`. To roll that one
+The first deploy of each stack has no rollback digest in the new packages: the
+digests recorded in the env file belong to `terracore-back` and `terracore-front`. To roll that one
 back, check out the previous commit and deploy the old digest with its own script.
 
 The image is deployed by digest, like the front: `BACK_IMAGE_TAG` in `deploy/.env`
@@ -391,10 +389,10 @@ config file) and then recreates `web`, `scheduler`, `celery` and
 `nginx` is recreated only when its image actually changed; otherwise it is
 reloaded (`nginx -t && nginx -s reload`). nginx resolves `web` and `front` once,
 when it loads its config, so a running nginx would keep sending traffic to the
-old address of a recreated container and answer 502. `db`, `redis` and `front`
-keep running untouched. The front image deploy
-(`.github/workflows/deploy-on-dispatch.yml`) recreates `front` with
-`docker compose up -d` and reloads nginx for the same reason. Recreating the Celery containers and the
+old address of a recreated container and answer 502. `db` and `redis` keep
+running untouched; `front` is pulled and recreated with the app when the script
+gets a `web=sha256:<digest>` argument (CD always passes it), and left alone
+otherwise. Recreating the Celery containers and the
 scheduler on every deploy is deliberate: previously they were left running and
 could keep serving a stale image or `.env` until someone recreated them by
 hand.
@@ -430,102 +428,54 @@ the host), so that one has no digest to go back to.
 > created today is returned instead of charging the card again) and the retry is
 > the next day's dispatcher run.
 
-### Front image deploys (automated via repository_dispatch)
+### Web image deploys
 
-`.github/workflows/deploy-on-dispatch.yml` listens for a `repository_dispatch`
-event of type `front-image-updated` sent by `terracore-front`'s
-`docker-publish` job. It writes the received digest into `FRONT_IMAGE_TAG`
-(prod, `.env`, path from `TERRACORE_REPO_PATH`) or `FRONT_IMAGE_TAG_STG` (stg,
-`.env.stg`, path from the `TERRACORE_STG_REPO_PATH` GitHub Actions variable),
-then runs `docker compose -f docker-compose.prod.yml up -d` (prod, `.env` is
-compose's own default) or `docker compose --env-file .env.stg -f
-docker-compose.stg.yml up -d` (stg, needs the explicit flag since compose
-only auto-loads `.env`) — never `docker restart`, since that would not reload
-the env file.
+The `front` service runs `ghcr.io/lumina-w/terracore-web`, built from `web/` by
+the `web-publish` job of `cd.yml` in the same run as the api image. The `deploy`
+job passes both digests to the entry point
+(`terracore-deploy <stg|prod> <sha> <api digest> <web digest>`), which runs
+`deploy/deploy.sh <api digest> web=<web digest>` (or `deploy-stg.sh`). The
+script pulls `front` next to the app, records the web digest in
+`FRONT_IMAGE_TAG` (`deploy/.env`) or `FRONT_IMAGE_TAG_STG` (`deploy/.env.stg`)
+only after the migration went through, recreates `front` with the app and
+reloads nginx. There is no separate front deploy and no `repository_dispatch`
+any more: `deploy-on-dispatch.yml` is gone.
 
-Como el workflow corre desde la default branch (`dev`), un arreglo al script
-de este workflow surte efecto en el siguiente dispatch sin esperar a `main`.
-
-#### Re-aplicar un digest a mano (`workflow_dispatch`)
-
-Si un dispatch falla, el `.env` del stack queda con el digest anterior. Cuando
-GHCR ya no resuelve ese digest, el siguiente `docker compose up -d` muere con
-`failed to resolve reference ...: not found` y el stack no levanta — el
-despliegue del backend arrastra el fallo aunque el backend esté sano.
-
-El mismo job se puede correr a mano desde Actions -> **Deploy on Front Image
-Update** -> *Run workflow*, con dos entradas:
-
-| Input | Valor |
-|---|---|
-| `environment` | `stg` o `main` |
-| `image_digest` | `sha256:` + 64 hex, el digest que publicó `terracore-front` |
-
-El digest vivo sale del job *Build and push image to GHCR* del último `CD
-Staging` / `CD Production` verde de `terracore-front`. La validación rechaza
-un `environment` desconocido o un digest mal formado antes de tocar el VPS.
-
-#### Runner permissions (`gh-runner`)
-
-The *Deploy updated front image* job runs as the system user `gh-runner`,
-directly on the VPS (no SSH, see CLAUDE.md § Deploy). For the stack it deploys
-it needs exactly three things:
-
-1. **Reach the stack.** `/opt/terracore` and both checkouts are `755`, so
-   `gh-runner` can traverse them and read the compose file. No ACL is needed on
-   `api/` and nothing of TerraCore depends on `/home/deploy`.
-2. **Read and rewrite one file:** `deploy/.env` (production) or
-   `deploy/.env.stg` (staging). The job updates the digest line in place
-   (`set_env_var` in `deploy-on-dispatch.yml`): the file keeps its inode,
-   owner, mode and ACL, so the runner needs write access to that file only, not
-   to the directory. `sed -i` would need write access on `api/` and would
-   leave the file owned by `gh-runner`, which is why it is not used.
-3. **Talk to Docker and to GHCR.** `gh-runner` is in the `docker` group
-   (root-equivalent, see CLAUDE.md § Deploy) and needs its own GHCR login, see
-   below.
-
-The env files are owned by `deploy`, mode `640`, with one named ACL entry for
-the runner. Production is shown; staging is the same with `.env.stg`:
+To put one image back by hand, as `deploy` on the VPS:
 
 ```bash
-f=/opt/terracore/production/deploy/.env
-sudo chown deploy:deploy "$f"
-sudo chmod 640 "$f"
-sudo setfacl -m u:gh-runner:rw "$f"     # after chmod, never before
-getfacl -p "$f"                         # must show user:gh-runner:rw-
+cd /opt/terracore/production
+bash deploy/deploy.sh web=sha256:<web digest>                  # api stays on the recorded digest
+bash deploy/deploy.sh sha256:<api digest> web=sha256:<web digest>
 ```
 
-`chmod` on a file that has an ACL rewrites the ACL mask from the group bits, so
-running it after `setfacl` silently removes the runner's write access. If you
-ever `chmod` the file again, run the `setfacl` line again. With the ACL in
-place `ls -l` shows `-rw-rw----+`; the `+` is the ACL and the group bits show
-the mask, not the `deploy` group's real access (`group::r--`).
+The bundle bakes in `VITE_API_URL`, `VITE_GOOGLE_OAUTH_CLIENT_ID`,
+`VITE_WOMPI_PUBLIC_KEY` and `VITE_WOMPI_BASE_URL` at build time. `web-publish`
+is bound to the GitHub Environment of the branch, so the `staging` and
+`production` Environments each need those four secrets.
 
-`gh-runner` is deliberately **not** added to the `deploy` group (that would give
-it write access to the whole checkout) and no ACL is set on `deploy/` or on
-`/home/deploy`. To remove an ACL entry left from an older setup:
+**Runner permissions (`gh-runner`).** The runner user only runs the entry point
+through sudo; it no longer edits the env files or talks to GHCR. The env files
+are owned by `deploy`, mode `640`. An ACL entry left from the dispatch workflow
+can be removed:
 
 ```bash
-sudo setfacl -x u:gh-runner /opt/terracore/production/backend   # or .../staging/backend
-sudo setfacl -x u:gh-runner /home/deploy
+sudo setfacl -x u:gh-runner /opt/terracore/production/deploy/.env
+sudo setfacl -x u:gh-runner /opt/terracore/staging/deploy/.env.stg
 ```
 
-**GHCR pull credentials.** The front and backend images are private GHCR
-packages and each Docker user has its own credentials: `deploy` (used by
-`deploy.sh` and `deploy-stg.sh`, which pull the backend image on every deploy) and
-`gh-runner` (used by this job). Without a login the job dies at `docker compose
-up -d` (or the deploy script at its pull) with `error from registry:
-unauthorized`. Log in once per user, typing the token (read access to packages
-only) at the prompt so it never lands in a shell history, a ticket or a chat:
+**GHCR pull credentials.** The api and web images are private GHCR packages and
+`deploy` pulls both on every deploy. Without a login the deploy script dies at
+its pull with `error from registry: unauthorized`. Log in once, typing the token
+(read access to packages only) at the prompt so it never lands in a shell
+history, a ticket or a chat:
 
 ```bash
-sudo -u gh-runner -H docker login ghcr.io -u <github-user>
-sudo -u gh-runner -H docker manifest inspect \
-  ghcr.io/lumina-w/terracore-front@sha256:<a digest that exists>   # JSON, not "unauthorized"
-
 docker login ghcr.io -u <github-user>          # as deploy
 docker manifest inspect \
-  ghcr.io/lumina-w/terracore-back@sha256:<a digest that exists>    # JSON, not "unauthorized"
+  ghcr.io/lumina-w/terracore-api@sha256:<a digest that exists>    # JSON, not "unauthorized"
+docker manifest inspect \
+  ghcr.io/lumina-w/terracore-web@sha256:<a digest that exists>
 ```
 
 Use a token that can only read packages (`read:packages`). GHCR has historically
@@ -1020,7 +970,7 @@ and `celery-beat` from the pulled image on every redeploy, like `deploy.sh`, so 
 change. Before it, the script only recreated `web` and `nginx`, and a stg stack
 last deployed by the old script keeps the old worker (`-Q default`) and a beat
 without `expire_seconds` until it is redeployed. A plain `up -d` from
-`deploy-on-dispatch.yml` is not enough for the beat: it recreates a service
+A web-only redeploy (`deploy.sh web=<digest>`) is not enough for the beat: it recreates a service
 with the image it already has, and that old image writes its schedule back to
 the `PeriodicTask` rows without expiry on every start. To fix a stack by hand
 without a full redeploy:
@@ -1303,7 +1253,7 @@ has none and still runs when a worker reads it.
 Nginx serves:
 - `/api/v1/*` → proxied to `web:8000`
 - `/static/*` → WhiteNoise via `web:8000`
-- `/` → proxied to `front:80` (the `terracore-front` image, pulled from GHCR)
+- `/` → proxied to `front:80` (the `terracore-web` image, pulled from GHCR)
 
 ## Troubleshooting
 
