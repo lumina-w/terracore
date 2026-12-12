@@ -1,0 +1,247 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@organisms/Sidebar.astro';
+import Topbar from '@organisms/Topbar.astro';
+import MobileAppBar from '@organisms/MobileAppBar.astro';
+import NavSheet from '@organisms/NavSheet.astro';
+import DocsTour from '@organisms/DocsTour.astro';
+import GlobalSearchModal from '@organisms/GlobalSearchModal.astro';
+import OfflineModal from '@organisms/OfflineModal.astro';
+import StatusBanner from '@organisms/StatusBanner.astro';
+import TextAction from '@atoms/TextAction.astro';
+import Tooltip from '@atoms/Tooltip.astro';
+import WhatsappIcon from '@atoms/WhatsappIcon.astro';
+import { getNav } from '@utils/guide';
+import { LAST_REVIEWED, longDate, waLink } from '@utils/constants';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Page id (`<group>/<slug>`) to mark as current in the navigation. */
+  current?: string;
+  /** Group label shown in the breadcrumb and the mobile app bar. */
+  group?: string;
+}
+const { title, description, current, group } = Astro.props;
+const groups = await getNav();
+const groupEntry = group ? groups.find((g) => g.label === group) : undefined;
+const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
+---
+
+<BaseLayout title={title} description={description}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="shell">
+    <script is:inline>
+      try {
+        if (localStorage.getItem('tc-docs-sidebar') === '1') {
+          document.currentScript?.parentElement?.setAttribute('data-collapsed', '');
+        }
+      } catch {
+        // Storage can be blocked; render expanded.
+      }
+    </script>
+    <Sidebar groups={groups} current={current} />
+    <div class="col">
+      <Topbar group={group} groupHref={groupHref} title={title} />
+      <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} />
+      <StatusBanner
+        tone="brand"
+        icon="whatsapp"
+        actions={[
+          {
+            label: 'Escríbenos por WhatsApp',
+            icon: 'whatsapp',
+            href: waLink('Hola, tengo una duda sobre TerraCore'),
+          },
+        ]}
+      >
+        ¿Necesitas ayuda? Nuestro equipo puede orientarte con la guía.
+      </StatusBanner>
+      <main id="contenido" class="main">
+        <div class="content"><slot /></div>
+      </main>
+      <footer class="foot">
+        <div class="foot-meta">
+          <span>Guía de TerraCore. Actualizada el {longDate(LAST_REVIEWED)}.</span>
+          <span class="links" data-tour-target="legal-links">
+            <TextAction href="https://terracoreapp.co/terminos/" size="xs" icon="scale"
+              >Términos</TextAction
+            >
+            <TextAction href="https://terracoreapp.co/privacidad/" size="xs" icon="shield-check"
+              >Privacidad</TextAction
+            >
+            <TextAction href="https://terracoreapp.co/habeas-data/" size="xs" icon="database"
+              >Habeas data</TextAction
+            >
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <NavSheet groups={groups} current={current} />
+  <GlobalSearchModal groups={groups} />
+  <OfflineModal />
+  <DocsTour />
+  <Tooltip tip="Soporte por WhatsApp" side="left" always hoverOnly class="whatsapp-fab">
+    <a
+      class="whatsapp-button"
+      href={waLink('Hola, me gustaría probar TerraCore.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Soporte por WhatsApp"
+      data-tour-target="whatsapp"
+    >
+      <WhatsappIcon size={20} />
+    </a>
+  </Tooltip>
+</BaseLayout>
+
+<script>
+  import '../scripts/sidebar';
+  import '../scripts/search';
+  import '../scripts/toc';
+  import '../scripts/tour';
+  import '../scripts/statusBanner';
+  import '../scripts/pwa';
+</script>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--radius-lg);
+    background: var(--color-primary);
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .skip:focus {
+    left: 8px;
+    color: #fff;
+  }
+  .shell {
+    display: flex;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--color-background);
+  }
+  .col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    width: 100%;
+    padding: var(--layout-page-pad-mobile);
+  }
+  .content {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+  }
+  @media (min-width: 1000px) {
+    .col {
+      margin: 8px 8px 8px 0;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl);
+      background: var(--color-background);
+    }
+    .main {
+      padding: var(--layout-page-pad);
+    }
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 24px var(--layout-page-pad-mobile);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-card);
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  .foot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+  @media (min-width: 1000px) {
+    .foot {
+      padding: 24px var(--layout-page-pad);
+    }
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  :global(.tooltip.whatsapp-fab) {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+  }
+  .whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 100%;
+    background: #25d366;
+    color: #fff;
+    box-shadow: var(--shadow-fab);
+    text-decoration: none;
+    transition:
+      background-color 120ms var(--ease-standard),
+      transform 120ms var(--ease-standard);
+  }
+  .whatsapp-button:hover {
+    background: #1fb957;
+  }
+  .whatsapp-button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+  .whatsapp-button:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  @media (max-width: 999px) {
+    :global(.tooltip.whatsapp-fab) {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+  :global(.offline-trigger) {
+    position: relative;
+  }
+  :global(.offline-trigger[data-offline-state='ready'])::after,
+  :global(.offline-trigger[data-offline-state='update'])::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-card);
+  }
+  :global(.offline-trigger[data-offline-state='ready'])::after {
+    background: var(--color-success);
+  }
+  :global(.offline-trigger[data-offline-state='update'])::after {
+    background: var(--color-accent);
+  }
+</style>

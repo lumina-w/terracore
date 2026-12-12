@@ -1,0 +1,40 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+// Centered empty message with icon and optional action.
+interface Props {
+  icon?: string;
+  framed?: boolean;
+}
+const { icon = 'inbox', framed = false } = Astro.props;
+---
+
+<div class:list={['empty', { framed }]}>
+  <span class="ic"><Icon name={icon} size={framed ? 20 : 22} /></span>
+  <slot />
+</div>
+
+<style>
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 48px 20px;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+  }
+  .framed {
+    padding: 24px 12px;
+    border-radius: var(--radius-chip-lg);
+    background: var(--color-background);
+  }
+  .ic {
+    color: var(--color-placeholder);
+    display: flex;
+  }
+  .empty :global(p) {
+    margin: 0;
+  }
+</style>

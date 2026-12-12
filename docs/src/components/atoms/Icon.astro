@@ -1,0 +1,32 @@
+---
+import { Icon as LucideIcon } from 'astro-icon/components';
+
+interface Props {
+  /** Lucide icon name without the `lucide:` prefix. */
+  name: string;
+  size?: number;
+  label?: string;
+}
+const { name, size = 16, label } = Astro.props;
+---
+
+<LucideIcon
+  name={`lucide:${name}`}
+  width={size}
+  height={size}
+  class="tc-icon"
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+/>
+
+<style is:global>
+  /* Design system: Lucide at stroke 1.75, currentColor. */
+  .tc-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+  .tc-icon * {
+    stroke-width: 1.75;
+  }
+</style>
