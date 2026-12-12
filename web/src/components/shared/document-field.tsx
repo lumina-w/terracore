@@ -1,6 +1,6 @@
 import { CustomSelect } from '@/components/shared/form-fields'
-import { Input } from '@/components/ui/input'
-import { INPUT_SIZE, type InputSize } from '@/components/ui/input-size'
+import { Input } from '@terracore/ui/atoms/input'
+import { INPUT_SIZE, type InputSize } from '@terracore/ui/lib/input-size'
 import {
   DOCUMENT_TYPES,
   documentTakesLetters,

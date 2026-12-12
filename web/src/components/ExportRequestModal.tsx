@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ModalFrame } from '@/components/molecules/modal-frame'
-import { Notice } from '@/components/molecules/notice'
+import { Notice } from '@terracore/ui/molecules/notice'
 import { Check, FileDown, CheckCircle2, Send } from 'lucide-react'
 import { requestExport } from '@/services/exportRequest'
-import { Button } from '@/components/ui/button'
-import { CancelButton } from '@/components/ui/action-buttons'
+import { Button } from '@terracore/ui/atoms/button'
+import { CancelButton } from '@terracore/ui/atoms/action-buttons'
 import { useToast } from '@/hooks/useToast'
 
 // One entry per module `backend/exports/views.py` accepts in `_VALID_MODULES`.

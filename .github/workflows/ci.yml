@@ -34,7 +34,9 @@ jobs:
       # so a change there re-runs them.
       api: ${{ steps.filter.outputs.api == 'true' || steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
       deploy: ${{ steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
-      web: ${{ steps.filter.outputs.web == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
+      # web compiles the sources of ui, so a change in ui/ runs web again.
+      web: ${{ steps.filter.outputs.web == 'true' || steps.filter.outputs.ui == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
+      ui: ${{ steps.filter.outputs.ui == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
       page: ${{ steps.filter.outputs.page == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
       docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.workspace == 'true' || steps.filter.outputs.root == 'true' }}
     steps:
@@ -51,6 +53,8 @@ jobs:
               - 'deploy/**'
             web:
               - 'web/**'
+            ui:
+              - 'ui/**'
             page:
               - 'page/**'
             docs:
@@ -180,6 +184,26 @@ jobs:
   # Check build of the image CD publishes. The VITE_* build arguments are
   # left empty: the secrets do not reach pull requests and the bundle is
   # thrown away.
+  ui-verify:
+    name: ui / verify
+    needs: changes
+    if: needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @terracore/ui
+      - run: pnpm --filter @terracore/ui run lint
+      - run: pnpm --filter @terracore/ui run format:check
+      - run: pnpm --filter @terracore/ui run typecheck
+      - run: pnpm --filter @terracore/ui run test
+      - run: pnpm --filter @terracore/ui run storybook:build
+
   web-image:
     name: web / production image
     needs: [changes, web-verify]
@@ -245,11 +269,11 @@ jobs:
       - run: pnpm --filter docs run test:e2e
 
   # pnpm audit of the whole workspace (high and critical), blocking: one
-  # lockfile, so one audit covers web, page and docs.
+  # lockfile, so one audit covers web, ui, page and docs.
   audit:
     name: workspace / audit
     needs: changes
-    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.page == 'true' || needs.changes.outputs.docs == 'true'
+    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.ui == 'true' || needs.changes.outputs.page == 'true' || needs.changes.outputs.docs == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -295,7 +319,7 @@ jobs:
   gate:
     name: gate
     if: always()
-    needs: [changes, api-test, api-image, web-verify, web-image, page-verify, docs-verify, audit, deploy, gitleaks]
+    needs: [changes, api-test, api-image, web-verify, web-image, ui-verify, page-verify, docs-verify, audit, deploy, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

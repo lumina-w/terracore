@@ -5,9 +5,9 @@ vi.mock('@/components/shared/ScopeBadge', () => ({ ScopeBadge: () => null }))
 
 import { ModuleActions } from '@/components/molecules/module-actions'
 import { ListPanel, ListPanelFooter, ListPanelHeader } from '@/components/shared/ListPanel'
-import { PageHeader } from '@/components/molecules/page-header'
-import { PageTabs } from '@/components/molecules/page-tabs'
-import { Segment } from '@/components/molecules/segmented'
+import { PageHeader } from '@terracore/ui/molecules/page-header'
+import { PageTabs } from '@terracore/ui/molecules/page-tabs'
+import { Segment } from '@terracore/ui/molecules/segmented'
 
 const isOn = () => document.documentElement.hasAttribute('data-list-fullscreen')
 const OPEN = 'Ver la tabla en pantalla completa'

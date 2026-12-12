@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { ModalCloseButton } from '@/components/molecules/modal-close'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { DialogCard } from '@/components/molecules/dialog-card'
 
 interface Props {

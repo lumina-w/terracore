@@ -9,9 +9,9 @@ import {
 } from '@/components/molecules/detail-modal'
 import { cn } from '@/lib/utils'
 import { RowActions } from '@/components/shared/DataTable'
-import { Icon } from '@/components/ui/icon'
-import { Badge } from '@/components/ui/badge'
-import { toneChip } from '@/components/molecules/tones'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { Badge } from '@terracore/ui/atoms/badge'
+import { toneChip } from '@terracore/ui/lib/tones'
 import { HealthBadge } from '@/components/animals/HealthBadge'
 import { ExitReasonBadge } from '@/components/animals/ExitReasonBadge'
 import { AnimalTypeIcon } from '@/components/ui/animal-type-icon'
@@ -31,7 +31,7 @@ import { fromBackend } from '@/features/salud-animal/saludService'
 import { isNextDoseAlert } from '@/features/salud-animal/doseStatus'
 import { fetchAllPages } from '@/services/auth'
 import { daysUntil, fmtCOP } from '@/features/animales/format'
-import type { MoreAction } from '@/components/molecules/more-actions-menu'
+import type { MoreAction } from '@terracore/ui/molecules/more-actions-menu'
 
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 

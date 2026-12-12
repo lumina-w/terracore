@@ -1,4 +1,4 @@
-import { Input } from '@/components/ui/input'
+import { Input } from '@terracore/ui/atoms/input'
 import { FormField } from '@/components/molecules/form-modal'
 
 function formatCreatedAt(value?: string): string {

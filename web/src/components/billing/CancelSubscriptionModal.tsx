@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { DialogCard } from '@/components/molecules/dialog-card'
 import { fmtLongDate } from '@/lib/dates'
 import { scheduleCancellation } from '@/features/billing/billingService'

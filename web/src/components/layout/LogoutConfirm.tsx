@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/button'
-import { CancelButton } from '@/components/ui/action-buttons'
-import { Icon } from '@/components/ui/icon'
+import { Button } from '@terracore/ui/atoms/button'
+import { CancelButton } from '@terracore/ui/atoms/action-buttons'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { logoutWarning } from '@/components/layout/useNavSession'
 
 /**

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
-import { Icon } from '@/components/ui/icon'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { CropTypeIcon } from '@/components/ui/crop-type-icon'
 import { CycleBadge } from '@/features/cultivos/cycleModals'
 import {

@@ -2,7 +2,7 @@ import React from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
 import { useEscapeToClose } from '@/hooks/useEscapeToClose'
 import { cn } from '@/lib/utils'
-import { Icon } from '@/components/ui/icon'
+import { Icon } from '@terracore/ui/atoms/icon'
 
 const iconTone = {
   danger: 'bg-destructive-100 text-destructive-900',

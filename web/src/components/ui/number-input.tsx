@@ -1,5 +1,5 @@
 import React from 'react'
-import { Input, type InputProps } from '@/components/ui/input'
+import { Input, type InputProps } from '@terracore/ui/atoms/input'
 import {
   caretForSignificant,
   cleanFromNumber,

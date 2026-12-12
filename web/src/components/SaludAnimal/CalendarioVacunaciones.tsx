@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
-import { Icon } from '@/components/ui/icon'
-import { Segmented, Segment } from '@/components/molecules/segmented'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { Segmented, Segment } from '@terracore/ui/molecules/segmented'
 import { useActiveFacility } from '@/context/facility-context'
 import type { AnimalSimple, VacunaRecord } from '@/features/salud-animal/types'
 import { VacunacionesSemanal } from '@/components/SaludAnimal/VacunacionesSemanal'

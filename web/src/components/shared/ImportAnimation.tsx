@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Icon } from '@/components/ui/icon'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { registerImportAnimation } from '@/lib/importAnimation'
 
 /** Time between two rows of the feed. */

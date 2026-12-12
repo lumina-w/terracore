@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { SearchField } from '@/components/molecules/search-field'
+import { SearchField } from '@terracore/ui/molecules/search-field'
 import { ClearFiltersButton } from '@/components/molecules/module-actions'
-import { EmptyState } from '@/components/molecules/empty-state'
+import { EmptyState } from '@terracore/ui/molecules/empty-state'
 import { ListPanel, ListPanelHeader, ListPanelTitle } from '@/components/shared/ListPanel'
 import { Pagination } from '@/components/shared/Pagination'
 import {

@@ -1,4 +1,4 @@
-import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { Badge, type BadgeProps } from '@terracore/ui/atoms/badge'
 import { EXIT_REASON_LABEL, type ExitReason } from '@/features/animales/types'
 
 // eslint-disable-next-line react-refresh/only-export-components

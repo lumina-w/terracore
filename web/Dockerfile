@@ -9,13 +9,15 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@11.29.0 --activate
 
 # Built from the repository root (docker build --file web/Dockerfile .): the
-# workspace lockfile lives there. web/Dockerfile.dockerignore keeps every other
-# component out of the context.
+# workspace lockfile lives there. web/Dockerfile.dockerignore keeps every
+# component but web and ui (its workspace dependency) out of the context.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY web/package.json web/
+COPY ui/package.json ui/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter "web..." --store-dir /pnpm/store
 
+COPY ui/ ui/
 COPY web/ web/
 WORKDIR /app/web
 

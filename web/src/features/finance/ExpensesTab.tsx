@@ -1,14 +1,14 @@
-import { SearchField } from '@/components/molecules/search-field'
+import { SearchField } from '@terracore/ui/molecules/search-field'
 import { ClearFiltersButton } from '@/components/molecules/module-actions'
 import { ListPanel, ListPanelHeader, ListPanelTitle } from '@/components/shared/ListPanel'
 import { Pagination } from '@/components/shared/Pagination'
 import { usePagination } from '@/hooks/usePagination'
 import { useEffect, useMemo, useState, useRef } from 'react'
-import { EmptyState } from '@/components/molecules/empty-state'
+import { EmptyState } from '@terracore/ui/molecules/empty-state'
 import { KpiCard, KpiDistribution, KpiEmpty } from '@/components/molecules/kpi-card'
-import { ChartTooltip } from '@/components/molecules/chart-tooltip'
-import { SummaryCards } from '@/components/molecules/summary-cards'
-import { Icon } from '@/components/ui/icon'
+import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
+import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { DirtyIndicator } from '@/components/shared/DirtyIndicator'
 import {
   ColumnHeads,
@@ -29,7 +29,7 @@ import {
   useTableControls,
 } from '@/components/shared/useTableControls'
 import { DeleteConfirmModal } from '@/components/molecules/delete-confirm-modal'
-import { FormGrid } from '@/components/molecules/form-grid'
+import { FormGrid } from '@terracore/ui/molecules/form-grid'
 import { NotesInput } from '@/components/molecules/form-modal'
 import { CreatedAtValue } from '@/components/molecules/created-at-field'
 import { NumberValueInput } from '@/components/ui/number-input'

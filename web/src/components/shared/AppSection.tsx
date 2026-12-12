@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { DialogCard } from '@/components/molecules/dialog-card'
-import { ListRow } from '@/components/molecules/list-row'
+import { ListRow } from '@terracore/ui/molecules/list-row'
 import { useInstallApp } from '@/hooks/useInstallApp'
 
 export const APP_VERSION_LABEL = `${__APP_VERSION__} · MVP`

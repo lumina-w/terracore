@@ -1,9 +1,9 @@
 import { cn } from '@/lib/utils'
 import { ModalLayer } from '@/components/molecules/modal-layer'
-import { IconButton } from '@/components/ui/icon-button'
-import { Icon } from '@/components/ui/icon'
-import { Tooltip } from '@/components/ui/info-tip'
-import { UserPhoto } from '@/components/ui/user-photo'
+import { IconButton } from '@terracore/ui/atoms/icon-button'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { Tooltip } from '@terracore/ui/atoms/info-tip'
+import { UserPhoto } from '@terracore/ui/atoms/user-photo'
 import { useMyAvatar } from '@/hooks/useMyAvatar'
 import { type ModuleAccess } from '@/hooks/useModuleAccess'
 import {

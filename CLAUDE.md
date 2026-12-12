@@ -489,7 +489,7 @@ api/
 ## Estructura del Repositorio
 
 Monorepo (`docs/engineering-standard/monorepo-standard.md` in `lumina-w/engineering-standards`). Components join
-as they are imported: today `api/`, `web/`, `page/`, `docs/` and `deploy/`; `ui/` follows
+as they are imported: `api/`, `web/`, `ui/`, `page/`, `docs/` and `deploy/`
 (`api/docs/roadmap.md § Monorepo migration`).
 
 ```
@@ -497,6 +497,7 @@ terracore-back/
   api/                # Django project (see "Estructura de Apps"): Dockerfile (uv, repo-root context) + Dockerfile.dockerignore, pyproject.toml + uv.lock (only lockfile), .python-version, openapi.yaml (committed, CI checks drift), contract/ (vendored catalog contract), package.json (wrapper: every script runs in the api container), CHANGELOG.md
   api/docs/           # API.md (response contract and endpoints), PRODUCTION_READINESS.md, roadmap.md (pending work)
   web/                # React 19 + Vite PWA (imported from terracore-front): its own CLAUDE.md, docs/, Dockerfile (repo-root context) + Dockerfile.dockerignore, nginx.conf, CHANGELOG.md; dev server on 5176, proxy to the api on 8003
+  ui/                 # `@terracore/ui` (private workspace package, never published): generic React components (src/atoms, src/molecules), `cn`, the Tailwind v4 theme (`@terracore/ui/theme.css`) and the design specs; web consumes the sources with `workspace:^`; Storybook on 6019; see ui/README.md
   page/               # Astro landing (imported from terracore-page), Vercel project with Root Directory `page`; dev server on 4323; its own CLAUDE.md
   docs/               # Astro user guide (imported from terracore-docs, public content only), Vercel project with Root Directory `docs`; dev server on 4404; its own AGENTS.md / CLAUDE.md. The api docs are in api/docs/, not here
   deploy/             # deploy.sh / deploy-stg.sh, docker-compose.prod.yml / docker-compose.stg.yml, nginx/ + Dockerfile.nginx, ops/ (backups, restore, install-cron.sh), runner/ (terracore-deploy entry point + sudoers), tests/runner/, DEPLOYMENT.md, .env.stg.example
@@ -506,12 +507,12 @@ terracore-back/
   package.json, pnpm-workspace.yaml, pnpm-lock.yaml, turbo.json, lefthook.yml, .nvmrc, scripts/   # workspace root: pnpm 11, Node 24, Turborepo; scripts/api-container.sh runs a command in the api service
   CONTRIBUTING.md     # branches, commits and checks
   renovate.json       # engineering-standards preset + python image digest manager + repo-specific version caps
-  .github/workflows/  # ci.yml (PRs: `changes` + `api / lint and tests` + `api / production image` + `web / verify` + `web / production image` + `page / verify` + `docs / verify` + `workspace / audit` + `deploy / scripts` + gitleaks + `gate`), cd.yml (push to stg / main: build, Trivy, push ghcr.io/lumina-w/terracore-api and terracore-web, deploy both by digest from the terracore-vps runner), release.yml (component tags `api-vX.Y.Z`, `web-vX.Y.Z`, `page-vX.Y.Z`, `docs-vX.Y.Z`), security.yml (pip-audit on uv.lock + bandit), codeql.yml, claude.yml / qa.yml / claude-code-review.yml (agents), and the shared flow callers (validate-pr-base, commit-lint, pr-title, promote-dev-to-stg, automerge-dev, delete-merged-branches, update-behind-prs) pinned to `lumina-w/engineering-standards@v3.1.1`
+  .github/workflows/  # ci.yml (PRs: `changes` + `api / lint and tests` + `api / production image` + `web / verify` + `web / production image` + `ui / verify` + `page / verify` + `docs / verify` + `workspace / audit` + `deploy / scripts` + gitleaks + `gate`), cd.yml (push to stg / main: build, Trivy, push ghcr.io/lumina-w/terracore-api and terracore-web, deploy both by digest from the terracore-vps runner), release.yml (component tags `api-vX.Y.Z`, `web-vX.Y.Z`, `ui-vX.Y.Z`, `page-vX.Y.Z`, `docs-vX.Y.Z`), security.yml (pip-audit on uv.lock + bandit), codeql.yml, claude.yml / qa.yml / claude-code-review.yml (agents), and the shared flow callers (validate-pr-base, commit-lint, pr-title, promote-dev-to-stg, automerge-dev, delete-merged-branches, update-behind-prs) pinned to `lumina-w/engineering-standards@v3.1.1`
 ```
 
 ## Deploy: Environments and the self-hosted runner
 
-`cd.yml` runs on push to `stg` and `main` (and by hand). When `api/`, `web/`, `deploy/` or the
+`cd.yml` runs on push to `stg` and `main` (and by hand). When `api/`, `web/`, `ui/`, `deploy/` or the
 workspace root changed it builds both images in the same run: `api-publish` builds the `runtime`
 stage of `api/Dockerfile` and `web-publish` builds `web/Dockerfile`, both with the repository root as
 context; each scans with Trivy and pushes `ghcr.io/lumina-w/terracore-api` /
@@ -563,7 +564,7 @@ Un tope nuevo va en `packageRules` con su motivo.
 Branch protection (GitHub settings, not in the repo) on `dev`, `stg` and `main`: PR required
 (0 approvals), `enforce_admins` on, no force-push, no deletion. `ci.yml` reports `changes`,
 `api / lint and tests`, `api / production image`, `web / verify`, `web / production image`,
-`page / verify`, `docs / verify`, `workspace / audit`, `deploy / scripts`, `gitleaks / Secret scan (gitleaks)` and `gate`. `gate` needs all of them and fails when one failed
+`ui / verify`, `page / verify`, `docs / verify`, `workspace / audit`, `deploy / scripts`, `gitleaks / Secret scan (gitleaks)` and `gate`. `gate` needs all of them and fails when one failed
 or was cancelled, while a component job skipped because its folder did not change passes: it is the
 one check of `ci.yml` to require, next to `validate-base / PR base must follow dev -> stg -> main`.
 The required list still names the checks of the old `shared-ci-django` caller
@@ -621,6 +622,7 @@ container (`scripts/api-container.sh`, which needs `.env.local`, a copy of `.env
 | Auditoría de dependencias | `pnpm run audit` |
 | Dependencias de Python | edit `api/pyproject.toml`, then `pnpm --filter api run deps:lock` |
 | Web | `pnpm --filter web run dev` (5176) and `lint`, `format:check`, `typecheck`, `test`, `build`; details in `web/CLAUDE.md` |
+| UI | `pnpm --filter @terracore/ui run dev` (Storybook, 6019) and `lint`, `format:check`, `typecheck`, `test`, `storybook:build`; a change in `ui/` also runs the web checks |
 | Page / Docs | `pnpm --filter page run dev` (4323), `pnpm --filter docs run dev` (4404); same scripts plus `test:e2e` (Playwright) |
 | Scripts de deploy | `bash deploy/tests/runner/terracore-deploy.test.sh` |
 

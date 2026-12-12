@@ -1,4 +1,4 @@
-import type { MoreAction } from '@/components/molecules/more-actions-menu'
+import type { MoreAction } from '@terracore/ui/molecules/more-actions-menu'
 import { useState, useEffect } from 'react'
 import { ListSkeleton } from '@/components/ui/skeleton'
 import {
@@ -11,7 +11,7 @@ import {
 import { SupplyTypeIcon } from '@/components/ui/supply-type-icon'
 import { fmtQty } from '@/lib/quantity'
 import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@terracore/ui/atoms/badge'
 import type { Insumo, StockMovement } from '@/features/insumos/types'
 import { getStockMovements, STOCK_REASON_LABELS } from '@/features/insumos/insumosService'
 import { getStockLevel } from '@/features/insumos/stock'

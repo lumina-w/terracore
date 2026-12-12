@@ -89,7 +89,7 @@ src/
 ├── pages/         # Top-level pages not tied to a feature module
 └── test/          # Test setup/utilities
 docs/              # API_INTEGRATION, ARCHITECTURE, CONTRIBUTING, DEPLOYMENT, DESIGN, roadmap, SETUP, TESTING
-                   # (the design specs components-spec.md, molecules-spec.md and organisms-spec.md sit at the repo root)
+                   # (the design specs components-spec.md, molecules-spec.md and organisms-spec.md are in ui/, with the generic components: `@terracore/ui`)
 public/            # Static assets
 scripts/           # Repo scripts
 ```
@@ -564,7 +564,7 @@ renders `CardForm` mocks `@/lib/wompi` with both functions. Detail in
   `avatarFileError` refuses more than 2 MB or a file whose first bytes are not JPEG, PNG or WEBP
   before sending; the backend re-encodes it. A photo is not queued offline (it would sit in
   IndexedDB): without a connection the upload fails with a message. `UserPhoto`
-  (`components/ui/user-photo.tsx`) draws it, or the initials when there is none, it fails to load
+  (`ui/src/atoms/user-photo.tsx`) draws it, or the initials when there is none, it fails to load
   (offline: `/media/` is not cached) or the url is not a same-origin `/media/` path. Vite proxies
   `/media` to the backend in dev.
 - **Identity and NIT verification** (optional, admins, Empresarial tab of `ProfileModal`):
@@ -588,7 +588,7 @@ set)` (not a bare `onChange`): it skips the filter while an IME or a dead key is
   Animales) plus a sort dropdown. "Accesos por sede" opens `AccessForm` in Usuarios (role dropdown
   and a switch per facility, saved together through `useFacilityPermissions`) instead of
   navigating to `/sedes/permisos`. Every role picker is a dropdown.
-- **Help tips**: `InfoTip` (`components/ui/info-tip.tsx`) opens on hover, focus and tap.
+- **Help tips**: `InfoTip` (`ui/src/atoms/info-tip.tsx`) opens on hover, focus and tap.
   The license and referral code fields of signup and the Google onboarding use it.
 - **Google signup** asks `openid email profile` plus `user.phonenumbers.read`; the answer of
   `POST /auth/google/` carries `profile` (`name`, `phone`, ...) that prefills the onboarding.
@@ -603,7 +603,7 @@ set)` (not a bare `onChange`): it skips the filter while an IME or a dead key is
   record with legacy empties is still savable. 0 is a value (cost 0), only empty/null is blank. Label with the
   form's required mark, gate the save (`requiredFilled` / `valid`) or report with `requiredMessage()`.
   Auth, profile and company modals are outside this rule.
-- **Every modal form lays its fields in two columns from md, one column on a phone** (`components/molecules/form-grid.tsx`,
+- **Every modal form lays its fields in two columns from md, one column on a phone** (`ui/src/molecules/form-grid.tsx`,
   `FormGrid`). Only parity decides a field's width: with an odd number of rendered fields the last one takes
   both columns, otherwise every field (Notas and chip groups included) takes one. Do not span a field by
   hand (`col-span-2`) inside a form; put the fields straight in `FormGrid` and let it count. The one
@@ -614,9 +614,9 @@ set)` (not a bare `onChange`): it skips the filter while an IME or a dead key is
   other actions (not Editar, Eliminar, Guardar or Crear) go in `moreActions` (`{ label, icon, onClick, danger?, variant? }`, listed least to most important, the menu shows them left to right):
   with none, Editar is the primary and goes last (Cerrar, Eliminar, Editar); with one, that action is the
   primary button and Editar turns outline, second; only with two or more a primary "Más acciones" opens a menu
-  (`components/molecules/more-actions-menu.tsx`, portaled so the card does not clip it; Escape closes the menu
+  (`ui/src/molecules/more-actions-menu.tsx`, portaled so the card does not clip it; Escape closes the menu
   only). A `danger` action keeps its icon and goes red, like Eliminar, wherever it shows; "Dar de baja" is not one: it is green (`ExitButton`, and primary in "Más acciones"). Cerrar is
-  always `ModalCloseButton` (`components/molecules/modal-close.tsx`): orange text with the x icon (`tertiary`),
+  always `ModalCloseButton` (`ui/src/molecules/modal-close.tsx`): orange text with the x icon (`tertiary`),
   in every modal. Each action runs the same handler the old button did. A modal with its own layout
   (`CropDetailModal`) renders `DetailFooter` directly. Editar opens the module's edit form; a form's footer
   follows Cancelar, Eliminar if any, then its save. In Sedes, the card's primary "Gestionar" opens the
@@ -648,7 +648,7 @@ set)` (not a bare `onChange`): it skips the filter while an IME or a dead key is
   with the noun and not with the name); imports and exports state the row count. An action that reloads the
   page uses `toastAfterReload`. Tests: `setup.ts` clears toasts after each test.
 - **Modals have no top-right X.** They close with a text button in the footer (Cancelar on forms and
-  confirmations, Cerrar on detail views: `ModalCloseButton`, `components/molecules/modal-close.tsx`), the
+  confirmations, Cerrar on detail views: `ModalCloseButton`, `ui/src/molecules/modal-close.tsx`), the
   backdrop or Escape (`useEscapeToClose`, which closes only the modal on top). `ModalShell` and `ModalFrame`
   do it on their own, and `ModalFrame` without a `footer` renders Cerrar; a hand-made modal must do the same.
   `test/modalsNoCloseX.test.tsx` fails on any `IconButton` labelled "Cerrar".
@@ -721,7 +721,7 @@ set)` (not a bare `onChange`): it skips the filter while an IME or a dead key is
   every column of names, codes or contact data is `list`, ID included; `search: false` drops the box
   for short fixed lists: Sexo, Rama productiva, Tipo de movimiento, Estado of Proveedores and Histórico). Notas and every other free-text note (Nota de baja, Nota de cierre, Motivo de anulación) are `notesCol`: a `text` search, never a list. `none` is only Acciones. The kind also sets the first sort (newest first for
   `date`, ascending otherwise, `sortFirst` overrides it) and the alignment (`number` to the right).
-- **Every floating layer is `Popover`** (`components/ui/popover.tsx`): select menus (`CustomSelect`, with
+- **Every floating layer is `Popover`** (`ui/src/atoms/popover.tsx`): select menus (`CustomSelect`, with
   `{ value, label, sub }` options and `searchable`), `DatePickerInput`, `TimePickerInput` (all in
   `components/shared/form-fields.tsx`), `MultiSelect`, `ComboInput`, the country list of `PhoneInput`,
   column filters, the page size of `Pagination`, `MoreActionsMenu` and the row menu of Usuarios (from `md`;
@@ -816,12 +816,12 @@ button to `/sedes?nueva=1`, or a list to choose from when there are several and 
 `assertRowsHaveFacility`. Records from before the rule keep no facility and stay editable; edit forms
 offer "Sin sede" only to a record that already had none. A new creation hook must call `resolve`.
 
-**Motion, loading and action buttons are shared.** `lib/motion.ts` (installed in `main.tsx`) fades every floating layer in and out: a `fixed inset-0` overlay with its dialog card, or a positioned popover (`fixed`/`absolute` with a shadow or an `animate-tc-*` class). On removal it re-inserts the detached node as an inert ghost until the fade ends, so modals need no exit state of their own; `data-tc-static` opts a node out. In-flow content (tab panels) enters with `animate-tc-fade-up` keyed by the tab, and `Segmented` slides its active pill. While data loads, show `components/ui/skeleton` (`PageSkeleton`, `TableSkeleton`, `ListSkeleton`, `Skeleton`, gray `tc-skeleton` blocks), not a "Cargando" text or a spinner. Save, delete and cancel always use `SaveButton` ("Guardar cambios", or a create label as children), `DeleteButton` and `CancelButton` from `components/ui/action-buttons`. A list, table, card grid or panel with nothing to show renders `EmptyState` (`components/molecules/empty-state`), the only empty state: module icon, "Sin X registrados" and "Agrega tu primer X o impórtalos desde una plantilla." (without "o impórtalos..." where the module has no import), `filtered` for "Sin resultados". A list with no records shows it instead of the table, without column headers; never restyle it or build another one. Every module list sits in `ListPanel` (`components/shared/ListPanel`), and a page only passes its pieces: `toolbar` (a `ListPanelHeader`, the search/filter bar, `centered` for tabs in the middle), the content as children (table, mobile cards, `EmptyState`) and `footer` (one `Pagination` for every width; content that owns its page state, like Movimientos in Insumos, uses `ListPanelFooter`). Never wrap or style these by hand in a page. `ListPanelHeader` adds the full screen toggle (`hooks/useListFullscreen.ts`, from `lg`): the panel covers the window under the page header (and the page's section tabs, `PageTabs` in `components/molecules/page-tabs.tsx`, the Finanzas ones), the toolbar and the footer stay put and only the content scrolls, both ways (`html[data-list-fullscreen]` rules in `index.css`); Escape or the toggle leave it, and so does leaving the page. view switches inside a list are `Segmented` tabs, not chips; a history view opens with `HistoryNotice` (`components/shared/HistoryNotice`). "Limpiar filtros" is always `ClearFiltersButton` (`components/molecules/module-actions`, filter-x icon). A filter outside a table header is `FilterButton` (`components/shared/SortableTh`), whose date range takes `maxDate` (today for past events).
+**Motion, loading and action buttons are shared.** `lib/motion.ts` (installed in `main.tsx`) fades every floating layer in and out: a `fixed inset-0` overlay with its dialog card, or a positioned popover (`fixed`/`absolute` with a shadow or an `animate-tc-*` class). On removal it re-inserts the detached node as an inert ghost until the fade ends, so modals need no exit state of their own; `data-tc-static` opts a node out. In-flow content (tab panels) enters with `animate-tc-fade-up` keyed by the tab, and `Segmented` slides its active pill. While data loads, show `components/ui/skeleton` (`PageSkeleton`, `TableSkeleton`, `ListSkeleton`, `Skeleton`, gray `tc-skeleton` blocks), not a "Cargando" text or a spinner. Save, delete and cancel always use `SaveButton` ("Guardar cambios", or a create label as children), `DeleteButton` and `CancelButton` from `ui/src/atoms/action-buttons`. A list, table, card grid or panel with nothing to show renders `EmptyState` (`ui/src/molecules/empty-state`), the only empty state: module icon, "Sin X registrados" and "Agrega tu primer X o impórtalos desde una plantilla." (without "o impórtalos..." where the module has no import), `filtered` for "Sin resultados". A list with no records shows it instead of the table, without column headers; never restyle it or build another one. Every module list sits in `ListPanel` (`components/shared/ListPanel`), and a page only passes its pieces: `toolbar` (a `ListPanelHeader`, the search/filter bar, `centered` for tabs in the middle), the content as children (table, mobile cards, `EmptyState`) and `footer` (one `Pagination` for every width; content that owns its page state, like Movimientos in Insumos, uses `ListPanelFooter`). Never wrap or style these by hand in a page. `ListPanelHeader` adds the full screen toggle (`hooks/useListFullscreen.ts`, from `lg`): the panel covers the window under the page header (and the page's section tabs, `PageTabs` in `ui/src/molecules/page-tabs.tsx`, the Finanzas ones), the toolbar and the footer stay put and only the content scrolls, both ways (`html[data-list-fullscreen]` rules in `index.css`); Escape or the toggle leave it, and so does leaving the page. view switches inside a list are `Segmented` tabs, not chips; a history view opens with `HistoryNotice` (`components/shared/HistoryNotice`). "Limpiar filtros" is always `ClearFiltersButton` (`components/molecules/module-actions`, filter-x icon). A filter outside a table header is `FilterButton` (`components/shared/SortableTh`), whose date range takes `maxDate` (today for past events).
 
-**Every button is `Button` (or a component built on it), picked by role** (`components/ui/button.tsx`):
+**Every button is `Button` (or a component built on it), picked by role** (`ui/src/atoms/button.tsx`):
 `primary` (green) is the main action of a screen or form; `secondary` (orange) only goes next to a primary;
 `outline` is a neutral action (cancel, clear, export); `tertiary` and `ghost` are low-weight actions;
-`danger` and `danger-solid` delete or sign out. A text link that acts is `TextAction` (`components/ui/text-action`),
+`danger` and `danger-solid` delete or sign out. A text link that acts is `TextAction` (`ui/src/atoms/text-action`),
 an icon alone is `IconButton` with an `aria-label`. A raw `<button>` is only for things that are not a button
 on screen: nav items, tabs, table rows and sort headers, menu items, pagination and calendar cells.
 "Importar CSV o Excel" is `ImportButton` (file-up icon); with export too, `ModuleActions` folds both into one orange `ImportExportButton` menu (green `outline-primary` options) and "Agregar tarjeta" carries the credit-card icon.

@@ -1,12 +1,12 @@
 import { ArrowLeft, Mail, MailCheck, Send } from 'lucide-react'
 import React, { useState } from 'react'
 
-import { InputGroup } from '@/components/molecules/input-group'
-import { Notice } from '@/components/molecules/notice'
-import { Emphasis, ScreenHeader } from '@/components/molecules/screen-header'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { TextAction } from '@/components/ui/text-action'
+import { InputGroup } from '@terracore/ui/molecules/input-group'
+import { Notice } from '@terracore/ui/molecules/notice'
+import { Emphasis, ScreenHeader } from '@terracore/ui/molecules/screen-header'
+import { Button } from '@terracore/ui/atoms/button'
+import { Input } from '@terracore/ui/atoms/input'
+import { TextAction } from '@terracore/ui/atoms/text-action'
 import { AuthError, forgotPasswordUser } from '@/services/auth'
 
 interface Props {

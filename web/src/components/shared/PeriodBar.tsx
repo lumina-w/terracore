@@ -1,5 +1,5 @@
-import { Segmented, Segment } from '@/components/molecules/segmented'
-import { Icon } from '@/components/ui/icon'
+import { Segmented, Segment } from '@terracore/ui/molecules/segmented'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { todayInBogota } from '@/lib/dates'
 import { DatePickerInput } from '@/components/shared/form-fields'
 import { PRODUCTION_PERIODS, type PeriodOption } from '@/components/shared/periods'

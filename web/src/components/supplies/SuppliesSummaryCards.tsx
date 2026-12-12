@@ -1,6 +1,6 @@
 import { fmtQty } from '@/lib/quantity'
 import { supplyTypeItem } from '@/components/molecules/type-items'
-import { Icon } from '@/components/ui/icon'
+import { Icon } from '@terracore/ui/atoms/icon'
 import {
   KpiCard,
   KpiCardSkeleton,
@@ -8,8 +8,8 @@ import {
   KpiEmpty,
   KpiRowList,
 } from '@/components/molecules/kpi-card'
-import { SummaryCards } from '@/components/molecules/summary-cards'
-import { ChartTooltip } from '@/components/molecules/chart-tooltip'
+import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
+import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
 import type { Insumo } from '@/features/insumos/types'
 import { getStockLevel } from '@/features/insumos/stock'
 

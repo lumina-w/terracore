@@ -1,11 +1,11 @@
 import React from 'react'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
 import { DialogCard } from '@/components/molecules/dialog-card'
-import { ModalCloseButton } from '@/components/molecules/modal-close'
+import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
 import { ImportButton } from '@/components/shared/ImportButton'
 import { ExportButton } from '@/components/shared/ExportButton'
-import { Tooltip } from '@/components/ui/info-tip'
+import { Tooltip } from '@terracore/ui/atoms/info-tip'
 
 /**
  * One orange "Importar/Exportar" button for a module that offers both (the plans

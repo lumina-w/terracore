@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { PhoneInput } from '@/components/ui/phone-input'
-import { InfoTip } from '@/components/ui/info-tip'
+import { InfoTip } from '@terracore/ui/atoms/info-tip'
 
 function Harness({ initial = '', onValue }: { initial?: string; onValue?: (v: string) => void }) {
   const [v, setV] = useState(initial)

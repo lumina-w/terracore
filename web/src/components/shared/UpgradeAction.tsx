@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
-import { TextAction } from '@/components/ui/text-action'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { TextAction } from '@terracore/ui/atoms/text-action'
 import {
   PLAN_DISPLAY_NAME,
   PROFESSIONAL_WAITLIST_URL,

@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { ModalLayer } from '@/components/molecules/modal-layer'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { Badge } from '@terracore/ui/atoms/badge'
+import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@terracore/ui/atoms/icon'
 
 export function BlockedScreen() {
   const navigate = useNavigate()

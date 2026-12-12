@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { FIELD_MOBILE } from '@/components/shared/form-fields'
-import { Icon } from '@/components/ui/icon'
-import { Popover, PopoverOption } from '@/components/ui/popover'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { Popover, PopoverOption } from '@terracore/ui/atoms/popover'
 import { cn } from '@/lib/utils'
 
 /**

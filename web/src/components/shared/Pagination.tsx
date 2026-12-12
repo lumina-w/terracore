@@ -1,9 +1,9 @@
 import { useCallback, useState, useRef } from 'react'
 import { cn } from '@/lib/utils'
-import { Icon } from '@/components/ui/icon'
-import { Popover, PopoverOption } from '@/components/ui/popover'
-import { Button } from '@/components/ui/button'
-import { IconButton } from '@/components/ui/icon-button'
+import { Icon } from '@terracore/ui/atoms/icon'
+import { Popover, PopoverOption } from '@terracore/ui/atoms/popover'
+import { Button } from '@terracore/ui/atoms/button'
+import { IconButton } from '@terracore/ui/atoms/icon-button'
 
 export interface PaginationProps {
   total: number

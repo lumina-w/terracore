@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { AnimalDonut } from '@/components/dashboard/AnimalDonut'
 import { ProductionLineChart } from '@/components/dashboard/ProductionLineChart'
 import { todayInBogota } from '@/lib/dates'
-import { ChartTooltip } from '@/components/molecules/chart-tooltip'
+import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
 import { CHART_COLORS, chartColor } from '@/lib/chartColors'
 
 // The Panel charts share one empty state (EmptyState), one tooltip and one palette.

@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { EmptyState } from '@/components/molecules/empty-state'
-import { DonutPlaceholder } from '@/components/molecules/chart-placeholders'
+import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { DonutPlaceholder } from '@terracore/ui/molecules/chart-placeholders'
 import { DonutChart } from '@/components/molecules/donut-chart'
-import { Chip } from '@/components/ui/chip'
+import { Chip } from '@terracore/ui/atoms/chip'
 import { ChartChipGroup, ChartFilterBar } from '@/components/molecules/chart-filter-bar'
 import { capitalize } from '@/lib/chartColors'
 import {

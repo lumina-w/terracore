@@ -1,5 +1,5 @@
 import { DialogCard } from '@/components/molecules/dialog-card'
-import { ModalCloseButton } from '@/components/molecules/modal-close'
+import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
 import { useRole } from '@/hooks/useRole'
 import { UpgradeAction } from '@/components/shared/UpgradeAction'
 

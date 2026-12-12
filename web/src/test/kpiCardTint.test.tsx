@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { InfoCard } from '@/components/molecules/info-card'
 import { KpiCard, KpiDistribution, KpiEmpty } from '@/components/molecules/kpi-card'
-import { SummaryCards } from '@/components/molecules/summary-cards'
+import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
 import { SectionCard } from '@/components/molecules/section-card'
 import { productionKpiProducts } from '@/features/dashboard/productionUnitsKpi'
 

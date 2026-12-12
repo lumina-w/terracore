@@ -3,6 +3,7 @@
 packages:
   - api
   - web
+  - ui
   - page
   - docs
 

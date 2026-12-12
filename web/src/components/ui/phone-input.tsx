@@ -1,11 +1,11 @@
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Popover } from '@/components/ui/popover'
+import { Popover } from '@terracore/ui/atoms/popover'
 
 import { countryByDial, searchCountries } from '@/lib/countries'
 import type { Country } from '@/lib/countries'
 import { joinPhone, splitPhone } from '@/lib/phone'
-import { INPUT_SIZE, type InputSize } from '@/components/ui/input-size'
+import { INPUT_SIZE, type InputSize } from '@terracore/ui/lib/input-size'
 import { cn } from '@/lib/utils'
 
 export type PhoneInputProps = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { kpiStatusTone } from '@/components/molecules/kpiStatus'
+import { kpiStatusTone } from '@terracore/ui/lib/kpiStatus'
 
 describe('kpiStatusTone', () => {
   it('reads a balance or a change by its sign, 0 white', () => {
