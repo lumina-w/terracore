@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tests deploy/runner/terracore-deploy against throwaway git repositories: bad
 # arguments are rejected, a commit that is not on the environment's branch is
-# refused, and valid calls reset the checkout and run deploy-stg.sh or
-# deploy.sh with the digest, DEPLOY_SHA and the repo path. Needs bash and git.
+# refused, and valid calls reset the checkout and run deploy/deploy-stg.sh or
+# deploy/deploy.sh with the digest, DEPLOY_SHA and the repo path. Needs bash and git.
 # Run: bash deploy/tests/runner/terracore-deploy.test.sh
 set -euo pipefail
 
@@ -15,10 +15,11 @@ DIGEST="sha256:$(printf 'b%.0s' $(seq 64))"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 git init -q -b stg "$T/origin"
+mkdir -p "$T/origin/deploy"
 # shellcheck disable=SC2016 # $1 and $(...) belong to the stub script, not to this shell
-printf '#!/bin/sh\necho "stg $1 $DEPLOY_SHA $TERRACORE_STG_REPO_PATH $(git rev-parse HEAD)" > "%s/ran"\n' "$T" > "$T/origin/deploy-stg.sh"
+printf '#!/bin/sh\necho "stg $1 $DEPLOY_SHA $TERRACORE_STG_REPO_PATH $(git rev-parse HEAD)" > "%s/ran"\n' "$T" > "$T/origin/deploy/deploy-stg.sh"
 # shellcheck disable=SC2016 # $1 and $(...) belong to the stub script, not to this shell
-printf '#!/bin/sh\necho "prod $1 $DEPLOY_SHA $TERRACORE_REPO_PATH $(git rev-parse HEAD)" > "%s/ran"\n' "$T" > "$T/origin/deploy.sh"
+printf '#!/bin/sh\necho "prod $1 $DEPLOY_SHA $TERRACORE_REPO_PATH $(git rev-parse HEAD)" > "%s/ran"\n' "$T" > "$T/origin/deploy/deploy.sh"
 git -C "$T/origin" add -A && git -C "$T/origin" commit -q -m first
 OLD_STG="$(git -C "$T/origin" rev-parse HEAD)"
 git -C "$T/origin" commit -q --allow-empty -m second

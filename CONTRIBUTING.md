@@ -111,18 +111,15 @@ message.
 4. Run the checks below, then open the pull request into `dev`.
 
 The exact commands are in [`CLAUDE.md`](/CLAUDE.md) (sections on commands and
-done criteria): `ruff check .`, `black --check .`, `make -C backend test`,
-`make -C backend check` and
-`python backend/manage.py makemigrations --check --dry-run`.
+done criteria): `pnpm run lint`, `pnpm run format:check`, `pnpm test`,
+`pnpm run db:check` and `pnpm run api:openapi:check`.
 
 ## Checks a pull request needs
 
 | Check | What it verifies |
 |---|---|
 | `validate-base / PR base must follow dev -> stg -> main` | The PR base and head follow the branch flow |
-| `ci / gate` | Lint, tests and migrations of the reusable Django CI |
-| `ci / Docker build (backend)` | The `web` and `nginx` images build |
-| `gitleaks / Secret scan (gitleaks)` | No secret is committed |
+| `gate` | Every job of `ci.yml` the change needed passed: api lint, migrations, OpenAPI drift, tests and image build, the deploy script tests and the gitleaks secret scan. A component whose folder did not change is skipped |
 
 ## Review
 

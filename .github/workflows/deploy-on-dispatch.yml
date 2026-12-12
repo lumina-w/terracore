@@ -83,10 +83,10 @@ jobs:
 
     # Ata el job al GitHub Environment que resolvio `validate`: sus secrets/vars
     # y sus reglas de proteccion aplican a este job, y el deploy queda
-    # registrado ahi igual que los de cd-staging.yml / cd-production.yml.
+    # registrado ahi igual que los de cd.yml.
     environment: ${{ needs.validate.outputs.environment }}
 
-    # Same group as cd-staging.yml/cd-production.yml's `deploy` job, so a
+    # Same group as cd.yml's `deploy` job, so a
     # repository_dispatch (or a manual workflow_dispatch re-run) from front and
     # a direct push to stg/main can never run concurrently against the same
     # VPS path.
@@ -121,12 +121,12 @@ jobs:
       # .env files and runs docker compose in place.
       # The digest line is rewritten IN PLACE (set_env_var below), not with
       # `sed -i`: sed -i writes a new file and renames it over the original,
-      # which needs write access on backend/ and leaves the file owned by
+      # which needs write access on deploy/ and leaves the file owned by
       # gh-runner. In place, the file keeps its owner (deploy), mode (640) and
       # ACL, and gh-runner only needs a read/write ACL on that one file.
       # TERRACORE_REPO_PATH / TERRACORE_STG_REPO_PATH point at the repo root
-      # (same contract as deploy.sh / deploy-stg.sh), but the .env files and
-      # the compose files live under backend/ - hence the "/backend" suffix.
+      # (same contract as deploy/deploy.sh / deploy/deploy-stg.sh), but the .env files and
+      # the compose files live under deploy/ - hence the "/deploy" suffix.
       # environment "main" maps to the prod stack (.env / docker-compose.prod.yml,
       # var FRONT_IMAGE_TAG) and "stg" maps to the stg stack (.env.stg /
       # docker-compose.stg.yml, var FRONT_IMAGE_TAG_STG) - the front repo's
@@ -177,13 +177,13 @@ jobs:
 
           case "$ENVIRONMENT" in
             main)
-              cd "${TERRACORE_REPO_PATH:?TERRACORE_REPO_PATH no esta definida}/backend"
+              cd "${TERRACORE_REPO_PATH:?TERRACORE_REPO_PATH no esta definida}/deploy"
               set_env_var .env FRONT_IMAGE_TAG "$DIGEST"
               docker compose -f docker-compose.prod.yml up -d
               reload_nginx -f docker-compose.prod.yml
               ;;
             stg)
-              cd "${TERRACORE_STG_REPO_PATH:?TERRACORE_STG_REPO_PATH no esta definida}/backend"
+              cd "${TERRACORE_STG_REPO_PATH:?TERRACORE_STG_REPO_PATH no esta definida}/deploy"
               set_env_var .env.stg FRONT_IMAGE_TAG_STG "$DIGEST"
               # --env-file is required here: compose only auto-loads ".env",
               # so without it FRONT_IMAGE_TAG_STG resolves empty and the

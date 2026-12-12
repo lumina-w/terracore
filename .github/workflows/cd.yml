@@ -1,0 +1,163 @@
+# CD of the terracore monorepo, on push to stg and main. It builds, scans and
+# pushes the api image when api/ or deploy/ changed, then deploys it by digest
+# on the VPS. A manual run builds and deploys. The api tests run in ci.yml on
+# the pull request, not here.
+
+name: CD
+
+on:
+  push:
+    branches: [stg, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      api: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.api == 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+      # On push the filter compares with the previous tip of the branch
+      # (github.event.before), so a promotion covers every merged change.
+      # deploy/ is in the list because the VPS entry point takes an image
+      # digest: a change there redeploys through a (cached) build.
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        if: github.event_name == 'push'
+        with:
+          filters: |
+            api:
+              - 'api/**'
+              - 'deploy/**'
+              - '.github/workflows/cd.yml'
+
+  # Built on a GitHub-hosted runner, never on the VPS: the VPS only pulls
+  # images by digest. No `environment:` on purpose: the build uses no secrets
+  # (collectstatic runs with dummy values in the Dockerfile) and GITHUB_TOKEN
+  # is enough to push.
+  api-publish:
+    name: api / build, scan and push
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+      # BuildKit with the GitHub Actions cache: a push that leaves the lockfile
+      # alone reuses the dependency layers instead of reinstalling them.
+      - uses: docker/setup-buildx-action@v4
+      - name: Read the Python version
+        run: echo "PYTHON_VERSION=$(cat api/.python-version)" >> "$GITHUB_ENV"
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # <branch>-<sha> is the tag release.yml looks for when it gives a
+      # release its version tag.
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/lumina-w/terracore-api
+          tags: |
+            type=raw,value=${{ github.ref_name }}-${{ github.sha }}
+      # Build into the local daemon first so Trivy scans the image before
+      # anything reaches GHCR.
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: api/Dockerfile
+          build-args: PYTHON_VERSION=${{ env.PYTHON_VERSION }}
+          target: runtime
+          cache-from: type=gha,scope=cd-api-runtime
+          cache-to: type=gha,mode=max,scope=cd-api-runtime
+          load: true
+          push: false
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+      # Unfixed findings are ignored: a CRITICAL with no patched package would
+      # block every deploy with nothing to upgrade to.
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ fromJSON(steps.meta.outputs.json).tags[0] }}
+          scanners: vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+      # Same inputs as "Build image", so every layer comes from the local
+      # cache and the pushed image is the one that was scanned.
+      - name: Push image
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: api/Dockerfile
+          build-args: PYTHON_VERSION=${{ env.PYTHON_VERSION }}
+          target: runtime
+          cache-from: type=gha,scope=cd-api-runtime
+          cache-to: type=gha,mode=max,scope=cd-api-runtime
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+      - name: Check and report the digest
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+          TAG: ${{ github.ref_name }}-${{ github.sha }}
+          SCRIPT: ${{ github.ref_name == 'main' && 'deploy/deploy.sh' || 'deploy/deploy-stg.sh' }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::the push did not return a sha256 digest"
+            exit 1
+          fi
+          {
+            echo "### api image pushed"
+            echo ""
+            echo "- **Image:** \`ghcr.io/lumina-w/terracore-api@$DIGEST\`"
+            echo "- **Tag:** \`$TAG\`"
+            echo "- **Rollback:** pass an older digest to \`$SCRIPT\` on the VPS"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to the VPS
+    needs: [api-publish]
+    # Persistent runner on the VPS (group terracore-deploy), which only admits
+    # the allowlisted workflows of this repo: no pull request reaches it. Its
+    # user is in the docker group (root-equivalent): never use this label on a
+    # job that runs for pull_request.
+    runs-on: [terracore-vps]
+    timeout-minutes: 25
+    # The job is bound to the GitHub Environment of the branch: its secrets,
+    # variables and protection rules apply, and the deploy is recorded there.
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    # One deploy per stack at a time.
+    concurrency:
+      group: ${{ github.ref_name == 'main' && 'production' || 'staging' }}-deploy
+      cancel-in-progress: false
+    steps:
+      # gh-runner cannot write the checkouts: the only thing it may run is the
+      # deploy entry point, as deploy (deploy/runner/sudoers). It resets the
+      # checkout to the commit the image was built from, refuses a commit that
+      # is not on the branch, and runs the deploy script with that digest
+      # (deploy.sh on main: backup, migrations and health wait).
+      - name: Deploy on the VPS
+        env:
+          TARGET: ${{ github.ref_name == 'main' && 'prod' || 'stg' }}
+          API_IMAGE_DIGEST: ${{ needs.api-publish.outputs.digest }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: sudo -n -u deploy /usr/local/sbin/terracore-deploy "$TARGET" "$DEPLOY_SHA" "$API_IMAGE_DIGEST"

@@ -1,0 +1,91 @@
+# syntax=docker/dockerfile:1
+# terracore-api image: one image for web, scheduler, celery and celery-beat.
+# Built with the repository root as context
+# (`docker build --file api/Dockerfile .`); api/Dockerfile.dockerignore keeps
+# every other folder out of it.
+# Stages (container dependencies standard, engineering-standards):
+#   deps     production dependencies from uv.lock, nothing else
+#   dev      deps plus the dev dependency group and uv; local compose and CI
+#   build    deps plus the source and collected static files
+#   runtime  what staging and production run; the default target
+# Dependencies install only here, when the image is built. A source change
+# reuses the dependency layers; only a pyproject.toml or uv.lock change
+# reinstalls them.
+#
+# PYTHON_VERSION comes from api/.python-version (Compose and CI pass it). Base
+# images are pinned by digest; the deps stage fails when the pinned Python
+# image does not match PYTHON_VERSION, so a version bump also needs a new
+# digest.
+ARG PYTHON_VERSION
+
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+
+FROM python:${PYTHON_VERSION}-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS deps
+ARG PYTHON_VERSION
+RUN python -c 'import platform, sys; v, want = platform.python_version(), sys.argv[1]; sys.exit(0 if v == want or v.startswith(want + ".") else f"python image is {v}, .python-version is {want}")' "${PYTHON_VERSION:?PYTHON_VERSION build argument is required}"
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+WORKDIR /build
+COPY api/pyproject.toml api/uv.lock api/.python-version ./
+RUN --mount=from=uv,source=/uv,target=/bin/uv \
+    --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --no-install-project
+
+FROM deps AS dev
+COPY --from=uv /uv /usr/local/bin/uv
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-install-project
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH=/opt/venv/bin:$PATH
+WORKDIR /app
+# The checkout is bind-mounted at /workspace (local compose and CI) and the
+# commands run from /workspace/api; this copy only makes the image usable on
+# its own. The virtualenv stays in /opt/venv, outside the mount.
+COPY api/ .
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+FROM deps AS build
+COPY api/ .
+# collectstatic runs at build time with dummy vars: no real secrets needed
+# because this API has no admin and no frontend; output goes to /build/staticfiles.
+RUN SECRET_KEY=collectstatic-build-dummy \
+    DEBUG=False \
+    ALLOWED_HOSTS=localhost \
+    DB_NAME=x \
+    DB_USER=x \
+    DB_PASSWORD=x \
+    DB_HOST=localhost \
+    DB_PORT=5432 \
+    DJANGO_SETTINGS_MODULE=config.settings.production \
+    /opt/venv/bin/python manage.py collectstatic --noinput
+
+FROM python:${PYTHON_VERSION}-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS runtime
+# wget backs the compose healthchecks.
+RUN apt-get update && apt-get install -y --no-install-recommends wget && rm -rf /var/lib/apt/lists/*
+RUN groupadd -r -g 10001 app && useradd -r -u 10001 -g app -d /app -s /usr/sbin/nologin app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH=/opt/venv/bin:$PATH
+WORKDIR /app
+COPY --from=build /opt/venv /opt/venv
+COPY --from=build --chown=app:app /build /app
+
+# media_data and private_media mount here. A named volume created empty inherits whatever
+# ownership exists at this path in the image at that moment, not whatever
+# process happens to write into it first, so this has to exist (and be
+# owned by app) before the volume is ever created, not fixed after the fact.
+RUN mkdir -p /app/logs /app/media /app/private_media && touch /app/logs/audit.log \
+    && chown -R app:app /app/logs /app/media /app/private_media
+USER app
+
+# GUNICORN_WORKERS is read from .env via docker-compose's env_file; falls
+# back to 3 when unset. Worker class stays the sync default.
+CMD gunicorn config.wsgi:application \
+    --bind 0.0.0.0:8000 \
+    --workers ${GUNICORN_WORKERS:-3} \
+    --timeout 120 \
+    --log-level info \
+    --access-logfile -

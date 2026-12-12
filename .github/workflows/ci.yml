@@ -1,6 +1,15 @@
+# CI of the terracore monorepo. `changes` decides which components a PR touches;
+# each component job runs only when its folder (or a root file) changed.
+# Branch protection requires only `gate`, so a skipped component never blocks
+# a merge and a failed or cancelled one always does.
+#
+# Container dependencies standard: nothing installs on the runner. The api
+# checks run in the `dev` stage of api/Dockerfile, built from the shared
+# BuildKit cache (scope ci-dev), so only a lockfile change reinstalls
+# dependencies.
+
 name: CI
 
-# Thin caller. Logic in lumina-w/engineering-standards (shared-ci-django.yml, shared-gitleaks.yml).
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -9,33 +18,155 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  ci:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-ci-django.yml@v1.15.8
-    with:
-      # docker-compose.prod.yml / docker-compose.stg.yml run the image CD pushes to GHCR
-      # and have no build section. The check builds the same Dockerfiles through this
-      # CI-only file (relative to working-directory, backend/).
-      compose-file: docker-compose.ci.yml
-      compose-services: web nginx
-      # Container dependencies standard: lint and tests run inside the `dev` stage of
-      # backend/Dockerfile, built with the BuildKit cache, so nothing installs on the
-      # runner. Same PostgreSQL major as docker-compose.prod.yml.
-      test-image-target: dev
-      postgres-image: postgres:16-alpine
-      # The suite takes about 23 minutes in the image against the PostgreSQL
-      # service container (about 14 on the runner's own PostgreSQL), so the
-      # default 20 minutes cancels it.
-      timeout-minutes-test: 35
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      # The api tests read deploy/, the root compose files and the workflows,
+      # so a change there re-runs them.
+      api: ${{ steps.filter.outputs.api == 'true' || steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
+      deploy: ${{ steps.filter.outputs.deploy == 'true' || steps.filter.outputs.root == 'true' }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'api/**'
+              - 'compose.yml'
+              - 'compose.os.yml'
+              - '.env.example'
+            deploy:
+              - 'deploy/**'
+            root:
+              - '.commitlintrc.json'
+              - '.gitignore'
+              - '.github/workflows/**'
 
+  api-test:
+    name: api / lint and tests
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    # The suite takes about 23 minutes in the image against the PostgreSQL
+    # service container.
+    timeout-minutes: 35
+    # Same PostgreSQL major version as production (deploy/docker-compose.prod.yml).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test_user -d test_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.ci
+      SECRET_KEY: ci-only-not-used-in-production
+      DEBUG: "True"
+      ALLOWED_HOSTS: localhost
+      DB_NAME: test_db
+      DB_USER: test_user
+      DB_PASSWORD: test_pass
+      DB_HOST: localhost
+      DB_PORT: "5432"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Read the Python version
+        run: echo "PYTHON_VERSION=$(cat api/.python-version)" >> "$GITHUB_ENV"
+      - name: Build the dev image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: api/Dockerfile
+          build-args: PYTHON_VERSION=${{ env.PYTHON_VERSION }}
+          target: dev
+          load: true
+          push: false
+          tags: terracore-api-dev:${{ github.sha }}
+          cache-from: type=gha,scope=ci-dev
+          cache-to: type=gha,mode=max,scope=ci-dev
+      # The whole checkout is mounted: the api tests read deploy/, the root
+      # compose files and the workflows.
+      - name: Lint, migrations, OpenAPI drift and tests in the dev image
+        run: |
+          docker run --rm --network host --user 0 \
+            -e DJANGO_SETTINGS_MODULE -e SECRET_KEY -e DEBUG -e ALLOWED_HOSTS \
+            -e DB_NAME -e DB_USER -e DB_PASSWORD -e DB_HOST -e DB_PORT \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace/api \
+            --entrypoint bash "terracore-api-dev:${{ github.sha }}" -euo pipefail -c '
+            ruff check .
+            black --check .
+            python3 -m django check
+            python3 -m django makemigrations --check --dry-run
+            # api/openapi.yaml is committed: it fails when the code and the file differ.
+            # The schema depends on the settings module and on the hash seed, so both are fixed.
+            PYTHONHASHSEED=0 DJANGO_SETTINGS_MODULE=config.settings.local python3 manage.py spectacular --validate --file /tmp/openapi.yaml
+            diff -u openapi.yaml /tmp/openapi.yaml
+            python3 -m pytest --tb=short -q
+          '
+
+  api-image:
+    name: api / production image
+    needs: [changes, api-test]
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Read the Python version
+        run: echo "PYTHON_VERSION=$(cat api/.python-version)" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: api/Dockerfile
+          build-args: PYTHON_VERSION=${{ env.PYTHON_VERSION }}
+          target: runtime
+          push: false
+          tags: terracore-api:ci
+          cache-from: type=gha,scope=cd-api-runtime
+          cache-to: type=gha,mode=max,scope=cd-api-runtime
+
+  deploy:
+    name: deploy / scripts
+    needs: changes
+    if: needs.changes.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the syntax of every deploy script
+        run: for script in deploy/*.sh deploy/ops/*.sh deploy/runner/terracore-deploy deploy/tests/runner/*.sh; do bash -n "$script"; done
+      - name: shellcheck the runner entry point
+        run: shellcheck deploy/runner/terracore-deploy deploy/tests/runner/terracore-deploy.test.sh
+      - name: Run the deploy script tests
+        run: for test in deploy/tests/runner/*.test.sh; do bash "$test"; done
+      # The VPS only pulls nginx by digest; this proves the config image the
+      # compose files describe still builds.
+      - name: Build the nginx image
+        run: docker build --file deploy/Dockerfile.nginx deploy
+
+  # gitleaks-action lists the PR's commits to scan only the diff, which needs
+  # pull-requests: read. GITLEAKS_LICENSE has to exist in both the Actions
+  # and the Dependabot secret stores (see shared-gitleaks.yml).
   gitleaks:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-gitleaks.yml@v1.15.8
-    # gitleaks-action lists the PR's commits to scan only the diff, which
-    # needs pull-requests: read. GITLEAKS_LICENSE has to exist in both the
-    # Actions and the Dependabot secret stores (see shared-gitleaks.yml).
+    uses: lumina-w/engineering-standards/.github/workflows/shared-gitleaks.yml@v3.1.1
     permissions:
       contents: read
       pull-requests: read
@@ -44,13 +175,18 @@ jobs:
     secrets:
       GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
-  deploy-runner:
-    name: Deploy runner entry point (shellcheck, tests)
+  gate:
+    name: gate
+    if: always()
+    needs: [changes, api-test, api-image, deploy, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - name: shellcheck
-        run: shellcheck deploy/runner/terracore-deploy deploy/tests/runner/terracore-deploy.test.sh
-      - name: Entry point tests
-        run: bash deploy/tests/runner/terracore-deploy.test.sh
+      - name: Fail when a needed job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          exit 1
+      - run: echo "Every needed job passed or was skipped."

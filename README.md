@@ -95,55 +95,39 @@ API reference (staff only: sign in at the admin first): `https://app.terracoreap
 
 ### Prerequisites
 
-- Python 3.14+
-- PostgreSQL 16 (or use Docker Compose to spin it up locally)
-- Docker & Docker Compose
+- Node 24 and pnpm 11 (`corepack enable`)
+- Docker and Docker Compose
 
-### 1. Clone and install
+Python, uv and every api tool live in the api image: nothing else installs on the
+workstation.
+
+### 1. Clone and set up
 
 ```bash
 git clone git@github.com:lumina-w/terracore-back.git
-cd terracore-back/backend
-
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install --require-hashes -r requirements/dev.txt
+cd terracore-back
+cp .env.example .env.local        # see the comments for each variable
+pnpm run setup                    # workspace dependencies, api dev image, git hooks
 ```
 
-### 2. Configure environment
+### 2. Start the local stack
 
 ```bash
-cp .env.example .env
-# Edit .env — see comments for each variable
+pnpm run dev:stack                # api, worker, PostgreSQL and Redis in Docker Compose
 ```
 
-### 3. Start the local database (Docker)
+Ports (`rules/environments.json` of engineering-standards): api **8003**, PostgreSQL
+**55430**, Redis **55431**, all bound to `127.0.0.1`. `pnpm run infra:up` starts only
+PostgreSQL and Redis; `pnpm run dev:workers` only the Celery worker (billing tasks:
+monthly charges, trial expiry, scheduled cancellations). `pnpm run help` lists every
+script.
+
+### 3. Migrate and seed
 
 ```bash
-# From backend/ (where docker-compose.yml lives):
-docker compose up -d db
-```
-
-Compose publishes PostgreSQL on host port **5433** (`5433:5432`), so running
-`manage.py runserver` outside Docker needs `DB_HOST=localhost` and
-`DB_PORT=5433` in `.env`.
-
-Billing tasks (monthly charges, trial expiry, scheduled cancellations) run on
-Celery. They are not needed to serve the API, but to exercise them locally:
-
-```bash
-docker compose up -d redis
-celery -A config worker -l info -Q celery
-celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
-```
-
-### 4. Migrate and run
-
-```bash
-python manage.py migrate
-python manage.py createsuperuser     # optional, admin at /lw-console/ only
-python manage.py seed_demo_users     # optional, accounts that can log in through the API
-python manage.py runserver
+pnpm run db:migrate
+pnpm run api:manage createsuperuser     # optional, admin at /lw-console/ only
+pnpm run api:manage seed_demo_users     # optional, accounts that can log in through the API
 ```
 
 `seed_demo_users` creates `admin@demo.com`, `ops@demo.com` and `colab@demo.com`
@@ -152,26 +136,26 @@ A superuser without a tenant cannot log in through `/api/v1/auth/login/`, so use
 these accounts to exercise the API. It refuses to run with `DEBUG=False`; pass
 `--password` to change the shared password and `--reset` to recreate them.
 
-API: **http://localhost:8000/api/v1/**  
-Swagger UI: **http://localhost:8000/api/v1/docs/** (log in at the admin first; it needs `is_staff`)  
-Admin: **http://localhost:8000/lw-console/**
+API: **http://localhost:8003/api/v1/**  
+Swagger UI: **http://localhost:8003/api/v1/docs/** (log in at the admin first; it needs `is_staff`)  
+Admin: **http://localhost:8003/lw-console/**
 
 ### Try it with curl
 
 ```bash
 # Register
-curl -X POST http://localhost:8000/api/v1/auth/register/ \
+curl -X POST http://localhost:8003/api/v1/auth/register/ \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","password":"StrongPass123!"}'
 
 # Login
-ACCESS=$(curl -s -X POST http://localhost:8000/api/v1/auth/login/ \
+ACCESS=$(curl -s -X POST http://localhost:8003/api/v1/auth/login/ \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","password":"StrongPass123!"}' \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['access'])")
 
 # List animals
-curl http://localhost:8000/api/v1/animals/ \
+curl http://localhost:8003/api/v1/animals/ \
   -H "Authorization: Bearer $ACCESS"
 ```
 
@@ -194,18 +178,18 @@ All variables load from `.env` (via `python-decouple`). `.env.example` documents
 | `CELERY_BROKER_URL` / `CELERY_RESULT_BACKEND` | Yes | Redis URL. `redis://redis:6379/0` inside compose |
 | `CACHE_URL` | No | Redis URL of the shared cache (throttle counters). Defaults to the broker's Redis on database 1; local development and tests use the process memory |
 | `WOMPI_PUBLIC_KEY` / `WOMPI_PRIVATE_KEY` / `WOMPI_EVENTS_SECRET` / `WOMPI_BASE_URL` | Prod | Payment gateway keys and webhook signature secret |
-| `WOMPI_INTEGRITY_SECRET` | Prod | Wompi integrity secret (`test_integrity_` / `prod_integrity_`), signs every charge. Without it no charge is sent. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) § Wompi payments |
+| `WOMPI_INTEGRITY_SECRET` | Prod | Wompi integrity secret (`test_integrity_` / `prod_integrity_`), signs every charge. Without it no charge is sent. See [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) § Wompi payments |
 | `WHATSAPP_ENABLED` | No | Master switch for WhatsApp alerts, `False` by default (nothing is sent without it) |
 | `WHATSAPP_ACCESS_TOKEN` / `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp | Meta System User token (secret) and the sender number's id |
-| `WHATSAPP_API_VERSION` / `WHATSAPP_TEMPLATE_LANGUAGE` / `WHATSAPP_TEMPLATE_DEFAULT` | No | Defaults `v21.0`, `es`, `terracore_alerta`; optional `WHATSAPP_TEMPLATE_<CATEGORY>` overrides. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) § WhatsApp notifications |
+| `WHATSAPP_API_VERSION` / `WHATSAPP_TEMPLATE_LANGUAGE` / `WHATSAPP_TEMPLATE_DEFAULT` | No | Defaults `v21.0`, `es`, `terracore_alerta`; optional `WHATSAPP_TEMPLATE_<CATEGORY>` overrides. See [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) § WhatsApp notifications |
 | `WHATSAPP_WEBHOOK_VERIFY_TOKEN` / `WHATSAPP_APP_SECRET` | WhatsApp | Verify token of Meta's webhook challenge and App Secret for its `X-Hub-Signature-256`; empty rejects the webhook |
 | `WEBPUSH_ENABLED` / `WEBPUSH_VAPID_PUBLIC_KEY` / `WEBPUSH_VAPID_PRIVATE_KEY` / `WEBPUSH_VAPID_SUBJECT` | No | Web Push switch (`False` by default) and VAPID keypair; nothing is sent without them |
-| `INTERNAL_COMMERCIAL_API_ENABLED` / `INTERNAL_COMMERCIAL_PUBLIC_KEYS` / `INTERNAL_COMMERCIAL_AUDIENCE` / `INTERNAL_COMMERCIAL_ISSUER` | No | Internal commercial API for Lúmina OS, off by default; keys is a JSON object of key id to PEM public key. See [docs/API.md](docs/API.md) § Internal commercial API |
+| `INTERNAL_COMMERCIAL_API_ENABLED` / `INTERNAL_COMMERCIAL_PUBLIC_KEYS` / `INTERNAL_COMMERCIAL_AUDIENCE` / `INTERNAL_COMMERCIAL_ISSUER` | No | Internal commercial API for Lúmina OS, off by default; keys is a JSON object of key id to PEM public key. See [api/docs/API.md](api/docs/API.md) § Internal commercial API |
 | `INTERNAL_COMMERCIAL_EDGE` / `CF_ACCESS_TEAM_DOMAIN` / `CF_ACCESS_AUD` / `INTERNAL_COMMERCIAL_HASH_KEY` | No | Network check of that API (`private-network` by default) and the key that hashes logged token ids (defaults to `SECRET_KEY`) |
-| `INTERNAL_CATALOG_API_ENABLED` | No | Lets Lúmina OS edit the product catalog at `/internal/catalog/v1/` (off by default; same keys and edge as the commercial API). `/api/v1/public/*` is always served. See [docs/API.md](docs/API.md) § Product catalog |
+| `INTERNAL_CATALOG_API_ENABLED` | No | Lets Lúmina OS edit the product catalog at `/internal/catalog/v1/` (off by default; same keys and edge as the commercial API). `/api/v1/public/*` is always served. See [api/docs/API.md](api/docs/API.md) § Product catalog |
 | `APP_NAME` / `SUPPORT_EMAIL` / `CATALOG_PRODUCT_SLUG` / `CATALOG_DOCS_URL` | No | Product name and the values the catalog's product record starts with |
 | `CATALOG_REBUILD_WEBHOOK_URLS` | No | Comma-separated HTTPS deploy hooks called once per burst of catalog edits |
-| `PRIVATE_MEDIA_ROOT` | No | Directory of identity documents sent for verification (default `backend/private_media`, never served) |
+| `PRIVATE_MEDIA_ROOT` | No | Directory of identity documents sent for verification (default `api/private_media`, never served) |
 
 ## API Reference
 
@@ -220,7 +204,7 @@ Tokens: 24 h access / 180 day refresh (rotation + blacklist enabled; each refres
 Error responses always contain `{"detail": "Mensaje en español."}` at minimum.
 Field-level errors add `"errors": {"campo": ["msg"]}`. Business context (stock, plan limits) adds extra keys at the same level.
 
-Full error contract in [docs/API.md § Response Format](docs/API.md) and Swagger at `/api/v1/docs/`.
+Full error contract in [api/docs/API.md § Response Format](api/docs/API.md) and Swagger at `/api/v1/docs/`.
 
 ### Auth — `/api/v1/auth/`
 
@@ -260,7 +244,7 @@ Same shape as animals, plus `POST /import/`. `type` is the crop category (`cerea
 Animals, crops, supplies, tools, production batches and vaccines accept `{"records": [...]}`
 (JSON, the client reads the CSV) or an `.xlsx` workbook as `multipart/form-data` in the `file`
 field (5 MB, 5000 rows, 50 columns; `.xls` and `.xlsm` are refused). Imports of facility-scoped
-modules also take `facility` at the body root. Details in [docs/API.md](docs/API.md) §
+modules also take `facility` at the body root. Details in [api/docs/API.md](api/docs/API.md) §
 Importación desde Excel and § Sede obligatoria.
 
 ### Inventory — `/api/v1/inventory/`
@@ -321,7 +305,7 @@ Write access is gated per subscription plan.
 | `GET /notifications/` | Yes | Paginated activity feed |
 | `GET /notifications/recent/` | Yes | Last 10 activity events |
 | `POST /notifications/read/` | Yes | Mark notifications as read |
-| `GET/PATCH /notifications/preferences/` | Yes | Own WhatsApp and Web Push opt-in and categories (see docs/API.md) |
+| `GET/PATCH /notifications/preferences/` | Yes | Own WhatsApp and Web Push opt-in and categories (see api/docs/API.md) |
 | `POST /notifications/webpush/subscribe/`, `/webpush/unsubscribe/` | Yes | Register or remove this browser's Web Push subscription |
 | `GET/POST /notifications/whatsapp/webhook/` | No | Meta delivery-status webhook (signature-verified) |
 | `GET /dashboard/` | Yes | Aggregated metrics |
@@ -333,7 +317,7 @@ Write access is gated per subscription plan.
 
 ```
 terracore-back/
-├── backend/                    # Django project root
+├── api/                    # Django project root
 │   ├── accounts/               # Custom user, JWT auth, OAuth, profile
 │   ├── animals/                # Animal management
 │   ├── billing/                # Plans, trials, Wompi subscriptions + webhook
@@ -362,44 +346,44 @@ terracore-back/
 │   ├── production/             # Batch/lot tracking
 │   ├── sync/                   # Offline sync for the mobile client
 │   ├── tests/                  # Integration test suite
-│   ├── requirements/
-│   │   ├── base.in / base.txt  # runtime deps; base.txt is the hashed pip-compile lockfile
-│   │   └── dev.in / dev.txt    # tests and tooling on top of base (dev image stage)
-│   ├── docker-compose.yml      # Local dev (db + web + redis + celery)
+│   ├── docs/                   # API.md, PRODUCTION_READINESS.md, roadmap.md
+│   ├── contract/               # vendored catalog contract
+│   ├── pyproject.toml / uv.lock  # dependencies (uv); uv.lock is the only lockfile
+│   ├── openapi.yaml            # committed schema; CI fails on drift
+│   ├── package.json            # wrapper: workspace scripts run in the api container
+│   ├── Dockerfile (stages deps/dev/build/runtime; repo-root context)
+│   └── manage.py
+├── deploy/
+│   ├── deploy.sh / deploy-stg.sh   # deploy by image digest (production / staging)
 │   ├── docker-compose.prod.yml # Production (db, web, scheduler, nginx,
 │   │                           #             redis, celery, celery-beat)
 │   ├── docker-compose.stg.yml  # Staging, isolated network/volumes/containers
-│   ├── Dockerfile (stages deps/dev/build/runtime) / Dockerfile.nginx
-│   └── manage.py
-├── docs/
-│   ├── API.md
-│   ├── DEPLOYMENT.md
-│   ├── PRODUCTION_READINESS.md
-│   └── roadmap.md
-├── agents.md                   # Rules of conduct for the coding agent
-├── ops/
-│   ├── backup-all.sh           # cron entry point: db + media
-│   ├── backup-pg.sh            # pg_dump, 7 daily / 4 weekly
-│   ├── backup-media.sh         # media_data volume tar
-│   ├── install-cron.sh         # idempotent crontab installer
-│   └── restore-pg.sh
+│   ├── nginx/ + Dockerfile.nginx
+│   ├── ops/                    # backup-all.sh (cron entry point), backup-pg.sh,
+│   │                           # backup-media.sh, install-cron.sh, restore-pg.sh
+│   ├── runner/                 # terracore-deploy (CD entry point) + sudoers
+│   └── DEPLOYMENT.md
+├── compose.yml                 # Local dev (db + api + redis + worker)
+├── package.json / pnpm-workspace.yaml / turbo.json / lefthook.yml / scripts/
+├── AGENTS.md                   # Rules of conduct for the coding agent
 ├── .env.example
 ├── .github/workflows/
 │   ├── commit-lint.yml         # push to any branch: commitlint on the pushed
 │   │                           # commits (.commitlintrc.json)
 │   ├── pr-title.yml            # pull_request: PR title against .commitlintrc.json
-│   ├── ci.yml                  # pull_request only: lint (ruff + black), Django
-│   │                           # check, pending-migration check, pytest, docker
-│   │                           # build validation, gitleaks
+│   ├── ci.yml                  # pull_request only: per-component jobs (api: ruff,
+│   │                           # black, Django check, pending migrations, OpenAPI
+│   │                           # drift, pytest, image build; deploy: script tests),
+│   │                           # gitleaks, and `gate`, the one required check
 │   ├── promote-dev-to-stg.yml  # daily dev -> stg PR, merged once required checks
 │   │                           # pass (as the lumina-w-automerge App)
 │   ├── delete-merged-branches.yml  # every 12h: delete branches of PRs merged into dev
 │   ├── automerge-dev.yml       # every non-draft PR into dev except Dependabot's gets
 │   │                           # merge-commit auto-merge armed; required checks gate it
-│   ├── cd-staging.yml          # push to stg: image job (build, Trivy scan,
-│   │                           # push to GHCR), then deploy job (terracore-vps
-│   │                           # runner, deploy-stg.sh <digest>)
-│   ├── cd-production.yml       # push to main: same two jobs, deploy.sh <digest>
+│   ├── cd.yml                  # push to stg / main: build, Trivy scan and push
+│   │                           # ghcr.io/lumina-w/terracore-api, then deploy by
+│   │                           # digest from the terracore-vps runner
+│   ├── release.yml             # component releases (tags api-vX.Y.Z)
 │   └── deploy-on-dispatch.yml  # repository_dispatch from terracore-front:
 │                               # writes the received digest into FRONT_IMAGE_TAG(_STG)
 │                               # and runs docker compose up -d for that stack.
@@ -421,26 +405,18 @@ terracore-back/
 ## Testing
 
 ```bash
-cd backend
-pytest --tb=short -q          # run all tests
-pytest tests/test_roles.py -v # single file
+pnpm test                     # run all tests (pytest in the api container)
+bash scripts/api-container.sh --db -- python -m pytest --ds=config.settings.test tests/test_roles.py -v   # single file
+pnpm run lint                 # ruff check + Django system check
+pnpm run format:check         # black --check
 ```
 
-Linting runs from the repo root, where `pyproject.toml` lives:
-
-```bash
-ruff check .
-black --check .
-```
-
-CI runs both, but with `continue-on-error: true`: they report and never fail
-the build. The codebase predates the config and still carries a backlog, so
-gating on them would block every PR on unrelated churn. Only pytest, the
-Django system check and the pending-migration check are blocking.
+CI (`api / lint and tests`) runs the same commands in the api image, plus the
+pending-migration check and the OpenAPI drift check; every one of them is blocking.
 
 ### Test breakdown
 
-3,149 tests collected across 135 files in `backend/tests/` (2026-11-17). None is
+3,149 tests collected across 135 files in `api/tests/` (2026-11-17). None is
 skipped unconditionally any more: the tests of the removed `salud-animal` subsystem went with it. The full suite
 needs Python 3.14. The largest files, by number of `test_` functions (parametrized cases
 make the total larger):
@@ -477,20 +453,20 @@ pytest --collect-only -q | grep "::" | sed 's/::.*//' | sort | uniq -c | sort -r
 | Frontend | Live — served via Nginx on same VPS |
 | SSL | Let's Encrypt (auto-renewed) |
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for full guide.
+See [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) for full guide.
 
 **Health check:** `curl https://terracoreapp.co/api/v1/health/`
 
 **Quick deploy (from VPS):**
 
-The backend image is built by CD Production and pulled on the VPS by digest; it is
-not built there. `deploy.sh` pulls it, dumps the database, migrates, records the digest
-in `backend/.env` and checks the health endpoint:
+The api image is built by CD (`cd.yml`) and pulled on the VPS by digest; it is
+not built there. `deploy/deploy.sh` pulls it, dumps the database, migrates, records the digest
+in `deploy/.env` and checks the health endpoint:
 
 ```bash
 cd <repo-clone>   # /opt/terracore/production on the current VPS
-bash deploy.sh                    # redeploy the digest recorded in backend/.env
-bash deploy.sh sha256:<digest>    # deploy the image of a CD Production run (also a rollback)
+bash deploy/deploy.sh                    # redeploy the digest recorded in deploy/.env
+bash deploy/deploy.sh sha256:<digest>    # deploy the image of a CD run on main (also a rollback)
 ```
 
 ## Security

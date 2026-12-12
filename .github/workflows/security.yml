@@ -24,9 +24,9 @@ jobs:
   # quedan fuera de bandit. Lógica en lumina-w/engineering-standards
   # (shared-security-audit-python.yml).
   audit:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-security-audit-python.yml@v1.15.8
+    uses: lumina-w/engineering-standards/.github/workflows/shared-security-audit-python.yml@v3.1.1
     with:
       runner-label: ubuntu-latest
-      python-version: "3.14"
-      working-directory: backend
-      requirements-file: requirements/base.txt
+      python-version-file: api/.python-version
+      working-directory: api
+      uv-lock: true

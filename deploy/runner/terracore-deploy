@@ -6,11 +6,11 @@
 # as deploy:
 #   sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <commit sha> <sha256:digest>
 # The script resets the environment's checkout to the commit and runs
-# deploy-stg.sh or deploy.sh there with the image digest. It refuses a commit
+# deploy/deploy-stg.sh or deploy/deploy.sh there with the image digest. It refuses a commit
 # that is not on the environment's branch, so the runner can only deploy what
 # reached stg or main.
 #
-# Installed by root (docs/DEPLOYMENT.md, "Deploy runner"). TERRACORE_ROOT is
+# Installed by root (deploy/DEPLOYMENT.md, "Deploy runner"). TERRACORE_ROOT is
 # for tests only; sudo resets the environment, so it cannot be set from a job.
 set -euo pipefail
 
@@ -19,8 +19,8 @@ usage="usage: terracore-deploy <stg|prod> <40-hex commit sha> <sha256:64-hex dig
 ENVIRONMENT="$1" SHA="$2" DIGEST="$3"
 
 case "$ENVIRONMENT" in
-  stg) LONG=staging BRANCH=stg SCRIPT=deploy-stg.sh PATH_VAR=TERRACORE_STG_REPO_PATH ;;
-  prod) LONG=production BRANCH=main SCRIPT=deploy.sh PATH_VAR=TERRACORE_REPO_PATH ;;
+  stg) LONG=staging BRANCH=stg SCRIPT=deploy/deploy-stg.sh PATH_VAR=TERRACORE_STG_REPO_PATH ;;
+  prod) LONG=production BRANCH=main SCRIPT=deploy/deploy.sh PATH_VAR=TERRACORE_REPO_PATH ;;
   *) echo "$usage" >&2; exit 2 ;;
 esac
 [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "$usage" >&2; exit 2; }
