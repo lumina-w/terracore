@@ -38,6 +38,17 @@ def _noop():
     return None
 
 
+@pytest.fixture(autouse=True)
+def no_broker_in_the_environment(monkeypatch):
+    """Celery prefers CELERY_BROKER_URL from the environment over `broker=`.
+
+    The api container gets it from `.env.local` (redis://redis), so without
+    this the in-memory app below would reach for a Redis the tests do not start.
+    """
+    monkeypatch.delenv("CELERY_BROKER_URL", raising=False)
+    monkeypatch.delenv("CELERY_RESULT_BACKEND", raising=False)
+
+
 def _memory_app():
     """App de Celery con el schedule real y broker en memoria, sin Redis.
 
