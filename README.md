@@ -352,6 +352,10 @@ terracore-back/
 │   ├── package.json            # wrapper: workspace scripts run in the api container
 │   ├── Dockerfile (stages deps/dev/build/runtime; repo-root context)
 │   └── manage.py
+├── web/                        # React + Vite PWA (the app); see web/README.md
+├── ui/                         # @terracore/ui: shared components and Tailwind theme; see ui/README.md
+├── page/                       # Astro landing (Vercel); see page/README.md
+├── docs/                       # Astro user guide (Vercel); see docs/README.md
 ├── deploy/
 │   ├── deploy.sh / deploy-stg.sh   # deploy by image digest (production / staging)
 │   ├── docker-compose.prod.yml # Production (db, web, scheduler, nginx,
