@@ -1,0 +1,274 @@
+---
+title: 'Sedes'
+summary: 'Registra la sede de tu operación y sus ubicaciones, y decide qué sede puede ver cada persona de tu equipo.'
+icon: 'map-pin'
+---
+
+Una sede es un lugar físico de tu operación: la finca principal, una sala de ordeño, un corral de engorde, una bodega. Sirve para organizar tus registros por lugar y para decidir qué sede puede ver cada persona de tu equipo. Dentro de cada sede registras sus **ubicaciones** (potreros, galpones, bodegas), que son los lugares que eliges en los formularios.
+
+<Notice tone="warning">
+  **Para usar TerraCore necesitas tener una sede.** Mientras no la crees, la app no te deja crear
+  registros ni importar archivos CSV. Cómo hacerlo está más abajo, en "Crear tu sede".
+</Notice>
+
+Puedes tener una o varias sedes, según la capacidad de tu suscripción. En la pantalla **Sedes** registras tus sedes, sus ubicaciones y, si lo necesitas, decides quién ve cada una. Esta página explica qué es una sede, cómo se crea, cómo eliges qué sede ver cuando tienes varias y cómo se relacionan las sedes con tus usuarios y tus registros.
+
+## Tu sede es obligatoria
+
+Cuando creas tu cuenta no se crea ninguna sede por ti: la tienes que agregar tú. Esto es lo que pasa mientras no la tengas:
+
+- La app no te deja crear registros en ningún módulo (Animales, Cultivos, Insumos, Herramientas, Producción, Salud Animal ni Finanzas).
+- Tampoco te deja importar archivos CSV.
+- Si intentas guardar un registro, la app abre la ventana **Primero crea una sede**: "Todo registro se guarda en una sede (tu finca, sala o corral). Crea la primera y vuelve a lo que estabas haciendo." con los botones **Crear sede** y **Ahora no**. A un Operario le dice que le pida a un administrador que cree la primera, con el botón **Entendido**.
+- La pantalla **Sedes** muestra "Sin sedes registradas" y "Agrega tu primera sede para comenzar."
+- No puedes dar accesos por sede: la ventana **Accesos por sede** te dice "Necesitas al menos una sede registrada para asignar accesos."
+
+Cuando creas tu sede, todo lo que registres o importes queda asignado a una sede. Si tienes varias, eliges en cuál queda cada registro. Cada módulo te lo recuerda con una nota y enlaza a esta sección.
+
+<Shot
+  title="Sedes sin registros"
+  src="/capturas/sedes-vacio.webp"
+  hint="Pantalla Sedes de tu operación de una cuenta nueva con el estado vacío 'Sin sedes registradas' y 'Agrega tu primera sede para comenzar.' y los botones Accesos por sede y Agregar sede."
+/>
+
+### Cómo te guía la app la primera vez
+
+Después de crear tu cuenta e iniciar sesión por primera vez, la ventana **Deja lista tu cuenta** te pide completar tu perfil y crear tu sede (obligatorios) y agregar a tu equipo (opcional). Su botón **Crear sede** abre el formulario **Nueva sede** y, al guardar, te devuelve al Panel Central. Están explicados en [Tu primer ingreso](/empezar/crear-cuenta/#tu-primer-ingreso). El recorrido completo, con la carga de datos, está en [Guías de punta a punta](/referencia/guias/).
+
+## Tipos de sede
+
+Al crear una sede eliges qué tipo de lugar es. Es una etiqueta para que te ubiques, con su propio ícono.
+
+| Tipo   | Para qué lo usas                                                |
+| ------ | --------------------------------------------------------------- |
+| Finca  | Una finca o predio completo. Es el tipo que viene elegido.      |
+| Sala   | Un espacio cerrado, como una sala de ordeño o de procesamiento. |
+| Corral | Un corral o potrero específico.                                 |
+| Otro   | Cualquier otro lugar: bodega, vivero, punto de acopio.          |
+
+## Crear tu sede
+
+Solo el Administrador puede crear, editar, activar, desactivar o eliminar sedes. Está en el menú, grupo **Gestión**, opción **Sedes**. La pantalla se titula **Sedes de tu operación**.
+
+<Steps title="Crear tu primera sede" subtitle="Toma 1 minuto">
+<Step title="Abre Sedes">
+
+En el menú, grupo **Gestión**, toca **Sedes**. En el celular, abre **Más** y elige **Sedes**.
+
+</Step>
+<Step title="Toca Agregar sede">
+
+Se abre una ventana con el título **Nueva sede** y el texto "Registra una finca, sala o corral de tu operación."
+
+</Step>
+<Step title="Completa el formulario">
+
+Escribe el nombre, elige el tipo, escribe la dirección y revisa el estado.
+
+</Step>
+<Step title="Toca Guardar cambios">
+
+El botón se activa cuando el nombre y la dirección están escritos. Al guardar verás "Sede (nombre) agregada".
+
+</Step>
+</Steps>
+
+<Fields title="Formulario Nueva sede" subtitle="Lo que pide la ventana">
+  <Field name="Nombre" tag="Obligatorio">
+    Cómo llamas a este lugar. Ejemplo: Finca Santa Rosa. Hasta 255 caracteres. No puede repetirse
+    con otra sede vigente: si ya existe, la app dice "Ya existe una sede con este nombre. Usa otro
+    nombre."
+  </Field>
+  <Field name="Tipo" tag="Obligatorio">
+    Una lista con **Finca**, **Sala**, **Corral** u **Otro**. Viene elegido **Finca**. Ejemplo:
+    Corral para tu corral de engorde.
+  </Field>
+  <Field name="Dirección" tag="Obligatorio">
+    Vereda, municipio y departamento. Ejemplo: Vereda La Cruz, Rionegro, Antioquia. Una sede antigua
+    sin dirección necesita una antes de volver a guardarse.
+  </Field>
+  <Field name="Estado de la sede" tag="Obligatorio">
+    **Activa** o **Inactiva**. Viene **Activa**. Más abajo explicamos qué pasa con una sede
+    inactiva.
+  </Field>
+</Fields>
+
+<Shot
+  title="Formulario Nueva sede"
+  src="/capturas/sedes-nuevo.webp"
+  hint="Ventana Nueva sede con los campos Nombre (placeholder 'Ej. Finca Santa Rosa'), Tipo, Dirección y Estado de la sede, y los botones Cancelar y Guardar cambios."
+/>
+
+Arriba de la pantalla ves las tarjetas **Sedes** (activas e inactivas), **Ubicaciones** y, cuando tu cuenta tiene límite de sedes, **Cupo del plan** (cuántas sedes llevas de las permitidas, o "cupo de sedes lleno"). En el celular se resumen como Sedes, Activas y Ubicaciones. Debajo están el buscador "Buscar por nombre, tipo o dirección…", los chips por tipo (**Todos**, **Finca**, **Sala**, **Corral** y **Otro**) y el filtro **Estado** (**Activa** o **Inactiva**). Cada sede aparece como una tarjeta con su nombre, su dirección (o "Sin dirección"), su tipo, sus **Ubicaciones** (cada una con cuántos registros tiene, o "Sin registros") y su estado (**Activa** / **Inactiva**); si eres Administrador, ves además los **Usuarios con acceso**, el interruptor para activarla o desactivarla y el botón **Gestionar** (que abre la ficha de la sede con su dirección, ubicaciones, usuarios con acceso y los botones **Editar** y **Eliminar**). Debajo de la lista verás cuántas sedes permite tu cuenta cuando tiene límite.
+
+## Ubicaciones de tu sede
+
+Una ubicación es un lugar dentro de la sede: Potrero 1, Gallinero 2, Bodega de concentrados. Animales, Cultivos, Insumos y Producción piden una **Ubicación** elegida de la lista de su sede, así que necesitas al menos una. Mientras no exista, el botón de crear de esos módulos queda apagado con el aviso "Para agregar registros, primero crea al menos una ubicación." y el atajo **Crear ubicación**, que te guía paso a paso (en **Salud Animal**, si además falta un veterinario, pide ambas cosas con **Crear ubicación y veterinario**).
+
+<Steps title="Crear tus ubicaciones" subtitle="Solo el Administrador">
+<Step title="Abre la sede">
+
+En la tarjeta de la sede, toca **Gestionar** y luego **Editar**.
+
+</Step>
+<Step title="Abre la pestaña Ubicaciones">
+
+La ventana "Editar (nombre)" tiene tres pestañas: **Datos**, **Ubicaciones** y **Accesos**. "Guardar cambios guarda las tres pestañas."
+
+</Step>
+<Step title="Agrega cada lugar">
+
+Escribe el nombre (por ejemplo Potrero 1) y toca **Agregar**. Cada nueva aparece como "Nueva, se agregará al guardar". Con el lápiz la renombras y con la papelera la marcas para eliminar ("Se eliminará al guardar"; **Deshacer** lo revierte). No se repiten nombres en la misma sede: "Ya existe una ubicación con ese nombre."
+
+</Step>
+<Step title="Toca Guardar cambios">
+
+Verás "Sede (nombre) actualizada".
+
+</Step>
+</Steps>
+
+También puedes agregar una ubicación desde el propio formulario de un registro: en el campo **Ubicación** ("Seleccionar ubicación", o "Sin ubicaciones en esta sede" cuando aún no tiene ninguna), toca **+** (**Agregar ubicación**); cualquier persona que pueda crear o editar registros puede agregarla en la sede elegida.
+
+Si tocas una ubicación en la tarjeta de la sede, ves cuántos registros tiene en Animales, Cultivos, Insumos y Lotes, con **Editar** (renombrar), **Cambiar sede** y **Eliminar**. "Renombrar una ubicación la cambia en todos los registros que la usan. Eliminarla solo la quita de la lista: los registros conservan el nombre que tenían." Con **Cambiar sede** eliges la **Nueva sede** y mueves la ubicación junto con sus registros (y los animales guardan el cambio en su historial de ubicación desde ese día).
+
+## Editar, activar, desactivar y eliminar
+
+- **Editar:** en la tarjeta, toca **Gestionar** y luego **Editar**. En la pestaña **Datos** cambias nombre, tipo, dirección y estado; en **Ubicaciones**, sus lugares; en **Accesos**, quién entra. Puedes dejar el mismo nombre sin problema. Al guardar verás "Sede (nombre) actualizada".
+- **Activar o desactivar:** usa el interruptor de la tarjeta o el **Estado de la sede**. Verás "Sede (nombre) activada" o "Sede (nombre) desactivada: sus registros no se pueden editar hasta activarla". Una sede inactiva se ve atenuada, sus registros no se pueden editar (sí eliminar) y no se pueden crear registros nuevos en ella. **Una sede inactiva sigue contando para el tope de sedes de tu plan.**
+- **Eliminar:** en **Gestionar**, toca **Eliminar**. Se abre **Eliminar sede** con "Esta acción no se puede deshacer.", "¿Seguro que quieres eliminar (nombre) del registro?" y el consejo "Úsalo solo si la creaste por error: sus registros quedan en pausa, sin editar ni eliminar. Si la sede dejó de operar por un tiempo, cambia su estado a «Inactiva» en «Editar»." Si la sede tiene registros, la ventana dice cuántos hay por módulo. Al confirmar verás "Sede (nombre) eliminada" y el cupo y el nombre quedan libres. Los accesos que habías dado a esa sede se retiran con ella: una persona que solo tenía ese acceso deja de ver registros hasta que le des acceso a otra sede.
+
+<Notice tone="warning">
+  Si tienes una sola sede activa y la desactivas o la eliminas, no podrás crear registros nuevos
+  hasta activarla de nuevo o crear otra. Eliminarla deja sus registros en pausa: se conservan, pero
+  no se pueden editar ni eliminar. Si quieres cambiar el lugar, edita la sede en vez de eliminarla.
+</Notice>
+
+## El tope de sedes
+
+Mientras te quede cupo, **Agregar sede** abre el formulario **Nueva sede** cuantas veces lo necesites. El botón no se apaga cuando completas tu cupo: si llegas al tope de sedes permitido, al tocarlo la app abre, en vez del formulario, la ventana **Límite de sedes alcanzado**, con los botones **Cerrar** y, mientras **Profesional** está en preventa, **Unirme a la lista de espera** (o **Ver planes** cuando hay un plan disponible para contratar).
+
+<Shot
+  title="Aviso de límite de sedes"
+  src="/capturas/sedes-limite.webp"
+  hint="Ventana 'Límite de sedes alcanzado' con su mensaje, la tarjeta del plan siguiente y los botones Ver planes y Cerrar."
+/>
+
+## Ver una sede o todas: el selector de sede
+
+En el encabezado de la app, a la izquierda del indicador de sincronización, está el botón **Sede activa** con el ícono de ubicación. Sirve para saber y decidir qué estás mirando: una sede específica o toda la operación junta.
+
+- **Con una sola sede activa** (por ejemplo, en el plan Semilla o cuando una persona solo tiene acceso a una sede), el botón queda fijo en esa sede y, al pasar el cursor o tocarlo, muestra `"Sede: (nombre). Tu cuenta tiene una sola sede activa."`
+- **Con 2 o más sedes activas** (en Profesional y Enterprise), al tocar el botón se abre la ventana **Elige la sede** ("La app muestra los datos de la sede que elijas."), donde puedes escoger:
+  - **Todas las sedes**, que muestra el consolidado: los registros de todas las sedes a las que tienes acceso juntos.
+  - **Una sede**, con su tipo a la derecha (por ejemplo `Finca Santa Rosa` · `Finca`), que muestra solo los registros de esa sede en Animales, Cultivos, Insumos, Herramientas, Producción, Salud Animal, el Panel Central, Finanzas y Usuarios. Si tienes más de 8 sedes activas, arriba aparece un buscador ("Buscar sede…").
+- Las sedes inactivas no aparecen en el selector.
+- En Profesional y Enterprise la app abre por defecto en tu primera sede activa; si eliges **Todas las sedes**, la app recuerda esa elección en tu dispositivo hasta que la cambies. Si desactivas o eliminas la sede elegida, vuelve a otra sede activa o a **Todas las sedes**.
+
+En los módulos, el **Panel Central** y **Finanzas** aparece una insignia junto al título con el alcance que estás viendo (**Viendo (nombre)** en verde cuando filtras por una sede, o **Todas las sedes (N)** cuando ves el consolidado), para que no confundas el total de una sede con el de toda la operación.
+
+<Shot
+  title="Selector de sede"
+  src="/capturas/sedes-selector.webp"
+  hint="Encabezado de la app con el selector de sede abierto: la opción Todas las sedes y dos sedes con su tipo entre paréntesis."
+/>
+
+### En qué sede queda cada registro
+
+- Si tienes **una sola sede activa**, todo lo que registres queda en ella. No tienes que elegirla cada vez.
+- Si tienes **varias**, un registro nuevo queda en la sede que elegiste en el selector. Si estás en **Todas las sedes**, al guardar se abre la ventana **Elige una sede** ("Todo registro se guarda en una sede. Estás viendo todas: elige en cuál guardar y vuelve a intentarlo."): escoge la sede y vuelve a guardar. Al editar un registro, el campo **Sede** te deja moverlo a otra sede.
+- Al importar desde CSV, la columna **Sede** es opcional: si va vacía, se usa la sede que tienes elegida o tu única sede (ver [Importar datos desde CSV](/datos/importar-csv/)).
+
+## Accesos por sede
+
+Por defecto, todas las personas de tu equipo ven todo lo de la finca. Los **Accesos por sede** sirven para lo contrario: limitar a una persona a ciertas sedes. Es útil cuando un operario trabaja en un lugar y no necesita ver el resto, o cuando un colaborador (por ejemplo, un asesor) solo debe consultar una sede.
+
+La regla es esta:
+
+| Situación de la persona                                       | Qué ve                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| Nunca le asignaste un acceso                                  | Todo: el consolidado de tu finca                      |
+| Tiene acceso a una o más sedes                                | Solo los registros de esas sedes                      |
+| Le quitaste todos sus accesos, o eliminaste la sede que tenía | Ningún registro, hasta que le des acceso a una sede   |
+| Es Administrador                                              | Siempre todas las sedes, aunque se le asignen accesos |
+
+El rol de la persona no cambia: sigue siendo Administrador, Operario o Colaborador en todas las sedes. Los accesos solo recortan **qué registros ve** (animales, cultivos, lotes, insumos y movimientos, vacunas y el Panel Central).
+
+<Steps title="Dar o quitar acceso a una sede" subtitle="Solo el Administrador">
+<Step title="Abre Accesos por sede">
+
+En **Sedes** toca el botón **Accesos por sede**. Se abre la ventana del mismo nombre: "Elige quién entra a cada sede. El rol se edita desde Usuarios." También puedes usar la pestaña **Accesos** al editar la sede, o **Accesos por sede** en el menú de la persona en [Usuarios](/equipo/usuarios/).
+
+</Step>
+<Step title="Elige la sede y busca a la persona">
+
+En **Sede** eliges la sede; debajo ves su dirección y cuántas personas tienen acceso ("2 de 4 con acceso"). Los administradores aparecen aparte: con un administrador ves "(Nombre) entra a todas las sedes por su rol, también a las nuevas." y con varios ves "(N) administradores entran a todas las sedes por su rol, también a las nuevas." Usa **Buscar usuario…** y la lista **Todos**, **Con acceso** o **Sin acceso**.
+
+</Step>
+<Step title="Enciende o apaga el interruptor">
+
+Cada persona tiene un interruptor. Con **Acciones** puedes dar o quitar acceso a todas las que estás viendo a la vez. Los cambios se marcan como pendientes ("1 cambio sin guardar").
+
+</Step>
+<Step title="Toca Guardar cambios">
+
+Verás "Accesos actualizados".
+
+</Step>
+</Steps>
+
+Si aún no registras ninguna sede, ves "Sin sedes registradas" y "Necesitas al menos una sede registrada para asignar accesos." Si todavía no tienes operarios ni colaboradores, ves "Aún no hay operarios ni colaboradores. Invítalos desde Usuarios."
+
+<Shot
+  title="Accesos por sede"
+  src="/capturas/sedes-accesos.webp"
+  hint="Ventana Accesos por sede con la lista Sede, la dirección y el contador de personas con acceso, la línea de los administradores, el buscador, las listas Mostrar y Acciones, y los usuarios con su interruptor."
+/>
+
+<Notice tone="warning">
+  Una persona con acceso restringido ve solo los registros de las sedes que le diste. Si le quitas
+  su último acceso, no vuelve a ver todo: deja de ver registros hasta que le des acceso a una sede.
+</Notice>
+
+## Cómo se relacionan usuarios y sedes
+
+Las sedes y los usuarios se cruzan en tres puntos. Aquí está el detalle completo; en [Usuarios](/equipo/usuarios/) encuentras un resumen con enlace a esta sección.
+
+- **Cada registro pertenece a una sede.** Un animal, un cultivo, un lote de producción o un insumo se asocia a la sede donde está. Una vacuna toma la sede del animal al que se aplicó.
+- **Cada persona del equipo tiene sus accesos por sede.** Con ellos decides qué sede ve cada Operario o Colaborador. Si nunca le asignas uno, ve todo.
+- **El Administrador siempre ve todas las sedes**, aunque le asignes accesos, y también las sedes que crees después.
+
+La regla de los accesos, resumida (el paso a paso está en "Accesos por sede", más arriba):
+
+| Quién es la persona                                         | Qué ve                                               |
+| ----------------------------------------------------------- | ---------------------------------------------------- |
+| Administrador                                               | Todas las sedes, siempre.                            |
+| Operario o Colaborador al que nunca le asignaste accesos    | Todo lo de la finca.                                 |
+| Operario o Colaborador con acceso a una o más sedes         | Solo los registros de esas sedes.                    |
+| Operario o Colaborador al que le quitaste todos sus accesos | Ningún registro, hasta que le des acceso a una sede. |
+
+### Ejemplo
+
+Tienes las sedes **Finca Santa Rosa** y **Bodega El Retiro**, y dos Operarios: Carlos, que trabaja en la finca, y Marcela, que lleva el inventario de toda la operación.
+
+1. Creas las dos sedes. Cada registro queda en la sede donde lo guardas.
+2. En **Accesos por sede** eliges **Finca Santa Rosa**, enciendes el interruptor de Carlos y tocas **Guardar cambios**.
+3. Desde ese momento Carlos ve solo los registros de Finca Santa Rosa.
+4. A Marcela nunca le asignaste accesos, así que sigue viendo todo. Tú, como Administrador, también ves todo.
+5. Si más adelante le quitas a Carlos su único acceso, no vuelve a ver todo como Marcela: deja de ver registros hasta que le des acceso a una sede.
+
+Los accesos por sede no cambian el rol de nadie: Carlos sigue siendo Operario.
+
+## Sin conexión
+
+Puedes ver tus sedes sin internet. Crear, editar, activar, desactivar, eliminar, gestionar ubicaciones (crear, renombrar, cambiar de sede o eliminar) y dar o quitar accesos por sede también funciona sin conexión: queda marcado como pendiente y se envía al volver la señal. Si al sincronizar el servidor rechaza un cambio (por ejemplo, por tope de sedes), lo verás en **Cambios rechazados** (ver [Trabajar sin conexión](/datos/sin-conexion/)).
+
+## Quién puede hacer qué
+
+| Acción                                                            | Administrador                      | Operario                                        | Colaborador                                     |
+| ----------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| Crear, editar, activar, desactivar, eliminar una sede             | <Badge tone="success">Sí</Badge>   | <Badge tone="neutral" dot={false}>No</Badge>    | <Badge tone="neutral" dot={false}>No</Badge>    |
+| Crear, renombrar, cambiar de sede o eliminar ubicaciones en Sedes | <Badge tone="success">Sí</Badge>   | <Badge tone="neutral" dot={false}>No</Badge>    | <Badge tone="neutral" dot={false}>No</Badge>    |
+| Dar o quitar accesos por sede                                     | <Badge tone="success">Sí</Badge>   | <Badge tone="neutral" dot={false}>No</Badge>    | <Badge tone="neutral" dot={false}>No</Badge>    |
+| Usar el selector de sede del encabezado                           | <Badge tone="success">Sí</Badge>   | <Badge tone="success">Sí</Badge>                | <Badge tone="success">Sí</Badge>                |
+| Ver sus registros según sus accesos                               | <Badge tone="success">Todo</Badge> | <Badge tone="success">Según sus accesos</Badge> | <Badge tone="success">Según sus accesos</Badge> |

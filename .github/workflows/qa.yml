@@ -24,19 +24,21 @@ jobs:
       docs_repo: terracore-docs
       toolchain: python
       python_version: "3.14"
-      python_cache_path: backend/requirements/dev.txt
-      install_command: pip install -r backend/requirements/dev.txt
+      # api/uv.lock is the only lockfile (container dependencies standard): export
+      # it with hashes and install that, every group included.
+      python_cache_path: api/uv.lock
+      install_command: pip install uv==0.13.13 && uv export --frozen --project api --all-groups --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/uv-requirements.txt" && pip install --require-hashes --no-deps -r "$RUNNER_TEMP/uv-requirements.txt"
       env_vars: |
         DJANGO_SETTINGS_MODULE=config.settings.test
       verify_commands: |
-        ruff check .
-        black --check .
-        make -C backend test
-        make -C backend check
-        python backend/manage.py makemigrations --check --dry-run
+        ruff check api
+        black --check api
+        cd api && python3 -m pytest --tb=short -q
+        python api/manage.py check
+        python api/manage.py makemigrations --check --dry-run
       extra_allowed_tools: |
-        Bash(black .)
+        Bash(black api)
         Bash(ruff check --fix:*)
         Bash(python3 -m pytest:*)
-        Bash(cd backend && python3 -m pytest:*)
-        Bash(python backend/manage.py makemigrations:*)
+        Bash(cd api && python3 -m pytest:*)
+        Bash(python api/manage.py makemigrations:*)

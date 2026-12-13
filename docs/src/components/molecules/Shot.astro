@@ -1,0 +1,101 @@
+---
+import EmptyState from './EmptyState.astro';
+import Badge from '@atoms/Badge.astro';
+
+// Empty marker for a screenshot that will be added later. Shows what the capture
+// must contain so whoever adds it knows exactly what to take.
+interface Props {
+  /** Screen name, e.g. "Lista de animales". */
+  title: string;
+  /** What the capture must show. */
+  hint?: string;
+  src?: string;
+  alt?: string;
+  /** Optional CSS aspect-ratio (e.g. "3 / 1") to frame the image in a smaller container without resizing it. */
+  aspectRatio?: string;
+  /** Optional CSS object-position when aspectRatio is set (defaults to "top center"). */
+  position?: string;
+  /** Optional MP4 shown with player controls; `src` becomes its poster image. */
+  video?: string;
+}
+const { title, hint, src, alt = title, aspectRatio, position = 'top center', video } = Astro.props;
+---
+
+<figure
+  class:list={['shot', { cropped: Boolean(aspectRatio) }]}
+  data-shot={title}
+  style={aspectRatio ? `--shot-ratio: ${aspectRatio}; --shot-pos: ${position};` : undefined}
+>
+  {
+    video ? (
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={src}
+        aria-label={alt}
+        width="1920"
+        height="1080"
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+    ) : src ? (
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <EmptyState icon="image" framed>
+        <Badge tone="neutral" size="sm" dot={false}>
+          Captura pendiente
+        </Badge>
+        <p class="name">{title}</p>
+        {hint && <p class="hint">{hint}</p>}
+      </EmptyState>
+    )
+  }
+</figure>
+
+<style>
+  .shot {
+    min-width: 0;
+    margin: 16px 0;
+  }
+  .shot img,
+  .shot video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .shot video {
+    aspect-ratio: 16 / 9;
+    background: var(--color-muted);
+  }
+  .shot.cropped {
+    aspect-ratio: var(--shot-ratio);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .shot.cropped img {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--shot-pos, top center);
+    border: 0;
+    border-radius: 0;
+  }
+  .shot :global(.empty) {
+    min-height: 200px;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+  .name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-foreground);
+  }
+  .hint {
+    font-size: var(--text-xs);
+    max-width: 52ch;
+  }
+</style>

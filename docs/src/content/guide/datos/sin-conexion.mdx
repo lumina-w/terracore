@@ -1,0 +1,198 @@
+---
+title: 'Trabajar sin conexión'
+summary: 'Qué puedes hacer sin internet en la finca, cómo se sincroniza después y qué hacer si un cambio es rechazado.'
+icon: 'wifi-off'
+---
+
+En el campo la señal va y viene. TerraCore está pensado para eso: guarda tus datos en el celular o en el computador, de modo que puedes seguir registrando animales, insumos, lotes o vacunas aunque no haya internet. Cuando la señal vuelve, la app envía lo que hiciste y recibe lo que hicieron los demás.
+
+Esto vale igual en celular, tablet o computador, en el navegador o con la app instalada. Esta página te explica qué funciona sin conexión, qué siempre necesita internet y cómo estar tranquilo de que no pierdes tu trabajo.
+
+## La idea en pocas palabras
+
+1. **Mientras no hay señal**, trabajas con los datos guardados en tu dispositivo. Todo lo que registras queda anotado como pendiente.
+2. **Cuando vuelve la señal**, TerraCore envía tus cambios al servidor de forma automática. No tienes que tocar nada.
+3. **Tu equipo recibe tus cambios** la siguiente vez que sus dispositivos sincronizan.
+
+## Qué funciona sin conexión
+
+Todos los módulos funcionan sin internet. Ver, buscar, filtrar y ordenar siempre funciona. Crear, editar y borrar funciona y queda en cola para enviarse después.
+
+| Módulo         | Ver, buscar y filtrar            | Crear, editar y borrar           | Detalles a tener en cuenta                                                                                                                                                 |
+| -------------- | -------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Animales       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La ficha del animal se abre; su lista de vacunas y las tarjetas de refuerzos solo se ven si antes las abriste con internet.                                                |
+| Cultivos       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La ficha del cultivo se abre completa desde los datos guardados en el dispositivo.                                                                                         |
+| Insumos        | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El historial de movimientos de un insumo solo se ve sin conexión si lo abriste antes con internet.                                                                         |
+| Herramientas   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Todos los registros y acciones de herramientas funcionan con los datos guardados en el dispositivo.                                                                        |
+| Producción     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El código del lote se asigna al sincronizar. El stock de los insumos usados sí se descuenta en tu dispositivo, y se ajusta o se devuelve si editas o borras el lote.       |
+| Salud Animal   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La lista de veterinarios sale de una copia guardada; si nunca la abriste con internet, el selector puede quedar vacío. La dosis se descuenta en tu dispositivo.            |
+| Sedes          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Crear, editar y desactivar sedes, gestionar ubicaciones y dar o quitar accesos por sede queda pendiente.                                                                   |
+| Panel Central  | <Badge tone="success">Sí</Badge> | No aplica                        | Se calcula con los datos de tu dispositivo.                                                                                                                                |
+| Finanzas       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Ventas, gastos, compras, pérdidas, pagos, proveedores, personal y horas trabajadas quedan pendientes. Las cifras son aproximadas mientras no hay señal.                    |
+| Usuarios       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Invitar, editar, eliminar y reenviar quedan pendientes.                                                                                                                    |
+| Notificaciones | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Marcar como leídas y cambiar tus preferencias de aviso queda pendiente. Lo que haces sin conexión genera sus avisos al sincronizar.                                        |
+| Importar CSV   | No aplica                        | <Badge tone="success">Sí</Badge> | Las filas válidas se guardan en el dispositivo y quedan pendientes para enviarse una por una al volver la señal.                                                           |
+| Exportar CSV   | No aplica                        | <Badge tone="success">Sí</Badge> | En Profesional y Enterprise, el Administrador descarga directo con los datos del dispositivo; el Operario deja la solicitud pendiente (o descarga si ya tenía aprobación). |
+| Perfil         | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Editar tus datos y tu foto queda pendiente. Cambiar la contraseña o enviar verificación de identidad (NIT y documentos) necesita internet.                                 |
+
+Dos cosas más que cambian un poco sin conexión:
+
+- **Ajustes de stock en Insumos:** la cantidad se suma o resta bien, pero la nota y el motivo que escribas no se guardan. Al sincronizar quedan como "Ajuste manual" y "Ajuste registrado sin conexión".
+- **Lotes de Producción:** mientras no sincronizan, muestran **`Sin ID aún`** en lugar de su código final, junto al punto de **Pendiente de sincronizar**. Además, el stock de los insumos usados sí se descuenta en tu dispositivo; el valor real y definitivo se refleja en Insumos cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. Lo mismo vale si editas o borras un lote sin conexión: el ajuste o la devolución del stock se ve de inmediato en tu dispositivo y se confirma al sincronizar. Por eso no debes volver a ajustar el stock a mano (ver [Producción](/finca/produccion/#sin-conexión)).
+
+## Qué siempre necesita internet
+
+Estas acciones involucran tu seguridad o tu dinero, por eso no se pueden hacer sin conexión:
+
+| Acción                                                             | ¿Por qué?                                                                                                         |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Registrarte y confirmar tu correo                                  | Se crea tu cuenta en el servidor.                                                                                 |
+| Ingresar con correo y contraseña                                   | TerraCore verifica tus credenciales en el servidor.                                                               |
+| Ingresar con Google                                                | Google debe confirmar tu identidad.                                                                               |
+| Recuperar o restablecer tu contraseña                              | El enlace llega por correo.                                                                                       |
+| Cambiar tu contraseña                                              | Por seguridad no se guarda en tu dispositivo.                                                                     |
+| Pagar, activar una licencia o agregar, cambiar o quitar tu tarjeta | Es un pago o validación en línea, se hace directo con Wompi o el servidor. Verás "Necesitas conexión para pagar". |
+| Anular un lote de producción                                       | El servidor devuelve los insumos al inventario y verifica que el lote no tenga ventas ni gastos ligados.          |
+| Enviar verificación de identidad (NIT y documentos)                | Los documentos se envían para revisión manual y no se guardan en la cola local.                                   |
+| Abrir TerraCore por primera vez en un dispositivo nuevo            | La app debe descargar tus datos para poder guardarlos.                                                            |
+
+Si abres TerraCore por primera vez en un dispositivo sin señal, aparece la pantalla **Sin conexión** con el mensaje "Necesitas conectarte a internet la primera vez para configurar TerraCore en este dispositivo." Con internet, la app prepara tus datos (verás "Preparando TerraCore para usarlo sin conexión...") y solo ocurre esa primera vez.
+
+Si el servidor no responde a tiempo, verás "El servidor tardó demasiado en responder. Revisa tu conexión e intenta de nuevo." Lo que estabas viendo sigue disponible con los últimos datos guardados.
+
+<Notice tone="warning">
+  Sin internet solo puede volver a entrar la última cuenta que inició sesión con correo y contraseña
+  en ese dispositivo y que cerró sesión conservando sus datos. Con Google no hay ingreso sin
+  conexión. Antes de salir a una zona sin cobertura, deja la sesión abierta.
+</Notice>
+
+## Cómo saber si estás conectado: el indicador de sincronización
+
+En el encabezado de la app hay un indicador que siempre te dice en qué estado estás.
+
+<Shot
+  title="Indicador de sincronización"
+  src="/capturas/sin-conexion-indicador.webp"
+  hint="Encabezado de la app mostrando el indicador en cuatro estados: Sincronizado (verde), N pendientes (ámbar), Sin conexión · N (rojo) y Sincronizando (con icono girando)."
+/>
+
+| Lo que ves                            | Qué significa                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Sincronizado** (verde)              | Estás conectado y todo lo tuyo ya está en el servidor.                                                             |
+| **Sincronizando**                     | La app está enviando o recibiendo cambios.                                                                         |
+| **Error al sincronizar** (rojo)       | Hay internet pero la sincronización falló. Tus cambios siguen guardados en el dispositivo. Tócalo para reintentar. |
+| **N en espera** (ámbar)               | Tu cuenta está en solo lectura: tus cambios esperan y se envían cuando actualices tu método de pago.               |
+| **N pendiente(s)** (ámbar)            | Tienes cambios guardados que aún no se han enviado, aunque haya internet. En un momento se envían solos.           |
+| **Sin conexión** con un número (rojo) | No hay internet y tienes ese número de cambios esperando. Pasa de 9 a "9+".                                        |
+| **Sin conexión** (gris)               | Todavía no hubo una primera sincronización. Los datos están disponibles en tu dispositivo.                         |
+
+En pantallas pequeñas (menos de 1024 píxeles de ancho, como el celular) solo verás el icono de color, sin el texto ni el número.
+
+Además:
+
+- Un banner arriba dice "Sin conexión. Trabajas con los datos guardados en este dispositivo: todos los módulos siguen guardando y se sincronizan al volver la señal. Mientras tanto las cifras de Finanzas son aproximadas, y cambiar la contraseña o pagar con tarjeta necesitan internet." cuando no tienes internet, y "No pudimos conectar con el servidor. Mostrando los últimos datos guardados." cuando hay señal pero el servidor no responde.
+- En las listas, un **punto** junto a un registro significa **Pendiente de sincronizar**. Desaparece cuando se envía.
+
+## Cómo se sincroniza
+
+La sincronización es automática. TerraCore sincroniza:
+
+- Al abrir la app con tu sesión iniciada.
+- Cada **60 segundos** mientras la app esté abierta y haya internet.
+- En cuanto **vuelve la conexión**.
+- Justo después de importar un CSV.
+- Además, una vez al día por dispositivo, descarga todo de nuevo para quedar al día.
+
+No hay un botón de "Sincronizar ahora" (solo cuando una sincronización falla, el indicador **Error al sincronizar** te deja reintentar). La app **solo sincroniza mientras está abierta**: si registraste cosas sin señal y cierras la app, los cambios esperan en tu dispositivo hasta que la vuelvas a abrir con internet. Cuando llegues a una zona con señal, abre TerraCore y espera a que el indicador diga **Sincronizado**.
+
+Al sincronizar, el servidor revisa de nuevo cada cambio con las mismas reglas de siempre: códigos que no se repitan, stock suficiente y permisos del rol.
+
+## Conéctate al menos una vez al día
+
+Puedes pasar varios días sin señal y todo queda guardado en tu dispositivo, pero lo ideal es que te conectes a internet al menos una vez al día, con TerraCore abierta. Hay tres razones:
+
+- **Tus cambios se envían.** Mientras no se envían, solo existen en ese dispositivo. Si se daña, se pierde o cierras sesión, se pierden con él.
+- **Tu equipo los ve.** Lo que registras solo se comparte con las demás personas cuando se sincroniza, y tú solo ves lo que ellas registraron después de sincronizar.
+- **Tus datos se ponen al día.** Una vez al día, por dispositivo, TerraCore descarga todo de nuevo, y los rechazos (por ejemplo, un código repetido) se detectan al sincronizar, no antes.
+
+En una finca sin señal, un buen hábito es abrir la app al llegar a un lugar con cobertura (la casa, el pueblo) y esperar a que el indicador diga **Sincronizado**.
+
+### Tu navegador conserva tus datos
+
+Lo que registras sin conexión vive en tu dispositivo hasta que se envía. Para que el navegador no lo borre cuando al dispositivo le falte espacio, TerraCore le pide que conserve esos datos cuando tienes la sesión iniciada. No tienes que hacer nada. Algunos navegadores lo conceden solos y otros te lo preguntan con un aviso de permiso: si lo ves, acéptalo. Si el navegador no lo concede, TerraCore funciona igual que antes, y por eso sigue valiendo el consejo de sincronizar todos los días.
+
+## Tu sesión sigue iniciada
+
+La sesión de TerraCore permanece iniciada en cada dispositivo: no necesitas ingresar de nuevo cada día ni cada vez que pierdes la señal.
+
+- La sesión sigue abierta aunque cierres el navegador, reinicies el equipo o pases días sin internet. Se renueva sola cuando abres la app con conexión.
+- Si tu sesión se cierra sin que tú lo pidas (por ejemplo, porque un Administrador te desactivó, porque cambiaste o restableciste tu contraseña desde otro dispositivo, o porque pasaron más de 180 días sin abrir TerraCore en ese dispositivo), la app te lleva a la pantalla de ingreso con el aviso "Tu sesión terminó y debes iniciar sesión de nuevo. Si no puedes entrar, pide a la persona administradora de tu cuenta que revise tu usuario." Si vuelves a entrar con la misma cuenta, lo que tenías pendiente en ese dispositivo se conserva y se envía.
+- Ingresar necesita internet, salvo para la última cuenta que entró con contraseña en ese dispositivo (más abajo, en **Cerrar sesión**).
+
+Para saber cuándo se pide ingresar de nuevo, mira [Cómo está pensado TerraCore](/empezar/que-es-terracore/).
+
+## Cambios rechazados
+
+A veces el servidor no puede aceptar algo que hiciste sin conexión. Por ejemplo: dos personas crearon un animal con el mismo código, un lote pedía más insumo del que había, o una persona sin permiso intentó borrar. En ese caso el cambio **se deshace en tu dispositivo** y aparece un botón con un **triángulo rojo** y un contador en el encabezado.
+
+<Shot
+  title="Panel Cambios rechazados"
+  src="/capturas/sin-conexion-rechazados.webp"
+  hint="Panel Cambios rechazados abierto desde el triángulo rojo del encabezado, con el texto fijo, una lista de dos cambios (módulo, operación, nombre/código o descripción, motivo y fecha) y los botones Descartar, Cerrar y Descartar todos."
+/>
+
+Toca el triángulo para abrir el panel **Cambios rechazados**. Ahí ves, por cada cambio: el módulo, qué hiciste (creación, edición o eliminación), el nombre y el código del registro (o la descripción de la acción), el motivo y la fecha. El panel dice: "El servidor no aceptó estos cambios hechos sin conexión y se deshicieron en este dispositivo. Si todavía los necesitas, hazlos de nuevo." Tiene los botones **Descartar** en cada fila y **Cerrar** y **Descartar todos** abajo.
+
+Para resolverlo:
+
+<Steps title="Resolver un cambio rechazado">
+<Step title="Lee el motivo">
+
+El mensaje te dice qué falló. Algunos ejemplos que puedes ver: "Ya existe un animal con este código en esta finca.", "Stock insuficiente para uno o más insumos requeridos en el lote. Revisa las cantidades disponibles antes de registrar la producción.", "Solo un administrador puede eliminar registros.", "Solo Admin puede cambiar el responsable."
+
+</Step>
+<Step title="Corrige y vuelve a hacerlo">
+
+Entra al módulo, y repite el registro con los datos correctos (otro código, la cantidad real del insumo, etc.). No hay un botón de reintentar: se hace de nuevo.
+
+</Step>
+<Step title="Descarta el aviso">
+
+Cuando ya lo atendiste, toca **Descartar** en ese cambio, o **Descartar todos** para limpiar el panel.
+
+</Step>
+</Steps>
+
+Cuando un cambio se rechaza, los registros que dependían de él (por ejemplo, la vacuna de un animal que se rechazó) también se rechazan, y verás un aviso por cada uno.
+
+## Si dos personas editan lo mismo
+
+Si dos personas modifican o eliminan el mismo registro (por ejemplo, el peso del mismo animal) mientras al menos una está sin conexión, TerraCore conserva la versión más reciente del servidor. Si tu cambio hecho sin conexión no se aplica porque otra persona lo cambió o eliminó antes, la app te avisa en **Cambios rechazados** (por ejemplo: `"Tu ... hecha sin conexión no se aplicó: otra persona cambió este registro antes de que se sincronizara. Se muestra la versión del servidor."`). Para evitarlo:
+
+- Acuerda con tu equipo quién edita cada registro.
+- Después de sincronizar, revisa los datos importantes y vuelve a hacer el cambio si ya no está.
+
+## Cerrar sesión
+
+Lo que pasa al cerrar sesión depende de cómo entraste.
+
+**Si entraste con correo y contraseña**, la app siempre te pregunta: "Tus datos se quedan en este dispositivo y podrás volver a entrar sin internet. Si otras personas usan este dispositivo, cierra sesión y bórralo." Si tienes cambios sin enviar, agrega cuántos se perderían si lo borras. Tienes tres botones:
+
+- **Cancelar**: sigues dentro.
+- **Cerrar sesión**: tus datos y tus cambios pendientes se quedan en el dispositivo. Puedes volver a entrar con el mismo correo y contraseña aunque no haya señal, y lo pendiente se envía al volver la conexión.
+- **Cerrar y borrar este dispositivo**: borra los datos guardados. Úsalo en un dispositivo compartido.
+
+**Si entraste con Google**, cerrar sesión borra los datos guardados en ese dispositivo. La app te pide confirmación cuando tienes cambios sin enviar ("Aún tienes cambios sin sincronizar. Si cierras sesión ahora se perderán en este dispositivo.") o cuando no hay internet ("Estás sin conexión. Si cierras sesión se borran los datos guardados en este dispositivo y no podrás volver a entrar hasta tener internet."), con los botones **Cancelar** y **Cerrar sesión**.
+
+Si intentas entrar sin internet con otra cuenta, verás "Sin conexión. Sin internet solo puede entrar la última cuenta que inició sesión con contraseña en este dispositivo."
+
+## Consejos para trabajar en la finca
+
+- **Abre la app con internet antes de salir.** Así queda todo descargado y actualizado.
+- **Conéctate al menos una vez al día.** Tus cambios se envían y tu equipo los ve.
+- **Deja la sesión abierta.** Si tienes que cerrarla, elige **Cerrar sesión** (no **Cerrar y borrar este dispositivo**) para poder volver a entrar sin señal.
+- **Revisa el indicador.** Si dice **Sincronizado**, tu trabajo ya está a salvo.
+- **Al volver a la señal, abre la app unos minutos.** Sincroniza solo mientras está abierta.
+- **Ten cuidado con el stock.** Sin conexión puedes registrar más consumo del que hay; si el servidor lo rechaza, lo verás en **Cambios rechazados**. No ajustes a mano el stock de un lote que creaste, editaste o borraste sin conexión, ni el de una vacunación: TerraCore ya lo movió en tu dispositivo.
+- **Instálala como app.** Abre más rápido y se siente como una aplicación más. Mira [Instalar TerraCore como app](/datos/instalar-app/).
+- **Revisa tu fecha y hora.** Un reloj desajustado puede hacer que se rechacen fechas que la app cree que son futuras.

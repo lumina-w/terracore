@@ -40,10 +40,11 @@ Thumbs.db
 htmlcov/
 .coverage
 
-# Generated
-openapi.yaml
-# Vendored contracts are source, not generated output.
-!contract/**/openapi.yaml
+# Workspace
+.turbo/
+.backups/
+.agents/worktrees/
+api/.openapi.check.yaml
 
 # IDE
 .vscode/

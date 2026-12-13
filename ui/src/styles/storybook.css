@@ -1,0 +1,3 @@
+/* Storybook only: web composes the same pieces in its own index.css. */
+@import 'tailwindcss';
+@import '#ui/styles/theme.css';

@@ -1,0 +1,45 @@
+---
+import TypeIconChip from '@atoms/TypeIconChip.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  sub: string;
+  variant?: 'success' | 'warning' | 'info';
+  class?: string;
+}
+const { icon, title, sub, variant = 'success', class: className } = Astro.props;
+---
+
+<div class:list={['float-chip', className]}>
+  <TypeIconChip icon={icon} tone={variant} size={32} />
+  <div>
+    <div class="float-chip__title">{title}</div>
+    <div class="float-chip__sub">{sub}</div>
+  </div>
+</div>
+
+<style>
+  .float-chip {
+    position: absolute;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.35),
+      0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .float-chip__title {
+    font-weight: 600;
+  }
+  .float-chip__sub {
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+</style>

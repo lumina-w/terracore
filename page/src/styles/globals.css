@@ -1,0 +1,583 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Self-hosted fonts ─────────────────────────────────────────
+   Latin + latin-ext subsets only (covers Spanish incl. ñ/á/¿/¡).
+   Inter and JetBrains Mono are variable fonts, one file per
+   style/subset covers their full weight range. Poppins ships
+   static-only from Google Fonts, one file per weight/subset. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-normal-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-normal-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-italic-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-italic-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-400-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-400-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Green scale */
+  --tc-green-900: #0d2a1f;
+  --tc-green-800: #0f3d2a;
+  --tc-green-700: #1b4332;
+  --tc-green-600: #285a44;
+  --tc-green-500: #3a7556;
+  --tc-green-400: #5c9a78;
+  --tc-green-300: #8fbda3;
+  --tc-green-200: #bfd9cb;
+  --tc-green-100: #dcebe2;
+  --tc-green-50: #eef5f1;
+
+  /* Amber scale */
+  --tc-amber-600: #d97706;
+  --tc-amber-700: #b36110;
+  --tc-amber-800: #92500b;
+  --tc-amber-500: #ed8b1f;
+  --tc-amber-400: #f4a752;
+  --tc-amber-300: #f9c387;
+  --tc-amber-100: #fdebd0;
+  --tc-amber-50: #fef6e8;
+
+  /* Semantic role tokens */
+  --color-primary: #1b4332;
+  --color-primary-hover: #285a44;
+  --color-primary-active: #0f3d2a;
+  --color-primary-fg: #ffffff;
+
+  --color-accent: #d97706;
+  --color-accent-hover: #b36110;
+  --color-accent-active: #92500b;
+  --color-accent-fg: #ffffff;
+  /* AA-safe variants: fill = white text on accent bg (>=4.5:1); on-dark = accent text on dark green (>=4.5:1) */
+  --color-accent-fill: #a85a0a;
+  --color-accent-fill-hover: #92500b;
+  --color-accent-on-dark: #f59e0b;
+
+  --color-bg: #f9f7f4;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f4f2ee;
+  --color-sidebar: #0d2a1f;
+
+  --color-text: #0f3d2a;
+  --color-text-secondary: #5a615c;
+  --color-text-muted: #5f655e;
+  --color-text-on-dark: #ffffff;
+  --color-text-link: #a85a0a;
+  --color-text-link-hover: #92500b;
+
+  --color-border: #e5e7e1;
+  --color-border-strong: #cfd2cc;
+  --color-ring: rgba(27, 67, 50, 0.22);
+  --color-ring-soft: rgba(27, 67, 50, 0.12);
+
+  --color-success: #4caf50;
+  --color-success-bg: #e8f5e9;
+  --color-success-border: #a5d6a7;
+  --color-success-fg: #1b5e20;
+
+  --color-warning: #ffc107;
+  --color-warning-bg: #fff8e1;
+  --color-warning-border: #ffe082;
+  --color-warning-fg: #7a4f01;
+  --color-warning-dot: #e0a800;
+
+  --color-error: #f44336;
+  --color-error-bg: #ffebee;
+  --color-error-border: #ef9a9a;
+  --color-error-fg: #7f1d1d;
+  --color-error-fill: #b91c1c;
+
+  --color-info: #2196f3;
+  --color-info-bg: #e3f2fd;
+  --color-info-border: #90caf9;
+  --color-info-fg: #0d47a1;
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Poppins', 'Inter', -apple-system, sans-serif;
+
+  /* Shadows — green-tinted */
+  --shadow-xs: 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(13, 42, 31, 0.06), 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 42, 31, 0.08), 0 2px 4px rgba(13, 42, 31, 0.04);
+  --shadow-lg: 0 12px 32px rgba(13, 42, 31, 0.1), 0 4px 8px rgba(13, 42, 31, 0.04);
+  --shadow-xl: 0 24px 64px rgba(13, 42, 31, 0.16);
+  --shadow-fab: 0 12px 32px rgba(13, 42, 31, 0.25);
+  --radius-panel: 16px;
+  /* Nav and footer content: app header padding, centered past the max width */
+  --shell-max-width: 1600px;
+  --shell-pad-left: max(16px, calc((100% - var(--shell-max-width)) / 2 + 16px));
+  --shell-pad-right: max(28px, calc((100% - var(--shell-max-width)) / 2 + 28px));
+  --shadow-focus: 0 0 0 3px var(--color-ring);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+@layer base {
+  /* Skip-to-content link — visible only on keyboard focus */
+  .skip-link {
+    position: absolute;
+    top: -48px;
+    left: 0;
+    z-index: 9999;
+    padding: 10px 20px;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 0 0 8px 0;
+    transition: top 150ms;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Visually hidden, available to assistive tech */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* Firefox — thin, brand-colored scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-surface-sunken);
+  }
+
+  /* WebKit/Chromium — thin, brand-colored scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-sunken);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 999px;
+    border: 2px solid var(--color-surface-sunken);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Card/section titles (h3s like .benefit__title, .plan__title, etc.) don't
+     set their own line-height, so without this they'd inherit body's tight
+     22px, which reads as cramped once a title wraps to 2+ lines. .display
+     sets its own (bigger, display-scale type still wants tighter tracking)
+     and overrides this. */
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+/* ── Component Patterns ────────────────────────────────────── */
+@layer components {
+  /* Container */
+  .container {
+    max-width: var(--shell-max-width);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  @media (max-width: 720px) {
+    .container {
+      padding: 0 20px;
+    }
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow .num {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+  }
+  .eyebrow .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-text-muted);
+  }
+  .eyebrow--dark {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .eyebrow--dark .dot {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Display headings */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--color-text);
+    margin: 0;
+    text-wrap: balance;
+  }
+  .display.xl {
+    font-size: clamp(44px, 6.6vw, 88px);
+  }
+  .display.lg {
+    font-size: clamp(36px, 4.8vw, 60px);
+  }
+  .display.md {
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+
+  /* Lead text */
+  .lead {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--color-text-secondary);
+    max-width: 80ch;
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  /* Section pad */
+  .section-pad {
+    padding: 96px 0;
+  }
+  @media (max-width: 720px) {
+    .section-pad {
+      padding: 64px 0;
+    }
+  }
+
+  /* Card */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: all var(--dur-base) var(--ease-standard);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Marker corners (architectural accent) */
+  .marker-corners {
+    position: relative;
+  }
+  .marker-corners::before,
+  .marker-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid currentColor;
+    opacity: 0.4;
+  }
+  .marker-corners::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .marker-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* App shell frame: like the app's sidebar and main panel, from the xl
+   breakpoint (1280px) the nav and the scrollable page container float as
+   rounded panels with an 8px gap around them, keeping all 4 corners rounded
+   even while scrolling. */
+@layer components {
+  @media (min-width: 1280px) {
+    html,
+    body {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .page-frame {
+      flex: 1;
+      min-height: 0;
+      margin: 0 8px 8px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+      background: var(--color-bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+/* Typewriter of the section titles and the footer tagline (`data-type-title`,
+     src/scripts/type-titles.ts): the script splits the title into per-letter
+     spans (hidden until `data-typed="run"`), each shown at its --type-at with a caret
+     that sits on it for --type-hold, until the next one appears. The last caret
+     blinks twice and goes. Reduced motion never splits the title. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-type-title][data-typed] .type-char {
+    position: relative;
+    opacity: 0;
+  }
+  [data-type-title][data-typed='run'] .type-char {
+    animation: title-type 1ms linear both;
+    animation-delay: var(--type-at);
+  }
+  [data-type-title][data-typed='run'] .type-char:not(.type-char--bare)::after {
+    content: '';
+    position: absolute;
+    top: 0.14em;
+    bottom: 0.1em;
+    right: -0.05em;
+    width: max(0.06em, 1.5px);
+    background: var(--color-accent);
+    opacity: 0;
+    animation: title-caret var(--type-hold) steps(1) none;
+    animation-delay: var(--type-at);
+  }
+  [data-type-title][data-typed='run'] .type-char--last::after {
+    animation: title-caret-blink 1.6s steps(1) none;
+    animation-delay: var(--type-at);
+  }
+}
+@keyframes title-type {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes title-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes title-caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
