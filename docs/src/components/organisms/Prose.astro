@@ -1,0 +1,66 @@
+---
+// Wrapper for MDX content: body type (14/1.55), headings, lists, links and inline code,
+// all from design system tokens.
+---
+
+<div class="prose"><slot /></div>
+
+<style>
+  .prose {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    color: var(--color-foreground);
+  }
+  .prose :global(h2) {
+    margin: 40px 0 12px;
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-title);
+    scroll-margin-top: 88px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h3) {
+    margin: 28px 0 8px;
+    font-size: var(--type-card-title-size);
+    font-weight: var(--weight-semibold);
+    scroll-margin-top: 88px;
+  }
+  .prose :global(p) {
+    margin: 0 0 12px;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 12px;
+    padding-left: 22px;
+  }
+  .prose :global(li) {
+    margin: 4px 0;
+  }
+  .prose :global(li > p) {
+    margin: 0;
+  }
+  .prose :global(strong) {
+    font-weight: var(--weight-semibold);
+  }
+  .prose :global(a) {
+    font-weight: var(--weight-semibold);
+  }
+  .prose :global(a:hover) {
+    text-decoration: underline;
+  }
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
+  }
+  .prose :global(hr) {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 32px 0;
+  }
+</style>

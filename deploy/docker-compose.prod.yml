@@ -1,0 +1,188 @@
+# Everything this stack creates carries a terracore-prod / terracore_prod name, so
+# it can share a Docker host with other projects without a single name in common.
+# Without `name:` compose derives the project from the directory (`backend`), and
+# the volumes and the network (backend_*) would be shared with any other stack
+# started from a directory called backend. Moving an existing stack from that
+# project to this one is a one-time operation: deploy/DEPLOYMENT.md § Moving
+# production to the isolated stack (deploy.sh refuses to run until it is done).
+name: terracore-prod
+
+# Docker log rotation for the app services (web, scheduler, celery, celery-beat):
+# at most 5 files of 10 MB per container. Without it json-file grows until the
+# container is removed. Rotation does not keep logs across a deploy: deploy.sh
+# recreates these containers and their log goes with them (deploy/DEPLOYMENT.md
+# § Monitor logs).
+x-app-logging: &app-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# The application image shared by web, scheduler, celery and celery-beat. CD builds it,
+# scans it, pushes it to GHCR and deploys it by digest; this host never builds it.
+# BACK_IMAGE_TAG holds the digest (sha256:...) and deploy writes it to .env. There is
+# no default on purpose: without it compose stops here instead of starting a stale image.
+x-back-image: &back-image "ghcr.io/lumina-w/terracore-api@${BACK_IMAGE_TAG:?BACK_IMAGE_TAG is not set in .env}"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: terracore-db
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    container_name: terracore-web
+    image: *back-image
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.production
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media_data:/app/media
+      # Identity documents waiting for review: web only, never nginx.
+      - private_media:/app/private_media
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:8000/api/v1/health/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  scheduler:
+    container_name: terracore-scheduler
+    image: *back-image
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.production
+    command: python manage.py runscheduler
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *app-logging
+
+  nginx:
+    container_name: terracore-nginx
+    # Official image pinned by digest: the VPS only pulls images, it never
+    # builds them (Dockerfile.nginx is only built by ci.yml). The
+    # config is mounted as a directory, not as a single file: a single-file bind
+    # keeps the old inode after `git reset --hard`, so a reload would not see
+    # the new config.
+    image: nginx:1.31-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+    command: ["nginx", "-c", "/etc/nginx/terracore/nginx.prod.conf", "-g", "daemon off;"]
+    # No published ports: the shared edge (/opt/shared-edge) owns 80/443 and
+    # reaches this container on terracore-edge.
+    volumes:
+      - ./nginx:/etc/nginx/terracore:ro
+      - media_data:/app/media:ro
+    networks:
+      default:
+      terracore-edge:
+        aliases:
+          - terracore-production-nginx
+    depends_on:
+      web:
+        condition: service_healthy
+      front:
+        condition: service_started
+    restart: unless-stopped
+
+  front:
+    container_name: terracore-front
+    image: ghcr.io/lumina-w/terracore-web@${FRONT_IMAGE_TAG}
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: terracore-redis
+    restart: unless-stopped
+
+  celery:
+    container_name: terracore-celery
+    image: *back-image
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.production
+    # `celery` is CELERY_TASK_DEFAULT_QUEUE: beat and every .delay publish there.
+    # `default` is the queue this worker used to read, kept only for the
+    # transition so nothing already routed to it is left unconsumed. Drop
+    # `,default` once `LLEN default` is 0 in Redis and no django_celery_beat
+    # PeriodicTask row names queue/routing_key `default` (deploy/DEPLOYMENT.md
+    # § Celery queues, "Removing default").
+    command: celery -A config worker -l info -Q celery,default
+    depends_on:
+      - web
+      - redis
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  celery-beat:
+    container_name: terracore-celery-beat
+    image: *back-image
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.production
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    depends_on:
+      - web
+      - redis
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      # beat has no inspect/ping like a worker does, so this only proves the
+      # process is alive, not that it is actually ticking the schedule.
+      # python:3.14-slim ships no procps, so there is no pgrep here: read
+      # PID 1's cmdline instead, which is beat itself because compose runs
+      # `command` in exec form, with no shell in between.
+      test: ["CMD-SHELL", "grep -qa beat /proc/1/cmdline"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_data:
+    name: terracore_prod_postgres_data
+  media_data:
+    name: terracore_prod_media_data
+  private_media:
+    name: terracore_prod_private_media
+
+# Every service without an explicit `networks:` joins `default`; naming it keeps
+# the network out of the generic backend_default and matches terracore_stg_net.
+networks:
+  default:
+    name: terracore_prod_net
+  # Created once by root with a fixed subnet (172.30.10.0/24), which
+  # nginx.prod.conf trusts for X-Real-IP. External so `compose down` never
+  # tries to remove it while the edge is attached.
+  terracore-edge:
+    external: true

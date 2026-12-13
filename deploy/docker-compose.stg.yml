@@ -1,0 +1,188 @@
+name: terracore-stg
+
+# Docker log rotation for the app services (web, scheduler, celery, celery-beat):
+# at most 5 files of 10 MB per container. Without it json-file grows until the
+# container is removed. Rotation does not keep logs across a recreate
+# (deploy-stg.sh recreates web on every deploy): the log goes with the
+# container (deploy/DEPLOYMENT.md § Monitor logs).
+x-app-logging: &app-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# The application image shared by web, scheduler, celery and celery-beat. CD builds it,
+# scans it, pushes it to GHCR and deploys it by digest; this host never builds it.
+# BACK_IMAGE_TAG_STG holds the digest (sha256:...) and deploy writes it to .env.stg. There is
+# no default on purpose: without it compose stops here instead of starting a stale image.
+x-back-image: &back-image "ghcr.io/lumina-w/terracore-api@${BACK_IMAGE_TAG_STG:?BACK_IMAGE_TAG_STG is not set in .env.stg}"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: terracore-stg-db
+    env_file: .env.stg
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data_stg:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - terracore_stg_net
+
+  web:
+    container_name: terracore-stg-web
+    image: *back-image
+    env_file: .env.stg
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.staging
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media_data_stg:/app/media
+      # Identity documents waiting for review: web only, never nginx.
+      - private_media_stg:/app/private_media
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:8000/api/v1/health/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+    networks:
+      - terracore_stg_net
+
+  scheduler:
+    container_name: terracore-stg-scheduler
+    image: *back-image
+    env_file: .env.stg
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.staging
+    command: python manage.py runscheduler
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *app-logging
+    networks:
+      - terracore_stg_net
+
+  nginx:
+    container_name: terracore-stg-nginx
+    # Same as prod: official image by digest, config mounted as a directory.
+    image: nginx:1.31-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+    command: ["nginx", "-c", "/etc/nginx/terracore/nginx.stg.conf", "-g", "daemon off;"]
+    ports:
+      # Published on every interface: Cloudflare reaches stg.terracoreapp.co at origin
+      # port 2053 through an Origin Rule (2053 is one of the HTTPS ports Cloudflare
+      # proxies). Docker opens it with its own iptables rules, which ufw does not filter:
+      # restrict it to Cloudflare's ranges in the VPS provider firewall.
+      # deploy-stg.sh still checks health on 127.0.0.1:2053 with the stg Host header.
+      - "2053:443"
+    volumes:
+      - ./nginx:/etc/nginx/terracore:ro
+      - /opt/terracore/certs/staging:/etc/nginx-certs/stg:ro
+      - media_data_stg:/app/media:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      front:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - terracore_stg_net
+
+  front:
+    container_name: terracore-stg-front
+    image: ghcr.io/lumina-w/terracore-web@${FRONT_IMAGE_TAG_STG}
+    restart: unless-stopped
+    networks:
+      - terracore_stg_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: terracore-stg-redis
+    restart: unless-stopped
+    networks:
+      - terracore_stg_net
+
+  celery:
+    container_name: terracore-stg-celery
+    image: *back-image
+    env_file: .env.stg
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.staging
+    # `celery` is CELERY_TASK_DEFAULT_QUEUE: beat and every .delay publish there.
+    # `default` is the queue this worker used to read, kept only for the
+    # transition so nothing already routed to it is left unconsumed. Drop
+    # `,default` once `LLEN default` is 0 in Redis and no django_celery_beat
+    # PeriodicTask row names queue/routing_key `default` (deploy/DEPLOYMENT.md
+    # § Celery queues, "Removing default").
+    command: celery -A config worker -l info -Q celery,default
+    depends_on:
+      - web
+      - redis
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - terracore_stg_net
+
+  celery-beat:
+    container_name: terracore-stg-celery-beat
+    image: *back-image
+    env_file: .env.stg
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.staging
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    depends_on:
+      - web
+      - redis
+    restart: unless-stopped
+    logging: *app-logging
+    healthcheck:
+      # beat has no inspect/ping like a worker does, so this only proves the
+      # process is alive, not that it is actually ticking the schedule.
+      # python:3.14-slim ships no procps, so there is no pgrep here: read
+      # PID 1's cmdline instead, which is beat itself because compose runs
+      # `command` in exec form, with no shell in between.
+      test: ["CMD-SHELL", "grep -qa beat /proc/1/cmdline"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - terracore_stg_net
+
+volumes:
+  postgres_data_stg:
+    name: terracore_stg_postgres_data
+  media_data_stg:
+    name: terracore_stg_media_data
+  private_media_stg:
+    name: terracore_stg_private_media
+
+networks:
+  terracore_stg_net:
+    name: terracore_stg_net
+    driver: bridge

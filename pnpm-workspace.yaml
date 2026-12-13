@@ -1,0 +1,64 @@
+# Components join as they are imported into this repository (web, ui, page,
+# docs), each one in the same commit as its folder.
+packages:
+  - api
+  - web
+  - ui
+  - page
+  - docs
+
+minimumReleaseAge: 1440
+
+# lefthook's postinstall would install the git hooks on every install, CI
+# included; `pnpm run setup` installs them on purpose through setup.sh.
+allowBuilds:
+  lefthook: false
+  # esbuild's postinstall verifies its platform binary; sharp's installs the
+  # native binary web/scripts/generate-icons.mjs uses.
+  esbuild: true
+  sharp: true
+  '@parcel/watcher': true
+
+# Carried over from web's npm "overrides": vite-plugin-pwa's workbox-build
+# pins a glob with known advisories.
+overrides:
+  'workbox-build>glob': ^14.0.6
+  # Carried over from page and docs. All transitive: no direct dependency has
+  # moved off the vulnerable range, so `pnpm audit --audit-level=high` fails
+  # until they are pinned. Drop each entry once the parents catch up.
+  # brace-expansion (GHSA-mh99-v99m-4gvg, GHSA-rgw5-rvv9-x895), under minimatch.
+  'minimatch>brace-expansion': '>=5.0.9'
+  # fast-uri (GHSA-v2hh-gcrm-f6hx, GHSA-7p8r-x3mc-p8w7), host confusion.
+  'fast-uri@<3.1.5': '>=3.1.5'
+  # undici (GHSA-4cwx-7wf7-3272; on 8.x GHSA-xjj6-f33q-929c and three more).
+  'undici@<7.29.0': '>=7.29.0'
+  'undici@>=8.0.0 <8.12.2': '>=8.12.2 <9'
+  # http-cache-semantics (GHSA-ch52-4w7c-c8xp), through astro.
+  'http-cache-semantics@<4.2.1': '>=4.2.1'
+  # compression (denial of service), through serve (E2E preview server).
+  'compression@<1.8.2': '>=1.8.2 <2'
+  # vite (GHSA-587h-7wmj-h5pm), dev-server file existence check.
+  'vite@>=8.3.0 <8.3.3': '>=8.3.3 <9'
+  # zod (GHSA-mrhx-c7xc-m3w5), memory exhaustion on oversized input. Through astro.
+  'zod@<4.6.6': '>=4.6.6 <5'
+  # devalue (shared-memory serialization and others), through astro.
+  'devalue@<5.9.3': '>=5.9.3 <6'
+  # cross-spawn (GHSA-ghv9-86vm-4v8m critical), through eslint tooling.
+  'cross-spawn@<7.1.1': '>=7.1.1 <8'
+  # rolldown's wasm32 binding asks for @emnapi 2.0.0-beta.2, which breaks the
+  # language server of @astrojs/check ("this.bridge.setLastError is not a
+  # function"). Keep the stable 1.x line until 2.0 is stable.
+  '@emnapi/runtime': '^1.11.3'
+  '@emnapi/core': '^1.11.3'
+
+auditConfig:
+  ignoreGhsas:
+    # picomatch ReDoS (GHSA-fc5q-39xc-vjpf), high. Only through astro, at build
+    # time on our own globs. The fix (4.0.8) is not published yet: replace this
+    # entry with a 'picomatch@<4.0.8' override once it ships.
+    - GHSA-fc5q-39xc-vjpf
+
+packageExtensions:
+  '@astrojs/astro2tsx':
+    dependencies:
+      '@emnapi/runtime': '^1.11.3'

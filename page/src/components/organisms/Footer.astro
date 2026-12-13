@@ -1,0 +1,214 @@
+---
+import Button from '@atoms/Button.astro';
+import Brand from '@molecules/Brand.astro';
+import { Icon } from 'astro-icon/components';
+import { waLink } from '@utils/constants';
+
+type FooterLink = { href: string; label: string; icon: string };
+
+// Same order and labels as the home page sections and the header nav
+const PRODUCT_LINKS: FooterLink[] = [
+  { href: '/#modulos', label: 'Cómo funciona', icon: 'lucide:workflow' },
+  { href: '/#producto', label: 'Producto', icon: 'lucide:layout-dashboard' },
+  { href: '/#beneficios', label: 'Por qué TerraCore', icon: 'lucide:circle-check' },
+  { href: '/#precios', label: 'Precios', icon: 'lucide:credit-card' },
+  { href: '/#preguntas', label: 'Preguntas', icon: 'lucide:circle-help' },
+];
+const RESOURCE_LINKS: FooterLink[] = [
+  { href: 'https://docs.terracoreapp.co/', label: 'Documentación', icon: 'lucide:book-open' },
+  { href: 'https://app.terracoreapp.co/ingresar', label: 'Iniciar sesión', icon: 'lucide:log-in' },
+  { href: '/soporte/', label: 'Soporte', icon: 'lucide:life-buoy' },
+];
+const COMPANY_LINKS: FooterLink[] = [
+  { href: 'https://luminaw.co', label: 'Sobre Lúmina W', icon: 'lucide:building-2' },
+  { href: 'mailto:contact@luminaw.co', label: 'contact@luminaw.co', icon: 'lucide:mail' },
+  { href: waLink(), label: 'WhatsApp', icon: 'simple-icons:whatsapp' },
+];
+const LEGAL_LINKS: FooterLink[] = [
+  { href: '/terminos/', label: 'Términos', icon: 'lucide:scale' },
+  { href: '/privacidad/', label: 'Privacidad', icon: 'lucide:shield-check' },
+  { href: '/habeas-data/', label: 'Habeas Data', icon: 'lucide:file-lock' },
+];
+const COLUMNS = [
+  { title: 'Producto', links: PRODUCT_LINKS },
+  { title: 'Recursos', links: RESOURCE_LINKS },
+  { title: 'Compañía', links: COMPANY_LINKS, location: true },
+  { title: 'Legal', links: LEGAL_LINKS },
+];
+---
+
+<footer class="site-footer" data-enter>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand" data-enter-item>
+        <Brand size={44} />
+        <p class="foot-tagline" data-type-title>Menos pérdidas. Más control. Más finca.</p>
+      </div>
+
+      {
+        COLUMNS.map((col) => (
+          <nav aria-label={col.title} data-enter-item>
+            <p class="foot-col-title">{col.title}</p>
+            <ul class="foot-links">
+              {col.links.map((link) => (
+                <li>
+                  <Button href={link.href} variant="tertiary" size="sm" iconLeft={link.icon}>
+                    <span class="foot-link__text">{link.label}</span>
+                    {/^https?:/.test(link.href) && (
+                      <span class="sr-only"> (abre en una pestaña nueva)</span>
+                    )}
+                  </Button>
+                </li>
+              ))}
+              {col.location && (
+                <li class="foot-location">
+                  <Icon name="lucide:map-pin" width={14} height={14} aria-hidden="true" />
+                  <span class="sr-only">Ubicación: </span>
+                  Antioquia, Colombia
+                </li>
+              )}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 TerraCore. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { initEnterOnce } from '../../scripts/enter-once';
+  initEnterOnce(document.querySelector('.site-footer'), 80);
+</script>
+
+<style>
+  .site-footer {
+    background: #ffffff;
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--color-border);
+    padding: 64px 0 32px;
+  }
+  /* Same width and side padding as the nav bar, so both line up */
+  .foot-inner {
+    padding: 0 var(--shell-pad-right) 0 var(--shell-pad-left);
+  }
+  @media (max-width: 640px) {
+    .foot-inner {
+      padding: 0 16px 0 12px;
+    }
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 1100px) {
+    .foot-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .foot-brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 880px) {
+    .foot-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    .foot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .foot-tagline {
+    font-size: 14px;
+    line-height: 22px;
+    max-width: 32ch;
+    margin: 16px 0 0;
+  }
+
+  /* Column titles */
+  .foot-col-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+
+  /* Links: the buttons' side padding is pulled back so their text lines up with the column title */
+  .foot-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 -12px;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .foot-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .foot-location :global(svg) {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  /* Bottom bar */
+  .foot-bottom {
+    border-top: 1px solid var(--color-border);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 12px;
+    gap: 12px;
+  }
+  /* Desktop hover: a thin line grows under the link text from the left */
+  .foot-link__text {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .foot-link__text {
+      transition: background-size 240ms var(--ease-standard);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .foot-links a:hover .foot-link__text {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* Entrance, once (src/scripts/enter-once.ts): the brand and the columns rise
+     in turn as the footer comes into view. Reduced motion or no script: static. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-enter='on'] [data-enter-item] {
+      opacity: 0;
+    }
+    [data-enter='on'] [data-entered] {
+      animation: foot-in 520ms cubic-bezier(0.33, 1, 0.68, 1) var(--enter-delay, 0ms) both;
+    }
+  }
+  @keyframes foot-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>

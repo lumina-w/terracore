@@ -1,0 +1,111 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+interface Props {
+  icon?: string;
+  iconTone?: 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  title: string;
+  meta?: string;
+  href?: string;
+  divider?: boolean;
+}
+const { icon, iconTone = 'primary', title, meta, href, divider = true } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag href={href} class:list={['row', `tone-${iconTone}`, { divider, link: !!href }]}>
+  {
+    icon && (
+      <span class="chip">
+        <Icon name={icon} size={16} />
+      </span>
+    )
+  }
+  <span class="text">
+    <span class="title">{title}</span>
+    {meta && <span class="meta">{meta}</span>}
+  </span>
+  <slot />
+  {
+    href && (
+      <span class="go">
+        <Icon name="chevron-right" size={14} />
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--color-foreground);
+  }
+  .divider {
+    border-bottom: 1px solid var(--color-muted);
+  }
+  .link:hover {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  .chip {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .title {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .meta {
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+  .go {
+    display: flex;
+    color: var(--color-breadcrumb-sep);
+  }
+  .tone-primary {
+    --chip-bg: var(--color-primary-50);
+    --chip-fg: var(--color-primary);
+  }
+  .tone-accent {
+    --chip-bg: var(--color-accent-50);
+    --chip-fg: var(--color-accent-700);
+  }
+  .tone-success {
+    --chip-bg: var(--color-success-100);
+    --chip-fg: var(--color-success-foreground);
+  }
+  .tone-warning {
+    --chip-bg: var(--color-warning-100);
+    --chip-fg: var(--color-warning-foreground);
+  }
+  .tone-danger {
+    --chip-bg: var(--color-destructive-100);
+    --chip-fg: var(--color-destructive-900);
+  }
+  .tone-info {
+    --chip-bg: var(--color-info-100);
+    --chip-fg: var(--color-info-foreground);
+  }
+  .tone-neutral {
+    --chip-bg: var(--color-muted);
+    --chip-fg: var(--color-primary);
+  }
+</style>

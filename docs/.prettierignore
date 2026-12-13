@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.astro/
+.vercel/
+pnpm-lock.yaml
+# Technical markdown docs are maintained by hand, not by Prettier
+docs/
+README.md
+CLAUDE.md
+AGENTS.md
+CONTRIBUTING.md
+.github/
+
+# Byte-for-byte copies from lumina-w/engineering-standards.
+.agents/
