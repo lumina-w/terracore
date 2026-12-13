@@ -83,7 +83,7 @@ services:
   nginx:
     container_name: terracore-stg-nginx
     # Same as prod: official image by digest, config mounted as a directory.
-    image: nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    image: nginx:1.31-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
     command: ["nginx", "-c", "/etc/nginx/terracore/nginx.stg.conf", "-g", "daemon off;"]
     ports:
       # Published on every interface: Cloudflare reaches stg.terracoreapp.co at origin
