@@ -1,0 +1,89 @@
+---
+import IconButton from '@atoms/IconButton.astro';
+import Tooltip from '@atoms/Tooltip.astro';
+import NavLinks from '@molecules/NavLinks.astro';
+import type { ResolvedGroup } from '@utils/guide';
+
+// Mobile top navigation panel with a scrim, search and the page list.
+interface Props {
+  groups: ResolvedGroup[];
+  current?: string;
+}
+const { groups, current } = Astro.props;
+---
+
+<div class="sheet-root" data-sheet hidden>
+  <div class="scrim" data-sheet-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú de la guía">
+    <div class="bar">
+      <Tooltip tip="Buscar en la guía" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="search"
+          iconSize={18}
+          label="Buscar en la guía"
+          data-search-trigger
+          data-tour-target="search-mobile"
+        />
+      </Tooltip>
+      <IconButton variant="subtle" size="lg" icon="x" label="Cerrar menú" data-sheet-close />
+    </div>
+    <div class="content"><NavLinks groups={groups} current={current} theme="light" /></div>
+  </div>
+</div>
+
+<style>
+  .sheet-root {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+  }
+  .sheet-root[hidden] {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .sheet-root {
+      display: none;
+    }
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-modal);
+  }
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    max-height: 86dvh;
+    background: #fff;
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    padding: 16px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-lg);
+    animation: tc-fade-down var(--duration-slow) var(--ease-standard) backwards;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .content {
+    overflow-y: auto;
+  }
+  @keyframes tc-fade-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

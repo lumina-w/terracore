@@ -1,0 +1,123 @@
+---
+import Icon from '@atoms/Icon.astro';
+import IconButton from '@atoms/IconButton.astro';
+import Tooltip from '@atoms/Tooltip.astro';
+
+// Mobile 56 px app bar: logo tile, page title + group, menu button.
+interface Props {
+  title: string;
+  scope?: string;
+}
+const { title, scope = 'Guía de TerraCore' } = Astro.props;
+---
+
+<div class="appbar">
+  <a href="/" class="tile" aria-label="Inicio de la guía">
+    <span class="inner"><img src="/logo.png" alt="" width="20" height="20" /></span>
+  </a>
+  <div class="titles">
+    <span class="title">{title}</span>
+    <span class="scope"><Icon name="book-open" size={14} />{scope}</span>
+  </div>
+  <Tooltip tip="Buscar en la guía" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="search"
+      iconSize={18}
+      label="Buscar en la guía"
+      data-search-trigger
+    />
+  </Tooltip>
+  <Tooltip tip="Guía sin conexión e instalar" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="cloud-download"
+      iconSize={18}
+      label="Guía sin conexión"
+      class="offline-trigger"
+      data-offline-trigger
+    />
+  </Tooltip>
+  <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
+    <IconButton
+      variant="ghost"
+      size="lg"
+      icon="circle-help"
+      label="Iniciar tour"
+      data-tour-open
+      data-tour-target="tour-help-mobile"
+    />
+  </Tooltip>
+  <IconButton
+    variant="ghost"
+    size="lg"
+    icon="menu"
+    iconSize={20}
+    label="Abrir menú"
+    data-sheet-open
+    data-tour-target="nav-mobile"
+  />
+</div>
+
+<style>
+  .appbar {
+    height: var(--layout-appbar-mobile);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  @media (min-width: 1000px) {
+    .appbar {
+      display: none;
+    }
+  }
+  .tile {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-lg);
+    background: var(--color-sidebar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .inner {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .titles {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .title {
+    font-size: 16px;
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .scope {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-2xs);
+    color: var(--color-muted-foreground);
+  }
+</style>

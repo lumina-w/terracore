@@ -1,0 +1,86 @@
+---
+import Eyebrow from '@atoms/Eyebrow.astro';
+import Icon from '@atoms/Icon.astro';
+import { LAST_REVIEWED, longDate } from '@utils/constants';
+
+// Astro port of the dashboard PageHeader. Every page uses it the same way: category,
+// title, short description and the date the guide was last reviewed, plus optional actions.
+interface Props {
+  category: string;
+  title: string;
+  description: string;
+}
+const { category, title, description } = Astro.props;
+---
+
+<div class="head" data-tour-target="page-header">
+  <div class="titles">
+    <span class="category"><Eyebrow>{category}</Eyebrow></span>
+    <h1>{title}</h1>
+    <p class="description">{description}</p>
+    <span class="eyebrow">
+      <Icon name="calendar-days" size={14} />
+      {`Actualizada el ${longDate(LAST_REVIEWED)}`}
+    </span>
+  </div>
+  <div class="actions"><slot /></div>
+</div>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+  }
+  .category {
+    margin-bottom: 2px;
+  }
+  .category :global(.eyebrow) {
+    color: var(--color-accent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+    font-style: italic;
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--type-page-title-mobile-size);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-title);
+    line-height: var(--type-page-title-leading);
+    color: var(--color-primary);
+  }
+  .description {
+    margin: 0;
+    max-width: 900px;
+    font-size: var(--text-md);
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .actions:empty {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    h1 {
+      font-size: var(--type-page-title-size);
+    }
+  }
+</style>

@@ -4,7 +4,7 @@
 
 ✅ Backend en producción: **https://terracoreapp.co** (Hostinger VPS, IP `77.37.49.224`)
 
-Staging: **https://stg.terracoreapp.co**, en el mismo VPS. Su nginx publica `2053:443` y una Origin Rule de Cloudflare envía ese hostname a ese puerto (`docs/DEPLOYMENT.md § Staging behind Cloudflare`).
+Staging: **https://stg.terracoreapp.co**, en el mismo VPS. Su nginx publica `2053:443` y una Origin Rule de Cloudflare envía ese hostname a ese puerto (`deploy/DEPLOYMENT.md § Staging behind Cloudflare`).
 
 ## Stack
 
@@ -20,7 +20,8 @@ Staging: **https://stg.terracoreapp.co**, en el mismo VPS. Su nginx publica `205
 | Caché | Redis 7, el mismo de Celery en otra base de datos (`RedisCache` de Django): contadores de throttling comunes a todos los workers |
 | Scheduler | Celery Beat (`django_celery_beat`, tareas de billing: las diarias y `poll_pending_payments` cada 10 min) + `django-apscheduler` (`manage.py runscheduler`) |
 | Containers | Docker, Docker Compose |
-| CI/CD | GitHub Actions (pytest + pip-audit; deploy from the `terracore-vps` runner on the VPS) |
+| CI/CD | GitHub Actions (`ci.yml` with `gate`, `cd.yml`, `release.yml`; deploy from the `terracore-vps` runner on the VPS) |
+| Workspace | pnpm 11 + Turborepo (Node 24); api dependencies with uv (`api/uv.lock`) |
 
 ## Multitenancy
 
@@ -50,7 +51,7 @@ expone: el cliente lo lee en `GET /api/v1/billing/status/`.
 Los topes de usuarios y sedes viven en `core/plan_limits.py` (Semilla 5/1, Profesional 10/5,
 Enterprise sin tope); al superarlos la respuesta es `400` con `code: "plan_limit_reached"`,
 `resource` y `next_plan`, y `GET /billing/status/` los publica en `limits` junto con
-`tools_enabled`. El JWT dura 24 h (access) y 180 días (refresh con rotación y blacklist: cada refresh entrega uno nuevo de 180 días, sesión deslizante). The refresh token only travels as the HttpOnly cookie `tc_refresh` (`accounts/cookies.py`); a cookie-based `refresh/` or `logout/` needs the `X-TerraCore-Auth: 1` header (`docs/API.md § Refresh token cookie`).
+`tools_enabled`. El JWT dura 24 h (access) y 180 días (refresh con rotación y blacklist: cada refresh entrega uno nuevo de 180 días, sesión deslizante). The refresh token only travels as the HttpOnly cookie `tc_refresh` (`accounts/cookies.py`); a cookie-based `refresh/` or `logout/` needs the `X-TerraCore-Auth: 1` header (`api/docs/API.md § Refresh token cookie`).
 
 No existe un plan `trial`. Un tenant en prueba se gatea por el plan que está probando;
 que esté en prueba lo dicen `Tenant.trial_ends_at`/`billing_status`. Toda prueba tiene fecha
@@ -63,7 +64,7 @@ generó cada P&L.
 
 Hecho con la documentación de Wompi (docs.wompi.co, leída el 2026-11-12) y probado solo con HTTP
 mockeado: nada de esto ha corrido aún contra el sandbox (lista de pendientes en
-`docs/PRODUCTION_READINESS.md § 2`). Todo el HTTP vive en `billing/wompi_service.py`; qué se cobra
+`api/docs/PRODUCTION_READINESS.md § 2`). Todo el HTTP vive en `billing/wompi_service.py`; qué se cobra
 y qué le pasa al tenant, en `billing/services.py`.
 
 - **Tarjeta = fuente de pago.** Un token de tarjeta no se puede reusar, así que
@@ -91,7 +92,7 @@ y qué le pasa al tenant, en `billing/services.py`.
 - Nunca registres en el log llaves, secretos, tokens de tarjeta ni tokens de aceptación. Los tests
   no hablan con Wompi: `conftest.py` cierra la red de `billing.wompi_service`.
 
-Detalle en `docs/API.md § Billing` y `docs/DEPLOYMENT.md § Wompi payments`.
+Detalle en `api/docs/API.md § Billing` y `deploy/DEPLOYMENT.md § Wompi payments`.
 
 ## Datos de pago y solo lectura
 
@@ -108,7 +109,7 @@ Detalle en `docs/API.md § Billing` y `docs/DEPLOYMENT.md § Wompi payments`.
   prueba vencida y el tenant inactivo no. La excepción solo salta el middleware: el plan (Semilla
   no exporta), el rol y la aprobación los siguen decidiendo las vistas de `exports/`. No la
   amplíes a otra ruta ni a otro estado sin decisión de producto. Tabla por estado en
-  `docs/API.md § Exportar en solo lectura`.
+  `api/docs/API.md § Exportar en solo lectura`.
 
 ## Código de referido
 
@@ -119,7 +120,7 @@ desde `POST /auth/register/`, `POST /auth/google/` (solo cuenta nueva) y
 `POST /billing/referral/` (admin). No se pide al pagar: cada `Payment` copia el código
 del tenant al crearse (`Payment.referral_code`). `GET /billing/status/` expone
 `referral_code` y `referral_editable`, nunca el nombre del vendedor. Detalle en
-`docs/API.md § Código de referido`.
+`api/docs/API.md § Código de referido`.
 
 ## Sede obligatoria
 
@@ -133,10 +134,10 @@ mandarla, y no hay migración; lo que se rechaza es crear sin sede y quitarle la
 registro que ya la tiene. Los importes CSV aceptan `facility` en la raíz del cuerpo
 (`facilities.services.apply_import_facility`) para no repetirla en cada fila. Las vacunas
 (sede del animal) y los proveedores (sin sede) quedan fuera. Un modelo operativo nuevo con
-`facility` usa `PermittedFacilityField` y hereda la regla. En los tests, `backend/conftest.py`
+`facility` usa `PermittedFacilityField` y hereda la regla. En los tests, `api/conftest.py`
 añade la sede del tenant a las altas, importes y registros nuevos de `/sync/` que no la traen
 (como hace el cliente real); un test de la propia regla lo apaga con
-`pytestmark = pytest.mark.no_default_facility`. Detalle en `docs/API.md § Sede obligatoria`.
+`pytestmark = pytest.mark.no_default_facility`. Detalle en `api/docs/API.md § Sede obligatoria`.
 
 ## Alcance por sede en el pull de `/sync/`
 
@@ -147,7 +148,7 @@ a admin o dejar de serlo) no toca ninguna fila, así que el pull incremental no 
 dispositivo compara este valor con el de su último pull y, si cambió, pide todo de nuevo y quita lo
 que ya no le corresponde. Se calcula antes que las filas, a propósito: si el alcance cambia a mitad
 de la respuesta, lo anunciado es el anterior y el pull siguiente lo nota. Es solo informativo; lo que
-se lee lo sigue decidiendo `scope_to_permitted_facilities`. Detalle en `docs/API.md § GET /sync/`.
+se lee lo sigue decidiendo `scope_to_permitted_facilities`. Detalle en `api/docs/API.md § GET /sync/`.
 
 ## Correo de usuario
 
@@ -156,7 +157,7 @@ el dominio) y toda búsqueda por correo es insensible a mayúsculas (`User.objec
 `get_by_natural_key` para el login, que prefiere la coincidencia exacta): las cuentas
 anteriores, con mayúsculas en la parte local, siguen entrando sin migración. Una vista nueva
 que busque un usuario por correo usa `by_email`, no `filter(email=...)`. `forgot-password/`
-de una cuenta sin confirmar reenvía el código de confirmación. Detalle en `docs/API.md`.
+de una cuenta sin confirmar reenvía el código de confirmación. Detalle en `api/docs/API.md`.
 
 ## Perfil de usuario
 
@@ -175,7 +176,7 @@ mano en `/lw-console/` y revisar borra los archivos. `farm_name` de `/me/` es va
 alta con Google, apagada al guardar un nombre real; el nombre en sí puede ser cualquiera). Invitar un usuario es atómico: si el correo no sale (invitar o reenviar acceso), `400` con
 `invitation_email_failed` y no queda usuario ni token (timeout `INVITATION_EMAIL_TIMEOUT`, 5 s). `POST /auth/google/`
 devuelve además `profile` (userinfo + teléfono best-effort de la People API). Detalle en
-`docs/API.md`.
+`api/docs/API.md`.
 
 ## Importaciones masivas (CSV y Excel)
 
@@ -187,7 +188,7 @@ siempre: nada de validación de negocio en el parser. El encabezado usa los camp
 El tipo se decide por contenido (solo ZIP OOXML; `.xls` y `.xlsm` se rechazan), con topes de
 tamaño, descomprimido, filas y columnas, y `openpyxl` en `read_only` + `data_only` (no evalúa
 fórmulas). Un endpoint de import nuevo llama a `import_records`, no lee `request.data` a mano.
-Detalle en `docs/API.md § Importación desde Excel`.
+Detalle en `api/docs/API.md § Importación desde Excel`.
 
 ## WhatsApp (Cloud API de Meta)
 
@@ -204,7 +205,7 @@ webhook público `/notifications/whatsapp/webhook/` (reto con `WHATSAPP_WEBHOOK_
 `X-Hub-Signature-256` con `WHATSAPP_APP_SECRET`; sin ellos falla cerrado). Las mismas alertas salen
 también por Web Push a la PWA instalada (`notifications/webpush.py`, `WebPushSubscription`, tarea
 `send_webpush_notification`, `WEBPUSH_*`; `notify_admins` llama a `dispatch_webpush`). Detalle en
-`docs/API.md` y `docs/DEPLOYMENT.md § WhatsApp notifications`.
+`api/docs/API.md` y `deploy/DEPLOYMENT.md § WhatsApp notifications`.
 
 **Destinatarios por sede.** `notify_admins`, `activity.emit` y `_notify_tenant_admins` exigen
 `facility_id` (sin valor por defecto): la sede del registro del que habla el evento (`None` si no
@@ -263,7 +264,7 @@ contaba por su lado.
 
 Un uso nuevo de `django.core.cache` queda en Redis y hace que su endpoint dependa de él: no lo
 metas en un endpoint de negocio sin decidir qué pasa cuando Redis no responde. Detalle en
-`docs/DEPLOYMENT.md § Shared cache (throttle counters)`.
+`deploy/DEPLOYMENT.md § Shared cache (throttle counters)`.
 
 ## Costos obligatorios al crear
 
@@ -275,10 +276,10 @@ siguen nullable, no hay migración de datos y un registro anterior con `null` se
 (quitarle un costo que ya tiene se rechaza). Campos: cultivos `planting_cost` y `maintenance_cost`;
 animales `purchase_price` y `acquired_at`; insumos `unit_cost`; herramientas `purchase_cost` y
 `maintenance_cost`; salud `treatment_cost`; producción `cost` y `sale_price`. Un campo de costo nuevo
-usa esa clase. En los tests, `backend/conftest.py` añade `0` (o la fecha de hoy) a las altas, importes
+usa esa clase. En los tests, `api/conftest.py` añade `0` (o la fecha de hoy) a las altas, importes
 y registros nuevos de `/sync/` que no lo traen (también los obligatorios de sedes, usuarios y eventos de
 salud; el usuario que publica un evento sin cargo queda como Veterinario y responsable); un test de la
-propia regla lo apaga con `pytestmark = pytest.mark.no_default_costs`. Detalle en `docs/API.md § Costos obligatorios al crear`.
+propia regla lo apaga con `pytestmark = pytest.mark.no_default_costs`. Detalle en `api/docs/API.md § Costos obligatorios al crear`.
 
 ## Campos obligatorios al crear y cantidades decimales
 
@@ -288,13 +289,13 @@ importe y `/sync/`) menos las notas y los vínculos opcionales por diseño:
 serializer (solo para campos que el modelo deja opcionales). Misma regla que sede y costos: solo
 escritura nueva, un registro anterior con el campo vacío se edita sin mandarlo, el `0` vale, no hay
 migración de datos. La lista de campos y la de excepciones opcionales (con su motivo) está en
-`docs/API.md § Campos obligatorios al crear`; un campo nuevo de un módulo entra en la lista o se
+`api/docs/API.md § Campos obligatorios al crear`; un campo nuevo de un módulo entra en la lista o se
 documenta como excepción. Los tests usan los defaults de `conftest.py` (`no_default_costs` los apaga).
 
 Las cantidades de insumos y productos son `DecimalField(12, 3)` (0.5, 1.25): nunca `float` ni `int()`
 sobre una cantidad. `core/validators.py::parse_quantity` parsea las del body (`adjust-stock`,
 `decrease-stock`), y las de `supplies_used` (JSON) se leen con `Decimal(str(x))`. Detalle en
-`docs/API.md § Cantidades con decimales`.
+`api/docs/API.md § Cantidades con decimales`.
 
 ## Stock de un lote: alta, edición y borrado
 
@@ -317,7 +318,7 @@ por descontar), y si no, no cambia ni el lote ni ningún insumo; devolver nunca 
 no se le devuelve nada; las devoluciones son entradas "Producción registrada" sin `unit_cost` y, como el
 consumo, mueven `updated_at` del insumo y no su `version`. Un camino nuevo que cambie `supplies_used` o
 borre un lote pasa por `settle_batch_supplies`; el cliente nunca ajusta el stock de un lote a mano. No
-existe restaurar un lote borrado. Detalle en `docs/API.md § Editar y borrar: el stock sigue al lote`.
+existe restaurar un lote borrado. Detalle en `api/docs/API.md § Editar y borrar: el stock sigue al lote`.
 
 ## Producción: rama, origen y existencias
 
@@ -442,7 +443,7 @@ cambia una contraseña: `ResetPasswordView` y `ChangePasswordView`) y cada JWT l
 `reset-password/` no devuelve tokens. Un token sin el claim (anterior a este cambio) cuenta como `0`. Un camino
 nuevo que emita tokens pone el claim (`generate_tokens_for_user` ya lo hace) y uno nuevo que cambie una contraseña
 llama a `set_new_password`, nunca a `set_password` a secas. No lo cubre un cambio hecho desde `/lw-console/`.
-Detalle en `docs/API.md § Cambio de contraseña y sesiones`.
+Detalle en `api/docs/API.md § Cambio de contraseña y sesiones`.
 
 ## Aceptación de los Términos
 
@@ -460,12 +461,12 @@ solo lectura y de la cuenta inactiva. El resto de la API no se bloquea: el freno
 `must_change_password`. Un camino nuevo que cree cuentas de clientes pasa `**terms_acceptance_fields(now)` o deja
 la cuenta sin constancia a propósito (la invitación). En los tests, `conftest.py` añade `accept_terms` a
 `register/` y `google/` cuando no viene; un test de la propia regla lo apaga con
-`pytestmark = pytest.mark.no_default_terms`. Detalle en `docs/API.md § Aceptación de los Términos`.
+`pytestmark = pytest.mark.no_default_terms`. Detalle en `api/docs/API.md § Aceptación de los Términos`.
 
 ## Estructura de Apps
 
 ```
-backend/
+api/
   core/          # Tenant model, TenantMiddleware, TenantManager, permissions, audit (AuditEvent: append-only trail with IP, `log_action`), validators
   accounts/      # User, PasswordResetToken, EmailConfirmationToken, LoginLocation, VerificationRequest; auth + user management, foto de perfil (avatar.py), verificación (verification.py)
   animals/       # Animal, AnimalLocation (historial de ubicaciones)
@@ -481,113 +482,65 @@ backend/
   exports/       # flujo request/approve/reject/consume de exportación CSV, gated por plan; el Admin de Profesional o Enterprise exporta sin aprobación (services.self_approved_export)
   sync/          # sincronización offline: SYNC_MODELS en services.py (facilities, locations, animals, crops, supplies, tools, suppliers, production_batches, batch_movements, vaccine_records, purchases con items anidados, workers, sales, expenses, work_logs, payments, losses); un modelo nuevo con SyncFieldsMixin se registra ahí, con el rol, el plan y el recorte por sede de su ViewSet
   console/       # panel interno de solo lectura (ops)
-  commercial/    # internal commercial API for Lúmina OS (`/internal/commercial/v1/`, LW-STD-IPI, off unless INTERNAL_COMMERCIAL_API_ENABLED): signed service JWT, `/profile` built from the catalog records, outbox of account/subscription/payment events from Tenant and Payment signals (`QuerySet.update()` emits none), daily activity from AuditEvent, `seed_commercial_demo` (local and dev), `docker-compose.os.yml` joins the local OS network as `terracore-api`; docs/API.md § Internal commercial API
-  catalog/       # product catalog (pattern of mikairo-back ADR 0016/0017): public read `/api/v1/public/*` (product, features, plans, faqs, parameters; RFC 9457 errors, ETag) for landing, guide and app, and `/internal/catalog/v1/*` for Lúmina OS to edit it (off unless INTERNAL_CATALOG_API_ENABLED; same auth as commercial); contract in `contract/catalog/v1`; `seed_catalog` (copy from the landing, prices from `PLAN_AMOUNTS_CENTS`, limits from `core/plan_limits.py`)
+  commercial/    # internal commercial API for Lúmina OS (`/internal/commercial/v1/`, LW-STD-IPI, off unless INTERNAL_COMMERCIAL_API_ENABLED): signed service JWT, `/profile` built from the catalog records, outbox of account/subscription/payment events from Tenant and Payment signals (`QuerySet.update()` emits none), daily activity from AuditEvent, `seed_commercial_demo` (local and dev), `compose.os.yml` joins the local OS network as `terracore-api`; api/docs/API.md § Internal commercial API
+  catalog/       # product catalog (pattern of mikairo-back ADR 0016/0017): public read `/api/v1/public/*` (product, features, plans, faqs, parameters; RFC 9457 errors, ETag) for landing, guide and app, and `/internal/catalog/v1/*` for Lúmina OS to edit it (off unless INTERNAL_CATALOG_API_ENABLED; same auth as commercial); contract in `api/contract/catalog/v1`; `seed_catalog` (copy from the landing, prices from `PLAN_AMOUNTS_CENTS`, limits from `core/plan_limits.py`)
 ```
 
 ## Estructura del Repositorio
 
+Monorepo (`docs/engineering-standard/monorepo-standard.md` in `lumina-w/engineering-standards`). Components join
+as they are imported: `api/`, `web/`, `ui/`, `page/`, `docs/` and `deploy/`
+(`api/docs/roadmap.md § Monorepo migration`).
+
 ```
 terracore-back/
-  backend/           # proyecto Django — ver "Estructura de Apps" abajo
-  docs/               # API.md (contrato de respuesta y endpoints), DEPLOYMENT.md (VPS Hostinger), PRODUCTION_READINESS.md (checklist para abrir producción), roadmap.md (pendientes)
-  CONTRIBUTING.md     # branches, commits and checks (the "Branches and commits" section is copied from engineering-standards)
-  renovate.json       # Renovate: engineering-standards preset + pip-compile + repo-specific version caps
-  ops/                # backup-pg.sh, backup-media.sh, backup-all.sh, restore-pg.sh, install-cron.sh
-  deploy.sh           # production deploy script, run by deploy/runner/terracore-deploy from the `deploy` job of .github/workflows/cd-production.yml (deploy-stg.sh is the staging one, run by cd-staging.yml)
-  deploy/runner/      # terracore-deploy (CD entry point the terracore-vps runner runs as deploy through sudo) and its sudoers rule; tests in deploy/tests/runner/
-  .github/workflows/  # ci.yml (PRs only: lint+test+docker build+gitleaks, no deploy), cd-staging.yml / cd-production.yml (push to stg / main: image job that builds, scans and pushes the backend image to GHCR, then deploy by digest from the terracore-vps runner), deploy-on-dispatch.yml (repository_dispatch from terracore-front, plus workflow_dispatch to re-apply a digest by hand), security.yml (pip-audit + bandit), codeql.yml, validate-pr-base.yml, claude.yml (runs Claude on an issue labeled `dev-ft-ready`), claude-code-review.yml (caller of `lumina-w/agents` `shared-claude-code-review.yml@v5`: Claude reviews every PR with inline comments; not a required check), commit-lint.yml (commitlint on every push, rules in `.commitlintrc.json`), pr-title.yml (PR title against the same `.commitlintrc.json`), promote-dev-to-stg.yml (daily `dev -> stg` promotion PR, merged once the required checks pass, as the `lumina-w-automerge` App), delete-merged-branches.yml and automerge-dev.yml (thin callers of the shared `lumina-w/engineering-standards` workflows at `@v1.0.1`: every 12h delete branches of PRs merged into `dev`; arm merge-commit auto-merge, never squash, on every non-draft PR into `dev` except Dependabot's, as the `lumina-w-automerge` App; required checks still gate the merge)
+  api/                # Django project (see "Estructura de Apps"): Dockerfile (uv, repo-root context) + Dockerfile.dockerignore, pyproject.toml + uv.lock (only lockfile), .python-version, openapi.yaml (committed, CI checks drift), contract/ (vendored catalog contract), package.json (wrapper: every script runs in the api container), CHANGELOG.md
+  api/docs/           # API.md (response contract and endpoints), PRODUCTION_READINESS.md, roadmap.md (pending work)
+  web/                # React 19 + Vite PWA (imported from terracore-front): its own CLAUDE.md, docs/, Dockerfile (repo-root context) + Dockerfile.dockerignore, nginx.conf, CHANGELOG.md; dev server on 5176, proxy to the api on 8003
+  ui/                 # `@terracore/ui` (private workspace package, never published): generic React components (src/atoms, src/molecules), `cn`, the Tailwind v4 theme (`@terracore/ui/theme.css`) and the design specs; web consumes the sources with `workspace:^`; Storybook on 6019; see ui/README.md
+  page/               # Astro landing (imported from terracore-page), Vercel project with Root Directory `page`; dev server on 4323; its own CLAUDE.md
+  docs/               # Astro user guide (imported from terracore-docs, public content only), Vercel project with Root Directory `docs`; dev server on 4404; its own AGENTS.md / CLAUDE.md. The api docs are in api/docs/, not here
+  deploy/             # deploy.sh / deploy-stg.sh, docker-compose.prod.yml / docker-compose.stg.yml, nginx/ + Dockerfile.nginx, ops/ (backups, restore, install-cron.sh), runner/ (terracore-deploy entry point + sudoers), tests/runner/, DEPLOYMENT.md, .env.stg.example
+  compose.yml         # local stack only: db, api, redis, worker (ports from rules/environments.json: api 8003, db 55430, redis 55431)
+  compose.os.yml      # joins the local Lúmina OS network as `terracore-api`
+  .env.example        # copy to .env.local (local) or deploy/.env (production)
+  package.json, pnpm-workspace.yaml, pnpm-lock.yaml, turbo.json, lefthook.yml, .nvmrc, scripts/   # workspace root: pnpm 11, Node 24, Turborepo; scripts/api-container.sh runs a command in the api service
+  CONTRIBUTING.md     # branches, commits and checks
+  renovate.json       # engineering-standards preset + python image digest manager + repo-specific version caps
+  .github/workflows/  # ci.yml (PRs: `changes` + `api / lint and tests` + `api / production image` + `web / verify` + `web / production image` + `ui / verify` + `page / verify` + `docs / verify` + `workspace / audit` + `deploy / scripts` + gitleaks + `gate`), cd.yml (push to stg / main: build, Trivy, push ghcr.io/lumina-w/terracore-api and terracore-web, deploy both by digest from the terracore-vps runner), release.yml (component tags `api-vX.Y.Z`, `web-vX.Y.Z`, `ui-vX.Y.Z`, `page-vX.Y.Z`, `docs-vX.Y.Z`), security.yml (pip-audit on uv.lock + bandit), codeql.yml, claude.yml / qa.yml / claude-code-review.yml (agents), and the shared flow callers (validate-pr-base, commit-lint, pr-title, promote-dev-to-stg, automerge-dev, delete-merged-branches, update-behind-prs) pinned to `lumina-w/engineering-standards@v3.1.1`
 ```
 
-## Deploy — Environments, llaves SSH y el runner self-hosted
+## Deploy: Environments and the self-hosted runner
 
-Los tres workflows que entran al VPS (`cd-staging.yml`, `cd-production.yml`,
-`deploy-on-dispatch.yml`) atan su job de deploy a un GitHub Environment, así que sus
-secrets/vars y sus reglas de protección aplican al job y cada deploy queda registrado en el
-Environment correspondiente.
-
-| Workflow | Job con `environment:` | Environment | Llave SSH | Runner |
-|---|---|---|---|---|
-| `cd-staging.yml` | `deploy` | `staging` | ninguna | `[terracore-vps]` |
-| `cd-production.yml` | `deploy` | `production` | ninguna | `[terracore-vps]` |
-| `deploy-on-dispatch.yml` | `deploy` | `${{ needs.validate.outputs.environment }}` | ninguna | `[terracore-vps]` |
-
-`deploy-on-dispatch.yml` corre en un runner self-hosted registrado en el propio VPS
-(usuario de sistema `gh-runner`, en el grupo `docker`) en vez de en un runner hosted de
-GitHub por SSH: el datacenter de Hostinger descarta el tráfico SSH entrante desde rangos de
-IP de proveedores cloud (Azure, donde corren los runners hosted), sin ninguna regla visible
-ni en el firewall del propio VPS ni en el panel de Hostinger — así que un runner hosted nunca
-lograba conectar (`dial tcp ...: i/o timeout`, reproducible al 100%). El runner self-hosted
-solo necesita salida hacia github.com, no conexión entrante, así que evita el problema por
-completo. Since 2026-12-04 `terracore-vps` is an organization-level runner in the runner group
-`terracore-deploy` (systemd unit `actions.runner.lumina-w.terracore-vps.service`, same user and
-directory, `/home/gh-runner/actions-runner`), which admits only `deploy-on-dispatch.yml` on `dev`,
-`stg` and `main`, `cd-staging.yml` on `stg` and `cd-production.yml` on `main`: see
-`docs/runner-standard.md` in `lumina-w/engineering-standards`.
-The `deploy` job of `cd-staging.yml`/`cd-production.yml` runs there too, but `gh-runner` cannot
-write the checkouts (they belong to `deploy`): it runs only
-`sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <sha> <digest>`
+`cd.yml` runs on push to `stg` and `main` (and by hand). When `api/`, `web/`, `ui/`, `deploy/` or the
+workspace root changed it builds both images in the same run: `api-publish` builds the `runtime`
+stage of `api/Dockerfile` and `web-publish` builds `web/Dockerfile`, both with the repository root as
+context; each scans with Trivy and pushes `ghcr.io/lumina-w/terracore-api` /
+`ghcr.io/lumina-w/terracore-web` (tag `<branch>-<sha>`). `api-publish` has no `environment:` (the
+build uses no secrets); `web-publish` is bound to the GitHub Environment of the branch because the
+bundle bakes in the four `VITE_*` secrets. The `deploy` job is bound to the same Environment
+(`staging` for `stg`, `production` for `main`) and runs on `[terracore-vps]`, where it runs only
+`sudo -n -u deploy /usr/local/sbin/terracore-deploy <stg|prod> <sha> <api digest> <web digest>`
 (`deploy/runner/terracore-deploy`, allowed by `deploy/runner/sudoers`). The entry point refuses a
-commit that is not on `origin/stg` / `origin/main`, resets the checkout to it and runs
-`deploy-stg.sh` / `deploy.sh` with the digest. Install steps in `docs/DEPLOYMENT.md § Deploy runner`.
-Their `test` and `image` jobs stay on `ubuntu-latest`.
+commit that is not on `origin/stg` / `origin/main`, resets the checkout (`/opt/terracore/staging`,
+`/opt/terracore/production`) to it and runs `deploy/deploy-stg.sh` / `deploy/deploy.sh` with the api
+digest and `web=<web digest>`. The scripts pull the images, migrate, and only then record the
+digests in `BACK_IMAGE_TAG_STG` / `FRONT_IMAGE_TAG_STG` (`deploy/.env.stg`) or `BACK_IMAGE_TAG` /
+`FRONT_IMAGE_TAG` (`deploy/.env`); the VPS builds nothing. The env files lived in `backend/` before
+the monorepo layout: the scripts move them once. Install steps in `deploy/DEPLOYMENT.md § Deploy
+runner`. There is no separate front deploy: `deploy-on-dispatch.yml` and the `repository_dispatch`
+from terracore-front are gone.
 
-**`gh-runner` en el grupo `docker` equivale a acceso root sobre el VPS** (Docker no aísla al
-usuario que puede hablarle sin sudo). Por eso el runner `terracore-vps` va **solo** en los jobs
-`deploy` de `deploy-on-dispatch.yml` (que únicamente dispara el propio `repository_dispatch`
-de terracore-front o un `workflow_dispatch` manual de alguien con acceso de escritura a este
-repo) y de `cd-staging.yml`/`cd-production.yml` (push a `stg`/`main`). Nunca lo pongas en `ci.yml` ni en ningún job que corra sobre `pull_request`: un PR
-externo con ese runner ganaría control del VPS de producción.
+`terracore-vps` is an organization-level runner in the runner group `terracore-deploy` on the
+production VPS (user `gh-runner`, in the `docker` group, which **equals root on the VPS**). The
+group admits only the allowlisted workflows of this repo on `stg` and `main`
+(`docs/runner-standard.md` in `lumina-w/engineering-standards`). Never put that label on `ci.yml`
+or on any job that runs for `pull_request`: an outside PR on that runner would control production.
+No workflow uses SSH.
 
-No workflow uses SSH anymore. The repo secrets `HOSTINGER_SSH_KEY_STG` and `HOSTINGER_SSH_KEY`
-are unused and wait for the owner to delete them, with their keys in
-`~deploy/.ssh/authorized_keys`, once a staging and a production deploy have gone through the runner.
-
-`deploy-on-dispatch.yml` está partido en dos jobs porque `environment:` no admite
-expresiones que dependan de pasos del propio job — el valor tiene que venir de `needs`:
-
-- `validate` — valida `client_payload.environment` (solo `stg` o `main`) y
-  `client_payload.image_digest` (`sha256:` + 64 hex en minúscula), y expone
-  `outputs.environment` con el nombre del GitHub Environment: `stg` → `staging`,
-  `main` → `production`. Los nombres internos que manda el front (`stg`/`main`, sus
-  propias ramas) no son los nombres de los Environments de este repo.
-- `deploy` — `needs: validate`, `environment: ${{ needs.validate.outputs.environment }}`,
-  y hace el `docker compose up` directamente en el VPS (sin SSH), seguido de
-  `nginx -t && nginx -s reload` en el contenedor nginx: nginx resuelve `web` y `front`
-  una sola vez al cargar su config, y sin la recarga sigue enviando tráfico a la IP vieja
-  del contenedor recreado (502). Conserva el mismo
-  `concurrency` group que el job `deploy` de `cd-staging.yml`/`cd-production.yml`, para que
-  un dispatch del front y un push directo a `stg`/`main` nunca corran a la vez contra la
-  misma ruta del VPS.
-
-`ci.yml` no despliega ni publica imagen, solo hace un build de comprobación, así que no hay
-Environment ni llave SSH que declarar ahí. La imagen del backend la construye, escanea (Trivy)
-y publica en GHCR el job `image` de `cd-staging.yml` / `cd-production.yml` (tag `stg-<sha>` /
-`main-<sha>`), sin `environment:` porque el build no usa secrets. El job `deploy` baja esa imagen
-en el VPS por digest: `terracore-deploy` corre `deploy-stg.sh <digest>` / `deploy.sh <digest>`, con el checkout
-fijado al commit del build (`DEPLOY_SHA`). Los scripts registran el digest en
-`BACK_IMAGE_TAG_STG` (`.env.stg`) / `BACK_IMAGE_TAG` (`.env`) solo después de migrar, y el VPS
-ya no construye la imagen de la app (solo nginx). El usuario `deploy` del VPS necesita
-`docker login ghcr.io` con un token de solo lectura de paquetes.
-`gh-runner` no guarda ningún login: `deploy-on-dispatch.yml` entra a GHCR con el
-`GITHUB_TOKEN` del job (`packages: read`) en un `DOCKER_CONFIG` temporal y lo borra al final, así
-que el paquete `terracore-front` tiene que dar acceso Read a los Actions de `terracore-back`.
-El check `ci / Docker build (backend)` construye `web` y `nginx` con `backend/docker-compose.ci.yml`
-(solo CI, inputs `compose-file` / `compose-services` de `ci.yml`): los compose de stg y prod ya no
-tienen `build:` y ni siquiera cargan sin `BACK_IMAGE_TAG`.
-
-## CI runner: GitHub-hosted `ubuntu-latest`
-
-Los jobs de CI y automatización de este repo (y de todos los repos de apps, `*-back` y `*-front`)
-corren en runners de GitHub `ubuntu-latest`. Los workflows compartidos de `lumina-w/engineering-standards` lo
-reciben con `runner-label: ubuntu-latest`. Solo los repos `*-docs` y `*-page` siguen en el runner
-efímero de la org `[self-hosted, build, lumina-w]`, que corre un job a la vez para toda la org:
-un job de app ahí haría fila detrás de ellos (y se bloquea cuando un job espera checks que
-necesitan el mismo runner).
-
-The only exception is the `deploy` job of `deploy-on-dispatch.yml`, `cd-staging.yml` and
-`cd-production.yml`, which runs on `terracore-vps` (the production VPS runner) because it deploys
-on that VPS; every other job of those workflows runs on `ubuntu-latest`.
+`ci.yml` neither deploys nor publishes: `api / production image` and `web / production image` are check builds. Every other job
+of every workflow runs on GitHub-hosted `ubuntu-latest` (the shared workflows get
+`runner-label: ubuntu-latest`).
 
 ## Convención de Branches
 
@@ -603,24 +556,21 @@ válida. Cambiarla a `main` volvería a abrirlos contra `main`, donde `validate-
 rechaza porque el head no es `stg`.
 
 Las dependencias las actualiza Renovate con `renovate.json` (raíz): el preset de
-`lumina-w/engineering-standards` más el manager `pip-compile` sobre
-`backend/requirements/{base,dev}.txt` (recompila con hashes desde el comando del encabezado) y
-los topes del repo: Django `<6.1` (django-celery-beat 2.9.0), `redis` `<9` (kombu) y sin subir
-mayor ni menor de la imagen `python`. Un tope nuevo va en `packageRules` con su motivo.
+`lumina-w/engineering-standards`, que mantiene `api/uv.lock` y `pnpm-lock.yaml`, más un manager
+propio para el digest de la imagen `python` de `api/Dockerfile` y los topes del repo: Django `<6.1`
+(django-celery-beat 2.9.0), `redis` `<9` (kombu) y sin subir mayor ni menor de la imagen `python`.
+Un tope nuevo va en `packageRules` con su motivo.
 
 Branch protection (GitHub settings, not in the repo) on `dev`, `stg` and `main`: PR required
-(0 approvals), `enforce_admins` on, no force-push, no deletion. Required checks on all three:
-`validate-base / PR base must follow dev -> stg -> main`, `ci / Lint & test (pytest)`, `ci / Docker build (backend)`,
-`ci / gate`, `gitleaks / Secret scan (gitleaks)`. Since `ci.yml`'s `ci` job calls
-`lumina-w/engineering-standards`' `shared-ci-django.yml`, its checks report as `ci / <job name>`, not bare
-`<job name>`; a required-checks list still carrying the pre-migration bare names never
-resolves. `gate` needs every job in that reusable workflow, so it is the one to actually mark
-required once `lumina-w/engineering-standards`' repo-sync workflow manages this list (see `rules/flow.json` in
-`@lumina-w/dev-standards`); the two others are kept required here in the meantime, since that
-workflow does not exist yet. "Up to date before merging" is on only for `dev`. `pr-title / PR title (Conventional Commits)` from `pr-title.yml` is meant to join that list once it has run on a PR. CodeQL, bandit and
-pip-audit are informational and never required. Since `ci.yml` sets `test-image-target: dev`,
-lint and tests run in `ci / Lint & test (in image)` and `ci / Lint & test (pytest)` reports as
-skipped; `ci / gate` covers both. The CD workflows no longer run pytest.
+(0 approvals), `enforce_admins` on, no force-push, no deletion. `ci.yml` reports `changes`,
+`api / lint and tests`, `api / production image`, `web / verify`, `web / production image`,
+`ui / verify`, `page / verify`, `docs / verify`, `workspace / audit`, `deploy / scripts`, `gitleaks / Secret scan (gitleaks)` and `gate`. `gate` needs all of them and fails when one failed
+or was cancelled, while a component job skipped because its folder did not change passes: it is the
+one check of `ci.yml` to require, next to `validate-base / PR base must follow dev -> stg -> main`.
+The required list still names the checks of the old `shared-ci-django` caller
+(`ci / Lint & test (pytest)`, `ci / Docker build (backend)`, `ci / gate`), which no longer exist:
+the owner switches it to `gate` when the monorepo PR is opened. "Up to date before merging" is on
+only for `dev`. CodeQL, bandit and pip-audit are informational and never required.
 
 Since nobody can push to `dev`, bring `stg`/`main` back into `dev` through a temporary branch
 cut from `dev` with them merged in, opened as a PR against `dev`.
@@ -643,29 +593,41 @@ es un estado conocido y aceptado, no lo "arregles" fusionando o reseteando ramas
 
 ## Migraciones
 
-- Viven en `backend/<app>/migrations/`, una carpeta por app Django.
-- Se generan con `python manage.py makemigrations <app>` y deben llevar nombre descriptivo
-  (no dejar el autogenerado `0007_auto_...`).
+- Viven en `api/<app>/migrations/`, una carpeta por app Django.
+- Se generan con `pnpm run db:makemigrations` (o `pnpm run api:manage makemigrations <app>`) y deben
+  llevar nombre descriptivo (no dejar el autogenerado `0007_auto_...`).
 - CI corre `makemigrations --check --dry-run`: un PR que cambia modelos sin generar la
   migración correspondiente falla el build.
-- `deploy.sh` corre `manage.py migrate --no-input` contra producción automáticamente en cada
-  deploy a `main` — no hay paso manual aparte.
+- `deploy/deploy.sh` corre `manage.py migrate --no-input` contra producción automáticamente en cada
+  deploy a `main`: no hay paso manual aparte.
 
-## Comandos (desde `backend/`, con el venv activo)
+## Comandos (desde la raíz del repo)
+
+Nothing installs on the workstation except Node 24, pnpm 11 and Docker: Python, uv and every api
+tool live in the `dev` stage of `api/Dockerfile`, and the root scripts run them in the api
+container (`scripts/api-container.sh`, which needs `.env.local`, a copy of `.env.example`).
+`pnpm run help` lists every script.
 
 | Qué | Comando |
 |---|---|
-| Tests | `make test` (equivale a `python3 -m pytest --tb=short -q`) |
-| Lint | `ruff check .` (desde la raíz del repo, no desde `backend/`) |
-| Formato | `black --check .` (desde la raíz del repo) — `black .` para aplicar |
-| Django system check | `python manage.py check` (equivale a `make check`) |
-| Migraciones pendientes | `python manage.py makemigrations --check --dry-run` |
-| Dev server | `make dev` |
-| Auditoría de dependencias | `pip-audit --requirement requirements/base.txt --strict` |
-| Lockfiles | `pip-compile --allow-unsafe --generate-hashes --strip-extras --output-file=base.txt base.in` (y lo mismo con `dev.in` → `dev.txt`), desde `backend/requirements/` con Python 3.14 |
+| Primera vez | `cp .env.example .env.local && pnpm run setup` (run it again after a `pyproject.toml` / `uv.lock` change) |
+| Stack local | `pnpm run dev:stack` (api on 8003, PostgreSQL on 55430, Redis on 55431); `pnpm run infra:up` for the services only |
+| Tests | `pnpm test` (`python -m pytest --ds=config.settings.test` in the container; about 23 minutes) |
+| Un test | `bash scripts/api-container.sh --db -- python -m pytest --ds=config.settings.test tests/test_x.py -q` |
+| Lint | `pnpm run lint` (`ruff check .` + `manage.py check`, from `api/`) |
+| Formato | `pnpm run format:check` (`black --check .`); `pnpm run format` para aplicar |
+| Migraciones pendientes | `pnpm run db:check` |
+| Comando de Django | `pnpm run api:manage <command>` |
+| OpenAPI | `pnpm run api:openapi` regenerates `api/openapi.yaml`; `pnpm run api:openapi:check` fails on drift (CI runs the same check) |
+| Auditoría de dependencias | `pnpm run audit` |
+| Dependencias de Python | edit `api/pyproject.toml`, then `pnpm --filter api run deps:lock` |
+| Web | `pnpm --filter web run dev` (5176) and `lint`, `format:check`, `typecheck`, `test`, `build`; details in `web/CLAUDE.md` |
+| UI | `pnpm --filter @terracore/ui run dev` (Storybook, 6019) and `lint`, `format:check`, `typecheck`, `test`, `storybook:build`; a change in `ui/` also runs the web checks |
+| Page / Docs | `pnpm --filter page run dev` (4323), `pnpm --filter docs run dev` (4404); same scripts plus `test:e2e` (Playwright) |
+| Scripts de deploy | `bash deploy/tests/runner/terracore-deploy.test.sh` |
 
-No hay typecheck configurado (sin mypy/django-stubs en `requirements/`) — `ruff` + el
-Django system check cubren ese rol. No inventes un paso de typecheck que no existe.
+No hay typecheck configurado (sin mypy/django-stubs): `ruff` + el Django system check cubren ese
+rol. No inventes un paso de typecheck que no existe.
 
 ## Convenciones de Código
 
@@ -679,7 +641,7 @@ Django system check cubren ese rol. No inventes un paso de typecheck que no exis
 ## Contrato de Errores — Reglas Críticas
 
 Handler global: `core/exception_handler.py` (registrado en `REST_FRAMEWORK["EXCEPTION_HANDLER"]`).
-Documentación completa del contrato: `docs/API.md § Response Format`.
+Documentación completa del contrato: `api/docs/API.md § Response Format`.
 
 **Clave raíz siempre `detail` (string):**
 ```python
@@ -695,7 +657,7 @@ return Response({"errors": {"detail": "..."}})    # anidado
 
 **Serializers anidados con `many=True`**: desde DRF 3.18 sus errores salen como objeto indexado
 por la posición del elemento inválido (`{"items": {"1": {"unit_cost": [...]}}}`), no como array de
-strings. Es la única excepción a `campo -> [mensajes]`; está documentada en `docs/API.md § Caso 2b`.
+strings. Es la única excepción a `campo -> [mensajes]`; está documentada en `api/docs/API.md § Caso 2b`.
 No fijes `LIST_SERIALIZER_ERRORS_AS_DICT = False` para revertirlo: queda deprecado y DRF lo elimina en 3.20.
 
 **Contexto adicional al mismo nivel que `detail`** (no anidado):
@@ -711,7 +673,7 @@ return Response({"detail": "Stock insuficiente.", "available": 5.0, "requested":
 
 **Restricción de plan**: `ModuleNotAvailableError` (`core/permissions.py`) sale como `403` con el
 motivo en `detail` y, al mismo nivel, `code: "module_not_available"`, `current_plan`,
-`required_plan` y `upgrade_url` (`docs/API.md § Caso 4`). No le pases un `detail` de tipo dict a
+`required_plan` y `upgrade_url` (`api/docs/API.md § Caso 4`). No le pases un `detail` de tipo dict a
 una excepción de DRF: el handler lo lee como errores de campo.
 
 **Textos de la librería**: el handler reemplaza por clase de excepción los mensajes por defecto de
@@ -719,7 +681,7 @@ DRF, simplejwt y Django (404 de `get_object_or_404`, 401, 403, 405, 406, 415, 42
 ilegible), que llegaban en inglés o en el español de sus catálogos (`_LIBRARY_MESSAGES`,
 `_DEFAULT_MESSAGES`); conserva el código HTTP y cabeceras como `Retry-After`. Un mensaje propio
 (`raise NotFound("El lote no existe o ya fue eliminado.")`) se respeta. No traduzcas esos textos
-vista por vista: una clase nueva de DRF se añade a esas tablas (`docs/API.md § Caso 6`).
+vista por vista: una clase nueva de DRF se añade a esas tablas (`api/docs/API.md § Caso 6`).
 
 **Fuera de DRF**: `handler404` y `handler500` (`config/urls.py` → `core.exception_handler`)
 responden con el contrato bajo `/api/` (ruta que no existe, error en un middleware o en una vista
@@ -760,8 +722,8 @@ de Django) y dejan la página HTML de Django en `/lw-console/` y `/console/`. So
 ## Comandos permitidos sin confirmación
 
 Lectura y verificación local: `git status`, `git log`, `git diff`, `git branch -a`,
-`make test`, `make check`, `ruff check .`, `black --check .`,
-`python manage.py makemigrations --check --dry-run`, `python manage.py check`.
+`pnpm test`, `pnpm run lint`, `pnpm run format:check`, `pnpm run db:check`,
+`pnpm run api:openapi:check`.
 
 ## Nunca Hacer
 
@@ -769,21 +731,21 @@ Lectura y verificación local: `git status`, `git log`, `git diff`, `git branch 
   `feature/`, `fix/`, `chore/`). El merge a `dev` lo hace `automerge-dev.yml` cuando los checks
   requeridos pasan; a `stg` y `main` lo hace la usuaria a mano, nunca Claude
 - Tocar `.env`, secretos, `HOSTINGER_SSH_KEY`, `HOSTINGER_SSH_KEY_STG` u otro valor de `secrets.*` de GitHub Actions
-- Ejecutar `deploy.sh` o disparar el job `deploy` de `ci.yml` fuera de push a `main`
-- Correr `restore-pg.sh` u otro comando destructivo de `ops/` contra una base que no sea local
+- Ejecutar `deploy/deploy.sh` o disparar el job `deploy` de `cd.yml` fuera de push a `stg` / `main`
+- Correr `restore-pg.sh` u otro comando destructivo de `deploy/ops/` contra una base que no sea local
 - Modificar modelos sin migración
 - Eliminar campos existentes sin instrucción explícita
 - Cambiar la estrategia de multitenancy
-- Instalar dependencias sin declararlas en `backend/requirements/base.in` (runtime) o `dev.in`
-  (tests y tooling) y recompilar los lockfiles con hashes (`base.txt`, `dev.txt`)
+- Instalar dependencias sin declararlas en `api/pyproject.toml` (`dependencies` para runtime,
+  el grupo `dev` para tests y tooling) y regenerar `api/uv.lock` (`pnpm --filter api run deps:lock`)
 - Escribir lógica de negocio en views ni en serializers
 - Crear endpoints que omitan el filtro de `tenant_id`
 
 ## Criterios de Tarea Terminada
 
-- `ruff check .` y `black --check .` sin hallazgos, corridos desde la raíz del repo
-- `make test` (pytest) en verde
-- `python manage.py makemigrations --check --dry-run` sin cambios pendientes si se tocaron modelos
-- `python manage.py check` sin errores
+- `pnpm run lint` (`ruff check .` + `manage.py check`) y `pnpm run format:check` (`black --check .`) sin hallazgos
+- `pnpm test` (pytest) en verde
+- `pnpm run db:check` sin cambios pendientes si se tocaron modelos
+- `pnpm run api:openapi:check` sin diferencias si se tocaron endpoints o serializers
 - Si el cambio toca dependencias, migraciones, modelos, endpoints, rutas, variables de entorno,
-  comandos o CI: este `CLAUDE.md` y `docs/API.md`/`docs/DEPLOYMENT.md` reflejan el cambio
+  comandos o CI: este `CLAUDE.md` y `api/docs/API.md`/`deploy/DEPLOYMENT.md` reflejan el cambio

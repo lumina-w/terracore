@@ -1,0 +1,37 @@
+---
+/**
+ * Astro port of `ModalLayer` from the app: centered dimmed backdrop with
+ * scale-in / shrink-out motion and click-outside dismissal.
+ */
+interface Props {
+  id?: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<div id={id} class:list={['tc-modal-layer', className]} data-modal-layer hidden>
+  <slot />
+</div>
+
+<style>
+  .tc-modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--scrim-frame);
+    backdrop-filter: blur(2px);
+  }
+  .tc-modal-layer[hidden] {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .tc-modal-layer {
+      padding: 24px;
+    }
+  }
+</style>

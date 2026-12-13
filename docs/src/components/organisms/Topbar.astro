@@ -1,0 +1,200 @@
+---
+import Icon from '@atoms/Icon.astro';
+import IconButton from '@atoms/IconButton.astro';
+import Button from '@atoms/Button.astro';
+import Tooltip from '@atoms/Tooltip.astro';
+import { APP_URL } from '@utils/constants';
+
+// 64 px white bar: collapse toggle, breadcrumb, global search, help.
+interface Props {
+  group?: string;
+  groupHref?: string;
+  title: string;
+}
+const { group, groupHref, title } = Astro.props;
+const onEmpezar = group === 'Empezar';
+const onReferencia = group === 'Referencia';
+---
+
+<header class="topbar">
+  <div class="left">
+    <span class="when-open">
+      <Tooltip tip="Ocultar menú" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="panel-left-close"
+          iconSize={20}
+          label="Ocultar menú"
+          data-sidebar-toggle
+        />
+      </Tooltip>
+    </span>
+    <span class="when-collapsed">
+      <Tooltip tip="Mostrar menú" side="bottom" always hoverOnly>
+        <IconButton
+          variant="ghost"
+          size="lg"
+          icon="panel-left-open"
+          iconSize={20}
+          label="Mostrar menú"
+          data-sidebar-toggle
+        />
+      </Tooltip>
+    </span>
+    <nav class="crumbs" aria-label="Ruta de navegación" data-tour-target="breadcrumbs">
+      <a class="crumb-link" href="/">Guía de TerraCore</a>
+      {
+        group && (
+          <>
+            <span class="sep">
+              <Icon name="chevron-right" size={14} />
+            </span>
+            {groupHref ? (
+              <a class="crumb-link" href={groupHref}>
+                {group}
+              </a>
+            ) : (
+              <span class="crumb-muted">{group}</span>
+            )}
+          </>
+        )
+      }
+      <span class="sep"><Icon name="chevron-right" size={14} /></span>
+      <span class="crumb-current" aria-current="page">{title}</span>
+    </nav>
+  </div>
+  <div class="right">
+    <Tooltip tip="Buscar en la guía (Ctrl+K / ⌘K)" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="search"
+        iconSize={18}
+        label="Buscar en la guía"
+        data-search-trigger
+        data-tour-target="search-desktop"
+      />
+    </Tooltip>
+    <Tooltip tip="Guía sin conexión e instalar" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="cloud-download"
+        iconSize={18}
+        label="Guía sin conexión"
+        class="offline-trigger"
+        data-offline-trigger
+      />
+    </Tooltip>
+    <Tooltip tip="Iniciar tour" side="bottom" always hoverOnly>
+      <IconButton
+        variant="ghost"
+        size="lg"
+        icon="circle-help"
+        iconSize={18}
+        label="Iniciar tour"
+        data-tour-open
+        data-tour-target="tour-help-desktop"
+      />
+    </Tooltip>
+    <Tooltip tip="Ya estás en Referencia" side="bottom" always={onReferencia} hoverOnly>
+      <Button
+        href={onReferencia ? undefined : '/referencia/'}
+        variant="outline"
+        icon="book-open"
+        size="md"
+        disabled={onReferencia}
+      >
+        Referencia
+      </Button>
+    </Tooltip>
+    <Tooltip tip="Ya estás en Empezar" side="bottom" always={onEmpezar} hoverOnly>
+      <Button
+        href={onEmpezar ? undefined : '/empezar/'}
+        variant="secondary"
+        icon="rocket"
+        size="md"
+        disabled={onEmpezar}
+      >
+        Empezar
+      </Button>
+    </Tooltip>
+    <Button href={APP_URL} icon="log-in" size="md">Abrir TerraCore</Button>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    display: none;
+    height: var(--layout-topbar);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 28px 0 16px;
+    background: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  @media (min-width: 1000px) {
+    .topbar {
+      display: flex;
+    }
+  }
+  .left,
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .when-open {
+    display: inline-flex;
+    align-items: center;
+  }
+  .when-collapsed {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .when-open {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) .when-collapsed {
+    display: inline-flex;
+    align-items: center;
+  }
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    line-height: 1;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .crumb-muted,
+  .crumb-link {
+    color: var(--color-muted-foreground);
+  }
+  .crumb-link {
+    text-decoration: none;
+    transition: color 120ms var(--ease-standard);
+  }
+  .crumb-link:hover {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .crumb-current {
+    font-weight: var(--weight-semibold);
+    color: var(--color-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sep {
+    display: flex;
+    color: var(--color-breadcrumb-sep);
+  }
+</style>

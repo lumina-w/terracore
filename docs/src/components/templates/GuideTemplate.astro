@@ -1,0 +1,66 @@
+---
+import type { MarkdownHeading } from 'astro';
+import PageHeader from '@molecules/PageHeader.astro';
+import Prose from '@organisms/Prose.astro';
+import TocPanel from '@organisms/TocPanel.astro';
+import PagerNav from '@organisms/PagerNav.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  groupLabel: string;
+  headings: MarkdownHeading[];
+  prev: { id: string; title: string } | null;
+  next: { id: string; title: string } | null;
+  // The rendered MDX body, passed as the default slot.
+}
+const { title, summary, groupLabel, headings, prev, next } = Astro.props;
+---
+
+<div class="page">
+  <article class="article">
+    <PageHeader category={groupLabel} title={title} description={summary} />
+    <div class="toc-inline"><TocPanel headings={headings} /></div>
+    <div class="body">
+      <Prose><slot /></Prose>
+    </div>
+    <PagerNav prev={prev} next={next} />
+  </article>
+  <aside class="toc-side" aria-label="Tabla de contenidos">
+    <TocPanel headings={headings} />
+  </aside>
+</div>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .article {
+    min-width: 0;
+  }
+  .toc-inline {
+    margin-top: 24px;
+  }
+  .body {
+    margin-top: 32px;
+  }
+  .toc-side {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+    .toc-inline {
+      display: none;
+    }
+    .toc-side {
+      display: block;
+      position: sticky;
+      top: 30px;
+      align-self: start;
+    }
+  }
+</style>
