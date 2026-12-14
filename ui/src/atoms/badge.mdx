@@ -1,0 +1,63 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as BadgeStories from './badge.stories'
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+**Status:** `experimental`
+
+A short status next to the thing it describes: "Activo" on a user, "Vencida" on
+a vaccine, "Profesional" on a plan. A pill with a thin border, the state's soft
+fill, its text colour and a dot.
+
+## When to use
+
+- A state a person scans for in a table cell, a card or next to a title.
+- Not for something the person can click: use `Chip` to filter.
+- Not for a number on an icon: use `CountBadge`.
+
+## Anatomy
+
+1. **Container:** pill, 1 px border, 3 px by 10 px padding.
+2. **Lead (optional):** a 6 px dot in the tone, or an icon in its place.
+3. **Text:** 12 px, semibold.
+
+## Variants
+
+<Canvas of={BadgeStories.Success} />
+<Canvas of={BadgeStories.Warning} />
+<Canvas of={BadgeStories.Danger} />
+<Canvas of={BadgeStories.Info} />
+<Canvas of={BadgeStories.Pending} />
+<Canvas of={BadgeStories.Neutral} />
+<Canvas of={BadgeStories.Brand} />
+
+## States
+
+| State       | Story                                   |
+| ----------- | --------------------------------------- |
+| With dot    | <Canvas of={BadgeStories.Success} />    |
+| Without dot | <Canvas of={BadgeStories.WithoutDot} /> |
+| With icon   | <Canvas of={BadgeStories.WithIcon} />   |
+
+## Props
+
+<ArgTypes of={BadgeStories} />
+
+## Accessibility
+
+- **Screen reader:** reads the text; the dot is hidden. Colour is never the only signal: the text names the state.
+- **Contrast:** each tone's text on its soft fill passes 4.5:1 in both modes (tested in `tokens.test.ts`).
+
+## Content
+
+One or two words, sentence case, an adjective or a state: "Activo",
+"Por vencer", "En revisión".
+
+## Do and don't
+
+| Do                    | Don't                     |
+| --------------------- | ------------------------- |
+| "Vencida" in `danger` | A red badge with no word  |
+| One badge per state   | A sentence inside a badge |

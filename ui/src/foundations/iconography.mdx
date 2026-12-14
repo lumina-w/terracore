@@ -10,14 +10,16 @@ around them (`currentColor`), so they follow the colour roles and the theme.
 
 ## Sizes
 
-| Size  | Use                                        |
-| ----- | ------------------------------------------ |
-| 14 px | Inside badges, chips and dense table cells |
-| 16 px | Next to body text and in buttons           |
-| 20 px | Navigation and empty states                |
+| Token     | Size  | Use                                      |
+| --------- | ----- | ---------------------------------------- |
+| `icon-xs` | 12 px | Captions and compact text actions        |
+| `icon-sm` | 14 px | Small buttons, badges, dense table cells |
+| `icon-md` | 16 px | Next to body text, in buttons and fields |
+| `icon-lg` | 20 px | Header and navigation                    |
+| `icon-xl` | 24 px | Empty states and floating actions        |
 
-Icon sizes are not tokens yet: the token categories of the standard do not
-include them, so adding them is a proposal for the owner.
+The sizes are the `icon.size` tokens (Tailwind `size-icon-md`) and the stroke
+is `icon.stroke`; the `Icon` atom applies both.
 
 ## Accessibility
 

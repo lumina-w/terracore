@@ -28,7 +28,17 @@ const pair = (fg: TokenPath, bg: TokenPath, min: 4.5 | 3, use: string): Contrast
 // focus ring is drawn with an offset, so it always sits on a surface, never on the
 // control it outlines.
 export const contrastPairs: readonly ContrastPair[] = [
-  ...(['color.fg', 'color.fg-muted', 'color.fg-subtle', 'color.action'] as const).flatMap((fg) =>
+  ...(
+    [
+      'color.fg',
+      'color.fg-muted',
+      'color.fg-subtle',
+      'color.action',
+      'color.fg-accent',
+      'color.fg-accent-hover',
+      'color.fg-danger',
+    ] as const
+  ).flatMap((fg) =>
     [...SURFACES, ...TINTS].map((bg) =>
       pair(fg, bg, 4.5, `Text (${fg.slice(6)}) on ${bg.slice(6)}`),
     ),
@@ -38,6 +48,9 @@ export const contrastPairs: readonly ContrastPair[] = [
   ),
   ...(['color.accent', 'color.accent-hover'] as const).map((bg) =>
     pair('color.fg-on-accent', bg, 4.5, `Label on ${bg.slice(6)}`),
+  ),
+  ...(['color.danger-solid', 'color.danger-solid-hover'] as const).map((bg) =>
+    pair('color.fg-on-danger', bg, 4.5, `Label on ${bg.slice(6)}`),
   ),
   pair('color.fg-inverse', 'color.surface-inverse', 4.5, 'Text on the inverse surface'),
   ...STATES.map((s) =>

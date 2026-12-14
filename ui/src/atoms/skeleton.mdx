@@ -1,0 +1,51 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SkeletonStories from './skeleton.stories'
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+**Status:** `experimental`
+
+A grey block that holds the place of content while it loads, so the page does
+not jump when the data arrives. It pulses gently, and stays still under reduced
+motion. The app's shimmer is replaced by this pulse.
+
+## When to use
+
+- While a page, list or card loads. The app shows skeletons, never "Cargando" text or a page spinner.
+- Compose blocks into the shape of what loads (the page and table skeletons are molecules).
+
+## Anatomy
+
+1. **Block:** muted fill, in the shape of a text line, a card or a photo.
+
+## Variants
+
+<Canvas of={SkeletonStories.Text} />
+<Canvas of={SkeletonStories.Block} />
+<Canvas of={SkeletonStories.Circle} />
+<Canvas of={SkeletonStories.Composed} />
+
+## States
+
+It has no state: it disappears when the content arrives.
+
+## Props
+
+<ArgTypes of={SkeletonStories} />
+
+## Accessibility
+
+- **Screen reader:** hidden. The region that loads carries `aria-busy="true"` until it is ready.
+- **Reduced motion:** the pulse only runs with `motion-safe`.
+
+## Content
+
+None.
+
+## Do and don't
+
+| Do                           | Don't                          |
+| ---------------------------- | ------------------------------ |
+| Match the size of what loads | One big block for a whole page |

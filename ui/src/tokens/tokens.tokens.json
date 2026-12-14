@@ -649,6 +649,24 @@
         }
       }
     },
+    "fg-accent": {
+      "$value": "{palette.amber.800}",
+      "$description": "Orange text: low-weight actions such as Cerrar and text links.",
+      "$extensions": {
+        "co.luminaw.modes": {
+          "dark": "{palette.amber.300}"
+        }
+      }
+    },
+    "fg-accent-hover": {
+      "$value": "{palette.amber.900}",
+      "$description": "Hover of orange text.",
+      "$extensions": {
+        "co.luminaw.modes": {
+          "dark": "{palette.amber.100}"
+        }
+      }
+    },
     "focus": {
       "$value": "{palette.green.500}",
       "$description": "The focus indicator around any focusable element.",
@@ -736,6 +754,33 @@
       "$extensions": {
         "co.luminaw.modes": {
           "dark": "{palette.red.300}"
+        }
+      }
+    },
+    "danger-solid": {
+      "$value": "{palette.red.800}",
+      "$description": "Fill of a destructive action that cannot be undone.",
+      "$extensions": {
+        "co.luminaw.modes": {
+          "dark": "{palette.red.300}"
+        }
+      }
+    },
+    "danger-solid-hover": {
+      "$value": "{palette.red.900}",
+      "$description": "Hover fill of a solid destructive action.",
+      "$extensions": {
+        "co.luminaw.modes": {
+          "dark": "{palette.red.100}"
+        }
+      }
+    },
+    "fg-on-danger": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Label on a solid destructive fill.",
+      "$extensions": {
+        "co.luminaw.modes": {
+          "dark": "{palette.neutral.950}"
         }
       }
     },
@@ -944,7 +989,7 @@
       "$type": "dimension",
       "tight": {
         "$value": {
-          "value": -0.01,
+          "value": -0.025,
           "unit": "rem"
         },
         "$description": "Step tight of the font.tracking scale. Reference only: components use the semantic tokens."
@@ -962,6 +1007,27 @@
           "unit": "rem"
         },
         "$description": "Step wide of the font.tracking scale. Reference only: components use the semantic tokens."
+      },
+      "tighter": {
+        "$value": {
+          "value": -0.047,
+          "unit": "rem"
+        },
+        "$description": "Step tighter of the font.tracking scale. Reference only: components use the semantic tokens."
+      },
+      "wider": {
+        "$value": {
+          "value": 0.055,
+          "unit": "rem"
+        },
+        "$description": "Step wider of the font.tracking scale. Reference only: components use the semantic tokens."
+      },
+      "widest": {
+        "$value": {
+          "value": 0.0825,
+          "unit": "rem"
+        },
+        "$description": "Step widest of the font.tracking scale. Reference only: components use the semantic tokens."
       }
     },
     "role": {
@@ -984,29 +1050,29 @@
         "fontSize": "{font.size.3xl}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.line-height.tight}",
-        "letterSpacing": "{font.tracking.tight}"
+        "letterSpacing": "{font.tracking.tighter}"
       },
-      "$description": "Page hero figures and the largest headings."
+      "$description": "Page titles and hero figures."
     },
     "heading": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font.size.xl}",
-        "fontWeight": "{font.weight.semibold}",
+        "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.line-height.tight}",
         "letterSpacing": "{font.tracking.tight}"
       },
-      "$description": "Page and section titles."
+      "$description": "Dialog and screen titles."
     },
     "title": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.lg}",
+        "fontSize": "{font.size.base}",
         "fontWeight": "{font.weight.semibold}",
         "lineHeight": "{font.line-height.snug}",
         "letterSpacing": "{font.tracking.normal}"
       },
-      "$description": "Card and dialog titles."
+      "$description": "Card and section titles."
     },
     "body": {
       "$value": {
@@ -1054,9 +1120,99 @@
         "fontSize": "{font.size.2xs}",
         "fontWeight": "{font.weight.semibold}",
         "lineHeight": "{font.line-height.snug}",
-        "letterSpacing": "{font.tracking.wide}"
+        "letterSpacing": "{font.tracking.wider}"
       },
       "$description": "Small uppercase group labels."
+    },
+    "action-xs": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Compact text actions."
+    },
+    "action-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Small buttons and text actions."
+    },
+    "action-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.md}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Default buttons."
+    },
+    "action-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.base}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Large and floating buttons."
+    },
+    "field-label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Form field labels."
+    },
+    "field-label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Compact form field labels."
+    },
+    "badge": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Status badges."
+    },
+    "count": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.2xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.tight}",
+        "letterSpacing": "{font.tracking.normal}"
+      },
+      "$description": "Counters inside chips and on icon buttons."
+    },
+    "overline-wide": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.2xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}",
+        "letterSpacing": "{font.tracking.widest}"
+      },
+      "$description": "Divider labels."
     }
   },
   "space": {
@@ -1157,6 +1313,44 @@
     "gap-section": {
       "$value": "{space.8}",
       "$description": "Gap between page sections."
+    },
+    "9": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Step 9 of the space scale. Reference only: components use the semantic tokens."
+    },
+    "13": {
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "Step 13 of the space scale. Reference only: components use the semantic tokens."
+    },
+    "unit": {
+      "$value": "{space.1}",
+      "$description": "The grid unit: numeric spacing utilities (p-3, gap-2) are multiples of it."
+    },
+    "control-sm": {
+      "$value": "{space.8}",
+      "$description": "Height of small controls."
+    },
+    "control-md": {
+      "$value": "{space.10}",
+      "$description": "Height of default controls."
+    },
+    "control-lg": {
+      "$value": "{space.12}",
+      "$description": "Height of large controls and of every control on touch screens."
+    },
+    "control-xl": {
+      "$value": "{space.13}",
+      "$description": "Height of the floating action button."
+    },
+    "control-icon": {
+      "$value": "{space.9}",
+      "$description": "Side of a default icon-only button."
     }
   },
   "radius": {
@@ -1211,20 +1405,36 @@
       "$description": "Step full of the radius scale. Reference only: components use the semantic tokens."
     },
     "control": {
-      "$value": "{radius.md}",
-      "$description": "Buttons, fields and toggles."
+      "$value": "{radius.lg}",
+      "$description": "Default buttons, fields and selects."
     },
     "card": {
       "$value": "{radius.xl}",
       "$description": "Cards, panels and dialogs."
     },
     "badge": {
-      "$value": "{radius.sm}",
-      "$description": "Badges and small tags."
+      "$value": "{radius.full}",
+      "$description": "Status badges."
     },
     "pill": {
       "$value": "{radius.full}",
       "$description": "Chips and fully rounded controls."
+    },
+    "control-sm": {
+      "$value": "{radius.md}",
+      "$description": "Small buttons and icon buttons."
+    },
+    "mark": {
+      "$value": "{radius.xs}",
+      "$description": "Checkbox boxes and colour swatches."
+    },
+    "tile": {
+      "$value": "{radius.lg}",
+      "$description": "Icon tiles."
+    },
+    "overlay": {
+      "$value": "{radius.2xl}",
+      "$description": "Tooltips and floating bubbles."
     }
   },
   "shadow": {
@@ -1564,6 +1774,51 @@
         "unit": "px"
       },
       "$description": "Wide screens: content reaches its maximum width"
+    }
+  },
+  "icon": {
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Icons inside captions and compact text actions."
+      },
+      "sm": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Icons in small buttons, badges and table actions."
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Default icon: buttons, fields and menus."
+      },
+      "lg": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Header and navigation icons."
+      },
+      "xl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Empty states and floating actions."
+      }
+    },
+    "stroke": {
+      "$type": "number",
+      "$value": 1.75,
+      "$description": "Stroke width of every outline icon."
     }
   }
 }

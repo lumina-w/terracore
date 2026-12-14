@@ -50,4 +50,25 @@ describe('component sources', () => {
       expect(primitiveVars.filter((v) => source.includes(v))).toEqual([])
     },
   )
+
+  // Section 3.5: a component composes tokens and nothing else. An arbitrary value
+  // (`h-[46px]`, `text-[#d97706]`) or Tailwind's own palette (`bg-red-600`) would
+  // bypass the foundations. Variant selectors (`data-[state=checked]:`) are not
+  // values, and a brand mark keeps its owner's colours.
+  const components = files.filter((f) => !/\.(stories|test)\.tsx?$/.test(f))
+  const arbitrary =
+    /(?<!data|aria|group-data|peer-data|has|supports)-\[(?!var\(--terracore-)[^\]]+\]/g
+  const palette =
+    /\b(?:bg|text|border|ring|outline|fill|stroke|from|to|via|shadow|decoration|divide|accent|caret)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)\b/g
+  const hex = /#[0-9a-f]{3,8}\b/gi
+
+  it.each(components.map((f) => [f.slice(root.length + 1), f]))(
+    '%s uses no arbitrary value, default palette colour or literal colour',
+    (name, file) => {
+      const source = readFileSync(file, 'utf8')
+      expect(source.match(arbitrary) ?? []).toEqual([])
+      expect(source.match(palette) ?? []).toEqual([])
+      if (!name.endsWith('brand-icons.tsx')) expect(source.match(hex) ?? []).toEqual([])
+    },
+  )
 })

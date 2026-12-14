@@ -6,13 +6,18 @@ import { RadiusScale } from './token-blocks'
 # Shape
 
 Corner radius tells what an element is: controls are slightly rounded, cards
-more, chips fully. Components use the roles (`control`, `card`, `badge`,
-`pill`); the size scale is reference only.
+more, chips and badges fully. Components use the roles; the size scale is
+reference only.
 
 <RadiusScale />
 
 ## When to use
 
-- `control` for buttons, fields and toggles; `card` for cards, panels and
-  dialogs; `badge` for badges and small tags; `pill` for chips.
+- `control` (10 px) for buttons, fields and selects; `control-sm` (8 px) for
+  small buttons and icon buttons; `tile` for icon tiles; `mark` (4 px) for
+  checkbox boxes and colour swatches.
+- `card` for cards, panels, dialogs and the floating action button;
+  `overlay` for tooltips and floating bubbles.
+- `badge` for status badges and `pill` for chips, switches and photos: both
+  fully rounded.
 - Nested elements use a smaller radius than their container.

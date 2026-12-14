@@ -7,6 +7,7 @@ published; releases are tagged `ui-vX.Y.Z`.
 ## Use
 
 ```ts
+import { Button } from '@terracore/ui/atoms/button'
 import { cn } from '@terracore/ui/lib/cn'
 ```
 
@@ -16,10 +17,15 @@ import { cn } from '@terracore/ui/lib/cn'
 @import '@terracore/ui/theme.css';
 ```
 
-Today the package holds only the foundations (tokens and their Storybook pages) and `cn`. The
-components are rebuilt on the tokens one atomic layer at a time (`api/docs/roadmap.md § UI library`);
-until then `web` keeps its own copy of the old ones and of the old theme in
+Today the package holds the foundations (tokens and their Storybook pages), the atoms and `cn`.
+The components are rebuilt on the tokens one atomic layer at a time (`api/docs/roadmap.md § UI
+library`); until then `web` keeps its own copy of the old ones and of the old theme in
 `web/src/components/legacy-ui/` and `web/src/styles/legacy-theme.css`.
+
+A component composes semantic tokens and nothing else: no primitive token, no arbitrary value
+(`h-[46px]`), no Tailwind palette colour (`bg-red-600`) and no literal colour; `tokens.test.ts`
+fails on any of them. Layout geometry uses Tailwind's numeric spacing, which is a multiple of the
+grid unit token. A missing value is added to the foundations first.
 
 The consumer compiles the sources: there is no build output. Inside the package, files import each
 other through the `#ui/*` subpath imports of `package.json` (ESLint rejects relative imports).
@@ -28,9 +34,10 @@ other through the `#ui/*` subpath imports of `package.json` (ESLint rejects rela
 
 | Path | What lives there |
 |---|---|
-| `src/lib/cn.ts` | `cn`, the class name joiner |
+| `src/atoms/` | The atoms: per component its `.tsx`, `.stories.tsx`, `.mdx` (Docs page) and `.test.tsx` |
+| `src/lib/` | `cn` (the class name joiner, which knows the token names), shared class fragments (`styles.ts`), `initials.ts` |
 | `src/tokens/tokens.tokens.json` | The design tokens, the single source (DTCG 2025.10): primitive and semantic tiers, light and dark |
-| `src/styles/tokens.css`, `src/styles/theme.css`, `src/tokens/tokens.ts` | Generated from the source by `pnpm run tokens:build`; never edited by hand |
+| `src/styles/tokens.css`, `src/styles/theme.css`, `src/tokens/tokens.ts`, `src/tokens/theme-names.ts` | Generated from the source by `pnpm run tokens:build`; never edited by hand |
 | `src/tokens/contrast.ts` | The WCAG contrast pairs the tests check, built from the semantic roles |
 | `src/foundations/` | The Foundations pages of the Storybook (Colors, Typography, Spacing, Shape, Elevation, Motion, Iconography, Brand) |
 | `colors_and_type.css`, `*-spec.md`, `tailwind.config.snippet.js` | Design system reference (tokens and component specs) |

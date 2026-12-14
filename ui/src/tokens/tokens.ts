@@ -749,6 +749,28 @@ export const tokens: readonly TokenRecord[] = [
     "dark": "#33210a"
   },
   {
+    "path": "color.fg-accent",
+    "cssVar": "--terracore-color-fg-accent",
+    "tier": "semantic",
+    "type": "color",
+    "description": "Orange text: low-weight actions such as Cerrar and text links.",
+    "alias": "palette.amber.800",
+    "value": "#92500b",
+    "darkAlias": "palette.amber.300",
+    "dark": "#f6b96a"
+  },
+  {
+    "path": "color.fg-accent-hover",
+    "cssVar": "--terracore-color-fg-accent-hover",
+    "tier": "semantic",
+    "type": "color",
+    "description": "Hover of orange text.",
+    "alias": "palette.amber.900",
+    "value": "#33210a",
+    "darkAlias": "palette.amber.100",
+    "dark": "#fdebd0"
+  },
+  {
     "path": "color.focus",
     "cssVar": "--terracore-color-focus",
     "tier": "semantic",
@@ -857,6 +879,39 @@ export const tokens: readonly TokenRecord[] = [
     "value": "#991b1b",
     "darkAlias": "palette.red.300",
     "dark": "#fca5a5"
+  },
+  {
+    "path": "color.danger-solid",
+    "cssVar": "--terracore-color-danger-solid",
+    "tier": "semantic",
+    "type": "color",
+    "description": "Fill of a destructive action that cannot be undone.",
+    "alias": "palette.red.800",
+    "value": "#991b1b",
+    "darkAlias": "palette.red.300",
+    "dark": "#fca5a5"
+  },
+  {
+    "path": "color.danger-solid-hover",
+    "cssVar": "--terracore-color-danger-solid-hover",
+    "tier": "semantic",
+    "type": "color",
+    "description": "Hover fill of a solid destructive action.",
+    "alias": "palette.red.900",
+    "value": "#7f1d1d",
+    "darkAlias": "palette.red.100",
+    "dark": "#fef2f2"
+  },
+  {
+    "path": "color.fg-on-danger",
+    "cssVar": "--terracore-color-fg-on-danger",
+    "tier": "semantic",
+    "type": "color",
+    "description": "Label on a solid destructive fill.",
+    "alias": "palette.neutral.0",
+    "value": "#ffffff",
+    "darkAlias": "palette.neutral.950",
+    "dark": "#101411"
   },
   {
     "path": "color.info",
@@ -1115,7 +1170,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step tight of the font.tracking scale. Reference only: components use the semantic tokens.",
-    "value": "-0.01rem"
+    "value": "-0.025rem"
   },
   {
     "path": "font.tracking.normal",
@@ -1132,6 +1187,30 @@ export const tokens: readonly TokenRecord[] = [
     "type": "dimension",
     "description": "Step wide of the font.tracking scale. Reference only: components use the semantic tokens.",
     "value": "0.04rem"
+  },
+  {
+    "path": "font.tracking.tighter",
+    "cssVar": "--terracore-font-tracking-tighter",
+    "tier": "primitive",
+    "type": "dimension",
+    "description": "Step tighter of the font.tracking scale. Reference only: components use the semantic tokens.",
+    "value": "-0.047rem"
+  },
+  {
+    "path": "font.tracking.wider",
+    "cssVar": "--terracore-font-tracking-wider",
+    "tier": "primitive",
+    "type": "dimension",
+    "description": "Step wider of the font.tracking scale. Reference only: components use the semantic tokens.",
+    "value": "0.055rem"
+  },
+  {
+    "path": "font.tracking.widest",
+    "cssVar": "--terracore-font-tracking-widest",
+    "tier": "primitive",
+    "type": "dimension",
+    "description": "Step widest of the font.tracking scale. Reference only: components use the semantic tokens.",
+    "value": "0.0825rem"
   },
   {
     "path": "font.role.body",
@@ -1156,21 +1235,21 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-text-display",
     "tier": "semantic",
     "type": "typography",
-    "description": "Page hero figures and the largest headings."
+    "description": "Page titles and hero figures."
   },
   {
     "path": "text.heading",
     "cssVar": "--terracore-text-heading",
     "tier": "semantic",
     "type": "typography",
-    "description": "Page and section titles."
+    "description": "Dialog and screen titles."
   },
   {
     "path": "text.title",
     "cssVar": "--terracore-text-title",
     "tier": "semantic",
     "type": "typography",
-    "description": "Card and dialog titles."
+    "description": "Card and section titles."
   },
   {
     "path": "text.body",
@@ -1206,6 +1285,69 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "semantic",
     "type": "typography",
     "description": "Small uppercase group labels."
+  },
+  {
+    "path": "text.action-xs",
+    "cssVar": "--terracore-text-action-xs",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Compact text actions."
+  },
+  {
+    "path": "text.action-sm",
+    "cssVar": "--terracore-text-action-sm",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Small buttons and text actions."
+  },
+  {
+    "path": "text.action-md",
+    "cssVar": "--terracore-text-action-md",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Default buttons."
+  },
+  {
+    "path": "text.action-lg",
+    "cssVar": "--terracore-text-action-lg",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Large and floating buttons."
+  },
+  {
+    "path": "text.field-label",
+    "cssVar": "--terracore-text-field-label",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Form field labels."
+  },
+  {
+    "path": "text.field-label-sm",
+    "cssVar": "--terracore-text-field-label-sm",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Compact form field labels."
+  },
+  {
+    "path": "text.badge",
+    "cssVar": "--terracore-text-badge",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Status badges."
+  },
+  {
+    "path": "text.count",
+    "cssVar": "--terracore-text-count",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Counters inside chips and on icon buttons."
+  },
+  {
+    "path": "text.overline-wide",
+    "cssVar": "--terracore-text-overline-wide",
+    "tier": "semantic",
+    "type": "typography",
+    "description": "Divider labels."
   },
   {
     "path": "space.0",
@@ -1272,6 +1414,14 @@ export const tokens: readonly TokenRecord[] = [
     "value": "32px"
   },
   {
+    "path": "space.9",
+    "cssVar": "--terracore-space-9",
+    "tier": "primitive",
+    "type": "dimension",
+    "description": "Step 9 of the space scale. Reference only: components use the semantic tokens.",
+    "value": "36px"
+  },
+  {
     "path": "space.10",
     "cssVar": "--terracore-space-10",
     "tier": "primitive",
@@ -1286,6 +1436,14 @@ export const tokens: readonly TokenRecord[] = [
     "type": "dimension",
     "description": "Step 12 of the space scale. Reference only: components use the semantic tokens.",
     "value": "48px"
+  },
+  {
+    "path": "space.13",
+    "cssVar": "--terracore-space-13",
+    "tier": "primitive",
+    "type": "dimension",
+    "description": "Step 13 of the space scale. Reference only: components use the semantic tokens.",
+    "value": "52px"
   },
   {
     "path": "space.16",
@@ -1339,6 +1497,60 @@ export const tokens: readonly TokenRecord[] = [
     "description": "Gap between page sections.",
     "alias": "space.8",
     "value": "32px"
+  },
+  {
+    "path": "space.unit",
+    "cssVar": "--terracore-space-unit",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "The grid unit: numeric spacing utilities (p-3, gap-2) are multiples of it.",
+    "alias": "space.1",
+    "value": "4px"
+  },
+  {
+    "path": "space.control-sm",
+    "cssVar": "--terracore-space-control-sm",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Height of small controls.",
+    "alias": "space.8",
+    "value": "32px"
+  },
+  {
+    "path": "space.control-md",
+    "cssVar": "--terracore-space-control-md",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Height of default controls.",
+    "alias": "space.10",
+    "value": "40px"
+  },
+  {
+    "path": "space.control-lg",
+    "cssVar": "--terracore-space-control-lg",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Height of large controls and of every control on touch screens.",
+    "alias": "space.12",
+    "value": "48px"
+  },
+  {
+    "path": "space.control-xl",
+    "cssVar": "--terracore-space-control-xl",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Height of the floating action button.",
+    "alias": "space.13",
+    "value": "52px"
+  },
+  {
+    "path": "space.control-icon",
+    "cssVar": "--terracore-space-control-icon",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Side of a default icon-only button.",
+    "alias": "space.9",
+    "value": "36px"
   },
   {
     "path": "radius.xs",
@@ -1401,9 +1613,9 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-control",
     "tier": "semantic",
     "type": "dimension",
-    "description": "Buttons, fields and toggles.",
-    "alias": "radius.md",
-    "value": "8px"
+    "description": "Default buttons, fields and selects.",
+    "alias": "radius.lg",
+    "value": "10px"
   },
   {
     "path": "radius.card",
@@ -1419,9 +1631,9 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-badge",
     "tier": "semantic",
     "type": "dimension",
-    "description": "Badges and small tags.",
-    "alias": "radius.sm",
-    "value": "6px"
+    "description": "Status badges.",
+    "alias": "radius.full",
+    "value": "9999px"
   },
   {
     "path": "radius.pill",
@@ -1431,6 +1643,42 @@ export const tokens: readonly TokenRecord[] = [
     "description": "Chips and fully rounded controls.",
     "alias": "radius.full",
     "value": "9999px"
+  },
+  {
+    "path": "radius.control-sm",
+    "cssVar": "--terracore-radius-control-sm",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Small buttons and icon buttons.",
+    "alias": "radius.md",
+    "value": "8px"
+  },
+  {
+    "path": "radius.mark",
+    "cssVar": "--terracore-radius-mark",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Checkbox boxes and colour swatches.",
+    "alias": "radius.xs",
+    "value": "4px"
+  },
+  {
+    "path": "radius.tile",
+    "cssVar": "--terracore-radius-tile",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Icon tiles.",
+    "alias": "radius.lg",
+    "value": "10px"
+  },
+  {
+    "path": "radius.overlay",
+    "cssVar": "--terracore-radius-overlay",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Tooltips and floating bubbles.",
+    "alias": "radius.2xl",
+    "value": "18px"
   },
   {
     "path": "shadow.xs",
@@ -1642,7 +1890,55 @@ export const tokens: readonly TokenRecord[] = [
     "type": "dimension",
     "description": "Wide screens: content reaches its maximum width",
     "value": "1280px"
+  },
+  {
+    "path": "icon.size.xs",
+    "cssVar": "--terracore-icon-size-xs",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Icons inside captions and compact text actions.",
+    "value": "12px"
+  },
+  {
+    "path": "icon.size.sm",
+    "cssVar": "--terracore-icon-size-sm",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Icons in small buttons, badges and table actions.",
+    "value": "14px"
+  },
+  {
+    "path": "icon.size.md",
+    "cssVar": "--terracore-icon-size-md",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Default icon: buttons, fields and menus.",
+    "value": "16px"
+  },
+  {
+    "path": "icon.size.lg",
+    "cssVar": "--terracore-icon-size-lg",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Header and navigation icons.",
+    "value": "20px"
+  },
+  {
+    "path": "icon.size.xl",
+    "cssVar": "--terracore-icon-size-xl",
+    "tier": "semantic",
+    "type": "dimension",
+    "description": "Empty states and floating actions.",
+    "value": "24px"
+  },
+  {
+    "path": "icon.stroke",
+    "cssVar": "--terracore-icon-stroke",
+    "tier": "semantic",
+    "type": "number",
+    "description": "Stroke width of every outline icon.",
+    "value": "1.75"
   }
 ]
 
-export type TokenPath = 'palette.green.50' | 'palette.green.100' | 'palette.green.200' | 'palette.green.300' | 'palette.green.400' | 'palette.green.500' | 'palette.green.600' | 'palette.green.700' | 'palette.green.800' | 'palette.green.900' | 'palette.amber.50' | 'palette.amber.100' | 'palette.amber.300' | 'palette.amber.500' | 'palette.amber.600' | 'palette.amber.700' | 'palette.amber.800' | 'palette.amber.900' | 'palette.neutral.0' | 'palette.neutral.50' | 'palette.neutral.100' | 'palette.neutral.200' | 'palette.neutral.300' | 'palette.neutral.400' | 'palette.neutral.500' | 'palette.neutral.600' | 'palette.neutral.700' | 'palette.neutral.800' | 'palette.neutral.850' | 'palette.neutral.900' | 'palette.neutral.950' | 'palette.emerald.100' | 'palette.emerald.300' | 'palette.emerald.500' | 'palette.emerald.600' | 'palette.emerald.800' | 'palette.emerald.900' | 'palette.yellow.100' | 'palette.yellow.300' | 'palette.yellow.500' | 'palette.yellow.600' | 'palette.yellow.700' | 'palette.yellow.800' | 'palette.yellow.900' | 'palette.red.100' | 'palette.red.300' | 'palette.red.500' | 'palette.red.600' | 'palette.red.800' | 'palette.red.900' | 'palette.blue.100' | 'palette.blue.300' | 'palette.blue.500' | 'palette.blue.800' | 'palette.blue.900' | 'palette.violet.100' | 'palette.violet.300' | 'palette.violet.500' | 'palette.violet.800' | 'palette.violet.900' | 'palette.slate.100' | 'palette.slate.300' | 'palette.slate.400' | 'palette.slate.600' | 'palette.slate.800' | 'color.bg' | 'color.surface' | 'color.surface-muted' | 'color.surface-inverse' | 'color.fg' | 'color.fg-muted' | 'color.fg-subtle' | 'color.fg-inverse' | 'color.border' | 'color.border-strong' | 'color.action' | 'color.action-hover' | 'color.action-active' | 'color.fg-on-action' | 'color.action-subtle' | 'color.accent' | 'color.accent-hover' | 'color.fg-on-accent' | 'color.accent-subtle' | 'color.focus' | 'color.success' | 'color.success-subtle' | 'color.fg-success' | 'color.warning' | 'color.warning-subtle' | 'color.fg-warning' | 'color.danger' | 'color.danger-subtle' | 'color.fg-danger' | 'color.info' | 'color.info-subtle' | 'color.fg-info' | 'color.pending' | 'color.pending-subtle' | 'color.fg-pending' | 'color.idle' | 'color.idle-subtle' | 'color.fg-idle' | 'font.family.sans' | 'font.family.mono' | 'font.size.2xs' | 'font.size.xs' | 'font.size.sm' | 'font.size.md' | 'font.size.base' | 'font.size.lg' | 'font.size.xl' | 'font.size.2xl' | 'font.size.3xl' | 'font.size.4xl' | 'font.weight.regular' | 'font.weight.medium' | 'font.weight.semibold' | 'font.weight.bold' | 'font.line-height.tight' | 'font.line-height.snug' | 'font.line-height.normal' | 'font.tracking.tight' | 'font.tracking.normal' | 'font.tracking.wide' | 'font.role.body' | 'font.role.code' | 'text.display' | 'text.heading' | 'text.title' | 'text.body' | 'text.body-sm' | 'text.label' | 'text.caption' | 'text.overline' | 'space.0' | 'space.1' | 'space.2' | 'space.3' | 'space.4' | 'space.5' | 'space.6' | 'space.8' | 'space.10' | 'space.12' | 'space.16' | 'space.inset-control' | 'space.inset-card' | 'space.gap-inline' | 'space.gap-stack' | 'space.gap-section' | 'radius.xs' | 'radius.sm' | 'radius.md' | 'radius.lg' | 'radius.xl' | 'radius.2xl' | 'radius.full' | 'radius.control' | 'radius.card' | 'radius.badge' | 'radius.pill' | 'shadow.xs' | 'shadow.sm' | 'shadow.md' | 'shadow.lg' | 'shadow.xl' | 'shadow.raised' | 'shadow.overlay' | 'shadow.modal' | 'motion.duration.instant' | 'motion.duration.fast' | 'motion.duration.base' | 'motion.duration.slow' | 'motion.easing.standard' | 'motion.easing.enter' | 'motion.easing.exit' | 'z.base' | 'z.sticky' | 'z.dropdown' | 'z.overlay' | 'z.modal' | 'z.toast' | 'z.tooltip' | 'breakpoint.sm' | 'breakpoint.md' | 'breakpoint.lg' | 'breakpoint.xl'
+export type TokenPath = 'palette.green.50' | 'palette.green.100' | 'palette.green.200' | 'palette.green.300' | 'palette.green.400' | 'palette.green.500' | 'palette.green.600' | 'palette.green.700' | 'palette.green.800' | 'palette.green.900' | 'palette.amber.50' | 'palette.amber.100' | 'palette.amber.300' | 'palette.amber.500' | 'palette.amber.600' | 'palette.amber.700' | 'palette.amber.800' | 'palette.amber.900' | 'palette.neutral.0' | 'palette.neutral.50' | 'palette.neutral.100' | 'palette.neutral.200' | 'palette.neutral.300' | 'palette.neutral.400' | 'palette.neutral.500' | 'palette.neutral.600' | 'palette.neutral.700' | 'palette.neutral.800' | 'palette.neutral.850' | 'palette.neutral.900' | 'palette.neutral.950' | 'palette.emerald.100' | 'palette.emerald.300' | 'palette.emerald.500' | 'palette.emerald.600' | 'palette.emerald.800' | 'palette.emerald.900' | 'palette.yellow.100' | 'palette.yellow.300' | 'palette.yellow.500' | 'palette.yellow.600' | 'palette.yellow.700' | 'palette.yellow.800' | 'palette.yellow.900' | 'palette.red.100' | 'palette.red.300' | 'palette.red.500' | 'palette.red.600' | 'palette.red.800' | 'palette.red.900' | 'palette.blue.100' | 'palette.blue.300' | 'palette.blue.500' | 'palette.blue.800' | 'palette.blue.900' | 'palette.violet.100' | 'palette.violet.300' | 'palette.violet.500' | 'palette.violet.800' | 'palette.violet.900' | 'palette.slate.100' | 'palette.slate.300' | 'palette.slate.400' | 'palette.slate.600' | 'palette.slate.800' | 'color.bg' | 'color.surface' | 'color.surface-muted' | 'color.surface-inverse' | 'color.fg' | 'color.fg-muted' | 'color.fg-subtle' | 'color.fg-inverse' | 'color.border' | 'color.border-strong' | 'color.action' | 'color.action-hover' | 'color.action-active' | 'color.fg-on-action' | 'color.action-subtle' | 'color.accent' | 'color.accent-hover' | 'color.fg-on-accent' | 'color.accent-subtle' | 'color.fg-accent' | 'color.fg-accent-hover' | 'color.focus' | 'color.success' | 'color.success-subtle' | 'color.fg-success' | 'color.warning' | 'color.warning-subtle' | 'color.fg-warning' | 'color.danger' | 'color.danger-subtle' | 'color.fg-danger' | 'color.danger-solid' | 'color.danger-solid-hover' | 'color.fg-on-danger' | 'color.info' | 'color.info-subtle' | 'color.fg-info' | 'color.pending' | 'color.pending-subtle' | 'color.fg-pending' | 'color.idle' | 'color.idle-subtle' | 'color.fg-idle' | 'font.family.sans' | 'font.family.mono' | 'font.size.2xs' | 'font.size.xs' | 'font.size.sm' | 'font.size.md' | 'font.size.base' | 'font.size.lg' | 'font.size.xl' | 'font.size.2xl' | 'font.size.3xl' | 'font.size.4xl' | 'font.weight.regular' | 'font.weight.medium' | 'font.weight.semibold' | 'font.weight.bold' | 'font.line-height.tight' | 'font.line-height.snug' | 'font.line-height.normal' | 'font.tracking.tight' | 'font.tracking.normal' | 'font.tracking.wide' | 'font.tracking.tighter' | 'font.tracking.wider' | 'font.tracking.widest' | 'font.role.body' | 'font.role.code' | 'text.display' | 'text.heading' | 'text.title' | 'text.body' | 'text.body-sm' | 'text.label' | 'text.caption' | 'text.overline' | 'text.action-xs' | 'text.action-sm' | 'text.action-md' | 'text.action-lg' | 'text.field-label' | 'text.field-label-sm' | 'text.badge' | 'text.count' | 'text.overline-wide' | 'space.0' | 'space.1' | 'space.2' | 'space.3' | 'space.4' | 'space.5' | 'space.6' | 'space.8' | 'space.9' | 'space.10' | 'space.12' | 'space.13' | 'space.16' | 'space.inset-control' | 'space.inset-card' | 'space.gap-inline' | 'space.gap-stack' | 'space.gap-section' | 'space.unit' | 'space.control-sm' | 'space.control-md' | 'space.control-lg' | 'space.control-xl' | 'space.control-icon' | 'radius.xs' | 'radius.sm' | 'radius.md' | 'radius.lg' | 'radius.xl' | 'radius.2xl' | 'radius.full' | 'radius.control' | 'radius.card' | 'radius.badge' | 'radius.pill' | 'radius.control-sm' | 'radius.mark' | 'radius.tile' | 'radius.overlay' | 'shadow.xs' | 'shadow.sm' | 'shadow.md' | 'shadow.lg' | 'shadow.xl' | 'shadow.raised' | 'shadow.overlay' | 'shadow.modal' | 'motion.duration.instant' | 'motion.duration.fast' | 'motion.duration.base' | 'motion.duration.slow' | 'motion.easing.standard' | 'motion.easing.enter' | 'motion.easing.exit' | 'z.base' | 'z.sticky' | 'z.dropdown' | 'z.overlay' | 'z.modal' | 'z.toast' | 'z.tooltip' | 'breakpoint.sm' | 'breakpoint.md' | 'breakpoint.lg' | 'breakpoint.xl' | 'icon.size.xs' | 'icon.size.sm' | 'icon.size.md' | 'icon.size.lg' | 'icon.size.xl' | 'icon.stroke'
