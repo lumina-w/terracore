@@ -20,13 +20,14 @@
   --terracore-palette-amber-600: #d97706;
   --terracore-palette-amber-700: #b36110;
   --terracore-palette-amber-800: #92500b;
+  --terracore-palette-amber-900: #33210a;
   --terracore-palette-neutral-0: #ffffff;
   --terracore-palette-neutral-50: #f9f7f4;
   --terracore-palette-neutral-100: #f4f2ee;
   --terracore-palette-neutral-200: #e5e7e1;
   --terracore-palette-neutral-300: #cfd2cc;
   --terracore-palette-neutral-400: #8a918c;
-  --terracore-palette-neutral-500: #6b726d;
+  --terracore-palette-neutral-500: #626964;
   --terracore-palette-neutral-600: #5a615c;
   --terracore-palette-neutral-700: #3d4440;
   --terracore-palette-neutral-800: #2a302c;
@@ -76,14 +77,14 @@
   --terracore-color-fg-subtle: var(--terracore-palette-neutral-500);
   --terracore-color-fg-inverse: var(--terracore-palette-neutral-0);
   --terracore-color-border: var(--terracore-palette-neutral-200);
-  --terracore-color-border-strong: var(--terracore-palette-neutral-400);
+  --terracore-color-border-strong: var(--terracore-palette-neutral-500);
   --terracore-color-action: var(--terracore-palette-green-700);
   --terracore-color-action-hover: var(--terracore-palette-green-600);
   --terracore-color-action-active: var(--terracore-palette-green-800);
   --terracore-color-fg-on-action: var(--terracore-palette-neutral-0);
   --terracore-color-action-subtle: var(--terracore-palette-green-50);
   --terracore-color-accent: var(--terracore-palette-amber-600);
-  --terracore-color-accent-hover: var(--terracore-palette-amber-700);
+  --terracore-color-accent-hover: var(--terracore-palette-amber-500);
   --terracore-color-fg-on-accent: var(--terracore-palette-green-900);
   --terracore-color-accent-subtle: var(--terracore-palette-amber-50);
   --terracore-color-focus: var(--terracore-palette-green-500);
@@ -102,7 +103,7 @@
   --terracore-color-pending: var(--terracore-palette-violet-500);
   --terracore-color-pending-subtle: var(--terracore-palette-violet-100);
   --terracore-color-fg-pending: var(--terracore-palette-violet-800);
-  --terracore-color-idle: var(--terracore-palette-slate-400);
+  --terracore-color-idle: var(--terracore-palette-slate-600);
   --terracore-color-idle-subtle: var(--terracore-palette-slate-100);
   --terracore-color-fg-idle: var(--terracore-palette-slate-600);
   --terracore-font-family-sans: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -235,7 +236,7 @@
   --terracore-color-fg-subtle: var(--terracore-palette-neutral-400);
   --terracore-color-fg-inverse: var(--terracore-palette-green-900);
   --terracore-color-border: var(--terracore-palette-neutral-800);
-  --terracore-color-border-strong: var(--terracore-palette-neutral-500);
+  --terracore-color-border-strong: var(--terracore-palette-neutral-400);
   --terracore-color-action: var(--terracore-palette-green-300);
   --terracore-color-action-hover: var(--terracore-palette-green-200);
   --terracore-color-action-active: var(--terracore-palette-green-100);
@@ -244,7 +245,7 @@
   --terracore-color-accent: var(--terracore-palette-amber-500);
   --terracore-color-accent-hover: var(--terracore-palette-amber-300);
   --terracore-color-fg-on-accent: var(--terracore-palette-green-900);
-  --terracore-color-accent-subtle: var(--terracore-palette-amber-800);
+  --terracore-color-accent-subtle: var(--terracore-palette-amber-900);
   --terracore-color-focus: var(--terracore-palette-amber-500);
   --terracore-color-success: var(--terracore-palette-emerald-500);
   --terracore-color-success-subtle: var(--terracore-palette-emerald-900);
@@ -261,7 +262,7 @@
   --terracore-color-pending: var(--terracore-palette-violet-500);
   --terracore-color-pending-subtle: var(--terracore-palette-violet-900);
   --terracore-color-fg-pending: var(--terracore-palette-violet-300);
-  --terracore-color-idle: var(--terracore-palette-slate-600);
+  --terracore-color-idle: var(--terracore-palette-slate-400);
   --terracore-color-idle-subtle: var(--terracore-palette-slate-800);
   --terracore-color-fg-idle: var(--terracore-palette-slate-300);
 }
@@ -278,7 +279,7 @@
     --terracore-color-fg-subtle: var(--terracore-palette-neutral-400);
     --terracore-color-fg-inverse: var(--terracore-palette-green-900);
     --terracore-color-border: var(--terracore-palette-neutral-800);
-    --terracore-color-border-strong: var(--terracore-palette-neutral-500);
+    --terracore-color-border-strong: var(--terracore-palette-neutral-400);
     --terracore-color-action: var(--terracore-palette-green-300);
     --terracore-color-action-hover: var(--terracore-palette-green-200);
     --terracore-color-action-active: var(--terracore-palette-green-100);
@@ -287,7 +288,7 @@
     --terracore-color-accent: var(--terracore-palette-amber-500);
     --terracore-color-accent-hover: var(--terracore-palette-amber-300);
     --terracore-color-fg-on-accent: var(--terracore-palette-green-900);
-    --terracore-color-accent-subtle: var(--terracore-palette-amber-800);
+    --terracore-color-accent-subtle: var(--terracore-palette-amber-900);
     --terracore-color-focus: var(--terracore-palette-amber-500);
     --terracore-color-success: var(--terracore-palette-emerald-500);
     --terracore-color-success-subtle: var(--terracore-palette-emerald-900);
@@ -304,7 +305,7 @@
     --terracore-color-pending: var(--terracore-palette-violet-500);
     --terracore-color-pending-subtle: var(--terracore-palette-violet-900);
     --terracore-color-fg-pending: var(--terracore-palette-violet-300);
-    --terracore-color-idle: var(--terracore-palette-slate-600);
+    --terracore-color-idle: var(--terracore-palette-slate-400);
     --terracore-color-idle-subtle: var(--terracore-palette-slate-800);
     --terracore-color-fg-idle: var(--terracore-palette-slate-300);
   }

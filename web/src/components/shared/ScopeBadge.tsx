@@ -1,4 +1,4 @@
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { useActiveFacility, useFacilityChoice } from '@/context/facility-context'
 import { FACILITY_TYPE_LABEL } from '@/features/facilities/types'
 import { cn } from '@/lib/utils'

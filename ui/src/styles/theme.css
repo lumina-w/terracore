@@ -91,8 +91,8 @@
   --ease-standard: var(--terracore-motion-easing-standard);
   --ease-enter: var(--terracore-motion-easing-enter);
   --ease-exit: var(--terracore-motion-easing-exit);
-  --breakpoint-sm: var(--terracore-breakpoint-sm);
-  --breakpoint-md: var(--terracore-breakpoint-md);
-  --breakpoint-lg: var(--terracore-breakpoint-lg);
-  --breakpoint-xl: var(--terracore-breakpoint-xl);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
 }

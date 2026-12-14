@@ -4,8 +4,8 @@ import {
   type SeriesChartPoint,
 } from '@/components/molecules/series-chart'
 import { DataHead, DataRow, DataTable, StaticTh, TD } from '@/components/shared/DataTable'
-import { Badge } from '@terracore/ui/atoms/badge'
-import { Swatch } from '@terracore/ui/atoms/swatch'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
+import { Swatch } from '@/components/legacy-ui/atoms/swatch'
 import { productionTypeColor } from '@/components/ui/production-icons'
 import { productTypeFromLabel } from '@/features/produccion/produccionService'
 import { fmtQty } from '@/lib/quantity'

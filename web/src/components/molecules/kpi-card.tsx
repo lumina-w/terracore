@@ -1,12 +1,12 @@
 import React from 'react'
-import { Popover } from '@terracore/ui/atoms/popover'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { Popover } from '@/components/legacy-ui/atoms/popover'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 import { cn } from '@/lib/utils'
 import { SkeletonStatus, useInitialSkeleton } from '@/components/ui/skeleton'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
-import { Collapse } from '@terracore/ui/molecules/collapse'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
+import { Collapse } from '@/components/legacy-ui/molecules/collapse'
 import { kpiStatusTone, type KpiStatus } from '@/lib/kpiStatus'
-import { toneChip, type Tone } from '@terracore/ui/lib/tones'
+import { toneChip, type Tone } from '@/components/legacy-ui/lib/tones'
 
 /**
  * The one summary card of the app: Panel, Finanzas, Producción and the summary rows of

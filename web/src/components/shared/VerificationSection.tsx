@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { TextAction } from '@terracore/ui/atoms/text-action'
-import { Badge } from '@terracore/ui/atoms/badge'
-import { Button } from '@terracore/ui/atoms/button'
-import { Checkbox } from '@terracore/ui/atoms/checkbox'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Notice } from '@terracore/ui/molecules/notice'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Checkbox } from '@/components/legacy-ui/atoms/checkbox'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
 import { cn } from '@/lib/utils'
 import {
   VERIFICATION_IMAGE_ACCEPT,

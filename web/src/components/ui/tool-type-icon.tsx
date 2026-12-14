@@ -16,7 +16,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
-import { TypeIconChip, type TypeIconSize } from '@terracore/ui/atoms/type-icon-chip'
+import { TypeIconChip, type TypeIconSize } from '@/components/legacy-ui/atoms/type-icon-chip'
 
 export type ToolFamily =
   | 'ordeno'

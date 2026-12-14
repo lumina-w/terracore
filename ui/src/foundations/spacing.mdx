@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { SpaceScale } from './token-blocks'
+import { SpaceScale, TokenTable } from './token-blocks'
 
 <Meta title="Foundations/Spacing" />
 
@@ -26,3 +26,10 @@ place.
 The 4 px scale the roles point to. Reference only.
 
 <SpaceScale tier="primitive" />
+
+## Breakpoints
+
+Layouts change at these widths, mobile first: a style without a prefix is for
+phones, and `md:`, `lg:` or `xl:` add to it from that width up.
+
+<TokenTable prefix="breakpoint." />

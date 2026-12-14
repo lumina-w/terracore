@@ -123,6 +123,13 @@
           "components": [0.5725, 0.3137, 0.0431],
           "hex": "#92500b"
         }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2, 0.1294, 0.0392],
+          "hex": "#33210a"
+        }
       }
     },
     "neutral": {
@@ -171,8 +178,8 @@
       "500": {
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.4196, 0.4471, 0.4275],
-          "hex": "#6b726d"
+          "components": [0.3843, 0.4118, 0.3922],
+          "hex": "#626964"
         }
       },
       "600": {
@@ -553,11 +560,11 @@
       }
     },
     "border-strong": {
-      "$value": "{palette.neutral.400}",
+      "$value": "{palette.neutral.500}",
       "$description": "Field outlines and controls that need a visible edge.",
       "$extensions": {
         "co.luminaw.modes": {
-          "dark": "{palette.neutral.500}"
+          "dark": "{palette.neutral.400}"
         }
       }
     },
@@ -616,7 +623,7 @@
       }
     },
     "accent-hover": {
-      "$value": "{palette.amber.700}",
+      "$value": "{palette.amber.500}",
       "$description": "The accent under the pointer.",
       "$extensions": {
         "co.luminaw.modes": {
@@ -638,7 +645,7 @@
       "$description": "Soft fill in the accent hue.",
       "$extensions": {
         "co.luminaw.modes": {
-          "dark": "{palette.amber.800}"
+          "dark": "{palette.amber.900}"
         }
       }
     },
@@ -787,11 +794,11 @@
       }
     },
     "idle": {
-      "$value": "{palette.slate.400}",
+      "$value": "{palette.slate.600}",
       "$description": "A zero, an empty value or the remainder of a bar.",
       "$extensions": {
         "co.luminaw.modes": {
-          "dark": "{palette.slate.600}"
+          "dark": "{palette.slate.400}"
         }
       }
     },
@@ -818,10 +825,12 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+        "$value": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        "$description": "Step sans of the font.family scale. Reference only: components use the semantic tokens."
       },
       "mono": {
-        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        "$description": "Step mono of the font.family scale. Reference only: components use the semantic tokens."
       }
     },
     "size": {
@@ -830,88 +839,105 @@
         "$value": {
           "value": 11,
           "unit": "px"
-        }
+        },
+        "$description": "Step 2xs of the font.size scale. Reference only: components use the semantic tokens."
       },
       "xs": {
         "$value": {
           "value": 12,
           "unit": "px"
-        }
+        },
+        "$description": "Step xs of the font.size scale. Reference only: components use the semantic tokens."
       },
       "sm": {
         "$value": {
           "value": 13,
           "unit": "px"
-        }
+        },
+        "$description": "Step sm of the font.size scale. Reference only: components use the semantic tokens."
       },
       "md": {
         "$value": {
           "value": 14,
           "unit": "px"
-        }
+        },
+        "$description": "Step md of the font.size scale. Reference only: components use the semantic tokens."
       },
       "base": {
         "$value": {
           "value": 15,
           "unit": "px"
-        }
+        },
+        "$description": "Step base of the font.size scale. Reference only: components use the semantic tokens."
       },
       "lg": {
         "$value": {
           "value": 17,
           "unit": "px"
-        }
+        },
+        "$description": "Step lg of the font.size scale. Reference only: components use the semantic tokens."
       },
       "xl": {
         "$value": {
           "value": 20,
           "unit": "px"
-        }
+        },
+        "$description": "Step xl of the font.size scale. Reference only: components use the semantic tokens."
       },
       "2xl": {
         "$value": {
           "value": 24,
           "unit": "px"
-        }
+        },
+        "$description": "Step 2xl of the font.size scale. Reference only: components use the semantic tokens."
       },
       "3xl": {
         "$value": {
           "value": 30,
           "unit": "px"
-        }
+        },
+        "$description": "Step 3xl of the font.size scale. Reference only: components use the semantic tokens."
       },
       "4xl": {
         "$value": {
           "value": 36,
           "unit": "px"
-        }
+        },
+        "$description": "Step 4xl of the font.size scale. Reference only: components use the semantic tokens."
       }
     },
     "weight": {
       "$type": "fontWeight",
       "regular": {
-        "$value": 400
+        "$value": 400,
+        "$description": "Step regular of the font.weight scale. Reference only: components use the semantic tokens."
       },
       "medium": {
-        "$value": 500
+        "$value": 500,
+        "$description": "Step medium of the font.weight scale. Reference only: components use the semantic tokens."
       },
       "semibold": {
-        "$value": 600
+        "$value": 600,
+        "$description": "Step semibold of the font.weight scale. Reference only: components use the semantic tokens."
       },
       "bold": {
-        "$value": 700
+        "$value": 700,
+        "$description": "Step bold of the font.weight scale. Reference only: components use the semantic tokens."
       }
     },
     "line-height": {
       "$type": "number",
       "tight": {
-        "$value": 1.2
+        "$value": 1.2,
+        "$description": "Step tight of the font.line-height scale. Reference only: components use the semantic tokens."
       },
       "snug": {
-        "$value": 1.35
+        "$value": 1.35,
+        "$description": "Step snug of the font.line-height scale. Reference only: components use the semantic tokens."
       },
       "normal": {
-        "$value": 1.5
+        "$value": 1.5,
+        "$description": "Step normal of the font.line-height scale. Reference only: components use the semantic tokens."
       }
     },
     "tracking": {
@@ -920,19 +946,22 @@
         "$value": {
           "value": -0.01,
           "unit": "rem"
-        }
+        },
+        "$description": "Step tight of the font.tracking scale. Reference only: components use the semantic tokens."
       },
       "normal": {
         "$value": {
           "value": 0,
           "unit": "rem"
-        }
+        },
+        "$description": "Step normal of the font.tracking scale. Reference only: components use the semantic tokens."
       },
       "wide": {
         "$value": {
           "value": 0.04,
           "unit": "rem"
-        }
+        },
+        "$description": "Step wide of the font.tracking scale. Reference only: components use the semantic tokens."
       }
     },
     "role": {
@@ -1036,67 +1065,78 @@
       "$value": {
         "value": 0,
         "unit": "px"
-      }
+      },
+      "$description": "Step 0 of the space scale. Reference only: components use the semantic tokens."
     },
     "1": {
       "$value": {
         "value": 4,
         "unit": "px"
-      }
+      },
+      "$description": "Step 1 of the space scale. Reference only: components use the semantic tokens."
     },
     "2": {
       "$value": {
         "value": 8,
         "unit": "px"
-      }
+      },
+      "$description": "Step 2 of the space scale. Reference only: components use the semantic tokens."
     },
     "3": {
       "$value": {
         "value": 12,
         "unit": "px"
-      }
+      },
+      "$description": "Step 3 of the space scale. Reference only: components use the semantic tokens."
     },
     "4": {
       "$value": {
         "value": 16,
         "unit": "px"
-      }
+      },
+      "$description": "Step 4 of the space scale. Reference only: components use the semantic tokens."
     },
     "5": {
       "$value": {
         "value": 20,
         "unit": "px"
-      }
+      },
+      "$description": "Step 5 of the space scale. Reference only: components use the semantic tokens."
     },
     "6": {
       "$value": {
         "value": 24,
         "unit": "px"
-      }
+      },
+      "$description": "Step 6 of the space scale. Reference only: components use the semantic tokens."
     },
     "8": {
       "$value": {
         "value": 32,
         "unit": "px"
-      }
+      },
+      "$description": "Step 8 of the space scale. Reference only: components use the semantic tokens."
     },
     "10": {
       "$value": {
         "value": 40,
         "unit": "px"
-      }
+      },
+      "$description": "Step 10 of the space scale. Reference only: components use the semantic tokens."
     },
     "12": {
       "$value": {
         "value": 48,
         "unit": "px"
-      }
+      },
+      "$description": "Step 12 of the space scale. Reference only: components use the semantic tokens."
     },
     "16": {
       "$value": {
         "value": 64,
         "unit": "px"
-      }
+      },
+      "$description": "Step 16 of the space scale. Reference only: components use the semantic tokens."
     },
     "inset-control": {
       "$value": "{space.3}",
@@ -1125,43 +1165,50 @@
       "$value": {
         "value": 4,
         "unit": "px"
-      }
+      },
+      "$description": "Step xs of the radius scale. Reference only: components use the semantic tokens."
     },
     "sm": {
       "$value": {
         "value": 6,
         "unit": "px"
-      }
+      },
+      "$description": "Step sm of the radius scale. Reference only: components use the semantic tokens."
     },
     "md": {
       "$value": {
         "value": 8,
         "unit": "px"
-      }
+      },
+      "$description": "Step md of the radius scale. Reference only: components use the semantic tokens."
     },
     "lg": {
       "$value": {
         "value": 10,
         "unit": "px"
-      }
+      },
+      "$description": "Step lg of the radius scale. Reference only: components use the semantic tokens."
     },
     "xl": {
       "$value": {
         "value": 14,
         "unit": "px"
-      }
+      },
+      "$description": "Step xl of the radius scale. Reference only: components use the semantic tokens."
     },
     "2xl": {
       "$value": {
         "value": 18,
         "unit": "px"
-      }
+      },
+      "$description": "Step 2xl of the radius scale. Reference only: components use the semantic tokens."
     },
     "full": {
       "$value": {
         "value": 9999,
         "unit": "px"
-      }
+      },
+      "$description": "Step full of the radius scale. Reference only: components use the semantic tokens."
     },
     "control": {
       "$value": "{radius.md}",
@@ -1206,7 +1253,8 @@
           "value": 0,
           "unit": "px"
         }
-      }
+      },
+      "$description": "Step xs of the shadow scale. Reference only: components use the semantic tokens."
     },
     "sm": {
       "$value": [
@@ -1258,7 +1306,8 @@
             "unit": "px"
           }
         }
-      ]
+      ],
+      "$description": "Step sm of the shadow scale. Reference only: components use the semantic tokens."
     },
     "md": {
       "$value": [
@@ -1310,7 +1359,8 @@
             "unit": "px"
           }
         }
-      ]
+      ],
+      "$description": "Step md of the shadow scale. Reference only: components use the semantic tokens."
     },
     "lg": {
       "$value": [
@@ -1362,7 +1412,8 @@
             "unit": "px"
           }
         }
-      ]
+      ],
+      "$description": "Step lg of the shadow scale. Reference only: components use the semantic tokens."
     },
     "xl": {
       "$value": {
@@ -1388,7 +1439,8 @@
           "value": 0,
           "unit": "px"
         }
-      }
+      },
+      "$description": "Step xl of the shadow scale. Reference only: components use the semantic tokens."
     },
     "raised": {
       "$value": "{shadow.sm}",
@@ -1410,7 +1462,8 @@
         "$value": {
           "value": 0,
           "unit": "ms"
-        }
+        },
+        "$description": "No movement: a change of state that must not animate"
       },
       "fast": {
         "$value": {
@@ -1454,25 +1507,32 @@
     "$type": "number",
     "$description": "Stacking layers, lowest to highest.",
     "base": {
-      "$value": 0
+      "$value": 0,
+      "$description": "Page content"
     },
     "sticky": {
-      "$value": 100
+      "$value": 100,
+      "$description": "Headers and toolbars that stick on scroll"
     },
     "dropdown": {
-      "$value": 200
+      "$value": 200,
+      "$description": "Menus, selects and popovers"
     },
     "overlay": {
-      "$value": 300
+      "$value": 300,
+      "$description": "The backdrop behind a dialog or sheet"
     },
     "modal": {
-      "$value": 400
+      "$value": 400,
+      "$description": "Dialogs and sheets"
     },
     "toast": {
-      "$value": 500
+      "$value": 500,
+      "$description": "Toasts, above a dialog"
     },
     "tooltip": {
-      "$value": 600
+      "$value": 600,
+      "$description": "Tooltips, above everything"
     }
   },
   "breakpoint": {
@@ -1481,25 +1541,29 @@
       "$value": {
         "value": 640,
         "unit": "px"
-      }
+      },
+      "$description": "Large phones in landscape and up"
     },
     "md": {
       "$value": {
         "value": 768,
         "unit": "px"
-      }
+      },
+      "$description": "Tablets and up: two columns"
     },
     "lg": {
       "$value": {
         "value": 1024,
         "unit": "px"
-      }
+      },
+      "$description": "Laptops and up: the side navigation stays open"
     },
     "xl": {
       "$value": {
         "value": 1280,
         "unit": "px"
-      }
+      },
+      "$description": "Wide screens: content reaches its maximum width"
     }
   }
 }

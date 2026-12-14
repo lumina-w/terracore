@@ -156,6 +156,14 @@ export const tokens: readonly TokenRecord[] = [
     "value": "#92500b"
   },
   {
+    "path": "palette.amber.900",
+    "cssVar": "--terracore-palette-amber-900",
+    "tier": "primitive",
+    "type": "color",
+    "description": "",
+    "value": "#33210a"
+  },
+  {
     "path": "palette.neutral.0",
     "cssVar": "--terracore-palette-neutral-0",
     "tier": "primitive",
@@ -209,7 +217,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "color",
     "description": "",
-    "value": "#6b726d"
+    "value": "#626964"
   },
   {
     "path": "palette.neutral.600",
@@ -604,7 +612,7 @@ export const tokens: readonly TokenRecord[] = [
     "type": "color",
     "description": "Placeholder text and tertiary labels.",
     "alias": "palette.neutral.500",
-    "value": "#6b726d",
+    "value": "#626964",
     "darkAlias": "palette.neutral.400",
     "dark": "#8a918c"
   },
@@ -636,10 +644,10 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "semantic",
     "type": "color",
     "description": "Field outlines and controls that need a visible edge.",
-    "alias": "palette.neutral.400",
-    "value": "#8a918c",
-    "darkAlias": "palette.neutral.500",
-    "dark": "#6b726d"
+    "alias": "palette.neutral.500",
+    "value": "#626964",
+    "darkAlias": "palette.neutral.400",
+    "dark": "#8a918c"
   },
   {
     "path": "color.action",
@@ -713,8 +721,8 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "semantic",
     "type": "color",
     "description": "The accent under the pointer.",
-    "alias": "palette.amber.700",
-    "value": "#b36110",
+    "alias": "palette.amber.500",
+    "value": "#ed8b1f",
     "darkAlias": "palette.amber.300",
     "dark": "#f6b96a"
   },
@@ -737,8 +745,8 @@ export const tokens: readonly TokenRecord[] = [
     "description": "Soft fill in the accent hue.",
     "alias": "palette.amber.50",
     "value": "#fef6e8",
-    "darkAlias": "palette.amber.800",
-    "dark": "#92500b"
+    "darkAlias": "palette.amber.900",
+    "dark": "#33210a"
   },
   {
     "path": "color.focus",
@@ -922,10 +930,10 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "semantic",
     "type": "color",
     "description": "A zero, an empty value or the remainder of a bar.",
-    "alias": "palette.slate.400",
-    "value": "#94a3b8",
-    "darkAlias": "palette.slate.600",
-    "dark": "#475569"
+    "alias": "palette.slate.600",
+    "value": "#475569",
+    "darkAlias": "palette.slate.400",
+    "dark": "#94a3b8"
   },
   {
     "path": "color.idle-subtle",
@@ -954,7 +962,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-family-sans",
     "tier": "primitive",
     "type": "fontFamily",
-    "description": "",
+    "description": "Step sans of the font.family scale. Reference only: components use the semantic tokens.",
     "value": "Inter, ui-sans-serif, system-ui, sans-serif"
   },
   {
@@ -962,7 +970,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-family-mono",
     "tier": "primitive",
     "type": "fontFamily",
-    "description": "",
+    "description": "Step mono of the font.family scale. Reference only: components use the semantic tokens.",
     "value": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
   },
   {
@@ -970,7 +978,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-2xs",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 2xs of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "11px"
   },
   {
@@ -978,7 +986,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-xs",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step xs of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "12px"
   },
   {
@@ -986,7 +994,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-sm",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step sm of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "13px"
   },
   {
@@ -994,7 +1002,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-md",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step md of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "14px"
   },
   {
@@ -1002,7 +1010,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-base",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step base of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "15px"
   },
   {
@@ -1010,7 +1018,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-lg",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step lg of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "17px"
   },
   {
@@ -1018,7 +1026,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step xl of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "20px"
   },
   {
@@ -1026,7 +1034,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-2xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 2xl of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "24px"
   },
   {
@@ -1034,7 +1042,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-3xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 3xl of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "30px"
   },
   {
@@ -1042,7 +1050,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-size-4xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 4xl of the font.size scale. Reference only: components use the semantic tokens.",
     "value": "36px"
   },
   {
@@ -1050,7 +1058,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-weight-regular",
     "tier": "primitive",
     "type": "fontWeight",
-    "description": "",
+    "description": "Step regular of the font.weight scale. Reference only: components use the semantic tokens.",
     "value": "400"
   },
   {
@@ -1058,7 +1066,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-weight-medium",
     "tier": "primitive",
     "type": "fontWeight",
-    "description": "",
+    "description": "Step medium of the font.weight scale. Reference only: components use the semantic tokens.",
     "value": "500"
   },
   {
@@ -1066,7 +1074,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-weight-semibold",
     "tier": "primitive",
     "type": "fontWeight",
-    "description": "",
+    "description": "Step semibold of the font.weight scale. Reference only: components use the semantic tokens.",
     "value": "600"
   },
   {
@@ -1074,7 +1082,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-weight-bold",
     "tier": "primitive",
     "type": "fontWeight",
-    "description": "",
+    "description": "Step bold of the font.weight scale. Reference only: components use the semantic tokens.",
     "value": "700"
   },
   {
@@ -1082,7 +1090,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-line-height-tight",
     "tier": "primitive",
     "type": "number",
-    "description": "",
+    "description": "Step tight of the font.line-height scale. Reference only: components use the semantic tokens.",
     "value": "1.2"
   },
   {
@@ -1090,7 +1098,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-line-height-snug",
     "tier": "primitive",
     "type": "number",
-    "description": "",
+    "description": "Step snug of the font.line-height scale. Reference only: components use the semantic tokens.",
     "value": "1.35"
   },
   {
@@ -1098,7 +1106,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-line-height-normal",
     "tier": "primitive",
     "type": "number",
-    "description": "",
+    "description": "Step normal of the font.line-height scale. Reference only: components use the semantic tokens.",
     "value": "1.5"
   },
   {
@@ -1106,7 +1114,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-tracking-tight",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step tight of the font.tracking scale. Reference only: components use the semantic tokens.",
     "value": "-0.01rem"
   },
   {
@@ -1114,7 +1122,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-tracking-normal",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step normal of the font.tracking scale. Reference only: components use the semantic tokens.",
     "value": "0rem"
   },
   {
@@ -1122,7 +1130,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-font-tracking-wide",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step wide of the font.tracking scale. Reference only: components use the semantic tokens.",
     "value": "0.04rem"
   },
   {
@@ -1204,7 +1212,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-0",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 0 of the space scale. Reference only: components use the semantic tokens.",
     "value": "0px"
   },
   {
@@ -1212,7 +1220,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-1",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 1 of the space scale. Reference only: components use the semantic tokens.",
     "value": "4px"
   },
   {
@@ -1220,7 +1228,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-2",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 2 of the space scale. Reference only: components use the semantic tokens.",
     "value": "8px"
   },
   {
@@ -1228,7 +1236,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-3",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 3 of the space scale. Reference only: components use the semantic tokens.",
     "value": "12px"
   },
   {
@@ -1236,7 +1244,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-4",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 4 of the space scale. Reference only: components use the semantic tokens.",
     "value": "16px"
   },
   {
@@ -1244,7 +1252,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-5",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 5 of the space scale. Reference only: components use the semantic tokens.",
     "value": "20px"
   },
   {
@@ -1252,7 +1260,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-6",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 6 of the space scale. Reference only: components use the semantic tokens.",
     "value": "24px"
   },
   {
@@ -1260,7 +1268,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-8",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 8 of the space scale. Reference only: components use the semantic tokens.",
     "value": "32px"
   },
   {
@@ -1268,7 +1276,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-10",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 10 of the space scale. Reference only: components use the semantic tokens.",
     "value": "40px"
   },
   {
@@ -1276,7 +1284,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-12",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 12 of the space scale. Reference only: components use the semantic tokens.",
     "value": "48px"
   },
   {
@@ -1284,7 +1292,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-space-16",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 16 of the space scale. Reference only: components use the semantic tokens.",
     "value": "64px"
   },
   {
@@ -1337,7 +1345,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-xs",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step xs of the radius scale. Reference only: components use the semantic tokens.",
     "value": "4px"
   },
   {
@@ -1345,7 +1353,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-sm",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step sm of the radius scale. Reference only: components use the semantic tokens.",
     "value": "6px"
   },
   {
@@ -1353,7 +1361,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-md",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step md of the radius scale. Reference only: components use the semantic tokens.",
     "value": "8px"
   },
   {
@@ -1361,7 +1369,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-lg",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step lg of the radius scale. Reference only: components use the semantic tokens.",
     "value": "10px"
   },
   {
@@ -1369,7 +1377,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step xl of the radius scale. Reference only: components use the semantic tokens.",
     "value": "14px"
   },
   {
@@ -1377,7 +1385,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-2xl",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step 2xl of the radius scale. Reference only: components use the semantic tokens.",
     "value": "18px"
   },
   {
@@ -1385,7 +1393,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-radius-full",
     "tier": "primitive",
     "type": "dimension",
-    "description": "",
+    "description": "Step full of the radius scale. Reference only: components use the semantic tokens.",
     "value": "9999px"
   },
   {
@@ -1429,7 +1437,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-shadow-xs",
     "tier": "primitive",
     "type": "shadow",
-    "description": "",
+    "description": "Step xs of the shadow scale. Reference only: components use the semantic tokens.",
     "value": "0px 1px 2px 0px rgb(13 42 31 / 0.04)"
   },
   {
@@ -1437,7 +1445,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-shadow-sm",
     "tier": "primitive",
     "type": "shadow",
-    "description": "",
+    "description": "Step sm of the shadow scale. Reference only: components use the semantic tokens.",
     "value": "0px 1px 3px 0px rgb(13 42 31 / 0.06), 0px 1px 2px 0px rgb(13 42 31 / 0.04)"
   },
   {
@@ -1445,7 +1453,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-shadow-md",
     "tier": "primitive",
     "type": "shadow",
-    "description": "",
+    "description": "Step md of the shadow scale. Reference only: components use the semantic tokens.",
     "value": "0px 4px 12px 0px rgb(13 42 31 / 0.08), 0px 2px 4px 0px rgb(13 42 31 / 0.04)"
   },
   {
@@ -1453,7 +1461,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-shadow-lg",
     "tier": "primitive",
     "type": "shadow",
-    "description": "",
+    "description": "Step lg of the shadow scale. Reference only: components use the semantic tokens.",
     "value": "0px 12px 32px 0px rgb(13 42 31 / 0.1), 0px 4px 8px 0px rgb(13 42 31 / 0.04)"
   },
   {
@@ -1461,7 +1469,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-shadow-xl",
     "tier": "primitive",
     "type": "shadow",
-    "description": "",
+    "description": "Step xl of the shadow scale. Reference only: components use the semantic tokens.",
     "value": "0px 24px 64px 0px rgb(13 42 31 / 0.16)"
   },
   {
@@ -1496,7 +1504,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-motion-duration-instant",
     "tier": "semantic",
     "type": "duration",
-    "description": "",
+    "description": "No movement: a change of state that must not animate",
     "value": "0ms"
   },
   {
@@ -1552,7 +1560,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-base",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Page content",
     "value": "0"
   },
   {
@@ -1560,7 +1568,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-sticky",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Headers and toolbars that stick on scroll",
     "value": "100"
   },
   {
@@ -1568,7 +1576,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-dropdown",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Menus, selects and popovers",
     "value": "200"
   },
   {
@@ -1576,7 +1584,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-overlay",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "The backdrop behind a dialog or sheet",
     "value": "300"
   },
   {
@@ -1584,7 +1592,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-modal",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Dialogs and sheets",
     "value": "400"
   },
   {
@@ -1592,7 +1600,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-toast",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Toasts, above a dialog",
     "value": "500"
   },
   {
@@ -1600,7 +1608,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-z-tooltip",
     "tier": "semantic",
     "type": "number",
-    "description": "",
+    "description": "Tooltips, above everything",
     "value": "600"
   },
   {
@@ -1608,7 +1616,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-breakpoint-sm",
     "tier": "semantic",
     "type": "dimension",
-    "description": "",
+    "description": "Large phones in landscape and up",
     "value": "640px"
   },
   {
@@ -1616,7 +1624,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-breakpoint-md",
     "tier": "semantic",
     "type": "dimension",
-    "description": "",
+    "description": "Tablets and up: two columns",
     "value": "768px"
   },
   {
@@ -1624,7 +1632,7 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-breakpoint-lg",
     "tier": "semantic",
     "type": "dimension",
-    "description": "",
+    "description": "Laptops and up: the side navigation stays open",
     "value": "1024px"
   },
   {
@@ -1632,9 +1640,9 @@ export const tokens: readonly TokenRecord[] = [
     "cssVar": "--terracore-breakpoint-xl",
     "tier": "semantic",
     "type": "dimension",
-    "description": "",
+    "description": "Wide screens: content reaches its maximum width",
     "value": "1280px"
   }
 ]
 
-export type TokenPath = 'palette.green.50' | 'palette.green.100' | 'palette.green.200' | 'palette.green.300' | 'palette.green.400' | 'palette.green.500' | 'palette.green.600' | 'palette.green.700' | 'palette.green.800' | 'palette.green.900' | 'palette.amber.50' | 'palette.amber.100' | 'palette.amber.300' | 'palette.amber.500' | 'palette.amber.600' | 'palette.amber.700' | 'palette.amber.800' | 'palette.neutral.0' | 'palette.neutral.50' | 'palette.neutral.100' | 'palette.neutral.200' | 'palette.neutral.300' | 'palette.neutral.400' | 'palette.neutral.500' | 'palette.neutral.600' | 'palette.neutral.700' | 'palette.neutral.800' | 'palette.neutral.850' | 'palette.neutral.900' | 'palette.neutral.950' | 'palette.emerald.100' | 'palette.emerald.300' | 'palette.emerald.500' | 'palette.emerald.600' | 'palette.emerald.800' | 'palette.emerald.900' | 'palette.yellow.100' | 'palette.yellow.300' | 'palette.yellow.500' | 'palette.yellow.600' | 'palette.yellow.700' | 'palette.yellow.800' | 'palette.yellow.900' | 'palette.red.100' | 'palette.red.300' | 'palette.red.500' | 'palette.red.600' | 'palette.red.800' | 'palette.red.900' | 'palette.blue.100' | 'palette.blue.300' | 'palette.blue.500' | 'palette.blue.800' | 'palette.blue.900' | 'palette.violet.100' | 'palette.violet.300' | 'palette.violet.500' | 'palette.violet.800' | 'palette.violet.900' | 'palette.slate.100' | 'palette.slate.300' | 'palette.slate.400' | 'palette.slate.600' | 'palette.slate.800' | 'color.bg' | 'color.surface' | 'color.surface-muted' | 'color.surface-inverse' | 'color.fg' | 'color.fg-muted' | 'color.fg-subtle' | 'color.fg-inverse' | 'color.border' | 'color.border-strong' | 'color.action' | 'color.action-hover' | 'color.action-active' | 'color.fg-on-action' | 'color.action-subtle' | 'color.accent' | 'color.accent-hover' | 'color.fg-on-accent' | 'color.accent-subtle' | 'color.focus' | 'color.success' | 'color.success-subtle' | 'color.fg-success' | 'color.warning' | 'color.warning-subtle' | 'color.fg-warning' | 'color.danger' | 'color.danger-subtle' | 'color.fg-danger' | 'color.info' | 'color.info-subtle' | 'color.fg-info' | 'color.pending' | 'color.pending-subtle' | 'color.fg-pending' | 'color.idle' | 'color.idle-subtle' | 'color.fg-idle' | 'font.family.sans' | 'font.family.mono' | 'font.size.2xs' | 'font.size.xs' | 'font.size.sm' | 'font.size.md' | 'font.size.base' | 'font.size.lg' | 'font.size.xl' | 'font.size.2xl' | 'font.size.3xl' | 'font.size.4xl' | 'font.weight.regular' | 'font.weight.medium' | 'font.weight.semibold' | 'font.weight.bold' | 'font.line-height.tight' | 'font.line-height.snug' | 'font.line-height.normal' | 'font.tracking.tight' | 'font.tracking.normal' | 'font.tracking.wide' | 'font.role.body' | 'font.role.code' | 'text.display' | 'text.heading' | 'text.title' | 'text.body' | 'text.body-sm' | 'text.label' | 'text.caption' | 'text.overline' | 'space.0' | 'space.1' | 'space.2' | 'space.3' | 'space.4' | 'space.5' | 'space.6' | 'space.8' | 'space.10' | 'space.12' | 'space.16' | 'space.inset-control' | 'space.inset-card' | 'space.gap-inline' | 'space.gap-stack' | 'space.gap-section' | 'radius.xs' | 'radius.sm' | 'radius.md' | 'radius.lg' | 'radius.xl' | 'radius.2xl' | 'radius.full' | 'radius.control' | 'radius.card' | 'radius.badge' | 'radius.pill' | 'shadow.xs' | 'shadow.sm' | 'shadow.md' | 'shadow.lg' | 'shadow.xl' | 'shadow.raised' | 'shadow.overlay' | 'shadow.modal' | 'motion.duration.instant' | 'motion.duration.fast' | 'motion.duration.base' | 'motion.duration.slow' | 'motion.easing.standard' | 'motion.easing.enter' | 'motion.easing.exit' | 'z.base' | 'z.sticky' | 'z.dropdown' | 'z.overlay' | 'z.modal' | 'z.toast' | 'z.tooltip' | 'breakpoint.sm' | 'breakpoint.md' | 'breakpoint.lg' | 'breakpoint.xl'
+export type TokenPath = 'palette.green.50' | 'palette.green.100' | 'palette.green.200' | 'palette.green.300' | 'palette.green.400' | 'palette.green.500' | 'palette.green.600' | 'palette.green.700' | 'palette.green.800' | 'palette.green.900' | 'palette.amber.50' | 'palette.amber.100' | 'palette.amber.300' | 'palette.amber.500' | 'palette.amber.600' | 'palette.amber.700' | 'palette.amber.800' | 'palette.amber.900' | 'palette.neutral.0' | 'palette.neutral.50' | 'palette.neutral.100' | 'palette.neutral.200' | 'palette.neutral.300' | 'palette.neutral.400' | 'palette.neutral.500' | 'palette.neutral.600' | 'palette.neutral.700' | 'palette.neutral.800' | 'palette.neutral.850' | 'palette.neutral.900' | 'palette.neutral.950' | 'palette.emerald.100' | 'palette.emerald.300' | 'palette.emerald.500' | 'palette.emerald.600' | 'palette.emerald.800' | 'palette.emerald.900' | 'palette.yellow.100' | 'palette.yellow.300' | 'palette.yellow.500' | 'palette.yellow.600' | 'palette.yellow.700' | 'palette.yellow.800' | 'palette.yellow.900' | 'palette.red.100' | 'palette.red.300' | 'palette.red.500' | 'palette.red.600' | 'palette.red.800' | 'palette.red.900' | 'palette.blue.100' | 'palette.blue.300' | 'palette.blue.500' | 'palette.blue.800' | 'palette.blue.900' | 'palette.violet.100' | 'palette.violet.300' | 'palette.violet.500' | 'palette.violet.800' | 'palette.violet.900' | 'palette.slate.100' | 'palette.slate.300' | 'palette.slate.400' | 'palette.slate.600' | 'palette.slate.800' | 'color.bg' | 'color.surface' | 'color.surface-muted' | 'color.surface-inverse' | 'color.fg' | 'color.fg-muted' | 'color.fg-subtle' | 'color.fg-inverse' | 'color.border' | 'color.border-strong' | 'color.action' | 'color.action-hover' | 'color.action-active' | 'color.fg-on-action' | 'color.action-subtle' | 'color.accent' | 'color.accent-hover' | 'color.fg-on-accent' | 'color.accent-subtle' | 'color.focus' | 'color.success' | 'color.success-subtle' | 'color.fg-success' | 'color.warning' | 'color.warning-subtle' | 'color.fg-warning' | 'color.danger' | 'color.danger-subtle' | 'color.fg-danger' | 'color.info' | 'color.info-subtle' | 'color.fg-info' | 'color.pending' | 'color.pending-subtle' | 'color.fg-pending' | 'color.idle' | 'color.idle-subtle' | 'color.fg-idle' | 'font.family.sans' | 'font.family.mono' | 'font.size.2xs' | 'font.size.xs' | 'font.size.sm' | 'font.size.md' | 'font.size.base' | 'font.size.lg' | 'font.size.xl' | 'font.size.2xl' | 'font.size.3xl' | 'font.size.4xl' | 'font.weight.regular' | 'font.weight.medium' | 'font.weight.semibold' | 'font.weight.bold' | 'font.line-height.tight' | 'font.line-height.snug' | 'font.line-height.normal' | 'font.tracking.tight' | 'font.tracking.normal' | 'font.tracking.wide' | 'font.role.body' | 'font.role.code' | 'text.display' | 'text.heading' | 'text.title' | 'text.body' | 'text.body-sm' | 'text.label' | 'text.caption' | 'text.overline' | 'space.0' | 'space.1' | 'space.2' | 'space.3' | 'space.4' | 'space.5' | 'space.6' | 'space.8' | 'space.10' | 'space.12' | 'space.16' | 'space.inset-control' | 'space.inset-card' | 'space.gap-inline' | 'space.gap-stack' | 'space.gap-section' | 'radius.xs' | 'radius.sm' | 'radius.md' | 'radius.lg' | 'radius.xl' | 'radius.2xl' | 'radius.full' | 'radius.control' | 'radius.card' | 'radius.badge' | 'radius.pill' | 'shadow.xs' | 'shadow.sm' | 'shadow.md' | 'shadow.lg' | 'shadow.xl' | 'shadow.raised' | 'shadow.overlay' | 'shadow.modal' | 'motion.duration.instant' | 'motion.duration.fast' | 'motion.duration.base' | 'motion.duration.slow' | 'motion.easing.standard' | 'motion.easing.enter' | 'motion.easing.exit' | 'z.base' | 'z.sticky' | 'z.dropdown' | 'z.overlay' | 'z.modal' | 'z.toast' | 'z.tooltip' | 'breakpoint.sm' | 'breakpoint.md' | 'breakpoint.lg' | 'breakpoint.xl'

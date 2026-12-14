@@ -1,8 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
-/* Storybook only. The foundations: tokens in the base layer and the generated
-   semantic theme. legacy-theme.css comes last so the existing components keep
-   their look (and win any shared name) until they move to the tokens. */
+/* Storybook only: the tokens in the base layer and the generated semantic theme. */
 @import 'tailwindcss';
 @import '#ui/styles/tokens.css' layer(base);
 @import '#ui/styles/theme.css';
-@import '#ui/styles/legacy-theme.css';

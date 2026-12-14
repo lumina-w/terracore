@@ -31,7 +31,7 @@ describe('component sources', () => {
 
   const files = layers.flatMap(function walk(dir: string): string[] {
     try {
-      return readdirSync(dir).flatMap((name) => {
+      return readdirSync(dir).flatMap((name: string) => {
         const path = join(dir, name)
         return statSync(path).isDirectory() ? walk(path) : /\.(tsx?|css)$/.test(name) ? [path] : []
       })

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Chip, ChipGroup } from '@terracore/ui/atoms/chip'
+import { Chip, ChipGroup } from '@/components/legacy-ui/atoms/chip'
 
 // The filter dropdown of a list is named after the chip column it filters and
 // opens on Todos, then the options of that column.

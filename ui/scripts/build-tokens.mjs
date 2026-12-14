@@ -235,7 +235,8 @@ function themeLines(token) {
     case 'shadow':
       return [`  --shadow-${name}: ${v};`]
     case 'breakpoint':
-      return [`  --breakpoint-${name}: ${v};`]
+      // Media queries cannot read custom properties, so breakpoints are literal values.
+      return [`  --breakpoint-${name}: ${resolvedCss(token, 'light')};`]
     case 'font':
       return rest[0] === 'role' ? [`  --font-${rest[1]}: ${v};`] : []
     case 'motion':

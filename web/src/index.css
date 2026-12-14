@@ -1,10 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import 'intro.js/introjs.css';
-@import '@terracore/ui/legacy-theme.css';
-
-/* Classes used by the shared components. */
-@source '../../ui/src';
+@import './styles/legacy-theme.css';
 
 /* ── Hero gradients (login, marketing panels) ── */
 :root {
