@@ -80,7 +80,7 @@ jobs:
     # Same PostgreSQL major version as production (deploy/docker-compose.prod.yml).
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: test_db
           POSTGRES_USER: test_user
