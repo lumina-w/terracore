@@ -40,6 +40,9 @@ describe('component sources', () => {
     }
   })
 
+  // The layers are empty until the atoms phase; an empty suite fails in Vitest.
+  if (files.length === 0) it.todo('component sources arrive with the atoms phase')
+
   it.each(files.map((f) => [f.slice(root.length + 1), f]))(
     '%s uses no primitive token',
     (_, file) => {
