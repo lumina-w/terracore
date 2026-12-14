@@ -3,12 +3,12 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
 
 const countBadgeVariants = cva(
-  'inline-flex items-center justify-center rounded-pill tabular-nums ring-2 ring-bg',
+  'inline-flex items-center justify-center rounded-round tabular-nums ring-2 ring-bg',
   {
     variants: {
       tone: {
         accent: 'bg-accent text-fg-on-accent',
-        danger: 'bg-danger-solid text-fg-on-danger',
+        danger: 'bg-danger-action text-fg-on-danger',
       },
     },
     defaultVariants: { tone: 'accent' },

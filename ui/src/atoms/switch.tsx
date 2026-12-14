@@ -15,17 +15,18 @@ export function Switch({ className, ...rest }: SwitchProps) {
     <SwitchPrimitive.Root
       {...rest}
       className={cn(
-        'inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-pill p-0.5',
+        'inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-round p-0.5',
         'bg-border-strong data-[state=checked]:bg-action',
         interactiveMotion,
         focusRing,
         disabledState,
+        'disabled:bg-border-disabled disabled:data-[state=checked]:bg-fg-disabled',
         className,
       )}
     >
       <SwitchPrimitive.Thumb
         className={cn(
-          'block size-4 rounded-pill bg-surface shadow-raised',
+          'block size-4 rounded-round bg-surface shadow-raised',
           'data-[state=checked]:translate-x-4',
           interactiveMotion,
         )}

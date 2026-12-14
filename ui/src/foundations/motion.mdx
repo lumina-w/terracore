@@ -16,9 +16,23 @@ decorates. Hover or focus the track to play each token.
   row, `slow` for dialogs and sheets.
 - `enter` for elements appearing, `exit` for elements leaving, `standard` for
   the rest.
+- In code, a transition takes `duration-fast` (or `base`, `slow`) and
+  `ease-standard` (or `enter`, `exit`). A bare `transition` already uses `fast`
+  and `standard`: the theme sets them as Tailwind's defaults.
 
 ## Reduced motion
 
 Under `prefers-reduced-motion: reduce` the `fast`, `base` and `slow` durations
-become `0ms`: non-essential movement is removed, not slowed. A component that
+become zero: non-essential movement is removed, not slowed. A component that
 animates reads these tokens and needs nothing else.
+
+## Loops outside the tokens
+
+Two animations are loops, not transitions, and use Tailwind's own keyframes
+instead of the duration tokens:
+
+- The `Spinner` turns with `animate-spin`. It keeps turning under reduced
+  motion: it is the only sign that work is in progress, and it rotates in
+  place without moving across the screen.
+- The `Skeleton` pulses with `motion-safe:animate-pulse`, so under reduced
+  motion it stays still.

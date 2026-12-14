@@ -4,7 +4,7 @@ import { cn } from '#ui/lib/cn'
 
 const swatchVariants = cva('inline-block shrink-0', {
   variants: {
-    shape: { square: 'size-2.5 rounded-mark', dot: 'size-2 rounded-pill' },
+    shape: { square: 'size-2.5 rounded-mark', dot: 'size-2 rounded-round' },
     tone: {
       action: 'bg-action',
       accent: 'bg-accent',

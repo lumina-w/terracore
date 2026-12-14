@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { BrandColors } from './token-blocks'
 import logo from './assets/terracore-logo.png'
 
 <Meta title="Foundations/Brand" />
@@ -12,10 +13,9 @@ colours, a forest green and an amber, set in Inter.
 
 ## Colours
 
-| Brand colour | Role           | Use                                         |
-| ------------ | -------------- | ------------------------------------------- |
-| Forest green | `color.action` | The primary action, links and selection     |
-| Amber        | `color.accent` | Highlights and the secondary call to action |
+The brand colours are carried by two roles, shown here in both modes.
+
+<BrandColors />
 
 The brand colours never mark a state: success, warning and danger have their
 own roles (see Colors).
@@ -25,6 +25,9 @@ own roles (see Colors).
 - Use the logo on `color.bg` or `color.surface`, with clear space of at least
   a quarter of its width around it.
 - Do not recolour, stretch or add effects to it.
+- Only a raster version exists. A vector logo and a version for dark
+  backgrounds are pending from the brand owner; until then, do not place the
+  logo on a dark surface.
 
 ## Typeface
 

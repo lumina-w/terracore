@@ -1,5 +1,6 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/react-vite'
+import '#ui/styles/fonts.css'
 import '#ui/styles/storybook.css'
 
 const preview: Preview = {

@@ -1,6 +1,6 @@
 import { useState, type ButtonHTMLAttributes, type MouseEvent, type Ref } from 'react'
 import { cn } from '#ui/lib/cn'
-import { disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
+import { disabledFill, disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
 
 export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Whether the chip is on (controlled). */
@@ -43,14 +43,17 @@ export function Chip({
       {...rest}
       onClick={handleClick}
       className={cn(
-        'inline-flex min-h-control-sm cursor-pointer items-center gap-2 whitespace-normal rounded-pill border py-1 text-left text-label',
+        'group inline-flex min-h-control-sm cursor-pointer items-center gap-2 whitespace-normal rounded-round border py-1 text-left text-label',
         count === undefined ? 'px-3' : 'pl-3 pr-1.5',
         on
           ? 'border-action bg-action text-fg-on-action'
-          : 'border-border bg-surface text-fg hover:bg-surface-muted',
+          : 'border-border bg-surface text-fg not-disabled:hover:bg-surface-muted',
         interactiveMotion,
         focusRing,
         disabledState,
+        disabledFill,
+        // A chip that is on keeps a fill while disabled, so its state still shows.
+        on && 'disabled:border-fg-disabled disabled:bg-fg-disabled disabled:text-surface',
         className,
       )}
     >
@@ -58,8 +61,10 @@ export function Chip({
       {count !== undefined && (
         <span
           className={cn(
-            'inline-flex h-5 min-w-5 items-center justify-center rounded-pill px-1.5 text-count tabular-nums',
-            on ? 'bg-fg-on-action/20 text-fg-on-action' : 'bg-surface-muted text-fg-muted',
+            'inline-flex h-5 min-w-5 items-center justify-center rounded-round px-1.5 text-count tabular-nums',
+            on
+              ? 'bg-fg-on-action/20 text-fg-on-action group-disabled:bg-surface/20 group-disabled:text-surface'
+              : 'bg-surface-muted text-fg-muted group-disabled:text-fg-disabled',
           )}
         >
           {count}

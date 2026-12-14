@@ -3,20 +3,20 @@ import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
-import { focusRing, interactiveMotion } from '#ui/lib/styles'
+import { focusRing, focusRingInverse, interactiveMotion } from '#ui/lib/styles'
 
 const textActionVariants = cva(
   [
     'inline-flex cursor-pointer items-center rounded-control-sm',
-    'disabled:cursor-wait disabled:opacity-60',
+    'disabled:cursor-wait disabled:text-fg-disabled',
     interactiveMotion,
     focusRing,
   ],
   {
     variants: {
       tone: {
-        accent: 'text-fg-accent hover:text-fg-accent-hover',
-        inverse: 'text-fg-inverse/70 hover:text-fg-inverse',
+        accent: 'text-fg-accent not-disabled:hover:text-fg-accent-hover',
+        inverse: ['text-fg-inverse/70 not-disabled:hover:text-fg-inverse', focusRingInverse],
       },
       size: { xs: 'gap-1', sm: 'gap-1.5' },
     },

@@ -9,7 +9,7 @@ const inputVariants = cva(
     'w-full min-w-0 border border-border bg-surface text-body-sm text-fg placeholder:text-fg-subtle',
     'outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-focus/30',
     'aria-invalid:border-danger aria-invalid:focus-visible:ring-danger/30',
-    'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-fg-muted',
+    'disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-fg-disabled',
     'read-only:bg-surface-muted',
     interactiveMotion,
   ],

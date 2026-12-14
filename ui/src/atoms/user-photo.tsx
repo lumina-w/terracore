@@ -4,7 +4,7 @@ import { cn } from '#ui/lib/cn'
 import { initialsOf } from '#ui/lib/initials'
 
 const userPhotoVariants = cva(
-  'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-pill',
+  'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-round',
   {
     variants: {
       size: {

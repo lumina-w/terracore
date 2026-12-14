@@ -10,7 +10,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
 const shapes = {
   text: 'h-4 w-full rounded-control-sm',
   block: 'h-24 w-full rounded-card',
-  circle: 'size-10 rounded-pill',
+  circle: 'size-10 rounded-round',
 }
 
 /**

@@ -68,6 +68,6 @@ describe('Button', () => {
       </Button>,
     )
     expect(html).toContain('Eliminar')
-    expect(html).toContain('bg-danger-solid')
+    expect(html).toContain('bg-danger-action')
   })
 })

@@ -3,11 +3,17 @@ import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
-import { disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
+import {
+  disabledFill,
+  disabledState,
+  focusRing,
+  focusRingInverse,
+  interactiveMotion,
+} from '#ui/lib/styles'
 
 const iconButtonVariants = cva(
   [
-    'relative inline-flex shrink-0 cursor-pointer items-center justify-center enabled:active:scale-97',
+    'relative inline-flex shrink-0 cursor-pointer items-center justify-center not-disabled:active:scale-97',
     interactiveMotion,
     focusRing,
     disabledState,
@@ -15,12 +21,20 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
-        ghost: 'bg-transparent text-fg-muted hover:bg-surface-muted hover:text-fg',
-        subtle: 'bg-surface-muted text-fg hover:bg-action-subtle',
-        outline: 'border border-border bg-surface text-fg hover:bg-surface-muted',
-        inverse: 'bg-transparent text-fg-inverse/60 hover:bg-fg-inverse/10 hover:text-fg-inverse',
-        accent: 'bg-transparent text-fg-accent hover:bg-accent-subtle hover:text-fg-accent-hover',
-        danger: 'bg-transparent text-fg-danger hover:bg-danger-subtle',
+        ghost:
+          'bg-transparent text-fg-muted not-disabled:hover:bg-surface-muted not-disabled:hover:text-fg',
+        subtle: ['bg-surface-muted text-fg not-disabled:hover:bg-action-subtle', disabledFill],
+        outline: [
+          'border border-border bg-surface text-fg not-disabled:hover:bg-surface-muted',
+          disabledFill,
+        ],
+        inverse: [
+          'bg-transparent text-fg-inverse/60 not-disabled:hover:bg-fg-inverse/10 not-disabled:hover:text-fg-inverse',
+          focusRingInverse,
+        ],
+        accent:
+          'bg-transparent text-fg-accent not-disabled:hover:bg-accent-subtle not-disabled:hover:text-fg-accent-hover',
+        danger: 'bg-transparent text-fg-danger not-disabled:hover:bg-danger-subtle',
       },
       size: {
         sm: 'size-control-sm rounded-control-sm',

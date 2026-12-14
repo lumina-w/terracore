@@ -3,7 +3,7 @@ import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
 import { Check, Minus } from 'lucide-react'
 import { Icon } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
-import { disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
+import { disabledFill, disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
 
 export interface CheckboxProps extends ComponentProps<typeof CheckboxPrimitive.Root> {
   /** Default `md` (18 px); `sm` (16 px) inside dense lists and tables. */
@@ -27,6 +27,10 @@ export function Checkbox({ size = 'md', className, ...rest }: CheckboxProps) {
         interactiveMotion,
         focusRing,
         disabledState,
+        disabledFill,
+        // Checked or mixed while disabled: a grey fill, so the state still shows.
+        'disabled:data-[state=checked]:border-fg-disabled disabled:data-[state=checked]:bg-fg-disabled disabled:data-[state=checked]:text-surface',
+        'disabled:data-[state=indeterminate]:border-fg-disabled disabled:data-[state=indeterminate]:bg-fg-disabled disabled:data-[state=indeterminate]:text-surface',
         className,
       )}
     >

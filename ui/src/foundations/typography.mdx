@@ -20,13 +20,16 @@ the same everywhere.
   `title` for cards and sections inside them.
 - `body` for running text, `body-sm` for form values and dense tables.
 - `action-xs`, `action-sm`, `action-md` and `action-lg` for buttons and text
-  actions; `field-label` and `field-label-sm` for form labels.
-- `label` for small text labels, `caption` for help text, dates and errors.
-- `badge` for status badges, `count` for counters.
+  actions; `action-xs` also for status badges.
+- `field-label` and `field-label-sm` for form labels. They point to
+  `action-sm` and `action-xs`: a label and a button of the same size read
+  with the same weight, and the name says where the style goes.
+- `label` for small text labels, `caption` for help text, dates and errors,
+  `count` for counters.
 - `overline` for the eyebrow above a page title and short group labels,
-  `overline-wide` for divider labels.
-- Write in sentence case. Do not set text in capitals by hand: `overline`
-  does it.
+  `divider-label` for the label in the middle of a divider.
+- Write in sentence case. Do not set text in capitals by hand: the components
+  that use `overline` and `divider-label` do it.
 
 ## Families
 

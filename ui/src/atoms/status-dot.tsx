@@ -2,7 +2,7 @@ import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
 
-const statusDotVariants = cva('inline-block shrink-0 rounded-pill', {
+const statusDotVariants = cva('inline-block shrink-0 rounded-round', {
   variants: {
     tone: {
       pending: 'bg-pending',

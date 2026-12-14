@@ -5,13 +5,15 @@ import { SpaceScale, TokenTable } from './token-blocks'
 
 # Spacing
 
-Space follows a 4 px grid. Components use the **semantic** spacing below,
-named by where it goes, so the density of the whole interface changes in one
-place.
+Space follows a grid whose step is `space.unit`. Components use the
+**semantic** spacing below, named by where it goes, so the density of the whole
+interface changes in one place.
 
 ## Roles
 
-<SpaceScale tier="semantic" />
+<SpaceScale tier="semantic" omit="space.icon-" />
+
+The icon sizes (`space.icon-*`) are on the Iconography page.
 
 ## When to use
 
@@ -20,15 +22,17 @@ place.
 - `gap-inline` between an icon and its label or between chips, `gap-stack`
   between stacked fields, `gap-section` between page sections.
 - `control-sm`, `control-md`, `control-lg` and `control-xl` are the heights of
-  controls (32, 40, 48 and 52 px); `control-icon` is the side of a default icon
-  button.
-- `unit` is the grid unit: Tailwind's numeric spacing (`p-3`, `gap-2`) is a
-  multiple of it, so layout geometry stays on the 4 px grid.
+  controls; `control-icon` is the side of a default icon button.
+- `unit` is the grid step: Tailwind's numeric spacing (`p-3`, `gap-2`) is a
+  multiple of it, so layout geometry stays on the grid.
 - Do not add space with an empty element: use a gap.
 
 ## Scale
 
-The 4 px scale the roles point to. Reference only.
+The scale the roles point to. Reference only. Most steps are whole multiples
+of the unit; three exist for one role each and are named after their multiple:
+`3-5` for the small icon, `9` for the icon button and `13` for the floating
+action button.
 
 <SpaceScale tier="primitive" />
 

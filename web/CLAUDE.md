@@ -89,7 +89,6 @@ src/
 ├── pages/         # Top-level pages not tied to a feature module
 └── test/          # Test setup/utilities
 docs/              # API_INTEGRATION, ARCHITECTURE, CONTRIBUTING, DEPLOYMENT, DESIGN, roadmap, SETUP, TESTING
-                   # (the design specs components-spec.md, molecules-spec.md and organisms-spec.md are in ui/)
 public/            # Static assets
 scripts/           # Repo scripts
 ```

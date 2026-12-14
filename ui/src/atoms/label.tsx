@@ -35,7 +35,12 @@ export function Label({
           *
         </span>
       )}
-      {optionalText && <span className="font-normal text-fg-muted">{optionalText}</span>}
+      {optionalText && (
+        // A lighter text role than the label's, so the hint reads as secondary.
+        <span className={cn('text-fg-muted', size === 'sm' ? 'text-caption' : 'text-label')}>
+          {optionalText}
+        </span>
+      )}
     </label>
   )
 }

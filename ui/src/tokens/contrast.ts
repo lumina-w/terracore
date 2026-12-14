@@ -8,67 +8,86 @@ export interface ContrastPair {
   /** WCAG 2.2 AA: 4.5 for text, 3 for large text, non-text UI and focus indicators. */
   min: 4.5 | 3
   use: string
+  /**
+   * Shown with its ratio against the minimum but not enforced: WCAG 1.4.3 and 1.4.11
+   * exempt inactive controls, so a disabled colour may stay under it on purpose.
+   */
+  informative?: true
 }
 
-const SURFACES = ['color.bg', 'color.surface', 'color.surface-muted'] as const
-const TINTS = ['color.action-subtle', 'color.accent-subtle'] as const
-const STATES = ['success', 'warning', 'danger', 'info', 'pending', 'idle'] as const
+// The pairs are built from the colour roles, read from the token names, so a role
+// added to tokens.tokens.json joins every pair its kind belongs to without a list
+// to keep in step here.
+const colors = tokens.filter((t) => t.path.startsWith('color.')).map((t) => t.path as TokenPath)
+const name = (path: TokenPath) => path.slice('color.'.length)
+const has = (n: string) => colors.includes(`color.${n}` as TokenPath)
+const color = (n: string) => `color.${n}` as TokenPath
 
-const pair = (fg: TokenPath, bg: TokenPath, min: 4.5 | 3, use: string): ContrastPair => ({
-  fg,
-  bg,
-  min,
-  use,
-})
+/**
+ * Status tones: a tone with its own text colour and soft fill (success, danger...).
+ * The brand roles have both too, but also a hover state, since they fill controls.
+ */
+const states = colors
+  .map(name)
+  .filter((n) => has(`fg-${n}`) && has(`${n}-subtle`) && !has(`${n}-hover`))
+/** Page and card backgrounds content sits on. */
+const surfaces = colors.filter((p) => /^(bg|surface(-muted)?)$/.test(name(p)))
+/** Brand tints a row, a selected option or a chip can take. */
+const tints = colors.filter(
+  (p) => /^(?!fg-).+-subtle$/.test(name(p)) && !states.includes(name(p).replace(/-subtle$/, '')),
+)
+/** Text colours for content (not a label on a fill, not a status text). */
+const textRoles = [
+  ...colors
+    .filter((p) => /^fg(-|$)/.test(name(p)))
+    .filter((p) => {
+      const n = name(p)
+      return !/^fg-(on-|inverse|disabled)/.test(n) && !states.includes(n.slice(3))
+    }),
+  // The action colour is also a text colour: outline buttons and links.
+  color('action'),
+]
+/** Each "on" colour and the fills it labels: the role, its -action fill when it has one, and their states. */
+const onPairs = colors
+  .map(name)
+  .filter((n) => n.startsWith('fg-on-'))
+  .flatMap((on) => {
+    const role = on.slice('fg-on-'.length)
+    const base = has(`${role}-action`) ? `${role}-action` : role
+    return ['', '-hover', '-active']
+      .filter((s) => has(`${base}${s}`))
+      .map((s) => [color(on), color(`${base}${s}`)] as const)
+  })
 
-// Every text and background pair the semantic tier defines (section 4, rule 5),
-// built from the roles rather than picked: each text role on each background it
-// can sit on, each "on" colour on its fill, each state text on its soft fill, and
-// every non-text colour (outline, focus ring, state tone) on every surface. The
-// focus ring is drawn with an offset, so it always sits on a surface, never on the
-// control it outlines.
+const pair = (
+  fg: TokenPath,
+  bg: TokenPath,
+  min: 4.5 | 3,
+  use: string,
+  informative?: true,
+): ContrastPair => ({ fg, bg, min, use, ...(informative && { informative }) })
+
+const on = (bg: TokenPath) => `on ${name(bg)}`
+
+// Section 4, rule 5: every text and background pair the semantic tier defines. The
+// focus ring is drawn with an offset, so it sits on whatever is around the control:
+// any surface or tint, and the inverse surface, where the inverse ring is used.
 export const contrastPairs: readonly ContrastPair[] = [
-  ...(
-    [
-      'color.fg',
-      'color.fg-muted',
-      'color.fg-subtle',
-      'color.action',
-      'color.fg-accent',
-      'color.fg-accent-hover',
-      'color.fg-danger',
-    ] as const
-  ).flatMap((fg) =>
-    [...SURFACES, ...TINTS].map((bg) =>
-      pair(fg, bg, 4.5, `Text (${fg.slice(6)}) on ${bg.slice(6)}`),
-    ),
+  ...textRoles.flatMap((fg) =>
+    [...surfaces, ...tints].map((bg) => pair(fg, bg, 4.5, `Text (${name(fg)}) ${on(bg)}`)),
   ),
-  ...(['color.action', 'color.action-hover', 'color.action-active'] as const).map((bg) =>
-    pair('color.fg-on-action', bg, 4.5, `Label on ${bg.slice(6)}`),
-  ),
-  ...(['color.accent', 'color.accent-hover'] as const).map((bg) =>
-    pair('color.fg-on-accent', bg, 4.5, `Label on ${bg.slice(6)}`),
-  ),
-  ...(['color.danger-solid', 'color.danger-solid-hover'] as const).map((bg) =>
-    pair('color.fg-on-danger', bg, 4.5, `Label on ${bg.slice(6)}`),
-  ),
-  pair('color.fg-inverse', 'color.surface-inverse', 4.5, 'Text on the inverse surface'),
-  ...STATES.map((s) =>
-    pair(
-      `color.fg-${s}` as TokenPath,
-      `color.${s}-subtle` as TokenPath,
-      4.5,
-      `${s} message or badge`,
-    ),
-  ),
-  ...STATES.flatMap((s) =>
-    SURFACES.map((bg) =>
-      pair(`color.${s}` as TokenPath, bg, 3, `${s} icon or dot on ${bg.slice(6)}`),
-    ),
-  ),
-  ...(['color.border-strong', 'color.focus'] as const).flatMap((fg) =>
-    SURFACES.map((bg) => pair(fg, bg, 3, `${fg.slice(6)} on ${bg.slice(6)}`)),
-  ),
+  ...onPairs.map(([fg, bg]) => pair(fg, bg, 4.5, `Label ${on(bg)}`)),
+  pair(color('fg-inverse'), color('surface-inverse'), 4.5, 'Text on the inverse surface'),
+  ...states.flatMap((s) => [
+    pair(color(`fg-${s}`), color(`${s}-subtle`), 4.5, `${s} message or badge`),
+    ...surfaces.map((bg) => pair(color(`fg-${s}`), bg, 4.5, `${s} text ${on(bg)}`)),
+    ...surfaces.map((bg) => pair(color(s), bg, 3, `${s} icon or dot ${on(bg)}`)),
+  ]),
+  ...surfaces.map((bg) => pair(color('border-strong'), bg, 3, `Control outline ${on(bg)}`)),
+  ...[...surfaces, ...tints].map((bg) => pair(color('focus'), bg, 3, `Focus ring ${on(bg)}`)),
+  pair(color('focus-inverse'), color('surface-inverse'), 3, 'Focus ring on the inverse surface'),
+  pair(color('fg-disabled'), color('surface-disabled'), 3, 'Disabled label', true),
+  pair(color('border-disabled'), color('surface'), 3, 'Disabled outline', true),
 ]
 
 const byPath = new Map(tokens.map((t) => [t.path, t]))

@@ -4,7 +4,7 @@ import { Icon, type IconSize } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Size from the icon tokens. Default `md`. */
+  /** Size from the `space.icon-*` tokens. Default `md`. */
   size?: IconSize
   /** What is loading, announced to screen readers. Leave it out when the control around it already says so (`aria-busy`). */
   label?: string

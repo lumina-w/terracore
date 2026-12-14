@@ -213,7 +213,7 @@
   --color-tool-otro-foreground: #2f6a63;
 
   /* ── Typography ── */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Custom font sizes (overrides v4 defaults) */

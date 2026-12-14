@@ -17,6 +17,15 @@ import { cn } from '@terracore/ui/lib/cn'
 @import '@terracore/ui/theme.css';
 ```
 
+```ts
+// Once, in the app entry: Inter and JetBrains Mono, served from the package.
+import '@terracore/ui/fonts.css'
+```
+
+`theme.css` replaces Tailwind's default scales (colours, fonts, text sizes, radius, shadows,
+easings, breakpoints) with the tokens, so `bg-red-600` or `rounded-lg` produce nothing. It also
+adds `duration-*` and `z-*` utilities from the motion and layer tokens.
+
 Today the package holds the foundations (tokens and their Storybook pages), the atoms and `cn`.
 The components are rebuilt on the tokens one atomic layer at a time (`api/docs/roadmap.md § UI
 library`); until then `web` keeps its own copy of the old ones and of the old theme in
@@ -39,8 +48,8 @@ other through the `#ui/*` subpath imports of `package.json` (ESLint rejects rela
 | `src/tokens/tokens.tokens.json` | The design tokens, the single source (DTCG 2025.10): primitive and semantic tiers, light and dark |
 | `src/styles/tokens.css`, `src/styles/theme.css`, `src/tokens/tokens.ts`, `src/tokens/theme-names.ts` | Generated from the source by `pnpm run tokens:build`; never edited by hand |
 | `src/tokens/contrast.ts` | The WCAG contrast pairs the tests check, built from the semantic roles |
+| `src/styles/fonts.css` | The font faces (`@fontsource`), exported as `./fonts.css` |
 | `src/foundations/` | The Foundations pages of the Storybook (Colors, Typography, Spacing, Shape, Elevation, Motion, Iconography, Brand) |
-| `colors_and_type.css`, `*-spec.md`, `tailwind.config.snippet.js` | Design system reference (tokens and component specs) |
 
 ## Commands
 

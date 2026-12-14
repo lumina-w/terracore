@@ -2,10 +2,12 @@ import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
 import {
   colorNames,
+  durationNames,
   radiusNames,
   shadowNames,
   spacingNames,
   textNames,
+  zNames,
 } from '#ui/tokens/theme-names'
 
 // tailwind-merge only knows Tailwind's default scale: it is told the token names, so
@@ -18,6 +20,11 @@ const twMerge = extendTailwindMerge({
       radius: [...radiusNames],
       shadow: [...shadowNames],
       spacing: [...spacingNames],
+    },
+    // Durations and layers are utilities of their own (theme.css), outside the theme.
+    classGroups: {
+      duration: [{ duration: [...durationNames] }],
+      z: [{ z: [...zNames] }],
     },
   },
 })

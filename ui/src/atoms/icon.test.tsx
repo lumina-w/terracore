@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { GoogleIcon, WhatsAppIcon } from '#ui/atoms/brand-icons'
 import { Icon } from '#ui/atoms/icon'
 import { Spinner } from '#ui/atoms/spinner'
+import { iconStroke } from '#ui/tokens/tokens'
 
 describe('Icon', () => {
   it('is decorative by default', () => {
@@ -21,7 +22,7 @@ describe('Icon', () => {
     const { container } = render(<Icon icon={Sprout} size="lg" />)
     const svg = container.querySelector('svg')
     expect(svg?.getAttribute('class')).toContain('size-icon-lg')
-    expect(svg?.getAttribute('style')).toContain('var(--terracore-icon-stroke)')
+    expect(svg?.getAttribute('style')).toContain(`stroke-width: ${iconStroke}`)
   })
 
   it('renders on the server', () => {

@@ -42,6 +42,12 @@ function collect(node, path, inheritedType, out) {
 const tokens = new Map()
 collect(source, [], undefined, tokens)
 
+// The icon set and its stroke are not a token category of the standard: they
+// travel as an extension of the source and reach the code as constants.
+const ICONS_KEY = 'co.luminaw.icons'
+const icons = source.$extensions?.[ICONS_KEY]
+if (typeof icons?.stroke !== 'number') throw new Error(`Missing $extensions.${ICONS_KEY}.stroke`)
+
 const cssVar = (path) => `--${PREFIX}-${path.replaceAll('.', '-')}`
 const isAlias = (v) => typeof v === 'string' && /^\{[^}]+\}$/.test(v)
 const aliasPath = (v) => v.slice(1, -1)
@@ -67,13 +73,17 @@ function colorCss(c) {
   return `rgb(${r} ${g} ${b} / ${c.alpha})`
 }
 
-function shadowCss(s) {
+// A layer colour may point to a palette token: in CSS it stays a var(), in the
+// resolved records it becomes the colour itself.
+function shadowCss(s, asVar) {
+  const color = (c) =>
+    isAlias(c) ? (asVar ? `var(${cssVar(aliasPath(c))})` : colorCss(resolve(c))) : colorCss(c)
   const one = (x) =>
-    `${dimension(x.offsetX)} ${dimension(x.offsetY)} ${dimension(x.blur)} ${dimension(x.spread)} ${colorCss(x.color)}`
+    `${dimension(x.offsetX)} ${dimension(x.offsetY)} ${dimension(x.blur)} ${dimension(x.spread)} ${color(x.color)}`
   return Array.isArray(s) ? s.map(one).join(', ') : one(s)
 }
 
-function literal(type, value) {
+function literal(type, value, asVar = true) {
   switch (type) {
     case 'color':
       return colorCss(value)
@@ -87,7 +97,7 @@ function literal(type, value) {
         .map((f) => (/\s/.test(f) && !f.startsWith('ui-') ? `'${f}'` : f))
         .join(', ')
     case 'shadow':
-      return shadowCss(value)
+      return shadowCss(value, asVar)
     case 'fontWeight':
     case 'number':
       return String(value)
@@ -110,6 +120,12 @@ const TYPOGRAPHY_PARTS = {
 
 function declarations(token, mode) {
   const value = mode === 'dark' ? token.dark : token.value
+  // A text role that aliases another one points each of its parts at the other's.
+  if (token.type === 'typography' && isAlias(value)) {
+    return Object.values(TYPOGRAPHY_PARTS).map(
+      (part) => `  ${cssVar(token.path)}-${part}: var(${cssVar(aliasPath(value))}-${part});`,
+    )
+  }
   if (token.type === 'typography') {
     return Object.entries(TYPOGRAPHY_PARTS).map(
       ([key, part]) =>
@@ -173,7 +189,7 @@ function resolvedCss(token, mode) {
   const value = mode === 'dark' ? token.dark : token.value
   if (value === undefined) return undefined
   if (token.type === 'typography') return undefined
-  return literal(token.type, resolve(value))
+  return literal(token.type, resolve(value), false)
 }
 
 const records = all.map((t) => {
@@ -219,9 +235,14 @@ const ts = [
   '',
   `export type TokenPath = ${records.map((r) => `'${r.path}'`).join(' | ')}`,
   '',
+  `/** Icon set of the library and the stroke width every outline icon is drawn with. */`,
+  `export const iconSet = ${JSON.stringify(icons.set)}`,
+  `export const iconStroke = ${icons.stroke}`,
+  '',
 ].join('\n')
 
-// Tailwind namespace for each semantic group; z-index layers stay CSS variables only.
+// Tailwind namespace for each semantic group. Durations and z-index layers have no
+// theme namespace in Tailwind, so they become utilities (see `utilities` below).
 function themeLines(token) {
   const v = `var(${cssVar(token.path)})`
   const [group, ...rest] = token.path.split('.')
@@ -232,8 +253,6 @@ function themeLines(token) {
     case 'space':
       // The grid unit is Tailwind's base spacing, so numeric utilities are multiples of it.
       return name === 'unit' ? [`  --spacing: ${v};`] : [`  --spacing-${name}: ${v};`]
-    case 'icon':
-      return rest[0] === 'size' ? [`  --spacing-icon-${rest[1]}: ${v};`] : []
     case 'radius':
       return [`  --radius-${name}: ${v};`]
     case 'shadow':
@@ -257,21 +276,66 @@ function themeLines(token) {
   }
 }
 
+// Tailwind's own scales are reset, so a utility reaches a semantic token or
+// nothing: `bg-red-600`, `text-sm`, `font-bold`, `rounded-md` or `shadow-md` do not
+// exist. Only the numeric spacing stays, as multiples of space.unit (`--spacing`).
+const RESET = [
+  'color',
+  'font',
+  'font-weight',
+  'text',
+  'leading',
+  'tracking',
+  'radius',
+  'shadow',
+  'inset-shadow',
+  'drop-shadow',
+  'text-shadow',
+  'ease',
+  'breakpoint',
+].map((ns) => `  --${ns}-*: initial;`)
+
+// Defaults Tailwind applies with no utility: the page font and a bare `transition`.
+const DEFAULTS = [
+  '  --default-font-family: var(--font-body);',
+  '  --default-mono-font-family: var(--font-code);',
+  `  --default-transition-duration: var(${cssVar('motion.duration.fast')});`,
+  `  --default-transition-timing-function: var(${cssVar('motion.easing.standard')});`,
+]
+
+const semantic = all.filter((t) => tier(t) === 'semantic')
+const durations = semantic.filter((t) => t.path.startsWith('motion.duration.'))
+const layers = semantic.filter((t) => t.path.startsWith('z.'))
+const lastPart = (t) => t.path.split('.').at(-1)
+const utilities = [
+  ...durations.map(
+    // --tw-duration too, as Tailwind's own duration-* sets it: `transition` reads it,
+    // so the order of the two utilities in the stylesheet does not matter.
+    (t) =>
+      `@utility duration-${lastPart(t)} {\n  --tw-duration: var(${cssVar(t.path)});\n  transition-duration: var(${cssVar(t.path)});\n}`,
+  ),
+  ...layers.map((t) => `@utility z-${lastPart(t)} {\n  z-index: var(${cssVar(t.path)});\n}`),
+]
+
 const theme = [
   '/* Generated by scripts/build-tokens.mjs from tokens.tokens.json. Do not edit. */',
-  '/* Semantic tokens only: a component cannot reach a primitive through a utility. */',
+  "/* Semantic tokens only, over a reset of Tailwind's scales: a utility reaches a */",
+  '/* semantic token or nothing. The numeric spacing stays, as multiples of space.unit. */',
   '',
   "@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));",
   '',
   '@theme {',
-  ...all.filter((t) => tier(t) === 'semantic').flatMap(themeLines),
+  ...RESET,
+  ...DEFAULTS,
+  ...semantic.flatMap(themeLines),
   '}',
   '',
+  ...utilities.flatMap((u) => [u, '']),
 ].join('\n')
 
 // Names of the semantic theme values, so `cn` (tailwind-merge) tells a text style
 // from a colour (`text-action-sm` and `text-action`) and merges token classes.
-const themeNames = { color: [], text: [], radius: [], shadow: [], spacing: [] }
+const themeNames = { color: [], text: [], radius: [], shadow: [], spacing: [], duration: [], z: [] }
 for (const token of all.filter((t) => tier(t) === 'semantic')) {
   const [group, ...rest] = token.path.split('.')
   const name = rest.join('-')
@@ -280,7 +344,8 @@ for (const token of all.filter((t) => tier(t) === 'semantic')) {
   else if (group === 'radius') themeNames.radius.push(name)
   else if (group === 'shadow') themeNames.shadow.push(name)
   else if (group === 'space' && name !== 'unit') themeNames.spacing.push(name)
-  else if (group === 'icon' && rest[0] === 'size') themeNames.spacing.push(`icon-${rest[1]}`)
+  else if (group === 'motion' && rest[0] === 'duration') themeNames.duration.push(rest[1])
+  else if (group === 'z') themeNames.z.push(name)
 }
 const names = [
   '// Generated by scripts/build-tokens.mjs from tokens.tokens.json. Do not edit.',

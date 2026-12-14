@@ -9,7 +9,8 @@ const root = join(import.meta.dirname, '..', '..')
 
 describe('token contrast (WCAG 2.2 AA)', () => {
   for (const mode of ['light', 'dark'] as const) {
-    it.each(contrastPairs.map((p) => [p.use, p] as const))(`${mode}: %s`, (_, pair) => {
+    const enforced = contrastPairs.filter((p) => !p.informative)
+    it.each(enforced.map((p) => [p.use, p] as const))(`${mode}: %s`, (_, pair) => {
       expect(pairRatio(pair, mode), `${pair.fg} on ${pair.bg}`).toBeGreaterThanOrEqual(pair.min)
     })
   }
@@ -71,4 +72,21 @@ describe('component sources', () => {
       if (!name.endsWith('brand-icons.tsx')) expect(source.match(hex) ?? []).toEqual([])
     },
   )
+})
+
+// Section 6.1: a Foundations page shows values through the token blocks, never a
+// copy that drifts when a token changes. A length, a duration or a colour written
+// into the prose is such a copy.
+describe('Foundations pages', () => {
+  const dir = join(root, 'src', 'foundations')
+  const pages = readdirSync(dir).filter((f) => f.endsWith('.mdx'))
+
+  it('exist', () => expect(pages.length).toBeGreaterThan(0))
+
+  it.each(pages)('%s writes no value by hand', (page) => {
+    const source = readFileSync(join(dir, page), 'utf8')
+    expect(source.match(/\b\d+(?:\.\d+)?\s?(?:px|rem|em|ms|s)\b/g) ?? []).toEqual([])
+    expect(source.match(/#[0-9a-f]{3,8}\b/gi) ?? []).toEqual([])
+    expect(source.match(/\b(?:rgb|hsl|oklch)a?\(/gi) ?? []).toEqual([])
+  })
 })

@@ -65,7 +65,7 @@ describe('Typography', () => {
       </>,
     )
     expect(html).toContain('text-overline')
-    expect(html).toContain('rounded-pill')
+    expect(html).toContain('rounded-round')
     expect(html).toContain('bg-success')
   })
 })

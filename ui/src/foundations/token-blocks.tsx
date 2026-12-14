@@ -6,8 +6,10 @@
 // colour scheme would decide the mode. Every block therefore fixes its own mode
 // with data-theme, and the colour, contrast and shadow blocks show both.
 import type { CSSProperties, ReactNode } from 'react'
+import { Sprout } from 'lucide-react'
+import { Icon, type IconSize } from '#ui/atoms/icon'
 import { contrastPairs, pairRatio, type ContrastPair, type Mode } from '#ui/tokens/contrast'
-import { tokens, type TokenRecord } from '#ui/tokens/tokens'
+import { iconSet, iconStroke, tokens, type TokenRecord } from '#ui/tokens/tokens'
 
 const MODES = ['light', 'dark'] as const
 
@@ -96,11 +98,18 @@ function Name({ token }: { token: TokenRecord }) {
   )
 }
 
+/** The token's value: what it points to and what that resolves to, in each mode. */
 function Values({ token }: { token: TokenRecord }) {
   return (
     <td style={{ ...cell, ...code }}>
       {token.alias ? `{${token.alias}}` : token.value}
-      {token.darkAlias ? <div style={muted}>dark: {`{${token.darkAlias}}`}</div> : null}
+      {token.alias && token.value ? <div style={muted}>{token.value}</div> : null}
+      {token.darkAlias ? (
+        <div style={muted}>
+          dark: {`{${token.darkAlias}}`}
+          {token.dark ? ` = ${token.dark}` : ''}
+        </div>
+      ) : null}
     </td>
   )
 }
@@ -177,6 +186,7 @@ export function Palette() {
 
 /** The pair drawn for real: the text (or the icon dot) on its background, in one mode. */
 function PairSpecimen({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
+  const text = pair.min === 4.5 || pair.fg.startsWith('color.fg-')
   return (
     <span
       data-theme={mode}
@@ -190,7 +200,7 @@ function PairSpecimen({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
         background: varOf(pair.bg),
       }}
     >
-      {pair.min === 3 ? (
+      {!text ? (
         <span
           aria-hidden="true"
           style={{
@@ -203,7 +213,7 @@ function PairSpecimen({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
         />
       ) : null}
       <span style={{ color: varOf(pair.fg), fontWeight: 600 }}>
-        {pair.min === 3 ? 'Icono' : 'Aa Registro'}
+        {text ? 'Aa Registro' : 'Icono'}
       </span>
     </span>
   )
@@ -212,20 +222,19 @@ function PairSpecimen({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
 function Ratio({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
   const r = pairRatio(pair, mode)
   const ok = r >= pair.min
+  const verdict = ok ? 'pass' : pair.informative ? 'under, exempt' : 'fail'
+  const tone = ok ? 'fg-success' : pair.informative ? 'fg-muted' : 'fg-danger'
   return (
-    <span
-      style={{
-        ...code,
-        fontWeight: 600,
-        color: ok ? 'var(--terracore-color-fg-success)' : 'var(--terracore-color-fg-danger)',
-      }}
-    >
-      {r.toFixed(2)}:1 {ok ? 'pass' : 'fail'}
+    <span style={{ ...code, fontWeight: 600, color: `var(--terracore-color-${tone})` }}>
+      {r.toFixed(2)}:1 {verdict}
     </span>
   )
 }
 
-/** Every contrast pair the tests check: the real specimen and its ratio, in both modes. */
+/**
+ * Every contrast pair the tests check, plus the disabled pairs shown for reference:
+ * the real specimen and its ratio, in both modes.
+ */
 export function ContrastPairs() {
   return (
     <Table head={['Pair', 'Use', 'Minimum', 'Light', '', 'Dark', '']}>
@@ -236,7 +245,9 @@ export function ContrastPairs() {
             <div style={muted}>on {short(p.bg)}</div>
           </td>
           <td style={{ ...cell, ...muted }}>{p.use}</td>
-          <td style={{ ...cell, ...code }}>{p.min}:1</td>
+          <td style={{ ...cell, ...code }}>
+            {p.min}:1{p.informative ? <div style={muted}>not enforced</div> : null}
+          </td>
           {MODES.map((mode) => [
             <td key={`${mode}-s`} style={cell}>
               <PairSpecimen pair={p} mode={mode} />
@@ -250,6 +261,10 @@ export function ContrastPairs() {
     </Table>
   )
 }
+
+// DTCG typography has no text-transform: these roles are set in capitals by the
+// component that uses them (the overline and the divider label).
+const UPPERCASE = new Set(['text.overline', 'text.divider-label'])
 
 /** Text styles: a specimen per role, set with its own variables. */
 export function TextRoles({ sample }: { sample: string }) {
@@ -268,7 +283,7 @@ export function TextRoles({ sample }: { sample: string }) {
                 fontWeight: v('font-weight'),
                 lineHeight: v('line-height'),
                 letterSpacing: v('letter-spacing'),
-                textTransform: t.path === 'text.overline' ? 'uppercase' : undefined,
+                textTransform: UPPERCASE.has(t.path) ? 'uppercase' : undefined,
               }}
             >
               {sample}
@@ -296,28 +311,89 @@ export function TokenTable({ prefix, tier }: { prefix: string; tier?: TokenRecor
   )
 }
 
-/** Spacing scale as bars of the real width. */
-export function SpaceScale({ tier }: { tier: TokenRecord['tier'] }) {
+/** Spacing scale as bars of the real width; `omit` leaves out a group shown elsewhere. */
+export function SpaceScale({ tier, omit }: { tier: TokenRecord['tier']; omit?: string }) {
   return (
     <Table head={['Token', 'Value', 'Size']}>
-      {byPrefix('space.', tier).map((t) => (
-        <tr key={t.path}>
-          <Name token={t} />
-          <Values token={t} />
-          <td style={cell}>
-            <span
-              aria-hidden="true"
-              style={{
-                display: 'inline-block',
-                height: 16,
-                width: `var(${t.cssVar})`,
-                background: 'var(--terracore-color-action)',
-                borderRadius: 2,
-              }}
-            />
-          </td>
+      {byPrefix('space.', tier)
+        .filter((t) => !omit || !t.path.startsWith(omit))
+        // Numeric keys come first in a JavaScript object whatever the file order, so a
+        // step such as `3-5` would land after `16`: the scale is sorted by its value.
+        .sort((a, b) =>
+          tier === 'primitive' ? parseFloat(a.value ?? '') - parseFloat(b.value ?? '') : 0,
+        )
+        .map((t) => (
+          <tr key={t.path}>
+            <Name token={t} />
+            <Values token={t} />
+            <td style={cell}>
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'inline-block',
+                  height: 16,
+                  width: `var(${t.cssVar})`,
+                  background: 'var(--terracore-color-action)',
+                  borderRadius: 2,
+                }}
+              />
+            </td>
+          </tr>
+        ))}
+    </Table>
+  )
+}
+
+/** The icon sizes (`space.icon-*`) drawn with the `Icon` atom, and the set and stroke. */
+export function IconScale() {
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <Table head={['Token', 'Value', 'Icon', 'Use']}>
+        {byPrefix('space.icon-').map((t) => (
+          <tr key={t.path}>
+            <Name token={t} />
+            <Values token={t} />
+            <td style={cell}>
+              <Icon icon={Sprout} size={t.path.split('icon-')[1] as IconSize} />
+            </td>
+            <td style={{ ...cell, ...muted }}>{t.description}</td>
+          </tr>
+        ))}
+      </Table>
+      <Table head={['Property', 'Value']}>
+        <tr>
+          <td style={cell}>Set</td>
+          <td style={{ ...cell, ...code }}>{iconSet}</td>
         </tr>
-      ))}
+        <tr>
+          <td style={cell}>Stroke width</td>
+          <td style={{ ...cell, ...code }}>{iconStroke}</td>
+        </tr>
+      </Table>
+    </div>
+  )
+}
+
+/** The brand colours: the roles that carry the green and the amber, in both modes. */
+export function BrandColors() {
+  return (
+    <Table head={['Light', 'Dark', 'Role', 'Points to', 'Use']}>
+      {(['color.action', 'color.accent'] as const).map((path) => {
+        const t = tokens.find((x) => x.path === path)
+        if (!t) throw new Error(`${path} is missing from the tokens`)
+        return (
+          <tr key={path}>
+            {MODES.map((mode) => (
+              <td key={mode} style={cell}>
+                <ModeSwatch mode={mode} path={path} />
+              </td>
+            ))}
+            <Name token={t} />
+            <Values token={t} />
+            <td style={{ ...cell, ...muted }}>{t.description}</td>
+          </tr>
+        )
+      })}
     </Table>
   )
 }

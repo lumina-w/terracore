@@ -4,7 +4,7 @@ import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-badge border py-0.75 pr-2.5 text-badge',
+  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-round border py-0.75 pr-2.5 text-action-xs',
   {
     variants: {
       tone: {
@@ -60,7 +60,7 @@ export function Badge({
         dot && (
           <span
             aria-hidden
-            className={cn('size-1.5 shrink-0 rounded-pill', dots[tone ?? 'neutral'])}
+            className={cn('size-1.5 shrink-0 rounded-round', dots[tone ?? 'neutral'])}
           />
         )
       )}

@@ -28,13 +28,23 @@ icons and dots, a `subtle` fill and the `fg` text that sits on that fill.
   to date), `warning` asks to watch, `danger` is negative (expired, critical),
   `info` only informs, `pending` waits to sync or to be approved and `idle` is
   a zero or the remainder of a bar. None of them uses the brand green or amber.
+- **Disabled** (`fg-disabled`, `surface-disabled`, `border-disabled`) marks a
+  control that cannot be used. Components use these roles, never opacity, so a
+  disabled control looks the same on every background.
+- **Focus** (`focus`) draws the focus ring; a control on the inverse surface
+  uses `focus-inverse`.
 - A state never relies on colour alone: pair it with an icon or a word.
 
 ## Contrast
 
 Every text and background pair the roles define meets WCAG 2.2 AA in both
-modes: 4.5:1 for text, 3:1 for icons, outlines and the focus ring. The ratios
-below are computed from the tokens and checked by `src/tokens/tokens.test.ts`.
+modes: 4.5:1 for text, 3:1 for icons, outlines and the focus ring. The pairs
+are built from the roles (`src/tokens/contrast.ts`): each text role on each
+surface and tint, each label on its fill, each state on its soft fill and on
+every surface, and the focus ring on every background around a control. The
+ratios below are computed from the tokens and checked by
+`src/tokens/tokens.test.ts`. The disabled pairs are listed for reference only:
+WCAG exempts inactive controls, and they stay under 3:1 on purpose.
 
 <ContrastPairs />
 

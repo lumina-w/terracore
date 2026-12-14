@@ -90,6 +90,7 @@
   --terracore-color-fg-accent: var(--terracore-palette-amber-800);
   --terracore-color-fg-accent-hover: var(--terracore-palette-amber-900);
   --terracore-color-focus: var(--terracore-palette-green-500);
+  --terracore-color-focus-inverse: var(--terracore-palette-amber-300);
   --terracore-color-success: var(--terracore-palette-emerald-600);
   --terracore-color-success-subtle: var(--terracore-palette-emerald-100);
   --terracore-color-fg-success: var(--terracore-palette-emerald-800);
@@ -99,9 +100,12 @@
   --terracore-color-danger: var(--terracore-palette-red-600);
   --terracore-color-danger-subtle: var(--terracore-palette-red-100);
   --terracore-color-fg-danger: var(--terracore-palette-red-800);
-  --terracore-color-danger-solid: var(--terracore-palette-red-800);
-  --terracore-color-danger-solid-hover: var(--terracore-palette-red-900);
+  --terracore-color-danger-action: var(--terracore-palette-red-800);
+  --terracore-color-danger-action-hover: var(--terracore-palette-red-900);
   --terracore-color-fg-on-danger: var(--terracore-palette-neutral-0);
+  --terracore-color-surface-disabled: var(--terracore-palette-neutral-100);
+  --terracore-color-fg-disabled: var(--terracore-palette-neutral-400);
+  --terracore-color-border-disabled: var(--terracore-palette-neutral-300);
   --terracore-color-info: var(--terracore-palette-blue-500);
   --terracore-color-info-subtle: var(--terracore-palette-blue-100);
   --terracore-color-fg-info: var(--terracore-palette-blue-800);
@@ -111,7 +115,7 @@
   --terracore-color-idle: var(--terracore-palette-slate-600);
   --terracore-color-idle-subtle: var(--terracore-palette-slate-100);
   --terracore-color-fg-idle: var(--terracore-palette-slate-600);
-  --terracore-font-family-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --terracore-font-family-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --terracore-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --terracore-font-size-2xs: 11px;
   --terracore-font-size-xs: 12px;
@@ -198,31 +202,26 @@
   --terracore-text-action-lg-font-weight: var(--terracore-font-weight-semibold);
   --terracore-text-action-lg-line-height: var(--terracore-font-line-height-snug);
   --terracore-text-action-lg-letter-spacing: var(--terracore-font-tracking-normal);
-  --terracore-text-field-label-font-family: var(--terracore-font-family-sans);
-  --terracore-text-field-label-font-size: var(--terracore-font-size-sm);
-  --terracore-text-field-label-font-weight: var(--terracore-font-weight-semibold);
-  --terracore-text-field-label-line-height: var(--terracore-font-line-height-snug);
-  --terracore-text-field-label-letter-spacing: var(--terracore-font-tracking-normal);
-  --terracore-text-field-label-sm-font-family: var(--terracore-font-family-sans);
-  --terracore-text-field-label-sm-font-size: var(--terracore-font-size-xs);
-  --terracore-text-field-label-sm-font-weight: var(--terracore-font-weight-semibold);
-  --terracore-text-field-label-sm-line-height: var(--terracore-font-line-height-snug);
-  --terracore-text-field-label-sm-letter-spacing: var(--terracore-font-tracking-normal);
-  --terracore-text-badge-font-family: var(--terracore-font-family-sans);
-  --terracore-text-badge-font-size: var(--terracore-font-size-xs);
-  --terracore-text-badge-font-weight: var(--terracore-font-weight-semibold);
-  --terracore-text-badge-line-height: var(--terracore-font-line-height-snug);
-  --terracore-text-badge-letter-spacing: var(--terracore-font-tracking-normal);
+  --terracore-text-field-label-font-family: var(--terracore-text-action-sm-font-family);
+  --terracore-text-field-label-font-size: var(--terracore-text-action-sm-font-size);
+  --terracore-text-field-label-font-weight: var(--terracore-text-action-sm-font-weight);
+  --terracore-text-field-label-line-height: var(--terracore-text-action-sm-line-height);
+  --terracore-text-field-label-letter-spacing: var(--terracore-text-action-sm-letter-spacing);
+  --terracore-text-field-label-sm-font-family: var(--terracore-text-action-xs-font-family);
+  --terracore-text-field-label-sm-font-size: var(--terracore-text-action-xs-font-size);
+  --terracore-text-field-label-sm-font-weight: var(--terracore-text-action-xs-font-weight);
+  --terracore-text-field-label-sm-line-height: var(--terracore-text-action-xs-line-height);
+  --terracore-text-field-label-sm-letter-spacing: var(--terracore-text-action-xs-letter-spacing);
   --terracore-text-count-font-family: var(--terracore-font-family-sans);
   --terracore-text-count-font-size: var(--terracore-font-size-2xs);
   --terracore-text-count-font-weight: var(--terracore-font-weight-semibold);
   --terracore-text-count-line-height: var(--terracore-font-line-height-tight);
   --terracore-text-count-letter-spacing: var(--terracore-font-tracking-normal);
-  --terracore-text-overline-wide-font-family: var(--terracore-font-family-sans);
-  --terracore-text-overline-wide-font-size: var(--terracore-font-size-2xs);
-  --terracore-text-overline-wide-font-weight: var(--terracore-font-weight-semibold);
-  --terracore-text-overline-wide-line-height: var(--terracore-font-line-height-snug);
-  --terracore-text-overline-wide-letter-spacing: var(--terracore-font-tracking-widest);
+  --terracore-text-divider-label-font-family: var(--terracore-font-family-sans);
+  --terracore-text-divider-label-font-size: var(--terracore-font-size-2xs);
+  --terracore-text-divider-label-font-weight: var(--terracore-font-weight-semibold);
+  --terracore-text-divider-label-line-height: var(--terracore-font-line-height-snug);
+  --terracore-text-divider-label-letter-spacing: var(--terracore-font-tracking-widest);
   --terracore-space-0: 0px;
   --terracore-space-1: 4px;
   --terracore-space-2: 8px;
@@ -236,6 +235,7 @@
   --terracore-space-12: 48px;
   --terracore-space-13: 52px;
   --terracore-space-16: 64px;
+  --terracore-space-3-5: 14px;
   --terracore-space-inset-control: var(--terracore-space-3);
   --terracore-space-inset-card: var(--terracore-space-5);
   --terracore-space-gap-inline: var(--terracore-space-2);
@@ -247,6 +247,11 @@
   --terracore-space-control-lg: var(--terracore-space-12);
   --terracore-space-control-xl: var(--terracore-space-13);
   --terracore-space-control-icon: var(--terracore-space-9);
+  --terracore-space-icon-xs: var(--terracore-space-3);
+  --terracore-space-icon-sm: var(--terracore-space-3-5);
+  --terracore-space-icon-md: var(--terracore-space-4);
+  --terracore-space-icon-lg: var(--terracore-space-5);
+  --terracore-space-icon-xl: var(--terracore-space-6);
   --terracore-radius-xs: 4px;
   --terracore-radius-sm: 6px;
   --terracore-radius-md: 8px;
@@ -256,17 +261,19 @@
   --terracore-radius-full: 9999px;
   --terracore-radius-control: var(--terracore-radius-lg);
   --terracore-radius-card: var(--terracore-radius-xl);
-  --terracore-radius-badge: var(--terracore-radius-full);
-  --terracore-radius-pill: var(--terracore-radius-full);
   --terracore-radius-control-sm: var(--terracore-radius-md);
   --terracore-radius-mark: var(--terracore-radius-xs);
   --terracore-radius-tile: var(--terracore-radius-lg);
   --terracore-radius-overlay: var(--terracore-radius-2xl);
+  --terracore-radius-round: var(--terracore-radius-full);
   --terracore-shadow-xs: 0px 1px 2px 0px rgb(13 42 31 / 0.04);
   --terracore-shadow-sm: 0px 1px 3px 0px rgb(13 42 31 / 0.06), 0px 1px 2px 0px rgb(13 42 31 / 0.04);
   --terracore-shadow-md: 0px 4px 12px 0px rgb(13 42 31 / 0.08), 0px 2px 4px 0px rgb(13 42 31 / 0.04);
   --terracore-shadow-lg: 0px 12px 32px 0px rgb(13 42 31 / 0.1), 0px 4px 8px 0px rgb(13 42 31 / 0.04);
   --terracore-shadow-xl: 0px 24px 64px 0px rgb(13 42 31 / 0.16);
+  --terracore-shadow-sm-dark: 0px 1px 3px 0px rgb(0 0 0 / 0.4), 0px 0px 0px 1px var(--terracore-palette-neutral-800);
+  --terracore-shadow-lg-dark: 0px 12px 32px 0px rgb(0 0 0 / 0.5), 0px 0px 0px 1px var(--terracore-palette-neutral-800);
+  --terracore-shadow-xl-dark: 0px 24px 64px 0px rgb(0 0 0 / 0.6), 0px 0px 0px 1px var(--terracore-palette-neutral-800);
   --terracore-shadow-raised: var(--terracore-shadow-sm);
   --terracore-shadow-overlay: var(--terracore-shadow-lg);
   --terracore-shadow-modal: var(--terracore-shadow-xl);
@@ -288,12 +295,6 @@
   --terracore-breakpoint-md: 768px;
   --terracore-breakpoint-lg: 1024px;
   --terracore-breakpoint-xl: 1280px;
-  --terracore-icon-size-xs: 12px;
-  --terracore-icon-size-sm: 14px;
-  --terracore-icon-size-md: 16px;
-  --terracore-icon-size-lg: 20px;
-  --terracore-icon-size-xl: 24px;
-  --terracore-icon-stroke: 1.75;
 }
 
 [data-theme='dark'] {
@@ -320,6 +321,7 @@
   --terracore-color-fg-accent: var(--terracore-palette-amber-300);
   --terracore-color-fg-accent-hover: var(--terracore-palette-amber-100);
   --terracore-color-focus: var(--terracore-palette-amber-500);
+  --terracore-color-focus-inverse: var(--terracore-palette-green-700);
   --terracore-color-success: var(--terracore-palette-emerald-500);
   --terracore-color-success-subtle: var(--terracore-palette-emerald-900);
   --terracore-color-fg-success: var(--terracore-palette-emerald-300);
@@ -329,9 +331,12 @@
   --terracore-color-danger: var(--terracore-palette-red-500);
   --terracore-color-danger-subtle: var(--terracore-palette-red-900);
   --terracore-color-fg-danger: var(--terracore-palette-red-300);
-  --terracore-color-danger-solid: var(--terracore-palette-red-300);
-  --terracore-color-danger-solid-hover: var(--terracore-palette-red-100);
+  --terracore-color-danger-action: var(--terracore-palette-red-300);
+  --terracore-color-danger-action-hover: var(--terracore-palette-red-100);
   --terracore-color-fg-on-danger: var(--terracore-palette-neutral-950);
+  --terracore-color-surface-disabled: var(--terracore-palette-neutral-850);
+  --terracore-color-fg-disabled: var(--terracore-palette-neutral-500);
+  --terracore-color-border-disabled: var(--terracore-palette-neutral-700);
   --terracore-color-info: var(--terracore-palette-blue-500);
   --terracore-color-info-subtle: var(--terracore-palette-blue-900);
   --terracore-color-fg-info: var(--terracore-palette-blue-300);
@@ -341,6 +346,9 @@
   --terracore-color-idle: var(--terracore-palette-slate-400);
   --terracore-color-idle-subtle: var(--terracore-palette-slate-800);
   --terracore-color-fg-idle: var(--terracore-palette-slate-300);
+  --terracore-shadow-raised: var(--terracore-shadow-sm-dark);
+  --terracore-shadow-overlay: var(--terracore-shadow-lg-dark);
+  --terracore-shadow-modal: var(--terracore-shadow-xl-dark);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -368,6 +376,7 @@
     --terracore-color-fg-accent: var(--terracore-palette-amber-300);
     --terracore-color-fg-accent-hover: var(--terracore-palette-amber-100);
     --terracore-color-focus: var(--terracore-palette-amber-500);
+    --terracore-color-focus-inverse: var(--terracore-palette-green-700);
     --terracore-color-success: var(--terracore-palette-emerald-500);
     --terracore-color-success-subtle: var(--terracore-palette-emerald-900);
     --terracore-color-fg-success: var(--terracore-palette-emerald-300);
@@ -377,9 +386,12 @@
     --terracore-color-danger: var(--terracore-palette-red-500);
     --terracore-color-danger-subtle: var(--terracore-palette-red-900);
     --terracore-color-fg-danger: var(--terracore-palette-red-300);
-    --terracore-color-danger-solid: var(--terracore-palette-red-300);
-    --terracore-color-danger-solid-hover: var(--terracore-palette-red-100);
+    --terracore-color-danger-action: var(--terracore-palette-red-300);
+    --terracore-color-danger-action-hover: var(--terracore-palette-red-100);
     --terracore-color-fg-on-danger: var(--terracore-palette-neutral-950);
+    --terracore-color-surface-disabled: var(--terracore-palette-neutral-850);
+    --terracore-color-fg-disabled: var(--terracore-palette-neutral-500);
+    --terracore-color-border-disabled: var(--terracore-palette-neutral-700);
     --terracore-color-info: var(--terracore-palette-blue-500);
     --terracore-color-info-subtle: var(--terracore-palette-blue-900);
     --terracore-color-fg-info: var(--terracore-palette-blue-300);
@@ -389,6 +401,9 @@
     --terracore-color-idle: var(--terracore-palette-slate-400);
     --terracore-color-idle-subtle: var(--terracore-palette-slate-800);
     --terracore-color-fg-idle: var(--terracore-palette-slate-300);
+    --terracore-shadow-raised: var(--terracore-shadow-sm-dark);
+    --terracore-shadow-overlay: var(--terracore-shadow-lg-dark);
+    --terracore-shadow-modal: var(--terracore-shadow-xl-dark);
   }
 }
 
