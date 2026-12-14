@@ -22,6 +22,11 @@ Pending work on this repository. Each item says what is missing and who it depen
   - [Documentation standard](#documentation-standard)
   - [Security testing](#security-testing)
 - [Monorepo migration](#monorepo-migration)
+- [UI library](#ui-library)
+  - [Phases](#phases)
+  - [Inventory of `ui/` (2026-12-13)](#inventory-of-ui-2026-12-13)
+  - [Inventory of `web/src/components/` (2026-12-13)](#inventory-of-websrccomponents-2026-12-13)
+  - [Waiting on the owner for the library](#waiting-on-the-owner-for-the-library)
 <!-- tocstop -->
 
 ## Product
@@ -201,7 +206,7 @@ TerraCore becomes one repository with `api/`, `web/`, `ui/`, `page/`, `docs/` an
 Done on the branch: api on uv (`api/pyproject.toml`, `api/uv.lock`), `backend/` renamed to `api/`, deploy files gathered in `deploy/`, unified `ci.yml` with `gate`, `cd.yml` and `release.yml`, workspace root (pnpm 11, Turborepo, lefthook, root scripts), `web/` imported from `terracore-front` (tip `27fff86` of `dev`, history since 2026-11-12) on pnpm and Node 24, image `terracore-web` built and deployed by `cd.yml` next to the api, `deploy-on-dispatch.yml` removed; `page/` and `docs/` imported from `terracore-page` (tip `f72a3b3`) and `terracore-docs` (tip `4042cf8`) into the same workspace and lockfile, with `page / verify`, `docs / verify` and `workspace / audit` in CI. `ui/` is `@terracore/ui` 0.1.0: the 46 generic components of `web/src/components` (atoms and molecules), `cn`, `useEscapeToClose`, the Tailwind theme and the design specs, with `#ui/*` subpath imports, Storybook on 6019 and `ui / verify` in CI; web imports them from `@terracore/ui/...` and its image copies `ui/`.
 
 - [ ] **`web/` follow-ups**: its docs still call the api `terracore-back` in places; `web/Dockerfile` has no non-root user or `HEALTHCHECK`; `pnpm-lock.yaml` was resolved from the version ranges of `web/package.json`, not converted from `package-lock.json`, so some transitive versions differ from the last npm build.
-- [ ] **`ui/` follow-ups**: Storybook has a starter set (9 components, 26 stories): one story per component and the axe WCAG 2.2 AA audit of the built Storybook in `ui / verify` are missing; the Storybook is not attached to the `ui-v*` release; the components tied to the product (type icons, modals on the facility context, charts, `Skeleton`, `StatusBanner`, `NumberInput`, `PhoneInput`) stay in `web/src/components`; page and docs keep their own Astro copies of the tokens.
+- [ ] **`ui/` follow-ups**: the Storybook is not attached to the `ui-v*` release; everything else is in [UI library](#ui-library).
 - [ ] **`page/` and `docs/` follow-ups**: the Lighthouse workflow of `terracore-page` was not carried over; `pnpm-lock.yaml` was resolved again for the whole workspace, so versions can differ from each repository's own lockfile; "edit this page" and `repository` links still to check against the new repository name.
 - [ ] **Security scans of the JavaScript code**: `codeql.yml` analyses only `python`; web, ui, page and docs have no CodeQL run in this repository yet (the old repositories had their own).
 - [ ] **Versions**: `api-v0.1.0` on the commit of `v0.1.0-backend-stable` (1.0.0 on its first release to `main`), `web-v0.1.0`, `page-v0.0.1`, `docs-v0.0.1`, `ui-v0.1.0`.
@@ -224,3 +229,100 @@ Depends on the owner (GitHub settings and the VPS, nothing an agent can do):
 - [ ] Vercel: point the `terracore-page` and `terracore-docs` projects at this repository with Root Directory `page` / `docs` (install runs at the workspace root; "Ignored Build Step": `npx turbo-ignore`).
 - [ ] Close or rebase the open pull requests of the four repositories and turn Renovate off in the three that are archived.
 - [ ] Rename the repository to `terracore` once the pull request reaches `main`; archive `terracore-front`, `terracore-page` and `terracore-docs`.
+
+## UI library
+
+`ui/` (`@terracore/ui`) adopts the React Design System Standard as amended on 2026-12-13 (`docs/engineering-standard/react-design-system-standard.md` in `lumina-w/engineering-standards`, read at v3.1.3; sections 1 to 10 and 12 apply to a library inside a monorepo). All of it lands on the branch `feature/ui-design-system` and in one pull request into `dev`, opened only when every phase is done; each phase is committed and pushed on its own. Started 2026-12-13 by the owner's decision.
+
+Owner decisions: the library ships light and dark tokens from the first token commit, and the app keeps dark mode off until the owner approves it on the Storybook; a Figma library is created from the code, with the same names, so one maps to the other exactly.
+
+Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter @terracore/ui run dev`).
+
+### Phases
+
+- [ ] **1. Inventory and starting status** (sections 1, 3 and 7): the tables below; move the product-bound files out of `ui/` into `web/`; give every exported component its Storybook status tag.
+- [ ] **2. Tooling, gates and container** (sections 2, 8 and 12): scripts `test:coverage` (80% lines, functions and statements, 75% branches), `test:stories`, `test:a11y`, `test:visual`, the token checks and `pnpm pack --dry-run`; Storybook `addon-themes` and `addon-vitest`; Playwright with axe (WCAG 2.2 AA) and `toHaveScreenshot`; ESLint `jsx-a11y` strict; a Dockerfile with `deps`, `dev`, `build` and `runtime`; Storybook in Compose, listening on every interface in the container and published on `127.0.0.1:6019`; `ui / verify` runs every gate. Visual baselines are generated only inside the `dev` image.
+- [ ] **3. Foundations** (sections 4 and 6.1): `src/tokens/tokens.tokens.json` in the DTCG 2025.10 format with primitive and semantic tiers; custom properties named `--terracore-<category>-<role>`; `tokens.css`, `theme.css` and the TypeScript types generated from it; colour, typography, spacing, radius, shadow, motion, z-index and breakpoints; light, dark and system preference with `color-scheme`; `prefers-reduced-motion` and `forced-colors`; a contrast test over every semantic pair and a test that fails when a component references a primitive; `Foundations/` MDX pages; aliases for the current names until phase 8.
+- [ ] **4. Figma, foundations** (section 10): Figma variables with the names, tiers and modes of the tokens. Needs the owner signed in to the Figma connector and the target file.
+- [ ] **5. Atoms** (sections 5, 6 and 7): the component API (`variant`, `size`, plain boolean props, `on<Event>`, `ref` as a prop, `className` through `cn`, `asChild`, one root element); Radix UI under every widget with focus management; semantic tokens only; per component, a story for every variant, size and state, the Docs page with its nine sections, unit, SSR and interaction tests, axe in light and dark. Target: every atom `beta`. Their Figma components are created when the layer closes.
+- [ ] **6. Molecules**: the same; more than three optional regions become composed parts.
+- [ ] **7. Organisms and templates** (sections 1 and 3): `src/organisms/` and `src/templates/`; the generic pieces of `web/src/components/` move up. A component that does not exist today needs its proposal issue and the owner's approval before it is built.
+- [ ] **8. Consumers** (section 1, "Using the library in a product"): `web` without local look-alikes, loose values or the old token aliases; `page` on Tailwind 4 with the library tokens; `docs` on `tokens.css`.
+- [ ] **9. Close** (sections 7, 9 and 10): manual keyboard and screen reader review recorded in the pull request; visual baselines; `forced-colors` and reduced motion checked; Figma Code Connect per component; components to `stable`; `ui/CHANGELOG.md`; the single pull request.
+
+### Inventory of `ui/` (2026-12-13)
+
+46 component files, 9 with stories, 1 with a test. Every component starts `experimental`: none has a story for every variant and state yet, which `beta` requires. "Uses" is the number of files of `web/` that import it.
+
+| Layer | Component | Uses | Stories | Phase 1 to 6 action |
+|---|---|---|---|---|
+| atom | `action-buttons` | 32 | no | Keep; rename props to the standard API |
+| atom | `auto-height` | 1 | no | Keep; layout primitive |
+| atom | `avatar` | 0 | no | Unused: merge with `user-photo` or delete |
+| atom | `badge` | 36 | yes | Keep |
+| atom | `brand-icons` | 2 | no | Keep under icons |
+| atom | `button` | 60 | yes | Keep; add `asChild` |
+| atom | `checkbox` | 9 | yes | Rebuild on Radix |
+| atom | `chip` | 14 | no | Keep |
+| atom | `divider` | 2 | yes | Keep |
+| atom | `field-rule` | 1 | no | Keep |
+| atom | `icon-button` | 20 | no | Keep; accessible name required by its type |
+| atom | `icon` | 107 | no | Keep |
+| atom | `info-tip` | 16 | no | Rebuild on Radix Tooltip or Popover (hand-made focus and DOM code) |
+| atom | `input` | 28 | yes | Keep |
+| atom | `label` | 7 | no | Keep |
+| atom | `password-toggle` | 3 | no | Keep |
+| atom | `popover` | 9 | no | Rebuild on Radix Popover (hand-made focus and DOM code) |
+| atom | `swatch` | 1 | no | Keep |
+| atom | `switch` | 4 | yes | Rebuild on Radix |
+| atom | `text-action` | 25 | no | Keep |
+| atom | `tool-type-icon` | 2 | no | Product-bound (tool types): move to `web/` |
+| atom | `type-icon-chip` | 4 | no | Keep |
+| atom | `user-photo` | 7 | no | Keep; reads `window` during render, fix for SSR |
+| molecule | `chart-legend` | 6 | no | Keep |
+| molecule | `chart-placeholders` | 9 | no | Keep |
+| molecule | `chart-tooltip` | 22 | no | Keep |
+| molecule | `collapse` | 3 | no | Rebuild on Radix Collapsible |
+| molecule | `empty-state` | 37 | yes | Keep |
+| molecule | `form-grid` | 18 | no | Keep |
+| molecule | `form-validity` | 5 | no | Keep |
+| molecule | `inline-prompt` | 1 | no | Keep |
+| molecule | `input-group` | 10 | no | Keep |
+| molecule | `list-row` | 4 | no | Keep |
+| molecule | `modal-close` | 16 | no | Folds into the Dialog of phase 7 |
+| molecule | `more-actions-menu` | 5 | no | Rebuild on Radix Dropdown Menu |
+| molecule | `native-select` | 0 | no | Unused: delete unless phase 5 needs it |
+| molecule | `notice` | 29 | yes | Keep |
+| molecule | `page-header` | 13 | yes | Keep |
+| molecule | `page-tabs` | 2 | no | Rebuild on Radix Tabs |
+| molecule | `required-note` | 1 | no | Keep |
+| molecule | `screen-header` | 8 | no | Keep |
+| molecule | `search-field` | 23 | no | Keep |
+| molecule | `segmented` | 13 | no | Rebuild on Radix Toggle Group |
+| molecule | `selected-list` | 1 | no | Keep |
+| molecule | `step-label` | 2 | no | Keep |
+| molecule | `summary-cards` | 21 | no | Keep |
+
+Other files: `lib/kpiStatus` holds product rules for KPI colours (used by 4 files of `web/`) and moves to `web/`; `hooks/useEscapeToClose` moves to `src/lib/` and goes away once the overlays are on Radix; `colors_and_type.css`, the `*-spec.md` files and `tailwind.config.snippet.js` are the input of phase 3 and are deleted when the token source replaces them.
+
+### Inventory of `web/src/components/` (2026-12-13)
+
+Proposed for the library (phase 7 unless noted; the owner approves the list before any of it is built):
+
+| Target layer | From `web/src/components/` | Note |
+|---|---|---|
+| atom (phase 5) | `ui/skeleton`, `ui/number-input`, `ui/phone-input`, `shared/DirtyIndicator`, `shared/two-lines` | Generic, no product imports |
+| molecule (phase 6) | `shared/Pagination`, `shared/MultiSelect`, `shared/SortControl`, `shared/ExpandableNote`, `shared/HistoryNotice`, `shared/RuleList`, `shared/PageLoader`, `shared/Toaster`, `shared/PeriodBar`, `molecules/combo-input`, `molecules/info-card`, `molecules/section-card`, `molecules/chart-filter-bar`, `molecules/mobile-list-filters`, `molecules/status-screen` | `MultiSelect` and `combo-input` on Radix |
+| molecule (phase 6) | `shared/form-fields` | 514 lines: split into one field component each |
+| organism | `molecules/modal-layer`, `modal-frame`, `modal-shell`, `dialog-card`, `detail-modal`, `delete-confirm-modal` | One Dialog and one confirm dialog on Radix Dialog replace the six |
+| organism | `shared/DataTable`, `shared/SortableTh`, `shared/ListPanel` | 865 and 526 lines: the largest pieces |
+| organism | `molecules/donut-chart`, `molecules/series-chart`, `molecules/kpi-card` | `series-chart` brings `recharts` into the library: owner decision |
+| template | The shell of `layout/AppLayout`, `layout/SidebarNav`, `layout/MobileNav` | Only the frame; navigation data and the router stay in `web/` |
+
+Stay in `web/` as product compositions, because they read the router, a context, a service or a product feature: `ActivateLicenseModal`, `AppSection`, `CsvImportModal`, `document-field`, `ErrorBoundary`, `ErrorScreen`, `ExportButton`, `ExportLockedModal`, `FacilityLockTooltip`, `FacilityRequiredModal`, `GlobalSearch`, `GooglePasswordBanner`, `ImportAnimation`, `ImportButton`, `importCommon`, `ImportExportButton`, `ImportSpecTable`, `LocationField`, `LockedFeature`, `NeedsConnectionModal`, `NotificationBell`, `OfflineBanner`, `OnboardingGuide`, `PastDueModal`, `PlanBlockedToast`, `PlanLimitModal`, `ProfileModal`, `ScopeBadge`, `SyncRejections`, `TeamBanner`, `TenantInactiveScreen`, `TourFooter`, `TrialBlockModal`, `type-chips`, `UpgradeAction`, `VerificationSection`, the four type icons of `ui/`, `ui/status-banner`, the route guards and `HeaderFacilityPicker` and `LogoutConfirm` of `layout/`, `molecules/created-at-field`, `form-modal`, `module-actions` and `type-items`, and the folders `animals/`, `billing/`, `crops/`, `dashboard/`, `Insumos/`, `SaludAnimal/` and `supplies/`. Phase 8 rewrites them on library components, with no styles of their own.
+
+### Waiting on the owner for the library
+
+- [ ] Approve the list "Proposed for the library" above, and whether `recharts` enters the library.
+- [ ] Sign in to the Figma connector and name the team and file for the library (phase 4).
+- [ ] Review the Storybook in dark mode before the app offers it.
