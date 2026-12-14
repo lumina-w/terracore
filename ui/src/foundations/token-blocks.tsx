@@ -1,12 +1,21 @@
 // Documentation blocks for the Foundations pages (React Design System Standard,
 // section 6.1). Every swatch, specimen and value comes from the generated token
 // records, never from a copy. Not part of the package exports.
+//
+// An MDX page renders no story, so the toolbar theme never reaches it and the OS
+// colour scheme would decide the mode. Every block therefore fixes its own mode
+// with data-theme, and the colour, contrast and shadow blocks show both.
 import type { CSSProperties, ReactNode } from 'react'
-import { contrastPairs, pairRatio } from '#ui/tokens/contrast'
+import { contrastPairs, pairRatio, type ContrastPair, type Mode } from '#ui/tokens/contrast'
 import { tokens, type TokenRecord } from '#ui/tokens/tokens'
+
+const MODES = ['light', 'dark'] as const
 
 const byPrefix = (prefix: string, tier?: TokenRecord['tier']) =>
   tokens.filter((t) => t.path.startsWith(prefix) && (!tier || t.tier === tier))
+
+const varOf = (path: string) => `var(--terracore-${path.replaceAll('.', '-')})`
+const short = (path: string) => path.split('.').slice(1).join('.')
 
 const cell: CSSProperties = {
   padding: '8px 12px',
@@ -17,32 +26,66 @@ const cell: CSSProperties = {
 const code: CSSProperties = { fontFamily: 'var(--terracore-font-role-code)', fontSize: 12 }
 const muted: CSSProperties = { color: 'var(--terracore-color-fg-muted)', fontSize: 13 }
 
-function Table({ head, children }: { head: string[]; children: ReactNode }) {
+/** Fixes the mode of everything inside, whatever the OS preference or the toolbar. */
+function ModePanel({ mode, children }: { mode: Mode; children: ReactNode }) {
   return (
-    <table
+    <div
+      data-theme={mode}
       style={{
-        width: '100%',
-        borderCollapse: 'collapse',
-        fontFamily: 'var(--terracore-font-role-body)',
+        background: 'var(--terracore-color-bg)',
         color: 'var(--terracore-color-fg)',
-        background: 'var(--terracore-color-surface)',
+        fontFamily: 'var(--terracore-font-role-body)',
+        padding: 16,
+        borderRadius: 14,
+        border: '1px solid var(--terracore-color-border)',
+        overflowX: 'auto',
       }}
     >
-      <thead>
-        <tr>
-          {head.map((h) => (
-            <th key={h} scope="col" style={{ ...cell, ...muted, fontWeight: 600 }}>
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>{children}</tbody>
-    </table>
+      {children}
+    </div>
   )
 }
 
-const short = (path: string) => path.split('.').slice(1).join('.')
+/** The same content in light and in dark, side by side. */
+function BothModes({ children }: { children: ReactNode }) {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gap: 16,
+      }}
+    >
+      {MODES.map((mode) => (
+        <ModePanel key={mode} mode={mode}>
+          <div style={{ fontWeight: 600, marginBottom: 12, textTransform: 'capitalize' }}>
+            {mode}
+          </div>
+          {children}
+        </ModePanel>
+      ))}
+    </div>
+  )
+}
+
+function Table({ head, children }: { head: string[]; children: ReactNode }) {
+  return (
+    <ModePanel mode="light">
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" style={{ ...cell, ...muted, fontWeight: 600 }}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>{children}</tbody>
+      </table>
+    </ModePanel>
+  )
+}
 
 function Name({ token }: { token: TokenRecord }) {
   return (
@@ -72,21 +115,32 @@ function Swatch({ color, size = 40 }: { color: string; size?: number }) {
         height: size,
         borderRadius: 8,
         background: color,
-        border: '1px solid var(--terracore-color-border)',
+        border: '1px solid var(--terracore-color-border-strong)',
       }}
     />
   )
 }
 
-/** Semantic colour roles, drawn with their CSS variable so the theme toolbar switches them. */
+/** A swatch resolved in a given mode, whatever the mode around it. */
+function ModeSwatch({ mode, path }: { mode: Mode; path: string }) {
+  return (
+    <span data-theme={mode} style={{ display: 'inline-block', lineHeight: 0 }}>
+      <Swatch color={varOf(path)} />
+    </span>
+  )
+}
+
+/** Semantic colour roles, each in light and in dark. */
 export function ColorRoles() {
   return (
-    <Table head={['', 'Role', 'Points to', 'Use']}>
+    <Table head={['Light', 'Dark', 'Role', 'Points to', 'Use']}>
       {byPrefix('color.').map((t) => (
         <tr key={t.path}>
-          <td style={cell}>
-            <Swatch color={`var(${t.cssVar})`} />
-          </td>
+          {MODES.map((mode) => (
+            <td key={mode} style={cell}>
+              <ModeSwatch mode={mode} path={t.path} />
+            </td>
+          ))}
           <Name token={t} />
           <Values token={t} />
           <td style={{ ...cell, ...muted }}>{t.description}</td>
@@ -100,51 +154,97 @@ export function ColorRoles() {
 export function Palette() {
   const families = [...new Set(byPrefix('palette.').map((t) => t.path.split('.')[1]))]
   return (
-    <div style={{ display: 'grid', gap: 16, fontFamily: 'var(--terracore-font-role-body)' }}>
-      {families.map((family) => (
-        <div key={family}>
-          <div style={{ fontWeight: 600, color: 'var(--terracore-color-fg)', marginBottom: 6 }}>
-            {family}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {byPrefix(`palette.${family}.`).map((t) => (
-              <div key={t.path} style={{ width: 72 }}>
-                <Swatch color={t.value ?? ''} size={72} />
-                <div style={{ ...code, color: 'var(--terracore-color-fg)' }}>
-                  {t.path.split('.')[2]}
+    <ModePanel mode="light">
+      <div style={{ display: 'grid', gap: 16 }}>
+        {families.map((family) => (
+          <div key={family}>
+            <div style={{ fontWeight: 600, marginBottom: 6 }}>{family}</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {byPrefix(`palette.${family}.`).map((t) => (
+                <div key={t.path} style={{ width: 72 }}>
+                  <Swatch color={t.value ?? ''} size={72} />
+                  <div style={code}>{t.path.split('.')[2]}</div>
+                  <div style={{ ...code, ...muted }}>{t.value}</div>
                 </div>
-                <div style={{ ...code, ...muted }}>{t.value}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </ModePanel>
   )
 }
 
-/** Every contrast pair the tests check, with its ratio in both modes. */
-export function ContrastPairs() {
-  const ratio = (r: number, min: number) => (
+/** The pair drawn for real: the text (or the icon dot) on its background, in one mode. */
+function PairSpecimen({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
+  return (
     <span
+      data-theme={mode}
       style={{
-        color: r >= min ? 'var(--terracore-color-fg-success)' : 'var(--terracore-color-fg-danger)',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 8,
+        padding: '6px 10px',
+        borderRadius: 8,
+        whiteSpace: 'nowrap',
+        background: varOf(pair.bg),
       }}
     >
-      {r.toFixed(2)}:1
+      {pair.min === 3 ? (
+        <span
+          aria-hidden="true"
+          style={{
+            width: 14,
+            height: 14,
+            borderRadius: 7,
+            border: `2px solid ${varOf(pair.fg)}`,
+            background: varOf(pair.fg),
+          }}
+        />
+      ) : null}
+      <span style={{ color: varOf(pair.fg), fontWeight: 600 }}>
+        {pair.min === 3 ? 'Icono' : 'Aa Registro'}
+      </span>
     </span>
   )
+}
+
+function Ratio({ pair, mode }: { pair: ContrastPair; mode: Mode }) {
+  const r = pairRatio(pair, mode)
+  const ok = r >= pair.min
   return (
-    <Table head={['Pair', 'Use', 'Minimum', 'Light', 'Dark']}>
+    <span
+      style={{
+        ...code,
+        fontWeight: 600,
+        color: ok ? 'var(--terracore-color-fg-success)' : 'var(--terracore-color-fg-danger)',
+      }}
+    >
+      {r.toFixed(2)}:1 {ok ? 'pass' : 'fail'}
+    </span>
+  )
+}
+
+/** Every contrast pair the tests check: the real specimen and its ratio, in both modes. */
+export function ContrastPairs() {
+  return (
+    <Table head={['Pair', 'Use', 'Minimum', 'Light', '', 'Dark', '']}>
       {contrastPairs.map((p) => (
         <tr key={`${p.fg}-${p.bg}`}>
           <td style={{ ...cell, ...code }}>
-            {short(p.fg)} on {short(p.bg)}
+            {short(p.fg)}
+            <div style={muted}>on {short(p.bg)}</div>
           </td>
           <td style={{ ...cell, ...muted }}>{p.use}</td>
           <td style={{ ...cell, ...code }}>{p.min}:1</td>
-          <td style={{ ...cell, ...code }}>{ratio(pairRatio(p, 'light'), p.min)}</td>
-          <td style={{ ...cell, ...code }}>{ratio(pairRatio(p, 'dark'), p.min)}</td>
+          {MODES.map((mode) => [
+            <td key={`${mode}-s`} style={cell}>
+              <PairSpecimen pair={p} mode={mode} />
+            </td>,
+            <td key={`${mode}-r`} style={cell}>
+              <Ratio pair={p} mode={mode} />
+            </td>,
+          ])}
         </tr>
       ))}
     </Table>
@@ -249,53 +349,38 @@ export function RadiusScale() {
   )
 }
 
-/** Shadow tokens on a card. */
+/** Shadow tokens on a card, in both modes. */
 export function ShadowScale() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 24,
-        padding: 16,
-        background: 'var(--terracore-color-bg)',
-      }}
-    >
-      {byPrefix('shadow.').map((t) => (
-        <div
-          key={t.path}
-          style={{
-            width: 160,
-            padding: 16,
-            borderRadius: 14,
-            background: 'var(--terracore-color-surface)',
-            boxShadow: `var(${t.cssVar})`,
-            fontFamily: 'var(--terracore-font-role-body)',
-            color: 'var(--terracore-color-fg)',
-          }}
-        >
-          <div style={{ fontWeight: 600 }}>{short(t.path)}</div>
-          <div style={code}>{t.alias ? `{${t.alias}}` : t.cssVar}</div>
-          {t.description ? <div style={muted}>{t.description}</div> : null}
-        </div>
-      ))}
-    </div>
+    <BothModes>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+        {byPrefix('shadow.').map((t) => (
+          <div
+            key={t.path}
+            style={{
+              width: 140,
+              padding: 12,
+              borderRadius: 14,
+              background: 'var(--terracore-color-surface)',
+              boxShadow: `var(${t.cssVar})`,
+            }}
+          >
+            <div style={{ fontWeight: 600 }}>{short(t.path)}</div>
+            <div style={code}>{t.alias ? `{${t.alias}}` : t.cssVar}</div>
+            {t.description ? <div style={muted}>{t.description}</div> : null}
+          </div>
+        ))}
+      </div>
+    </BothModes>
   )
 }
 
-/** Duration and easing pairs, each animating a dot on hover or focus. */
+/** Duration and easing tokens, each animating a dot on hover or focus. */
 export function MotionScale() {
-  const durations = byPrefix('motion.duration.')
-  const easings = byPrefix('motion.easing.')
   return (
     <Table head={['Token', 'Value', 'Use', 'Try it']}>
-      {[...durations, ...easings].map((t) => {
-        const duration = t.path.includes('duration')
-          ? `var(${t.cssVar})`
-          : 'var(--terracore-motion-duration-slow)'
-        const easing = t.path.includes('easing')
-          ? `var(${t.cssVar})`
-          : 'var(--terracore-motion-easing-standard)'
+      {[...byPrefix('motion.duration.'), ...byPrefix('motion.easing.')].map((t) => {
+        const isDuration = t.path.includes('duration')
         return (
           <tr key={t.path}>
             <Name token={t} />
@@ -309,7 +394,7 @@ export function MotionScale() {
                 style={{
                   width: 160,
                   height: 24,
-                  border: '1px solid var(--terracore-color-border)',
+                  border: '1px solid var(--terracore-color-border-strong)',
                   borderRadius: 12,
                   background: 'var(--terracore-color-surface-muted)',
                   position: 'relative',
@@ -325,8 +410,12 @@ export function MotionScale() {
                     left: 3,
                     background: 'var(--terracore-color-action)',
                     transitionProperty: 'translate',
-                    transitionDuration: duration,
-                    transitionTimingFunction: easing,
+                    transitionDuration: isDuration
+                      ? `var(${t.cssVar})`
+                      : 'var(--terracore-motion-duration-slow)',
+                    transitionTimingFunction: isDuration
+                      ? 'var(--terracore-motion-easing-standard)'
+                      : `var(${t.cssVar})`,
                   }}
                 />
               </button>
