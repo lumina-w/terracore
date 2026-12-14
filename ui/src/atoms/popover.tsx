@@ -1,7 +1,7 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from '#ui/atoms/icon'
-import { useEscapeToClose } from '#ui/hooks/useEscapeToClose'
+import { useEscapeToClose } from '#ui/lib/useEscapeToClose'
 import { cn } from '#ui/lib/cn'
 
 const GAP = 4

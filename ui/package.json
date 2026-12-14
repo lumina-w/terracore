@@ -9,14 +9,12 @@
     "./atoms/*": "./src/atoms/*.tsx",
     "./molecules/*": "./src/molecules/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./hooks/*": "./src/hooks/*.ts",
     "./theme.css": "./src/styles/theme.css"
   },
   "imports": {
     "#ui/atoms/*": "./src/atoms/*.tsx",
     "#ui/molecules/*": "./src/molecules/*.tsx",
     "#ui/lib/*": "./src/lib/*.ts",
-    "#ui/hooks/*": "./src/hooks/*.ts",
     "#ui/styles/*": "./src/styles/*"
   },
   "sideEffects": [

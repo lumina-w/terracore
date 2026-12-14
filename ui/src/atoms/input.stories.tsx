@@ -4,6 +4,7 @@ import { Input } from '#ui/atoms/input'
 const meta = {
   title: 'Atoms/Input',
   component: Input,
+  tags: ['experimental'],
   args: { 'aria-label': 'Nombre', placeholder: 'Nombre del insumo' },
 } satisfies Meta<typeof Input>
 

@@ -4,6 +4,7 @@ import { Notice } from '#ui/molecules/notice'
 const meta = {
   title: 'Molecules/Notice',
   component: Notice,
+  tags: ['experimental'],
   args: { title: 'Stock bajo', children: 'Quedan 2 unidades de concentrado.' },
 } satisfies Meta<typeof Notice>
 

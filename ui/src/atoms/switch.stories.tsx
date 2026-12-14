@@ -4,6 +4,7 @@ import { Switch } from '#ui/atoms/switch'
 const meta = {
   title: 'Atoms/Switch',
   component: Switch,
+  tags: ['experimental'],
   args: { checked: true, onCheckedChange: () => {}, label: 'Alertas por WhatsApp' },
 } satisfies Meta<typeof Switch>
 

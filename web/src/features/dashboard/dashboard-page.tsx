@@ -7,7 +7,7 @@ import { Icon } from '@terracore/ui/atoms/icon'
 import { Badge } from '@terracore/ui/atoms/badge'
 import { cn } from '@/lib/utils'
 import { KpiCard } from '@/components/molecules/kpi-card'
-import type { KpiStatus } from '@terracore/ui/lib/kpiStatus'
+import type { KpiStatus } from '@/lib/kpiStatus'
 import { kpiSub } from '@/features/dashboard/kpiSub'
 import { fmtVariation, resultVariation } from '@/features/dashboard/financeKpi'
 import {

@@ -1,4 +1,4 @@
-import type { Tone } from '#ui/lib/tones'
+import type { Tone } from '@terracore/ui/lib/tones'
 
 /**
  * How a KPI card reads its state, so every module colours the same situation the same

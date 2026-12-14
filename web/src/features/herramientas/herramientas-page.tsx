@@ -89,7 +89,7 @@ import {
   searchRows,
   useTableControls,
 } from '@/components/shared/useTableControls'
-import { ToolTypeIcon } from '@terracore/ui/atoms/tool-type-icon'
+import { ToolTypeIcon } from '@/components/ui/tool-type-icon'
 import { formatCreatedAt } from '@/components/molecules/created-at-field'
 import {
   DetailModal,

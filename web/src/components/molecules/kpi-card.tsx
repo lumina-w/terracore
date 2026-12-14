@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { SkeletonStatus, useInitialSkeleton } from '@/components/ui/skeleton'
 import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
 import { Collapse } from '@terracore/ui/molecules/collapse'
-import { kpiStatusTone, type KpiStatus } from '@terracore/ui/lib/kpiStatus'
+import { kpiStatusTone, type KpiStatus } from '@/lib/kpiStatus'
 import { toneChip, type Tone } from '@terracore/ui/lib/tones'
 
 /**

@@ -4,6 +4,7 @@ import { EmptyState } from '#ui/molecules/empty-state'
 const meta = {
   title: 'Molecules/EmptyState',
   component: EmptyState,
+  tags: ['experimental'],
   args: {
     icon: 'sprout',
     title: 'Sin cultivos registrados',

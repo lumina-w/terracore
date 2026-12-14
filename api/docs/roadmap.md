@@ -236,12 +236,12 @@ Depends on the owner (GitHub settings and the VPS, nothing an agent can do):
 
 Owner decisions: the library ships light and dark tokens from the first token commit, and the app keeps dark mode off until the owner approves it on the Storybook; a Figma library is created from the code, with the same names, so one maps to the other exactly.
 
-Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter @terracore/ui run dev`).
+Local catalog: Storybook at `http://ui.terracore.localhost:6019`, run in Compose from the `dev` stage of `ui/Dockerfile` with `ui/` bind-mounted, so an edit shows at once (`pnpm run ui:up`, logs with `pnpm run ui:logs`).
 
 ### Phases
 
-- [ ] **1. Inventory and starting status** (sections 1, 3 and 7): the tables below; move the product-bound files out of `ui/` into `web/`; give every exported component its Storybook status tag.
-- [ ] **2. Tooling, gates and container** (sections 2, 8 and 12): scripts `test:coverage` (80% lines, functions and statements, 75% branches), `test:stories`, `test:a11y`, `test:visual`, the token checks and `pnpm pack --dry-run`; Storybook `addon-themes` and `addon-vitest`; Playwright with axe (WCAG 2.2 AA) and `toHaveScreenshot`; ESLint `jsx-a11y` strict; a Dockerfile with `deps`, `dev`, `build` and `runtime`; Storybook in Compose, listening on every interface in the container and published on `127.0.0.1:6019`; `ui / verify` runs every gate. Visual baselines are generated only inside the `dev` image.
+- [x] **1. Inventory and starting status** (sections 1, 3 and 7): the tables below; `tool-type-icon` and `kpiStatus` moved to `web/`, `useEscapeToClose` to `src/lib/`, `avatar` and `native-select` deleted; the 9 existing stories carry the `experimental` tag. No new stories: they are written per component in phases 5 and 6, on the tokens of phase 3, with every variant, size and state and their `play` functions.
+- [ ] **2. Tooling, gates and container** (the Dockerfile with its four stages and the Compose service are done) (sections 2, 8 and 12): scripts `test:coverage` (80% lines, functions and statements, 75% branches), `test:stories`, `test:a11y`, `test:visual`, the token checks and `pnpm pack --dry-run`; Storybook `addon-themes` and `addon-vitest`; Playwright with axe (WCAG 2.2 AA) and `toHaveScreenshot`; ESLint `jsx-a11y` strict; a Dockerfile with `deps`, `dev`, `build` and `runtime`; Storybook in Compose, listening on every interface in the container and published on `127.0.0.1:6019`; `ui / verify` runs every gate. Visual baselines are generated only inside the `dev` image.
 - [ ] **3. Foundations** (sections 4 and 6.1): `src/tokens/tokens.tokens.json` in the DTCG 2025.10 format with primitive and semantic tiers; custom properties named `--terracore-<category>-<role>`; `tokens.css`, `theme.css` and the TypeScript types generated from it; colour, typography, spacing, radius, shadow, motion, z-index and breakpoints; light, dark and system preference with `color-scheme`; `prefers-reduced-motion` and `forced-colors`; a contrast test over every semantic pair and a test that fails when a component references a primitive; `Foundations/` MDX pages; aliases for the current names until phase 8.
 - [ ] **4. Figma, foundations** (section 10): Figma variables with the names, tiers and modes of the tokens. Needs the owner signed in to the Figma connector and the target file.
 - [ ] **5. Atoms** (sections 5, 6 and 7): the component API (`variant`, `size`, plain boolean props, `on<Event>`, `ref` as a prop, `className` through `cn`, `asChild`, one root element); Radix UI under every widget with focus management; semantic tokens only; per component, a story for every variant, size and state, the Docs page with its nine sections, unit, SSR and interaction tests, axe in light and dark. Target: every atom `beta`. Their Figma components are created when the layer closes.
@@ -252,13 +252,12 @@ Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter
 
 ### Inventory of `ui/` (2026-12-13)
 
-46 component files, 9 with stories, 1 with a test. Every component starts `experimental`: none has a story for every variant and state yet, which `beta` requires. "Uses" is the number of files of `web/` that import it.
+46 component files at the start; after phase 1, 43, with 9 stories and 1 test. Every component starts `experimental`: none has a story for every variant and state yet, which `beta` requires. "Uses" is the number of files of `web/` that import it.
 
 | Layer | Component | Uses | Stories | Phase 1 to 6 action |
 |---|---|---|---|---|
 | atom | `action-buttons` | 32 | no | Keep; rename props to the standard API |
 | atom | `auto-height` | 1 | no | Keep; layout primitive |
-| atom | `avatar` | 0 | no | Unused: merge with `user-photo` or delete |
 | atom | `badge` | 36 | yes | Keep |
 | atom | `brand-icons` | 2 | no | Keep under icons |
 | atom | `button` | 60 | yes | Keep; add `asChild` |
@@ -276,7 +275,6 @@ Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter
 | atom | `swatch` | 1 | no | Keep |
 | atom | `switch` | 4 | yes | Rebuild on Radix |
 | atom | `text-action` | 25 | no | Keep |
-| atom | `tool-type-icon` | 2 | no | Product-bound (tool types): move to `web/` |
 | atom | `type-icon-chip` | 4 | no | Keep |
 | atom | `user-photo` | 7 | no | Keep; reads `window` during render, fix for SSR |
 | molecule | `chart-legend` | 6 | no | Keep |
@@ -291,7 +289,6 @@ Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter
 | molecule | `list-row` | 4 | no | Keep |
 | molecule | `modal-close` | 16 | no | Folds into the Dialog of phase 7 |
 | molecule | `more-actions-menu` | 5 | no | Rebuild on Radix Dropdown Menu |
-| molecule | `native-select` | 0 | no | Unused: delete unless phase 5 needs it |
 | molecule | `notice` | 29 | yes | Keep |
 | molecule | `page-header` | 13 | yes | Keep |
 | molecule | `page-tabs` | 2 | no | Rebuild on Radix Tabs |
@@ -303,7 +300,15 @@ Local catalog: Storybook at `http://ui.terracore.localhost:6019` (`pnpm --filter
 | molecule | `step-label` | 2 | no | Keep |
 | molecule | `summary-cards` | 21 | no | Keep |
 
-Other files: `lib/kpiStatus` holds product rules for KPI colours (used by 4 files of `web/`) and moves to `web/`; `hooks/useEscapeToClose` moves to `src/lib/` and goes away once the overlays are on Radix; `colors_and_type.css`, the `*-spec.md` files and `tailwind.config.snippet.js` are the input of phase 3 and are deleted when the token source replaces them.
+Done in phase 1: `tool-type-icon` (tool types) and `lib/kpiStatus` (product rules for KPI colours) moved to `web/`; `hooks/useEscapeToClose` moved to `src/lib/` and goes away once the overlays are on Radix; `avatar` and `native-select` (no user in `web/`) deleted. `colors_and_type.css`, the `*-spec.md` files and `tailwind.config.snippet.js` are the input of phase 3 and are deleted when the token source replaces them.
+
+Gaps against the standard found across the components, fixed in phases 5 and 6:
+
+- Visible and accessible strings fixed inside components instead of props (sections 3.2 and 5.5): `'Todos'` (`chip`), `'Guardar cambios'`, `'Eliminar'`, `'Cancelar'` and `'Faltan datos por llenar.'` (`action-buttons`), `'Cerrar'` (`modal-close`), `'Mostrar contraseña'` and `'Ocultar contraseña'` (`password-toggle`), `'Paso X de Y'` (`step-label`), `'(opcional)'` (`label`). `input-group` also carries product copy (module prefixes, `HER-001`), which is business coupling and moves to `web/`.
+- An `as` prop in `screen-header` (section 5.4 allows only `asChild`).
+- `forwardRef` in 3 components (section 5.3: `ref` is a regular prop in React 19).
+- Colours named by appearance (`bg-white`, `text-white`) in 17 files (section 4.3: names describe a role).
+- Package exports are `./atoms/*`, `./molecules/*` and `./lib/*` instead of `.`, `./tokens.css`, `./theme.css` and `./styles.css` (section 3.4).
 
 ### Inventory of `web/src/components/` (2026-12-13)
 

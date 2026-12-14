@@ -4,6 +4,7 @@ import { Checkbox } from '#ui/atoms/checkbox'
 const meta = {
   title: 'Atoms/Checkbox',
   component: Checkbox,
+  tags: ['experimental'],
   args: { label: 'Acepto los Términos', defaultChecked: true },
 } satisfies Meta<typeof Checkbox>
 

@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Divider } from '#ui/atoms/divider'
 
-const meta = { title: 'Atoms/Divider', component: Divider } satisfies Meta<typeof Divider>
+const meta = {
+  title: 'Atoms/Divider',
+  component: Divider,
+  tags: ['experimental'],
+} satisfies Meta<typeof Divider>
 
 export default meta
 type Story = StoryObj<typeof meta>

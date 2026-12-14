@@ -4,6 +4,7 @@ import { Badge } from '#ui/atoms/badge'
 const meta = {
   title: 'Atoms/Badge',
   component: Badge,
+  tags: ['experimental'],
   args: { children: 'Activo' },
 } satisfies Meta<typeof Badge>
 

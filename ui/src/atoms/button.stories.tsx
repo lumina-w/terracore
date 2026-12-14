@@ -4,6 +4,7 @@ import { Button } from '#ui/atoms/button'
 const meta = {
   title: 'Atoms/Button',
   component: Button,
+  tags: ['experimental'],
   args: { children: 'Guardar' },
 } satisfies Meta<typeof Button>
 
