@@ -1,0 +1,11 @@
+# Read by BuildKit for ui/Dockerfile, whose context is the repository root.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!ui/
+ui/node_modules
+ui/storybook-static
+ui/coverage
+ui/Dockerfile
+ui/Dockerfile.dockerignore

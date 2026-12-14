@@ -27,7 +27,7 @@ other through the `#ui/*` subpath imports of `package.json` (ESLint rejects rela
 |---|---|
 | `src/atoms/` | Button, Input, Badge, Checkbox, Switch, Icon and the other single-purpose pieces |
 | `src/molecules/` | Compositions of atoms: Notice, EmptyState, PageHeader, Segmented, SearchField... |
-| `src/lib/`, `src/hooks/` | `cn`, tone and size tables, `useEscapeToClose` |
+| `src/lib/` | `cn`, tone and size tables, `useEscapeToClose` |
 | `src/styles/theme.css` | Design tokens as a Tailwind v4 `@theme` |
 | `colors_and_type.css`, `*-spec.md`, `tailwind.config.snippet.js` | Design system reference (tokens and component specs) |
 
@@ -40,7 +40,7 @@ From the repository root, after `pnpm install`:
 
 | Task | Command |
 |---|---|
-| Storybook | `pnpm --filter @terracore/ui run dev` (port 6019) |
+| Storybook | `pnpm run ui:up`: Compose, `dev` stage of `ui/Dockerfile`, at http://ui.terracore.localhost:6019 with live reload (`pnpm run ui:logs`). `pnpm --filter @terracore/ui run dev` runs it on the workstation instead |
 | Lint, format, types | `pnpm --filter @terracore/ui run lint`, `format:check`, `typecheck` |
 | Tests | `pnpm --filter @terracore/ui run test` |
 | Static Storybook | `pnpm --filter @terracore/ui run storybook:build` |

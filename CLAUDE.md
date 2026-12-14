@@ -497,11 +497,11 @@ terracore-back/
   api/                # Django project (see "Estructura de Apps"): Dockerfile (uv, repo-root context) + Dockerfile.dockerignore, pyproject.toml + uv.lock (only lockfile), .python-version, openapi.yaml (committed, CI checks drift), contract/ (vendored catalog contract), package.json (wrapper: every script runs in the api container), CHANGELOG.md
   api/docs/           # API.md (response contract and endpoints), PRODUCTION_READINESS.md, roadmap.md (pending work)
   web/                # React 19 + Vite PWA (imported from terracore-front): its own CLAUDE.md, docs/, Dockerfile (repo-root context) + Dockerfile.dockerignore, nginx.conf, CHANGELOG.md; dev server on 5176, proxy to the api on 8003
-  ui/                 # `@terracore/ui` (private workspace package, never published): generic React components (src/atoms, src/molecules), `cn`, the Tailwind v4 theme (`@terracore/ui/theme.css`) and the design specs; web consumes the sources with `workspace:^`; Storybook on 6019; see ui/README.md
+  ui/                 # `@terracore/ui` (private workspace package, never published): generic React components (src/atoms, src/molecules), `cn`, the Tailwind v4 theme (`@terracore/ui/theme.css`) and the design specs; web consumes the sources with `workspace:^`; Dockerfile (deps, dev, build, runtime) + Dockerfile.dockerignore; Storybook on 6019; see ui/README.md
   page/               # Astro landing (imported from terracore-page), Vercel project with Root Directory `page`; dev server on 4323; its own CLAUDE.md
   docs/               # Astro user guide (imported from terracore-docs, public content only), Vercel project with Root Directory `docs`; dev server on 4404; its own AGENTS.md / CLAUDE.md. The api docs are in api/docs/, not here
   deploy/             # deploy.sh / deploy-stg.sh, docker-compose.prod.yml / docker-compose.stg.yml, nginx/ + Dockerfile.nginx, ops/ (backups, restore, install-cron.sh), runner/ (terracore-deploy entry point + sudoers), tests/runner/, DEPLOYMENT.md, .env.stg.example
-  compose.yml         # local stack only: db, api, redis, worker (ports from rules/environments.json: api 8003, db 55430, redis 55431)
+  compose.yml         # local stack only: db, api, redis, worker, ui (ports from rules/environments.json: api 8003, db 55430, redis 55431, ui Storybook 6019)
   compose.os.yml      # joins the local Lúmina OS network as `terracore-api`
   .env.example        # copy to .env.local (local) or deploy/.env (production)
   package.json, pnpm-workspace.yaml, pnpm-lock.yaml, turbo.json, lefthook.yml, .nvmrc, scripts/   # workspace root: pnpm 11, Node 24, Turborepo; scripts/api-container.sh runs a command in the api service
@@ -622,7 +622,7 @@ container (`scripts/api-container.sh`, which needs `.env.local`, a copy of `.env
 | Auditoría de dependencias | `pnpm run audit` |
 | Dependencias de Python | edit `api/pyproject.toml`, then `pnpm --filter api run deps:lock` |
 | Web | `pnpm --filter web run dev` (5176) and `lint`, `format:check`, `typecheck`, `test`, `build`; details in `web/CLAUDE.md` |
-| UI | `pnpm --filter @terracore/ui run dev` (Storybook, 6019) and `lint`, `format:check`, `typecheck`, `test`, `storybook:build`; a change in `ui/` also runs the web checks |
+| UI | `pnpm run ui:up` (Storybook in Compose at http://ui.terracore.localhost:6019, live reload) and `pnpm --filter @terracore/ui run` `lint`, `format:check`, `typecheck`, `test`, `storybook:build`; a change in `ui/` also runs the web checks |
 | Page / Docs | `pnpm --filter page run dev` (4323), `pnpm --filter docs run dev` (4404); same scripts plus `test:e2e` (Playwright) |
 | Scripts de deploy | `bash deploy/tests/runner/terracore-deploy.test.sh` |
 
