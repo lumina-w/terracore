@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TextRoles, TokenTable } from './token-blocks'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+TerraCore sets every interface text in **Inter** and codes or figures that
+must align in **JetBrains Mono**. Text is set with a **text role**, a composite
+of family, size, weight, line height and letter spacing, so a heading looks
+the same everywhere.
+
+## Text roles
+
+<TextRoles sample="Registra la vacuna del lote norte" />
+
+## When to use
+
+- One `heading` per page; `title` for cards and dialogs inside it.
+- `body` for running text and form values, `body-sm` for dense tables.
+- `label` for field labels and buttons, `caption` for help text and dates.
+- `overline` only for short uppercase group labels.
+- Write in sentence case. Do not set text in capitals by hand: `overline`
+  does it.
+
+## Families
+
+<TokenTable prefix="font.role." />
+
+## Scales
+
+The primitive scales the roles are built from. Reference only.
+
+<TokenTable prefix="font.family." />
+<TokenTable prefix="font.size." />
+<TokenTable prefix="font.weight." />
+<TokenTable prefix="font.line-height." />
+<TokenTable prefix="font.tracking." />

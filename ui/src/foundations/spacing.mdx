@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SpaceScale } from './token-blocks'
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Space follows a 4 px grid. Components use the **semantic** spacing below,
+named by where it goes, so the density of the whole interface changes in one
+place.
+
+## Roles
+
+<SpaceScale tier="semantic" />
+
+## When to use
+
+- `inset-control` inside buttons and fields, `inset-card` inside cards and
+  dialogs.
+- `gap-inline` between an icon and its label or between chips, `gap-stack`
+  between stacked fields, `gap-section` between page sections.
+- Do not add space with an empty element: use a gap.
+
+## Scale
+
+The 4 px scale the roles point to. Reference only.
+
+<SpaceScale tier="primitive" />

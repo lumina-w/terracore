@@ -9,25 +9,30 @@
     "./atoms/*": "./src/atoms/*.tsx",
     "./molecules/*": "./src/molecules/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./theme.css": "./src/styles/theme.css"
+    "./tokens.css": "./src/styles/tokens.css",
+    "./theme.css": "./src/styles/theme.css",
+    "./legacy-theme.css": "./src/styles/legacy-theme.css"
   },
   "imports": {
     "#ui/atoms/*": "./src/atoms/*.tsx",
     "#ui/molecules/*": "./src/molecules/*.tsx",
     "#ui/lib/*": "./src/lib/*.ts",
-    "#ui/styles/*": "./src/styles/*"
+    "#ui/styles/*": "./src/styles/*",
+    "#ui/tokens/*": "./src/tokens/*.ts"
   },
   "sideEffects": [
     "*.css"
   ],
   "scripts": {
     "dev": "storybook dev --port 6019 --no-open",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
     "build": "tsc --noEmit -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write src .storybook",
-    "format:check": "prettier --check src .storybook",
+    "format": "prettier --write src .storybook scripts",
+    "format:check": "prettier --check src .storybook scripts",
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:watch": "vitest",
@@ -50,6 +55,7 @@
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.10",
+    "@storybook/addon-themes": "10.6.10",
     "@storybook/react-vite": "10.6.10",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",

@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+TerraCore uses the [Lucide](https://lucide.dev) icon set (`lucide-react`),
+outlined, with a stroke width of `1.75`. Icons take their colour from the text
+around them (`currentColor`), so they follow the colour roles and the theme.
+
+## Sizes
+
+| Size  | Use                                        |
+| ----- | ------------------------------------------ |
+| 14 px | Inside badges, chips and dense table cells |
+| 16 px | Next to body text and in buttons           |
+| 20 px | Navigation and empty states                |
+
+Icon sizes are not tokens yet: the token categories of the standard do not
+include them, so adding them is a proposal for the owner.
+
+## Accessibility
+
+- A decorative icon next to a label is hidden from assistive technology
+  (`aria-hidden="true"`).
+- An icon-only control needs an accessible name (`aria-label` or `label`).
+- An icon never carries a state alone: pair it with a word.
+
+## Domain icons
+
+Icons for animals, crops, supplies and tools encode product categories and
+live in `web/`, not in the library.
