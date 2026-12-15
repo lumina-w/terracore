@@ -9,6 +9,20 @@
 export const focusRing =
   'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
 
+/**
+ * For a control that draws its focus with something other than an outline (the field's
+ * glow is a box-shadow, which forced colours remove): an outline in forced colours only.
+ */
+export const forcedColorsFocus =
+  'forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2'
+
+/**
+ * A border drawn only in forced colours, where the system paints every fill and drops
+ * every shadow: an element whose edge was a fill or a shadow keeps its shape. Its colour
+ * is the system's, so it needs no colour class.
+ */
+export const forcedColorsBorder = 'forced-colors:border'
+
 /** The focus colour for a control drawn on the inverse surface; goes after `focusRing`. */
 export const focusRingInverse = 'focus-visible:outline-focus-inverse'
 

@@ -45,6 +45,12 @@ export function Chip({
       className={cn(
         'group inline-flex min-h-control-sm cursor-pointer items-center gap-2 whitespace-normal rounded-round border py-1 text-left text-label',
         count === undefined ? 'px-3' : 'pl-3 pr-1.5',
+        // In forced colours the fill is gone, so a chip that is on shows a double border;
+        // the padding gives way to it so the chip keeps its size.
+        on &&
+          (count === undefined
+            ? 'forced-colors:border-2 forced-colors:px-2.75 forced-colors:py-0.75'
+            : 'forced-colors:border-2 forced-colors:py-0.75 forced-colors:pl-2.75 forced-colors:pr-1.25'),
         on
           ? 'border-action bg-action text-fg-on-action'
           : 'border-border bg-surface text-fg not-disabled:hover:bg-surface-muted',

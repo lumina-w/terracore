@@ -1,8 +1,9 @@
 import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
+import { forcedColorsBorder } from '#ui/lib/styles'
 
-const statusDotVariants = cva('inline-block shrink-0 rounded-round', {
+const statusDotVariants = cva(['inline-block shrink-0 rounded-round', forcedColorsBorder], {
   variants: {
     tone: {
       pending: 'bg-pending',

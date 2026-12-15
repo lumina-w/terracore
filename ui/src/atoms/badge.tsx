@@ -2,6 +2,7 @@ import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
+import { forcedColorsBorder } from '#ui/lib/styles'
 
 const badgeVariants = cva(
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-round border py-0.75 pr-2.5 text-action-xs',
@@ -60,7 +61,11 @@ export function Badge({
         dot && (
           <span
             aria-hidden
-            className={cn('size-1.5 shrink-0 rounded-round', dots[tone ?? 'neutral'])}
+            className={cn(
+              'size-1.5 shrink-0 rounded-round',
+              forcedColorsBorder,
+              dots[tone ?? 'neutral'],
+            )}
           />
         )
       )}
