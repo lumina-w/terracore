@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, fireEvent, render, renderHook, screen, within } from '@testing-library/react'
-import { Popover } from '@terracore/ui/atoms/popover'
+import { Popover } from '@/components/legacy-ui/atoms/popover'
 import { FilterButton, FilterPanel } from '@/components/shared/SortableTh'
 import {
   applyTableControls,

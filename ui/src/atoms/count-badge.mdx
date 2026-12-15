@@ -1,0 +1,52 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as CountBadgeStories from './count-badge.stories'
+
+<Meta of={CountBadgeStories} />
+
+# CountBadge
+
+**Status:** `experimental`
+
+The counter on the corner of an icon button: unread notifications, rejected
+changes. The app had three styles of it; this is one, in two tones.
+
+## When to use
+
+- On an `IconButton` that leads to a list with new items.
+- Not inside a chip: `Chip` has its own `count`.
+
+## Anatomy
+
+1. **Container:** a pill 18 px high, with a ring in the page colour that cuts it from the icon.
+2. **Number:** 11 px, semibold, tabular figures; above `max`, `max+`.
+
+## Variants
+
+<Canvas of={CountBadgeStories.Accent} />
+<Canvas of={CountBadgeStories.Danger} />
+
+## States
+
+| State  | Story                                    |
+| ------ | ---------------------------------------- |
+| Number | <Canvas of={CountBadgeStories.Accent} /> |
+| Capped | <Canvas of={CountBadgeStories.Capped} /> |
+| Dot    | <Canvas of={CountBadgeStories.Dot} />    |
+
+## Props
+
+<ArgTypes of={CountBadgeStories} />
+
+## Accessibility
+
+- **Screen reader:** hidden. The button's label carries the number ("Notificaciones, 3 sin leer").
+
+## Content
+
+A number only. `max` defaults to 99.
+
+## Do and don't
+
+| Do                                    | Don't                       |
+| ------------------------------------- | --------------------------- |
+| Repeat the number in the button label | Leave the count only visual |

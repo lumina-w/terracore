@@ -1,5 +1,5 @@
 import { SUPPLY_TYPE_GLYPH } from '@/components/ui/supply-icons'
-import { TypeIconChip, type TypeIconSize } from '@terracore/ui/atoms/type-icon-chip'
+import { TypeIconChip, type TypeIconSize } from '@/components/legacy-ui/atoms/type-icon-chip'
 
 /** The chip next to a supply's name: the icon of its type on that type's colour. */
 export function SupplyTypeIcon({

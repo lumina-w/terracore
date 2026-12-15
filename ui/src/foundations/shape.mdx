@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { RadiusScale } from './token-blocks'
+
+<Meta title="Foundations/Shape" />
+
+# Shape
+
+Corner radius tells what an element is: controls are slightly rounded, cards
+more, chips and badges fully. Components use the roles; the size scale is
+reference only. The value column shows what each role resolves to.
+
+<RadiusScale />
+
+## When to use
+
+- `control` for buttons, fields and selects; `control-sm` for small buttons
+  and icon buttons; `tile` for icon tiles; `mark` for checkbox boxes and colour
+  swatches.
+- `card` for cards, panels, dialogs and the floating action button; `overlay`
+  for tooltips and floating bubbles.
+- `round` for anything fully rounded: badges, chips, switches, dots and photos.
+- Nested elements use a smaller radius than their container.

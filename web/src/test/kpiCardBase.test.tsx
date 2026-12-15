@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { KpiDistribution, KpiRowList } from '@/components/molecules/kpi-card'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
 
 describe('summary card base', () => {
   it('lists three rows, then "y N más"', () => {

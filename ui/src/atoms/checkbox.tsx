@@ -1,79 +1,51 @@
-import { Check } from 'lucide-react'
-import React from 'react'
+import type { ComponentProps } from 'react'
+import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
+import { Check, Minus } from 'lucide-react'
+import { Icon } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
+import { disabledFill, disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
 
-export type CheckboxProps = {
-  checked?: boolean
-  defaultChecked?: boolean
-  onCheckedChange?: (v: boolean) => void
-  disabled?: boolean
-  label?: React.ReactNode
-  description?: React.ReactNode
+export interface CheckboxProps extends ComponentProps<typeof CheckboxPrimitive.Root> {
+  /** Default `md` (18 px); `sm` (16 px) inside dense lists and tables. */
   size?: 'sm' | 'md'
-  invalid?: boolean
-  id?: string
-  className?: string
 }
 
-export function Checkbox({
-  checked,
-  defaultChecked,
-  onCheckedChange,
-  disabled,
-  label,
-  description,
-  size = 'md',
-  invalid,
-  id,
-  className,
-}: CheckboxProps) {
-  const uid = React.useId()
-  const inputId = id ?? uid
-  const boxSize = size === 'sm' ? 16 : 18
-  const checkSize = size === 'sm' ? 12 : 14
-
+/**
+ * A yes or no choice, or one of many in a list. Controlled with `checked` and
+ * `onCheckedChange`, or uncontrolled with `defaultChecked`. Its name comes from a
+ * `Label` (`htmlFor`) or `aria-label`.
+ */
+export function Checkbox({ size = 'md', className, ...rest }: CheckboxProps) {
   return (
-    <label
-      htmlFor={inputId}
+    <CheckboxPrimitive.Root
+      {...rest}
       className={cn(
-        'flex items-start gap-2.5 cursor-pointer',
-        disabled && 'opacity-45 cursor-not-allowed',
+        'peer inline-flex shrink-0 cursor-pointer items-center justify-center rounded-mark border border-border-strong bg-surface',
+        'data-[state=checked]:border-action data-[state=checked]:bg-action data-[state=checked]:text-fg-on-action',
+        'data-[state=indeterminate]:border-action data-[state=indeterminate]:bg-action data-[state=indeterminate]:text-fg-on-action',
+        size === 'sm' ? 'size-4' : 'size-4.5',
+        interactiveMotion,
+        focusRing,
+        disabledState,
+        disabledFill,
+        // Checked or mixed while disabled: a grey fill, so the state still shows.
+        'disabled:data-[state=checked]:border-fg-disabled disabled:data-[state=checked]:bg-fg-disabled disabled:data-[state=checked]:text-surface',
+        'disabled:data-[state=indeterminate]:border-fg-disabled disabled:data-[state=indeterminate]:bg-fg-disabled disabled:data-[state=indeterminate]:text-surface',
         className,
       )}
     >
-      <span className="relative flex-shrink-0 mt-px" style={{ width: boxSize, height: boxSize }}>
-        <input
-          id={inputId}
-          type="checkbox"
-          checked={checked}
-          defaultChecked={defaultChecked}
-          disabled={disabled}
-          onChange={(e) => onCheckedChange?.(e.target.checked)}
-          aria-invalid={invalid || undefined}
-          className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
+      <CheckboxPrimitive.Indicator className="group flex items-center justify-center">
+        <Icon
+          icon={Check}
+          size={size === 'sm' ? 'xs' : 'sm'}
+          className="group-data-[state=indeterminate]:hidden"
         />
-        <span
-          className={cn(
-            'absolute inset-0 flex items-center justify-center rounded-[5px] border-[1.5px]',
-            'border-border-strong bg-white text-transparent',
-            'transition-colors duration-[120ms] ease-[cubic-bezier(0.2,0,0.1,1)]',
-            'peer-checked:bg-primary peer-checked:border-primary peer-checked:text-white',
-            'peer-hover:border-primary',
-            'peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring',
-            invalid && 'border-destructive',
-          )}
-        >
-          <Check size={checkSize} strokeWidth={2.25} />
-        </span>
-      </span>
-      {(label || description) && (
-        <span className="flex flex-col">
-          {label && <span className="text-md leading-5 text-foreground">{label}</span>}
-          {description && (
-            <span className="text-xs text-muted-foreground mt-0.5">{description}</span>
-          )}
-        </span>
-      )}
-    </label>
+        <Icon
+          icon={Minus}
+          size={size === 'sm' ? 'xs' : 'sm'}
+          className="hidden group-data-[state=indeterminate]:block"
+        />
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
   )
 }

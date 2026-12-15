@@ -1,50 +1,42 @@
-import * as Icons from 'lucide-react'
-import type { LucideProps } from 'lucide-react'
-import React from 'react'
+import type { ComponentType, CSSProperties, Ref, SVGProps } from 'react'
+import { cn } from '#ui/lib/cn'
+import { iconStroke } from '#ui/tokens/tokens'
 
-type IconProps = {
-  name: string
-  size?: number
-  strokeWidth?: number
-  color?: string
-  decorative?: boolean
-  label?: string
-} & Omit<LucideProps, 'ref' | 'size' | 'strokeWidth' | 'color'>
+/** Any outline icon component: a lucide-react icon or one of the brand icons. */
+export type IconGlyph = ComponentType<Omit<SVGProps<SVGSVGElement>, 'ref'>>
 
-function toPascalCase(name: string) {
-  return name
-    .split('-')
-    .filter(Boolean)
-    .map((p) => p[0].toUpperCase() + p.slice(1))
-    .join('')
+export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+
+const sizes: Record<IconSize, string> = {
+  xs: 'size-icon-xs',
+  sm: 'size-icon-sm',
+  md: 'size-icon-md',
+  lg: 'size-icon-lg',
+  xl: 'size-icon-xl',
 }
 
-export function Icon({
-  name,
-  size = 16,
-  strokeWidth = 1.75,
-  color = 'currentColor',
-  decorative = true,
-  label,
-  ...rest
-}: IconProps) {
-  // A bad name from data or a cast must not take the whole screen down.
-  if (typeof name !== 'string' || !name) {
-    if (import.meta.env.DEV) console.warn('[Icon] expected a lucide icon name, got:', name)
-    return null
-  }
-  const C = (Icons as unknown as Record<string, React.ComponentType<LucideProps>>)[
-    toPascalCase(name)
-  ]
-  if (!C) return null
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  /** The icon to draw, imported from lucide-react (`import { Sprout } from 'lucide-react'`). */
+  icon: IconGlyph
+  /** Size from the `space.icon-*` tokens. Default `md` (16 px). */
+  size?: IconSize
+  /** Makes the icon informative: it is announced with this name. Without it the icon is decorative. */
+  label?: string
+  ref?: Ref<SVGSVGElement>
+}
+
+/** Draws an outline icon at a token size and stroke. Decorative unless it gets a `label`. */
+export function Icon({ icon: Glyph, size = 'md', label, className, style, ...rest }: IconProps) {
+  const stroke: CSSProperties = { strokeWidth: iconStroke, ...style }
   return (
-    <C
-      size={size}
-      strokeWidth={strokeWidth}
-      color={color}
-      aria-hidden={decorative || undefined}
-      aria-label={!decorative ? label : undefined}
+    <Glyph
+      aria-hidden={label ? undefined : true}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      focusable="false"
       {...rest}
+      className={cn('shrink-0', sizes[size], className)}
+      style={stroke}
     />
   )
 }

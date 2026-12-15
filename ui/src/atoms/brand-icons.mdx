@@ -1,0 +1,52 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as BrandIconStories from './brand-icons.stories'
+
+<Meta of={BrandIconStories} />
+
+# Brand icons
+
+**Status:** `experimental`
+
+The marks of the services TerraCore signs in with or talks through: the Google
+"G" (in its own colours) and the WhatsApp mark (in the current text colour).
+They are the one place in the library with literal colours: a brand keeps the
+colours its owner publishes, and they do not change with the mode.
+
+## When to use
+
+- `GoogleIcon` in the sign-in with Google button.
+- `WhatsAppIcon` in the support button.
+- Any other icon comes from `Icon`.
+
+## Anatomy
+
+1. **Mark:** an inline SVG sized by the icon scale.
+
+## Variants
+
+<Canvas of={BrandIconStories.Google} />
+<Canvas of={BrandIconStories.WhatsApp} />
+
+## States
+
+They have none: they are decorative images.
+
+## Props
+
+<ArgTypes of={BrandIconStories} />
+
+## Accessibility
+
+- **Screen reader:** hidden. The button around them names the service ("Continuar con Google").
+- **Forced colours:** the WhatsApp mark follows the text colour; the Google mark keeps its colours, as a logo may.
+
+## Content
+
+The button's text names the service; the mark never replaces it.
+
+## Do and don't
+
+| Do                                      | Don't                                 |
+| --------------------------------------- | ------------------------------------- |
+| "Continuar con Google" next to the mark | The mark alone as the button          |
+| Keep the Google colours                 | Recolour the Google mark to the theme |

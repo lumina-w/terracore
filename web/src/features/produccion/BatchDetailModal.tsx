@@ -7,10 +7,10 @@ import {
   InfoGrid,
   InfoTile,
 } from '@/components/molecules/detail-modal'
-import type { MoreAction } from '@terracore/ui/molecules/more-actions-menu'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
-import { Segment, Segmented } from '@terracore/ui/molecules/segmented'
+import type { MoreAction } from '@/components/legacy-ui/molecules/more-actions-menu'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
+import { Segment, Segmented } from '@/components/legacy-ui/molecules/segmented'
 import { LockedLine } from '@/components/shared/LockedFeature'
 import { useModuleAccess } from '@/hooks/useModuleAccess'
 import { cn } from '@/lib/utils'

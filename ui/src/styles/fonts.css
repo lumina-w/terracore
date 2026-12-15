@@ -1,0 +1,10 @@
+/*
+ * The interface typefaces, served from the package instead of a third-party font
+ * service: Inter (variable, weight and optical size axes) for every text and
+ * JetBrains Mono for codes and figures. Import it once, from JavaScript, in the
+ * app entry (`import '@terracore/ui/fonts.css'`), so the bundler copies the font
+ * files and rewrites their URLs.
+ */
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';

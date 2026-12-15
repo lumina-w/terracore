@@ -1,5 +1,5 @@
-import { Notice } from '@terracore/ui/molecules/notice'
-import { Emphasis } from '@terracore/ui/molecules/screen-header'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
+import { Emphasis } from '@/components/legacy-ui/molecules/screen-header'
 import { ErrorScreen } from '@/components/shared/ErrorScreen'
 import React from 'react'
 import { logoutWarning } from '@/components/layout/useNavSession'

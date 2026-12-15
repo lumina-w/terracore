@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
 import { cn } from '@/lib/utils'
 
 export type StatusBannerTone = 'brand' | 'warning' | 'danger'

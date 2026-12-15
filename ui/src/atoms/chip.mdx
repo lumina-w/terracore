@@ -1,0 +1,64 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ChipStories from './chip.stories'
+
+<Meta of={ChipStories} />
+
+# Chip
+
+**Status:** `experimental`
+
+A filter or view option the person turns on and off: "Dados de baja",
+"Ciclos cerrados", a species. Off it is white with a border; on it takes the
+action colour.
+
+## When to use
+
+- List filters, alone or in a row.
+- A form choice between two options at most. Three or more is a select.
+- Use `Badge` for a state that cannot be clicked.
+
+## Anatomy
+
+1. **Container:** pill, at least 32 px high, 1 px border in both states (the app's version dropped the border when on and moved 2 px).
+2. **Text:** 13 px, medium.
+3. **Count (optional):** a 20 px pill after the text.
+
+## Variants
+
+<Canvas of={ChipStories.Off} />
+<Canvas of={ChipStories.On} />
+<Canvas of={ChipStories.WithCount} />
+<Canvas of={ChipStories.WithCountOn} />
+
+## States
+
+| State    | Story                                |
+| -------- | ------------------------------------ |
+| Off      | <Canvas of={ChipStories.Off} />      |
+| On       | <Canvas of={ChipStories.On} />       |
+| Disabled | <Canvas of={ChipStories.Disabled} /> |
+| Toggled  | <Canvas of={ChipStories.Toggles} />  |
+
+Controlled with `pressed` and `onPressedChange`, or uncontrolled with `defaultPressed`.
+
+## Props
+
+<ArgTypes of={ChipStories} />
+
+## Accessibility
+
+- **Keyboard:** `Enter` and `Space` toggle it.
+- **Screen reader:** "Dados de baja, toggle button, pressed" (`aria-pressed`).
+- **Pattern:** [WAI-ARIA Button (toggle)](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+- **Common misuses:** chips as a single choice among many (use a radio group or a select).
+
+## Content
+
+A noun or a short state, sentence case: "Hembras", "Dados de baja".
+
+## Do and don't
+
+| Do                           | Don't                           |
+| ---------------------------- | ------------------------------- |
+| Two options as chips         | Five options as chips in a form |
+| A count when it helps choose | A count that never changes      |

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { ChartLegend } from '@terracore/ui/molecules/chart-legend'
+import { ChartLegend } from '@/components/legacy-ui/molecules/chart-legend'
 import { KpiCard } from '@/components/molecules/kpi-card'
 import { CustomSelect } from '@/components/shared/form-fields'
 import { ChartSkeleton } from '@/components/ui/skeleton'

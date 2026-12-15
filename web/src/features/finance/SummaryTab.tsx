@@ -1,8 +1,8 @@
 import type React from 'react'
 import { useEffect, useState } from 'react'
-import { DonutPlaceholder } from '@terracore/ui/molecules/chart-placeholders'
+import { DonutPlaceholder } from '@/components/legacy-ui/molecules/chart-placeholders'
 import { DonutChart, type DonutChartSlice } from '@/components/molecules/donut-chart'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import {
   KpiCard,
   KpiDistribution,
@@ -11,8 +11,8 @@ import {
 } from '@/components/molecules/kpi-card'
 import { SectionCard } from '@/components/molecules/section-card'
 import { ListPanelTitle } from '@/components/shared/ListPanel'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { capitalize } from '@/lib/chartColors'
 import { cn } from '@/lib/utils'
 import { TableSkeleton } from '@/components/ui/skeleton'

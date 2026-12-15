@@ -1,75 +1,65 @@
-import React from 'react'
+import type { InputHTMLAttributes, Ref } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
-import { INPUT_SIZE, type InputSize } from '#ui/lib/input-size'
-import { Tooltip } from '#ui/atoms/info-tip'
+import { interactiveMotion } from '#ui/lib/styles'
 
-export type { InputSize }
+const inputVariants = cva(
+  [
+    'w-full min-w-0 border border-border bg-surface text-body-sm text-fg placeholder:text-fg-subtle',
+    'outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-focus/30',
+    'aria-invalid:border-danger aria-invalid:focus-visible:ring-danger/30',
+    'disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-fg-disabled',
+    'read-only:bg-surface-muted',
+    interactiveMotion,
+  ],
+  {
+    variants: {
+      size: {
+        sm: 'h-control-sm rounded-control-sm px-2.5',
+        md: 'h-control-md rounded-control px-3',
+        lg: 'h-control-lg rounded-control px-3.5',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+)
 
-export type InputProps = {
-  size?: InputSize
+export interface InputProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>, VariantProps<typeof inputVariants> {
+  /** Icon inside the field, before the text. */
+  iconLeft?: IconGlyph
+  /** Icon inside the field, after the text. */
+  iconRight?: IconGlyph
+  /** Marks the value as wrong: red border and `aria-invalid`. Pair it with the error text's id in `aria-describedby`. */
   invalid?: boolean
-  iconLeft?: React.ReactNode
-  iconRight?: React.ReactNode
-  prefix?: string
-  suffix?: string
-  /** Explanation shown whenever this input is disabled. */
-  disabledTip?: React.ReactNode
-} & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>
+  ref?: Ref<HTMLInputElement>
+}
 
-export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
-  { size = 'md', invalid, iconLeft, iconRight, prefix, suffix, disabledTip, className, ...props },
-  ref,
-) {
-  const hasLeft = Boolean(iconLeft ?? prefix)
-  const hasRight = Boolean(iconRight ?? suffix)
-
-  const control = (
-    <div className={cn('group relative flex items-center')}>
-      {hasLeft && (
-        <span className="absolute left-3 flex items-center text-muted-foreground pointer-events-none">
-          {prefix ? <span className="text-md">{prefix}</span> : iconLeft}
-        </span>
+/** A one-line text field. Its name comes from a `Label` (`htmlFor`) or `aria-label`. */
+export function Input({ size, iconLeft, iconRight, invalid, className, ...rest }: InputProps) {
+  const field = (
+    <input
+      aria-invalid={invalid || undefined}
+      {...rest}
+      className={cn(
+        inputVariants({ size }),
+        iconLeft && 'pl-9',
+        iconRight && 'pr-9',
+        !iconLeft && !iconRight && className,
       )}
-      <input
-        ref={ref}
-        className={cn(
-          'w-full rounded-lg border border-border bg-white text-md text-foreground',
-          'placeholder:text-placeholder',
-          'transition-[border-color,box-shadow] duration-[120ms]',
-          'focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-ring',
-          'disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed',
-          'read-only:bg-muted',
-          INPUT_SIZE[size],
-          hasLeft ? 'pl-[38px]' : size === 'lg' ? 'pl-3.5' : 'pl-3',
-          hasRight ? 'pr-[38px]' : size === 'lg' ? 'pr-3.5' : 'pr-3',
-          invalid &&
-            'border-destructive shadow-[0_0_0_3px_var(--color-ring-error)] focus:ring-ring-error',
-          className,
-        )}
-        aria-invalid={invalid || undefined}
-        {...props}
-      />
-      {hasRight && (
-        <span
-          className={cn(
-            'absolute right-3 flex items-center text-muted-foreground',
-            suffix && 'pointer-events-none',
-          )}
-        >
-          {suffix ? <span className="text-sm font-medium">{suffix}</span> : iconRight}
-        </span>
-      )}
-    </div>
+    />
   )
-
-  if (!props.disabled) return control
+  if (!iconLeft && !iconRight) return field
   return (
-    <Tooltip
-      tip={disabledTip ?? 'Este campo no se puede editar.'}
-      hoverOnly
-      className="block w-full"
-    >
-      <div className="w-full">{control}</div>
-    </Tooltip>
+    <span className={cn('relative flex w-full items-center', className)}>
+      {iconLeft && (
+        <Icon icon={iconLeft} className="pointer-events-none absolute left-3 text-fg-subtle" />
+      )}
+      {field}
+      {iconRight && (
+        <Icon icon={iconRight} className="pointer-events-none absolute right-3 text-fg-subtle" />
+      )}
+    </span>
   )
-})
+}

@@ -1,7 +1,7 @@
 import { Check, Eye, EyeOff, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { IconButton } from '@terracore/ui/atoms/icon-button'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
 import { cn } from '@/lib/utils'
 
 export const AUTH_INPUT_CLASS =

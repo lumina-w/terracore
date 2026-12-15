@@ -5,9 +5,9 @@
  * a new stock adjustment of the supply, which keeps both on record.
  */
 import { cn } from '@/lib/utils'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { fmtQty } from '@/lib/quantity'
-import { Badge } from '@terracore/ui/atoms/badge'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
 import { DataRow, DateCell, NameCell, NoteCell, QtyCell, TD } from '@/components/shared/DataTable'
 import type { GlobalMovement } from '@/features/insumos/insumosService'
 import { STOCK_REASON_LABELS } from '@/features/insumos/insumosService'

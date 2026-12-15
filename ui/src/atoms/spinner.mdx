@@ -1,0 +1,55 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SpinnerStories from './spinner.stories'
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+**Status:** `experimental`
+
+A turning circle for work in progress inside a control: a button that saves,
+a field that checks a code. The app drew it five different ways; this is the
+one.
+
+## When to use
+
+- Inside a control while its own request runs (`Button` uses it for `loading`).
+- Not for a page or a list that loads: show `Skeleton` blocks instead.
+
+## Anatomy
+
+1. **Glyph:** the `LoaderCircle` icon, turning.
+
+## Variants
+
+### Sizes
+
+<Canvas of={SpinnerStories.Small} />
+<Canvas of={SpinnerStories.Medium} />
+<Canvas of={SpinnerStories.Large} />
+
+## States
+
+| State     | Story                                    |
+| --------- | ---------------------------------------- |
+| Silent    | <Canvas of={SpinnerStories.Medium} />    |
+| Announced | <Canvas of={SpinnerStories.Announced} /> |
+
+## Props
+
+<ArgTypes of={SpinnerStories} />
+
+## Accessibility
+
+- **Screen reader:** silent by default, because the control around it carries `aria-busy`. With `label` it is a `status` region that announces the label.
+- **Reduced motion:** the turn is a CSS animation; the motion tokens drop to 0 under `prefers-reduced-motion`, and the glyph still reads as "loading" when still.
+
+## Content
+
+A label says what loads: "Cargando animales", not "Cargando...".
+
+## Do and don't
+
+| Do                               | Don't                                  |
+| -------------------------------- | -------------------------------------- |
+| A spinner inside the busy button | A full-page spinner while a list loads |
