@@ -167,7 +167,7 @@ the repo can be cloned anywhere on the VPS.
 
 ```bash
 sudo install -d -o deploy -g deploy -m 755 /opt/terracore
-git clone git@github.com:lumina-w/terracore-back.git /opt/terracore/production
+git clone git@github.com:lumina-w/terracore.git /opt/terracore/production
 cd /opt/terracore/production
 ```
 

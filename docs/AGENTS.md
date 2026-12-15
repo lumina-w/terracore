@@ -125,6 +125,6 @@ database or external service is needed.
 | Repository | What crosses between them |
 |---|---|
 | `terracore-front` | The app the guide documents; module names and behavior must match it |
-| `terracore-back` | Product behavior the guide describes (plans, limits, roles) |
+| `terracore` (`api/`) | Product behavior the guide describes (plans, limits, roles) |
 | `terracore-page` | The landing, which links to this guide |
 | `luminaw-os-back` | Internal and commercial TerraCore product documentation |

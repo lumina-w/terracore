@@ -133,7 +133,7 @@ None. All page content is typed data in `src/utils/constants.ts`.
 ## Security
 
 - Secret scanning (`gitleaks` job, shared-gitleaks.yml from lumina-w/engineering-standards,
-  the same scanner as terracore-back and terracore-front) and
+  the same scanner as `api/` and `web/`) and
   `pnpm audit --audit-level=high` (`audit` job, shared-security-audit-node.yml
   from lumina-w/engineering-standards) run in the root `.github/workflows/ci.yml` on every PR to
   `main`/`stg`/`dev`.
