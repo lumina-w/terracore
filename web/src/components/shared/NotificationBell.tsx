@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from 'react'
 import { Bell, CheckCheck } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 import { useNotifications, type AppNotification } from '@/hooks/useNotifications'
 import {
   getNotificationIcon,

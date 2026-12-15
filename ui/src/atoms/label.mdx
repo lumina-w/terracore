@@ -1,0 +1,54 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as LabelStories from './label.stories'
+
+<Meta of={LabelStories} />
+
+# Label
+
+**Status:** `experimental`
+
+The name of a form field, tied to it with `htmlFor`. A red asterisk marks a
+required field; a muted "(opcional)" marks an optional one.
+
+## When to use
+
+- Above every `Input`, select and date field; next to a `Checkbox` or `Switch`.
+
+## Anatomy
+
+1. **Text:** 13 px semibold (`md`) or 12 px (`sm`).
+2. **Asterisk (optional):** red, hidden from screen readers.
+3. **Optional text (optional):** muted, regular weight.
+
+## Variants
+
+### Sizes
+
+<Canvas of={LabelStories.Medium} />
+<Canvas of={LabelStories.Small} />
+
+## States
+
+| State    | Story                                 |
+| -------- | ------------------------------------- |
+| Required | <Canvas of={LabelStories.Required} /> |
+| Optional | <Canvas of={LabelStories.Optional} /> |
+
+## Props
+
+<ArgTypes of={LabelStories} />
+
+## Accessibility
+
+- **Screen reader:** the label is the field's name. The asterisk is hidden, so the field itself must carry `required` (or `aria-required`) for "required" to be announced.
+
+## Content
+
+A noun in sentence case, no colon: "Nombre del lote". `optionalText` is the
+product's own word, "(opcional)".
+
+## Do and don't
+
+| Do                                    | Don't              |
+| ------------------------------------- | ------------------ |
+| `required` on the label and the field | The asterisk alone |

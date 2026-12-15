@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { KpiCard } from '@/components/molecules/kpi-card'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 
 describe('KpiCard with a link', () => {
   it('shows the link at the top and the icon after the figures', async () => {

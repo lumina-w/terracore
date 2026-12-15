@@ -1,6 +1,6 @@
-import { Button } from '@terracore/ui/atoms/button'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { ModalCloseButton } from '@/components/legacy-ui/molecules/modal-close'
 
 /**
  * The footer of the guided tour's tooltip, with the app's own buttons in the order of a modal

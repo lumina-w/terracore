@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { InfoCard, InfoCardSection } from '@/components/molecules/info-card'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 import { cn } from '@/lib/utils'
 import type { Explanation } from '@/features/finance/calculationGuide'
 

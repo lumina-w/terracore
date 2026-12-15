@@ -1,62 +1,68 @@
+import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import React from 'react'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-pill border py-[3px] pl-2 pr-2.5 text-xs font-semibold whitespace-nowrap',
+  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-round border py-0.75 pr-2.5 text-action-xs',
   {
     variants: {
       tone: {
-        success: 'bg-success-100 border-success-300 text-success-foreground',
-        warning: 'bg-warning-100 border-warning-300 text-warning-foreground',
-        error: 'bg-destructive-100 border-destructive-300 text-destructive-900',
-        info: 'bg-info-100 border-info-300 text-info-foreground',
-        pending: 'bg-pending-100 border-pending-300 text-pending-foreground',
-        neutral: 'bg-muted border-border text-muted-foreground',
-        brand: 'bg-primary-50 border-primary-100 text-primary',
+        success: 'border-success/40 bg-success-subtle text-fg-success',
+        warning: 'border-warning/40 bg-warning-subtle text-fg-warning',
+        danger: 'border-danger/40 bg-danger-subtle text-fg-danger',
+        info: 'border-info/40 bg-info-subtle text-fg-info',
+        pending: 'border-pending/40 bg-pending-subtle text-fg-pending',
+        neutral: 'border-border bg-surface-muted text-fg-muted',
+        brand: 'border-action/20 bg-action-subtle text-action',
       },
+      // The dot or icon sits closer to the edge than the text does.
+      lead: { true: 'pl-2', false: 'pl-2.5' },
     },
-    defaultVariants: { tone: 'neutral' },
+    defaultVariants: { tone: 'neutral', lead: true },
   },
 )
 
-const dotColor: Record<NonNullable<VariantProps<typeof badgeVariants>['tone']>, string> = {
+const dots: Record<NonNullable<BadgeProps['tone']>, string> = {
   success: 'bg-success',
-  warning: 'bg-warning-dot',
-  error: 'bg-destructive',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
   info: 'bg-info',
   pending: 'bg-pending',
   neutral: 'bg-border-strong',
-  brand: 'bg-primary',
+  brand: 'bg-action',
 }
 
-export type BadgeProps = {
+export interface BadgeProps
+  extends HTMLAttributes<HTMLSpanElement>, Omit<VariantProps<typeof badgeVariants>, 'lead'> {
+  /** Shows the tone's dot before the text. Default `true`; ignored when there is an icon. */
   dot?: boolean
-  /**
-   * The colour classes of a category (a crop or animal type, a production branch), for a
-   * chip that carries the colour of its type instead of a status tone. The dot takes the
-   * text colour.
-   */
-  tint?: string
-  children: React.ReactNode
-  className?: string
-} & VariantProps<typeof badgeVariants>
+  /** Icon before the text instead of the dot, imported from lucide-react. */
+  icon?: IconGlyph
+  ref?: Ref<HTMLSpanElement>
+}
 
-export function Badge({ tone = 'neutral', dot = true, tint, children, className }: BadgeProps) {
+/** A short status in a table cell, a card or next to a title: "Activo", "En revisión". */
+export function Badge({
+  tone = 'neutral',
+  dot = true,
+  icon,
+  className,
+  children,
+  ...rest
+}: BadgeProps) {
+  const lead = Boolean(icon) || dot
   return (
-    <span
-      className={cn(
-        badgeVariants({ tone }),
-        tint && ['border-transparent', tint],
-        !dot && 'pl-2.5',
-        className,
-      )}
-    >
-      {dot && (
-        <span
-          aria-hidden="true"
-          className={cn('size-1.5 rounded-pill', tint ? 'bg-current' : dotColor[tone ?? 'neutral'])}
-        />
+    <span {...rest} className={cn(badgeVariants({ tone, lead }), className)}>
+      {icon ? (
+        <Icon icon={icon} size="sm" />
+      ) : (
+        dot && (
+          <span
+            aria-hidden
+            className={cn('size-1.5 shrink-0 rounded-round', dots[tone ?? 'neutral'])}
+          />
+        )
       )}
       {children}
     </span>
