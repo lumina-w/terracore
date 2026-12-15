@@ -399,7 +399,12 @@ class AnimalHealthView(APIView):
                 }
             )
             days_until = (vr.expires_at - today).days if vr.expires_at else None
-            if days_until is not None and not vr.next_dose_applied and 0 <= days_until <= 30:
+            if (
+                days_until is not None
+                and vr.animal_in_herd
+                and not vr.next_dose_applied
+                and 0 <= days_until <= 30
+            ):
                 upcoming_boosters.append(
                     {
                         "vaccine": vr.vaccine_name,
