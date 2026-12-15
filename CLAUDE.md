@@ -495,7 +495,7 @@ as they are imported: `api/`, `web/`, `ui/`, `page/`, `docs/` and `deploy/`
 (`api/docs/roadmap.md § Monorepo migration`).
 
 ```
-terracore-back/
+terracore/
   api/                # Django project (see "Estructura de Apps"): Dockerfile (uv, repo-root context) + Dockerfile.dockerignore, pyproject.toml + uv.lock (only lockfile), .python-version, openapi.yaml (committed, CI checks drift), contract/ (vendored catalog contract), package.json (wrapper: every script runs in the api container), CHANGELOG.md
   api/docs/           # API.md (response contract and endpoints), PRODUCTION_READINESS.md, roadmap.md (pending work)
   web/                # React 19 + Vite PWA (imported from terracore-front): its own CLAUDE.md, docs/, Dockerfile (repo-root context) + Dockerfile.dockerignore, nginx.conf, CHANGELOG.md; dev server on 5176, proxy to the api on 8003
