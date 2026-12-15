@@ -9090,6 +9090,13 @@ components:
         sale_customer:
           type: string
           readOnly: true
+        reverses:
+          type: string
+          format: uuid
+          readOnly: true
+        is_reversed:
+          type: string
+          readOnly: true
         user_id:
           type: string
           format: uuid
@@ -9111,8 +9118,10 @@ components:
       - cantidad_nueva
       - created_at
       - id
+      - is_reversed
       - nota
       - reason
+      - reverses
       - sale_customer
       - sale_date
       - sale_total

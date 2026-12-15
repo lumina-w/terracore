@@ -130,6 +130,12 @@ class AnimalSerializer(RequiredFieldsOnCreateMixin, serializers.ModelSerializer)
             "version",
         ]
         read_only_fields = ["id", "age", "created_at", "version"]
+        extra_kwargs = {
+            "weight_kg": {
+                "min_value": Decimal("0.01"),
+                "error_messages": {"min_value": "El peso debe ser mayor que 0."},
+            },
+        }
 
     def get_age(self, obj):
         return format_animal_age(obj.birth_date) or obj.age
