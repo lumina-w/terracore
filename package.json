@@ -19,6 +19,8 @@
     "dev": "turbo run dev",
     "dev:stack": "PYTHON_VERSION=$(cat api/.python-version) docker compose --project-name terracore-api --env-file .env.local up --build --renew-anon-volumes",
     "dev:workers": "PYTHON_VERSION=$(cat api/.python-version) docker compose --project-name terracore-api --env-file .env.local up --build worker",
+    "ui:up": "PYTHON_VERSION=$(cat api/.python-version) docker compose --project-name terracore-api --env-file .env.local up --build --detach --renew-anon-volumes ui",
+    "ui:logs": "PYTHON_VERSION=$(cat api/.python-version) docker compose --project-name terracore-api --env-file .env.local logs --follow --tail=200 ui",
     "stop": "PYTHON_VERSION=$(cat api/.python-version) docker compose --project-name terracore-api --env-file .env.local stop",
     "test": "turbo run test",
     "test:unit": "turbo run test:unit",

@@ -1,0 +1,64 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './checkbox.stories'
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+**Status:** `experimental`
+
+A yes or no choice that takes effect when the form is sent ("Acepto los
+Términos"), or one of many in a list (row selection). Built on Radix Checkbox,
+so it has the mixed state for "select all".
+
+## When to use
+
+- Agreement, and multiple selection in lists and tables.
+- A setting that applies at once, with no save button, is a `Switch`.
+
+## Anatomy
+
+1. **Box:** 18 px (`md`) or 16 px (`sm`), radius 4, strong border.
+2. **Mark:** a check, or a dash in the mixed state, on the action fill.
+3. **Label:** a separate `Label` with `htmlFor`.
+
+## Variants
+
+### Sizes
+
+<Canvas of={CheckboxStories.Small} />
+<Canvas of={CheckboxStories.Medium} />
+
+## States
+
+| State             | Story                                           |
+| ----------------- | ----------------------------------------------- |
+| Unchecked         | <Canvas of={CheckboxStories.Unchecked} />       |
+| Checked           | <Canvas of={CheckboxStories.Checked} />         |
+| Mixed             | <Canvas of={CheckboxStories.Indeterminate} />   |
+| Disabled          | <Canvas of={CheckboxStories.Disabled} />        |
+| Disabled, checked | <Canvas of={CheckboxStories.DisabledChecked} /> |
+| With label        | <Canvas of={CheckboxStories.WithLabel} />       |
+
+Controlled with `checked` and `onCheckedChange`, or uncontrolled with `defaultChecked`.
+
+## Props
+
+<ArgTypes of={CheckboxStories} />
+
+## Accessibility
+
+- **Keyboard:** `Space` toggles it.
+- **Screen reader:** "Acepto los Términos, checkbox, not checked"; mixed is announced as such.
+- **Pattern:** [WAI-ARIA Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+- **Common misuses:** a checkbox with no label; using it for an instant setting.
+
+## Content
+
+The label states what is true when checked: "Acepto los Términos".
+
+## Do and don't
+
+| Do                            | Don't                           |
+| ----------------------------- | ------------------------------- |
+| Click on the label toggles it | A label not tied with `htmlFor` |

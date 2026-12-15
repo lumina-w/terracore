@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { InputGroup } from '@terracore/ui/molecules/input-group'
+import { InputGroup } from '@/components/legacy-ui/molecules/input-group'
 import { FormField } from '@/components/molecules/form-modal'
-import { Input } from '@terracore/ui/atoms/input'
+import { Input } from '@/components/legacy-ui/atoms/input'
 import { CustomSelect, DatePickerInput } from '@/components/shared/form-fields'
 
 describe('Required fields red highlight without messages', () => {

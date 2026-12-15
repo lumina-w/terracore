@@ -1,14 +1,14 @@
 import { ListSkeleton } from '@/components/ui/skeleton'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { ModalFrame } from '@/components/molecules/modal-frame'
-import { Notice } from '@terracore/ui/molecules/notice'
-import { SearchField } from '@terracore/ui/molecules/search-field'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
 import { CustomSelect } from '@/components/shared/form-fields'
-import { Badge } from '@terracore/ui/atoms/badge'
-import { CancelButton, SaveButton } from '@terracore/ui/atoms/action-buttons'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Switch } from '@terracore/ui/atoms/switch'
-import { UserPhoto } from '@terracore/ui/atoms/user-photo'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
+import { CancelButton, SaveButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Switch } from '@/components/legacy-ui/atoms/switch'
+import { UserPhoto } from '@/components/legacy-ui/atoms/user-photo'
 
 import {
   ACCESS_FILTERS as FILTERS,

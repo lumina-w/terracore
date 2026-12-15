@@ -1,13 +1,13 @@
 import { useMemo } from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import {
   KpiCard,
   KpiCardSkeleton,
   KpiDistribution,
   KpiEmpty,
 } from '@/components/molecules/kpi-card'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
 import { cropTypeItem } from '@/components/molecules/type-items'
 import {
   CLOSE_REASONS,

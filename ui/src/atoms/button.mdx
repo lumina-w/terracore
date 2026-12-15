@@ -1,0 +1,107 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './button.stories'
+
+<Meta of={ButtonStories} />
+
+# Button
+
+**Status:** `experimental`
+
+Starts an action: save a form, open a flow, delete a record. The variant says
+how much weight the action has on the screen, the size how dense the screen is.
+Built from the app's `Button`, as it is used there: the icon goes before the
+label, and while it saves the label stays and a spinner takes the icon's place.
+
+## When to use
+
+- The main action of a screen or form: `primary`, one per view.
+- An action next to the primary that also matters: `secondary`, only beside a primary.
+- A neutral action (cancel, clear, export): `outline`; a green one inside a menu: `outline-primary`.
+- A low-weight action in a toolbar: `ghost`; in a footer, orange: `tertiary`.
+- Delete or sign out: `danger`; when it cannot be undone and is the action of the dialog: `danger-solid`.
+- Use `TextAction` for an action written as a sentence ("¿Olvidaste tu contraseña?")
+  and `IconButton` for an action with no visible text.
+- Go to another page with `asChild` around the router's link, never a button that navigates.
+
+## Anatomy
+
+1. **Container:** the clickable area, 32, 40, 48 or 52 px high.
+2. **Icon (optional):** before the label (`iconLeft`); after it only for "next" (`iconRight`).
+3. **Label:** the visible text and the accessible name.
+4. **Spinner:** replaces the left icon while `loading`.
+
+## Variants
+
+<Canvas of={ButtonStories.Primary} />
+<Canvas of={ButtonStories.Secondary} />
+<Canvas of={ButtonStories.Tertiary} />
+<Canvas of={ButtonStories.Outline} />
+<Canvas of={ButtonStories.OutlinePrimary} />
+<Canvas of={ButtonStories.Ghost} />
+<Canvas of={ButtonStories.Danger} />
+<Canvas of={ButtonStories.DangerSolid} />
+
+### Sizes
+
+`sm` for tables and toolbars, `md` by default, `lg` on touch screens and in the
+sign-in forms, `fab` for the floating action on a phone.
+
+<Canvas of={ButtonStories.Small} />
+<Canvas of={ButtonStories.Medium} />
+<Canvas of={ButtonStories.Large} />
+<Canvas of={ButtonStories.Floating} />
+<Canvas of={ButtonStories.FullWidth} />
+<Canvas of={ButtonStories.IconRight} />
+<Canvas of={ButtonStories.AsLink} />
+
+## States
+
+| State    | Story                                   |
+| -------- | --------------------------------------- |
+| Default  | <Canvas of={ButtonStories.Primary} />   |
+| Disabled | <Canvas of={ButtonStories.Disabled} />  |
+| Loading  | <Canvas of={ButtonStories.Loading} />   |
+| Pressed  | <Canvas of={ButtonStories.Activates} /> |
+
+Hover darkens the fill (`action-hover`), press shrinks the button a little, and
+focus draws the focus ring two pixels outside. Motion uses the fast duration
+token, which is 0 under reduced motion.
+
+## Props
+
+<ArgTypes of={ButtonStories} />
+
+## Accessibility
+
+- **Keyboard:** `Enter` and `Space` activate it; `Tab` reaches it in document order.
+- **Focus:** stays on the button after it runs; while `loading` it is disabled, so a second press does nothing.
+- **Screen reader:** "Guardar cambios, button"; while loading, `aria-busy="true"`. The icons are hidden.
+- **Pattern:** [WAI-ARIA Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+- **Common misuses:** a button with only an icon (use `IconButton`), a button that navigates (use `asChild` with a link).
+
+## Content
+
+A verb that names the result, sentence case, at most three words: "Guardar
+cambios", "Agregar animal", "Eliminar". A create form names what it creates.
+
+## Usage in the app
+
+The app wraps `Button` for its fixed actions instead of repeating the props.
+These wrappers live in `web/`, not here, because their labels are product copy:
+
+| Wrapper            | Built as                                                      |
+| ------------------ | ------------------------------------------------------------- |
+| `SaveButton`       | `primary`, `Save` icon, "Guardar cambios" or the create label |
+| `DeleteButton`     | `danger`, `Trash2` icon, "Eliminar"                           |
+| `CancelButton`     | `outline`, "Cancelar"                                         |
+| `ExitButton`       | `primary` green, "Dar de baja"                                |
+| `ModalCloseButton` | `tertiary`, `X` icon, "Cerrar"                                |
+
+## Do and don't
+
+| Do                                           | Don't                                           |
+| -------------------------------------------- | ----------------------------------------------- |
+| One `primary` per view                       | Two `primary` buttons side by side              |
+| `secondary` next to a `primary`              | `secondary` alone as the main action            |
+| `loading` while the request runs             | Replace the label with "Cargando..."            |
+| `danger-solid` for a final, destructive step | `danger-solid` for an action that can be undone |

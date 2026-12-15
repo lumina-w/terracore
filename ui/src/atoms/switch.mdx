@@ -1,0 +1,60 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SwitchStories from './switch.stories'
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+**Status:** `experimental`
+
+Turns a setting on or off at once: a user's access to a facility, a channel of
+notifications. Built on Radix Switch. The app's version was controlled only;
+this one also works uncontrolled.
+
+## When to use
+
+- A setting that applies when flipped.
+- A choice that waits for a save button is a `Checkbox`.
+
+## Anatomy
+
+1. **Track:** 36 by 20 px, strong border colour off, action colour on.
+2. **Thumb:** 16 px, white, raised.
+3. **Label:** a separate `Label` with `htmlFor`.
+
+## Variants
+
+It has one look.
+
+<Canvas of={SwitchStories.Off} />
+
+## States
+
+| State        | Story                                    |
+| ------------ | ---------------------------------------- |
+| Off          | <Canvas of={SwitchStories.Off} />        |
+| On           | <Canvas of={SwitchStories.On} />         |
+| Disabled     | <Canvas of={SwitchStories.Disabled} />   |
+| Disabled, on | <Canvas of={SwitchStories.DisabledOn} /> |
+| With label   | <Canvas of={SwitchStories.WithLabel} />  |
+
+## Props
+
+<ArgTypes of={SwitchStories} />
+
+## Accessibility
+
+- **Keyboard:** `Space` and `Enter` toggle it.
+- **Screen reader:** "Sede norte, switch, on".
+- **Pattern:** [WAI-ARIA Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/).
+- **Reduced motion:** the thumb moves at the fast motion token, 0 under reduced motion.
+
+## Content
+
+The label names the setting, not the action: "Avisos por WhatsApp", not "Activar avisos".
+
+## Do and don't
+
+| Do                            | Don't                                     |
+| ----------------------------- | ----------------------------------------- |
+| Apply the change when flipped | A switch inside a form that waits to save |

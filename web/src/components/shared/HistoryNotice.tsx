@@ -1,5 +1,5 @@
 import React from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 
 /**
  * The banner on top of every history view (Movimientos of Insumos, Historial of
