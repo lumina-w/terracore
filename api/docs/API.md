@@ -906,6 +906,11 @@ de `/sync/`: el `0` es válido y significa "sin costo" (autoconsumo, animal naci
 `null` o ausente es un `400` por campo (`errors.<campo>`, código `required`, mensaje en español que
 pide escribir 0), y un valor negativo también (`"... no puede ser negativo."`).
 
+Las cantidades siguen la misma idea en toda escritura (alta, edición, importe y `/sync/`): `weight_kg`
+de un animal, `quantity` de un lote, `quantity` de una pérdida y `quantity` de cada línea de compra
+tienen que ser mayores que 0 (`"... debe ser mayor que 0."`); `estimated_value` de una pérdida y
+`unit_cost` de una línea de compra aceptan 0 pero no un negativo.
+
 | Módulo | Campo(s) obligatorios al crear |
 |--------|--------------------------------|
 | Cultivos | `planting_cost`, `maintenance_cost` |
@@ -1361,17 +1366,23 @@ responde `405`.
 **Movement fields:** `id`, `supply`, `supply_name`, `supply_code`,
 `supply_unit`, `supply_quantity` (stock actual del insumo, no el de la fecha
 del movimiento), `tipo`, `cantidad`, `cantidad_anterior`, `cantidad_nueva`,
-`reason`, `nota`, `user_id`, `user_name`, `user_full_name`, `created_at`. Todo
-de solo lectura salvo por `PATCH` (`nota`/`reason`).
+`reason`, `nota`, `unit_cost`, `reverses` (id del movimiento que este invierte, o
+`null`), `is_reversed` (`true` si ya tiene su inversión), `user_id`, `user_name`,
+`user_full_name`, `created_at`. Todo de solo lectura salvo por `PATCH`
+(`nota`/`reason`).
 
 `reverse` y `DELETE` no son lo mismo y no son intercambiables:
 
 - `reverse` deja rastro. Crea un movimiento inverso (entrada → salida,
   salida → entrada) por la misma cantidad; el original sigue en el historial.
-  Es lo correcto para corregir un movimiento ya contabilizado.
+  Es lo correcto para corregir un movimiento ya contabilizado. Un movimiento se
+  invierte una sola vez: la segunda vez es `400` ("Este movimiento ya fue
+  invertido. No puedes invertirlo de nuevo."). La inversión sí se puede invertir
+  (una vez), y si se elimina la inversión el original vuelve a poder invertirse.
 - `DELETE` borra el rastro. Revierte el delta sobre el stock y elimina el
   registro, como si el movimiento nunca hubiera existido. Es para el error de
-  captura recién cometido.
+  captura recién cometido. Un movimiento que ya tiene inversión no se elimina
+  (`400`): su inversión ya deshizo el delta y borrarlo lo desharía dos veces.
 
 Un Operario solo puede editar o eliminar dentro de los 10 minutos siguientes al
 movimiento; un Admin no tiene esa ventana.
@@ -1675,6 +1686,8 @@ es la "próxima dosis") y su estado `next_dose_applied` (bool, por defecto `fals
 - `is_due_soon` (**por vencer**) = `not next_dose_applied` y `hoy <= expires_at <= hoy + 30 días`.
   El subconjunto "próximos 5 días" lo calcula el cliente a partir de `expires_at` (hoy..hoy+5).
 - Una próxima dosis ya aplicada (`next_dose_applied: true`) se ignora, esté o no pasada su fecha.
+- Un animal fuera del hato (dado de baja con `exit_reason`, `fallecido` o borrado) no tiene próxima
+  dosis pendiente: sus registros nunca son vencidos ni por vencer (`VaccineRecord.animal_in_herd`).
 
 **Filtros del listado:** `facility`, `expired=true` (vencidas), `due_soon=true` (por vencer en los
 próximos 30 días), ambos con las reglas de arriba, sin mirar `result` y solo sobre animales
@@ -1731,7 +1744,10 @@ anterior a esta aplicación queda `next_dose_applied: true`, con `next_dose_appl
 `next_dose_record` (esta aplicación). Ambas dosis conservan su fila. El importe también enlaza.
 
 **Reglas al crear (REST, importe y `/sync/`):** `applied_at` en el futuro es `400`
-(`errors.applied_at`: "La fecha de aplicación no puede ser una fecha futura."). `result` es obligatorio y
+(`errors.applied_at`: "La fecha de aplicación no puede ser una fecha futura."). Si el animal salió del
+hato (`exited_at`), `applied_at` posterior a ese día también es `400` (`errors.applied_at`, código
+`after_animal_exit`); hasta el día de la salida vale, y un update que no cambia la fecha ni el animal no se
+comprueba. `result` es obligatorio y
 solo admite `exitoso` o `reaccion` (`errors.result`: "El resultado de una dosis aplicada es exitoso o
 reacción adversa."): una dosis que aún no se aplicó no puede verse "exitosa", así que `pendiente` ya no
 se acepta en un registro nuevo. `pendiente` sigue siendo legible, y editable sin cambiarlo, en los
@@ -2132,7 +2148,7 @@ Read-only aggregated metrics for the authenticated tenant. Acepta
 
 `vaccines_expired` y `vaccines_due_soon` usan el mismo criterio que los filtros
 `expired=true` y `due_soon=true` de `GET /health/vaccines/`: una próxima dosis ya
-aplicada (`next_dose_applied`) no cuenta en ninguna de las dos (`result` no decide), así que el número del panel
+aplicada (`next_dose_applied`) ni la de un animal fuera del hato cuentan en ninguna de las dos (`result` no decide), así que el número del panel
 coincide con las filas del listado filtrado.
 
 ---
