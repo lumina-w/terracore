@@ -41,3 +41,10 @@ blob-report/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Brand icons, copied from @terracore/ui by scripts/copy-brand.mjs before dev and build.
+/public/apple-touch-icon.png
+/public/favicon*
+/public/icon-*.png
+/public/logo-*
+/public/og-image.png
