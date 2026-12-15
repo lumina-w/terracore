@@ -6,12 +6,12 @@ import {
   KpiEmpty,
   type KpiDistributionItem,
 } from '@/components/molecules/kpi-card'
-import { SearchField } from '@terracore/ui/molecules/search-field'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
 import { ListPanel, ListPanelHeader, ListPanelTitle } from '@/components/shared/ListPanel'
 import { Pagination } from '@/components/shared/Pagination'
 import { usePagination } from '@/hooks/usePagination'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { ClearFiltersButton } from '@/components/molecules/module-actions'
 import { TableSkeleton } from '@/components/ui/skeleton'
 import {
@@ -30,8 +30,8 @@ import {
 } from '@/components/shared/useTableControls'
 import { db } from '@/lib/db'
 import { cn } from '@/lib/utils'
-import { Badge } from '@terracore/ui/atoms/badge'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { useLoteCosts } from '@/hooks/useFinance'
 import {
   filterByDateRange,

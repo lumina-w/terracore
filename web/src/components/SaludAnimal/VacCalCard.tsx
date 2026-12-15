@@ -1,4 +1,4 @@
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { cn } from '@/lib/utils'
 import type { CalBadge } from '@/components/SaludAnimal/utils'
 

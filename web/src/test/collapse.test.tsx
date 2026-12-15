@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { Collapse } from '@terracore/ui/molecules/collapse'
+import { Collapse } from '@/components/legacy-ui/molecules/collapse'
 
 describe('Collapse', () => {
   it('animates height and opacity instead of mounting and unmounting', () => {

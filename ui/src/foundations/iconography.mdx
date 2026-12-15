@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { IconScale } from './token-blocks'
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+TerraCore uses the [Lucide](https://lucide.dev) icon set (`lucide-react`),
+outlined. Icons take their colour from the text around them (`currentColor`),
+so they follow the colour roles and the theme.
+
+## Sizes and stroke
+
+The sizes are the `space.icon-*` tokens (Tailwind `size-icon-md`). The set and
+the stroke width live in the `co.luminaw.icons` extension of the token file and
+reach code as `iconSet` and `iconStroke`. The `Icon` atom applies both; every
+icon below is drawn with it.
+
+<IconScale />
+
+## Accessibility
+
+- A decorative icon next to a label is hidden from assistive technology
+  (`aria-hidden="true"`).
+- An icon-only control needs an accessible name (`aria-label` or `label`).
+- An icon never carries a state alone: pair it with a word.
+
+## Domain icons
+
+Icons for animals, crops, supplies and tools encode product categories and
+live in `web/`, not in the library.

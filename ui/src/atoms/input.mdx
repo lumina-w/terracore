@@ -1,0 +1,70 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as InputStories from './input.stories'
+
+<Meta of={InputStories} />
+
+# Input
+
+**Status:** `experimental`
+
+A one-line text field: names, codes, quantities, search. White with a border; a
+green border and ring on focus, red when the value is wrong.
+
+## When to use
+
+- Free text and numbers typed by the person.
+- A choice from a list is a select; a date is the date picker (molecules).
+- A search box with its clear button is the `SearchField` molecule.
+
+## Anatomy
+
+1. **Field:** 32, 40 or 48 px high, radius 10 (8 on `sm`).
+2. **Left icon (optional):** inside, 16 px, muted.
+3. **Value or placeholder.**
+4. **Right icon (optional):** inside, 16 px, muted.
+
+Its label is a `Label` with `htmlFor`, and its error message a `Text` with
+`tone="danger"` tied with `aria-describedby`.
+
+## Variants
+
+### Sizes
+
+<Canvas of={InputStories.Small} />
+<Canvas of={InputStories.Medium} />
+<Canvas of={InputStories.Large} />
+<Canvas of={InputStories.IconLeft} />
+<Canvas of={InputStories.IconRight} />
+
+## States
+
+| State     | Story                                 |
+| --------- | ------------------------------------- |
+| Empty     | <Canvas of={InputStories.Default} />  |
+| Filled    | <Canvas of={InputStories.Filled} />   |
+| Invalid   | <Canvas of={InputStories.Invalid} />  |
+| Disabled  | <Canvas of={InputStories.Disabled} /> |
+| Read-only | <Canvas of={InputStories.ReadOnly} /> |
+| Typing    | <Canvas of={InputStories.Typing} />   |
+
+## Props
+
+<ArgTypes of={InputStories} />
+
+## Accessibility
+
+- **Keyboard:** a native input.
+- **Screen reader:** the name comes from the `Label` or `aria-label`; `invalid` sets `aria-invalid`, and the message is read through `aria-describedby`.
+- **Common misuses:** the placeholder as the only label; an error shown only by the red border.
+
+## Content
+
+Placeholders show an example ("Ej. Lote norte"), never the label. Error
+messages say how to fix it, in the second person: "Escribe un correo válido."
+
+## Do and don't
+
+| Do                                | Don't                      |
+| --------------------------------- | -------------------------- |
+| A visible `Label` above the field | A placeholder as the label |
+| Error text under the field        | Only a red border          |

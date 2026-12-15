@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SpaceScale, TokenTable } from './token-blocks'
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Space follows a grid whose step is `space.unit`. Components use the
+**semantic** spacing below, named by where it goes, so the density of the whole
+interface changes in one place.
+
+## Roles
+
+<SpaceScale tier="semantic" omit="space.icon-" />
+
+The icon sizes (`space.icon-*`) are on the Iconography page.
+
+## When to use
+
+- `inset-control` inside buttons and fields, `inset-card` inside cards and
+  dialogs.
+- `gap-inline` between an icon and its label or between chips, `gap-stack`
+  between stacked fields, `gap-section` between page sections.
+- `control-sm`, `control-md`, `control-lg` and `control-xl` are the heights of
+  controls; `control-icon` is the side of a default icon button.
+- `unit` is the grid step: Tailwind's numeric spacing (`p-3`, `gap-2`) is a
+  multiple of it, so layout geometry stays on the grid.
+- Do not add space with an empty element: use a gap.
+
+## Scale
+
+The scale the roles point to. Reference only. Most steps are whole multiples
+of the unit; three exist for one role each and are named after their multiple:
+`3-5` for the small icon, `9` for the icon button and `13` for the floating
+action button.
+
+<SpaceScale tier="primitive" />
+
+## Breakpoints
+
+Layouts change at these widths, mobile first: a style without a prefix is for
+phones, and `md:`, `lg:` or `xl:` add to it from that width up.
+
+<TokenTable prefix="breakpoint." />

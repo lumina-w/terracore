@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
-import { FormGrid, FormGridWide } from '@terracore/ui/molecules/form-grid'
+import { FormGrid, FormGridWide } from '@/components/legacy-ui/molecules/form-grid'
 
 const cells = (container: HTMLElement) =>
   Array.from((container.firstElementChild as HTMLElement).children).map((c) =>

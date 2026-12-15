@@ -41,7 +41,7 @@ pnpm run test:coverage   # Genera reporte de cobertura en coverage/
 
 **289 archivos de test y 2718 tests**. 285 viven en `src/test/`, junto a
 los ayudantes que no son tests (`setup.ts`, `fakeDexie.ts`, `liveQuery.ts`, `fakeSupplyServer.ts`,
-`xlsxFixture.ts`); los otros 3 van junto a su componente (`components/dashboard/*.test.ts`); el de `PageHeader` se fue con su componente a `ui/src/molecules/page-header.test.tsx` y corre con `pnpm --filter @terracore/ui run test`. Regenera el conteo con `pnpm run test`: la tabla de
+`xlsxFixture.ts`); los otros 3 van junto a su componente (`components/dashboard/*.test.ts`); el de `PageHeader` se fue con su componente a `src/components/legacy-ui/molecules/page-header.test.tsx` y corre con el resto de la suite de `web`. Regenera el conteo con `pnpm run test`: la tabla de
 abajo lista los archivos por tema, no cada uno.
 
 ## Archivos de test

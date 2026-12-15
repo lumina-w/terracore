@@ -1,6 +1,6 @@
 import React from 'react'
-import { Chip } from '@terracore/ui/atoms/chip'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Chip } from '@/components/legacy-ui/atoms/chip'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { FilterButton } from '@/components/shared/SortableTh'
 import type { ColumnDef, HeadControls } from '@/components/shared/useTableControls'
 
