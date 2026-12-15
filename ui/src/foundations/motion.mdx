@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { MotionScale } from './token-blocks'
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion confirms an action or shows where something came from; it never
+decorates. Hover or focus the track to play each token.
+
+<MotionScale />
+
+## When to use
+
+- `fast` for hover and press feedback, `base` for a popover or an expanding
+  row, `slow` for dialogs and sheets.
+- `enter` for elements appearing, `exit` for elements leaving, `standard` for
+  the rest.
+- In code, a transition takes `duration-fast` (or `base`, `slow`) and
+  `ease-standard` (or `enter`, `exit`). A bare `transition` already uses `fast`
+  and `standard`: the theme sets them as Tailwind's defaults.
+
+## Reduced motion
+
+Under `prefers-reduced-motion: reduce` the `fast`, `base` and `slow` durations
+become zero: non-essential movement is removed, not slowed. A component that
+animates reads these tokens and needs nothing else.
+
+## Loops outside the tokens
+
+Two animations are loops, not transitions, and use Tailwind's own keyframes
+instead of the duration tokens:
+
+- The `Spinner` turns with `animate-spin`. It keeps turning under reduced
+  motion: it is the only sign that work is in progress, and it rotates in
+  place without moving across the screen.
+- The `Skeleton` pulses with `motion-safe:animate-pulse`, so under reduced
+  motion it stays still.

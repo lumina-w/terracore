@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveToolGlyph } from '@terracore/ui/atoms/tool-type-icon'
+import { resolveToolGlyph } from '@/components/ui/tool-type-icon'
 
 describe('resolveToolGlyph', () => {
   it.each([

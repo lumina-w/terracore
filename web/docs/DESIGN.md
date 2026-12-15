@@ -6,8 +6,8 @@ The rules every screen of the app follows. Read this before writing any UI.
 
 Every piece of UI is a shared component, never a custom design.
 
-- Before writing markup in a module or page, use the component in `@terracore/ui` (`ui/src/atoms/`,
-  `ui/src/molecules/`: the generic ones) or in `src/components/ui/`, `src/components/molecules/` and
+- Before writing markup in a module or page, use the component in `src/components/legacy-ui/` (`atoms/`,
+  `molecules/`: the generic ones, moved back from `@terracore/ui` until the library rebuilds them on its tokens) or in `src/components/ui/`, `src/components/molecules/` and
   `src/components/shared/` (the ones tied to the product).
 - If none fits, extend the shared one with an optional prop that leaves its other callers untouched.
 - Not allowed in a module or page: local `function X()` components, styled raw

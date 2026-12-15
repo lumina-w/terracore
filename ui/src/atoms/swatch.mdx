@@ -1,0 +1,48 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SwatchStories from './swatch.stories'
+
+<Meta of={SwatchStories} />
+
+# Swatch
+
+**Status:** `experimental`
+
+The colour key of a chart series or a legend entry: a small square, or a dot.
+
+## When to use
+
+- In a chart legend or a KPI breakdown, next to the series name.
+- A record's state is a `StatusDot`, not a swatch.
+
+## Anatomy
+
+1. **Mark:** 10 px square (radius 4) or 8 px dot.
+
+## Variants
+
+<Canvas of={SwatchStories.Square} />
+<Canvas of={SwatchStories.Dot} />
+<Canvas of={SwatchStories.Danger} />
+<Canvas of={SwatchStories.Neutral} />
+
+## States
+
+It has no state.
+
+## Props
+
+<ArgTypes of={SwatchStories} />
+
+## Accessibility
+
+- **Screen reader:** hidden. The text next to it names the series; colour never carries the meaning alone.
+
+## Content
+
+The series name sits right after the swatch.
+
+## Do and don't
+
+| Do                            | Don't                             |
+| ----------------------------- | --------------------------------- |
+| A swatch with the series name | A legend of colours with no names |

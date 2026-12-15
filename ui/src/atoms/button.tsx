@@ -1,104 +1,119 @@
+import type { ButtonHTMLAttributes, Ref } from 'react'
+import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Loader2 } from 'lucide-react'
-import React from 'react'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
+import { Spinner } from '#ui/atoms/spinner'
 import { cn } from '#ui/lib/cn'
+import { disabledFill, disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
 
-/**
- * The one button of the app. Pick the variant by the role of the action:
- * - `primary`: the main action of a screen or modal (green, white text and icon).
- * - `secondary`: a second strong action, such as create or import (orange, white text and icon).
- * - `tertiary`: a light action, a link-like button (orange text and icon, no fill).
- * - `outline`: a neutral action next to a primary one, such as Cancelar (white, gray border).
- * - `outline-primary`: an option inside a menu of strong actions (white, green border and text).
- * - `ghost`: a quiet action inside a toolbar or popover (no fill, dark text).
- * - `danger`: a destructive action offered next to others (white, red border and text).
- * - `danger-solid`: the confirm button of a destructive dialog (red, white text).
- * Save, delete and cancel use `SaveButton`, `DeleteButton` and `CancelButton`
- * (`action-buttons.tsx`), built on these variants.
- */
+// The variants with a fill or a surface take the disabled surface; ghost and tertiary
+// stay transparent and only lose their text colour.
+const filled = [disabledFill, 'aria-disabled:bg-surface-disabled aria-disabled:shadow-none']
+
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap select-none',
-    'cursor-pointer transition-[background-color,border-color,color,box-shadow,scale] duration-[120ms] ease-[cubic-bezier(0.2,0,0.1,1)]',
-    'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
-    'disabled:opacity-45 disabled:cursor-not-allowed',
-    'active:scale-[0.97] active:translate-y-px',
-  ].join(' '),
+    'inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap',
+    'not-disabled:active:scale-97 aria-disabled:pointer-events-none',
+    // A link styled as a button cannot be disabled, so aria-disabled repeats the look.
+    'aria-disabled:text-fg-disabled aria-disabled:border-border-disabled',
+    interactiveMotion,
+    focusRing,
+    disabledState,
+  ],
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-white enabled:hover:bg-primary-hover',
-        secondary: 'bg-accent text-white enabled:hover:bg-accent-hover',
+        primary: [filled, 'bg-action text-fg-on-action not-disabled:hover:bg-action-hover'],
+        secondary: [filled, 'bg-accent text-fg-on-accent not-disabled:hover:bg-accent-hover'],
         tertiary:
-          'bg-transparent text-accent enabled:hover:bg-accent-50 enabled:hover:text-accent-700',
-        outline: 'bg-white text-foreground border border-border enabled:hover:bg-muted',
-        'outline-primary':
-          'bg-white text-primary border border-primary enabled:hover:bg-primary-50',
-        ghost: 'bg-transparent text-foreground enabled:hover:bg-muted',
-        danger:
-          'bg-white text-destructive-900 border border-destructive-300 enabled:hover:bg-destructive-100',
-        'danger-solid': 'bg-[#b91c1c] text-white enabled:hover:bg-destructive-900',
+          'bg-transparent text-fg-accent not-disabled:hover:bg-accent-subtle not-disabled:hover:text-fg-accent-hover',
+        outline: [
+          filled,
+          'border border-border bg-surface text-fg not-disabled:hover:bg-surface-muted',
+        ],
+        'outline-primary': [
+          filled,
+          'border border-action bg-surface text-action not-disabled:hover:bg-action-subtle',
+        ],
+        ghost: 'bg-transparent text-fg not-disabled:hover:bg-surface-muted',
+        danger: [
+          filled,
+          'border border-danger bg-surface text-fg-danger not-disabled:hover:bg-danger-subtle',
+        ],
+        'danger-solid': [
+          filled,
+          'bg-danger-action text-fg-on-danger not-disabled:hover:bg-danger-action-hover',
+        ],
       },
       size: {
-        sm: 'h-8 px-3 text-sm rounded-md',
-        md: 'h-10 px-4 text-md rounded-lg max-md:min-h-12',
-        lg: 'h-[46px] px-5 text-base rounded-[10px] max-md:min-h-12 max-md:rounded-xl',
-        fab: 'h-13 px-5 text-base rounded-[16px] shadow-fab',
+        sm: 'h-control-sm rounded-control-sm px-3 text-action-sm',
+        md: 'h-control-md rounded-control px-4 text-action-md',
+        lg: 'h-control-lg rounded-control px-5 text-action-lg',
+        fab: 'h-control-xl rounded-card px-5 text-action-lg shadow-overlay',
       },
+      fullWidth: { true: 'w-full' },
     },
     defaultVariants: { variant: 'primary', size: 'md' },
   },
 )
 
-export type ButtonProps = {
-  iconLeft?: React.ReactNode
-  iconRight?: React.ReactNode
+export interface ButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
+  /** Icon before the label, imported from lucide-react. */
+  iconLeft?: IconGlyph
+  /** Icon after the label. */
+  iconRight?: IconGlyph
+  /** Disables the button and swaps the left icon for a spinner; the label stays. */
   loading?: boolean
-  fullWidth?: boolean
-  /** Renders a link with the look of the button (a `mailto:`, a page outside the app). */
-  href?: string
-} & VariantProps<typeof buttonVariants> &
-  React.ButtonHTMLAttributes<HTMLButtonElement>
+  /** Renders its only child (a link of the product's router) with the button's look. */
+  asChild?: boolean
+  ref?: Ref<HTMLButtonElement>
+}
 
+/** Starts an action. One variant per weight of action, one size per density. */
 export function Button({
   variant,
   size,
+  fullWidth,
   iconLeft,
   iconRight,
-  loading,
-  fullWidth,
+  loading = false,
+  asChild = false,
   disabled,
-  children,
-  className,
   type = 'button',
-  href,
-  ...props
+  className,
+  children,
+  ...rest
 }: ButtonProps) {
-  if (href) {
-    const external = /^https?:/.test(href)
+  const iconSize = size === 'sm' ? 'sm' : 'md'
+  const classes = cn(buttonVariants({ variant, size, fullWidth }), className)
+  const left = loading ? (
+    <Spinner size={iconSize} />
+  ) : (
+    iconLeft && <Icon icon={iconLeft} size={iconSize} />
+  )
+  const right = !loading && iconRight && <Icon icon={iconRight} size={iconSize} />
+
+  if (asChild) {
     return (
-      <a
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
-      >
-        {iconLeft}
-        {children}
-        {iconRight}
-      </a>
+      <Slot className={classes} aria-disabled={disabled || loading || undefined} {...rest}>
+        {left}
+        <Slottable>{children}</Slottable>
+        {right}
+      </Slot>
     )
   }
   return (
     <button
       type={type}
       disabled={disabled || loading}
-      aria-busy={loading}
-      className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
-      {...props}
+      aria-busy={loading || undefined}
+      {...rest}
+      className={classes}
     >
-      {loading ? <Loader2 size={14} className="animate-spin" /> : iconLeft}
+      {left}
       {children}
-      {!loading && iconRight}
+      {right}
     </button>
   )
 }

@@ -1,3 +1,4 @@
-/* Storybook only: web composes the same pieces in its own index.css. */
+/* Storybook only: the tokens in the base layer and the generated semantic theme. */
 @import 'tailwindcss';
+@import '#ui/styles/tokens.css' layer(base);
 @import '#ui/styles/theme.css';

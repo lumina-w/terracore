@@ -1,0 +1,70 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as TypeIconChipStories from './type-icon-chip.stories'
+
+<Meta of={TypeIconChipStories} />
+
+# TypeIconChip
+
+**Status:** `experimental`
+
+The tile that names a type with its icon and colour: the breed of an animal, the
+kind of a crop, a supply, a tool. A rounded square with the tone's soft fill and
+the icon in the tone's text colour.
+
+## When to use
+
+- At the start of a row, card or option whose type matters.
+- The app picks the icon and the tone per type; the library only draws the tile.
+
+## Anatomy
+
+1. **Tile:** 32, 36, 40 or 48 px, radius 10.
+2. **Glyph:** the type's icon, about half the tile.
+
+## Variants
+
+The app gave each product its own colour; the tiles now take one of the
+semantic tones, so they follow the mode and keep their contrast. Suggested map:
+
+| Product    | Tone      |
+| ---------- | --------- |
+| Animal     | `accent`  |
+| Crop       | `success` |
+| Supply     | `info`    |
+| Production | `warning` |
+| Tool       | `idle`    |
+
+<Canvas of={TypeIconChipStories.Animal} />
+<Canvas of={TypeIconChipStories.Crop} />
+<Canvas of={TypeIconChipStories.Supply} />
+<Canvas of={TypeIconChipStories.Production} />
+<Canvas of={TypeIconChipStories.Tool} />
+
+### Sizes
+
+<Canvas of={TypeIconChipStories.Small} />
+<Canvas of={TypeIconChipStories.Medium} />
+<Canvas of={TypeIconChipStories.Large} />
+<Canvas of={TypeIconChipStories.ExtraLarge} />
+
+## States
+
+It has no interactive state.
+
+## Props
+
+<ArgTypes of={TypeIconChipStories} />
+
+## Accessibility
+
+- **Screen reader:** an image named by `label`. When the row already shows the type in text, the duplicate is acceptable and short.
+
+## Content
+
+`label` is the type's name as the app shows it: "Bovino", "Hortalizas".
+
+## Do and don't
+
+| Do                               | Don't                       |
+| -------------------------------- | --------------------------- |
+| One tone per product, everywhere | A different tone per screen |

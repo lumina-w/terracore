@@ -1,0 +1,62 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as UserPhotoStories from './user-photo.stories'
+
+<Meta of={UserPhotoStories} />
+
+# UserPhoto
+
+**Status:** `experimental`
+
+A person's photo in a circle, or their initials when there is no photo or it
+fails to load (offline, the app does not cache photos).
+
+## When to use
+
+- Next to a person's name: the header, user cards, activity entries.
+- Which urls are allowed is the app's decision (it only passes same-origin `/media/` paths).
+
+## Anatomy
+
+1. **Circle:** 24, 32, 40, 56 or 88 px.
+2. **Photo or initials:** the first letters of the first and last names.
+
+## Variants
+
+<Canvas of={UserPhotoStories.Brand} />
+<Canvas of={UserPhotoStories.Light} />
+
+### Sizes
+
+The app used seven sizes between 22 and 88 px; they are now five on the scale.
+
+<Canvas of={UserPhotoStories.ExtraSmall} />
+<Canvas of={UserPhotoStories.Small} />
+<Canvas of={UserPhotoStories.Medium} />
+<Canvas of={UserPhotoStories.Large} />
+<Canvas of={UserPhotoStories.ExtraLarge} />
+
+## States
+
+| State        | Story                                        |
+| ------------ | -------------------------------------------- |
+| Initials     | <Canvas of={UserPhotoStories.Brand} />       |
+| Photo        | <Canvas of={UserPhotoStories.WithPhoto} />   |
+| Photo failed | <Canvas of={UserPhotoStories.BrokenPhoto} /> |
+
+## Props
+
+<ArgTypes of={UserPhotoStories} />
+
+## Accessibility
+
+- **Screen reader:** an image named by `name`. When the name is printed next to it, the duplicate is short and acceptable.
+
+## Content
+
+`name` is the full name as stored; the initials come from it.
+
+## Do and don't
+
+| Do                            | Don't                           |
+| ----------------------------- | ------------------------------- |
+| Pass `name` even with a photo | A photo with no accessible name |
