@@ -5,10 +5,13 @@
 # (docker build --file ui/Dockerfile .): the workspace lockfile lives there,
 # and ui/Dockerfile.dockerignore keeps every other component out of the context.
 #   deps     the library's dependencies, installed once per lockfile change
-#   dev      Storybook and the tests; Compose bind-mounts ui/ over it
+#   dev      Storybook and every test, Chromium included; Compose bind-mounts
+#            ui/ over it. Visual baselines are generated and checked only here,
+#            so fonts and rendering match between a workstation and CI
 #   build    the static Storybook
 #   runtime  serves the static Storybook
-FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS deps
+# Debian, not Alpine: Playwright's Chromium needs glibc.
+FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS deps
 WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@11.29.1 --activate
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -17,8 +20,12 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter "@terracore/ui..." --store-dir /pnpm/store
 
 FROM deps AS dev
-COPY ui/ ui/
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 WORKDIR /app/ui
+# Chromium for the story, accessibility and visual tests, with its system
+# libraries and fonts.
+RUN pnpm exec playwright install --with-deps chromium
+COPY ui/ ./
 EXPOSE 6019
 # Listens on every interface inside the container; Compose publishes it on
 # loopback only.

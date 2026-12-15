@@ -28,6 +28,7 @@ describe('IconButton', () => {
   it('renders a link through asChild', () => {
     render(
       <IconButton asChild icon={Bell} label="Actividad">
+        {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton fills it through Slot */}
         <a href="/actividad" />
       </IconButton>,
     )

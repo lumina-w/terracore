@@ -16,7 +16,7 @@ const textActionVariants = cva(
     variants: {
       tone: {
         accent: 'text-fg-accent not-disabled:hover:text-fg-accent-hover',
-        inverse: ['text-fg-inverse/70 not-disabled:hover:text-fg-inverse', focusRingInverse],
+        inverse: ['text-fg-inverse not-disabled:hover:underline', focusRingInverse],
       },
       size: { xs: 'gap-1', sm: 'gap-1.5' },
     },

@@ -29,7 +29,7 @@ const iconButtonVariants = cva(
           disabledFill,
         ],
         inverse: [
-          'bg-transparent text-fg-inverse/60 not-disabled:hover:bg-fg-inverse/10 not-disabled:hover:text-fg-inverse',
+          'bg-transparent text-fg-inverse not-disabled:hover:bg-fg-inverse/10',
           focusRingInverse,
         ],
         accent:

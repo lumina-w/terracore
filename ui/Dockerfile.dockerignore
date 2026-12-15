@@ -9,3 +9,5 @@ ui/storybook-static
 ui/coverage
 ui/Dockerfile
 ui/Dockerfile.dockerignore
+ui/test-results
+ui/playwright-report

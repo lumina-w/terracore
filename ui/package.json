@@ -16,8 +16,18 @@
     "#ui/atoms/*": "./src/atoms/*.tsx",
     "#ui/lib/*": "./src/lib/*.ts",
     "#ui/styles/*": "./src/styles/*",
-    "#ui/tokens/*": "./src/tokens/*.ts"
+    "#ui/tokens/*": "./src/tokens/*.ts",
+    "#ui/e2e/*": "./e2e/*.ts"
   },
+  "files": [
+    "src/atoms",
+    "src/lib",
+    "src/styles",
+    "src/tokens",
+    "!src/**/*.test.*",
+    "!src/**/*.stories.*",
+    "!src/**/*.mdx"
+  ],
   "sideEffects": [
     "*.css"
   ],
@@ -31,12 +41,19 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write src .storybook scripts",
     "format:check": "prettier --check src .storybook scripts",
-    "test": "vitest run",
-    "test:unit": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:coverage": "vitest run --project unit --coverage",
+    "test:stories": "vitest run --project stories",
+    "test:a11y": "playwright test --project a11y",
+    "test:visual": "playwright test --project visual",
+    "test:visual:update": "playwright test --project visual --update-snapshots",
+    "pack:check": "node scripts/check-pack.mjs",
     "test:integration": "echo 'ui test:integration: not applicable'",
     "test:e2e": "echo 'ui test:e2e: not applicable'",
     "storybook:build": "storybook build --output-dir storybook-static",
+    "storybook:serve": "vite preview --outDir storybook-static --host 127.0.0.1 --port 6019 --strictPort",
     "clean": "rm -rf coverage storybook-static test-results playwright-report"
   },
   "peerDependencies": {
@@ -55,10 +72,13 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.10",
     "@storybook/addon-themes": "10.6.10",
+    "@storybook/addon-vitest": "10.6.10",
     "@storybook/react-vite": "10.6.10",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
@@ -68,7 +88,10 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.11.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "eslint-plugin-storybook": "10.6.10",
