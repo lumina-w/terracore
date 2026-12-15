@@ -25,15 +25,9 @@ export async function openStory(page: Page, id: string, theme: (typeof themes)[n
   await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};a11y.manual:!true`)
   await page.locator('#storybook-root > *').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
-  // The theme is applied after the first paint, so colour transitions are still running:
-  // axe would measure a colour halfway between the two themes. Loops never finish, so
-  // only transitions are awaited.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a instanceof CSSTransition)
-        .map((a) => a.finished.catch(() => undefined)),
-    ),
-  )
+  // The theme is applied after the first paint and the colour transitions would still be
+  // running: axe and the screenshots would catch a colour between the two themes.
+  await page.addStyleTag({
+    content: '*, *::before, *::after { transition: none !important; }',
+  })
 }
