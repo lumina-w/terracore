@@ -10,11 +10,7 @@ must align in **JetBrains Mono**. Text is set with a **text role**, a composite
 of family, size, weight, line height and letter spacing, so a heading looks
 the same everywhere.
 
-## Text roles
-
-<TextRoles sample="Registra la vacuna del lote norte" />
-
-## When to use
+## When to use which
 
 - `display` for the page title, `heading` for dialog and screen titles,
   `title` for cards and sections inside them.
@@ -31,23 +27,69 @@ the same everywhere.
 - Write in sentence case. Do not set text in capitals by hand: the components
   that use `overline` and `divider-label` do it.
 
-## Sizes and the reader's font size
+## Tokens
 
-The size scale is written in pixels in the token source, as designers read it,
-and reaches CSS in `rem`. Text then grows with the font size the person sets in
-the browser, not only with the zoom (WCAG 1.4.4). Spacing stays in pixels, so
-the layout grid holds while the text grows. The tables show both values.
+### Text roles
 
-## Families
+<TextRoles sample="Registra la vacuna del lote norte" />
+
+### Families
 
 <TokenTable prefix="font.role." />
 
-## Scales
+### Scales
 
-The primitive scales the roles are built from. Reference only.
+The primitive scales the roles are built from. Reference only. The size scale
+is written in pixels in the token source, as designers read it, and reaches
+CSS in `rem`; the tables show both values.
 
 <TokenTable prefix="font.family." />
 <TokenTable prefix="font.size." />
 <TokenTable prefix="font.weight." />
 <TokenTable prefix="font.line-height." />
 <TokenTable prefix="font.tracking." />
+
+## Modes and preferences
+
+- **Dark mode** changes only the text colour (see Colors); the text roles stay
+  the same.
+- **Reduced motion** does not touch type.
+- **Forced colours** repaint text in the system colour; size, weight and line
+  height stay.
+- **The reader's font size:** text grows with the font size the person sets in
+  the browser, not only with the zoom, because sizes reach CSS in `rem`.
+  Spacing stays in pixels, so the layout grid holds while the text grows.
+
+## Accessibility
+
+- **1.3.1 Info and Relationships:** a text role styles an element, it never
+  replaces one. `Heading` takes the semantic `level` apart from its visual
+  `variant`, so a heading keeps its place in the outline whatever it looks
+  like. Checked by axe's 1.3.1 rules (lists, tables, ARIA structure) on every
+  story in `test:a11y`; heading order is not in its WCAG rule set.
+- **1.4.4 Resize Text:** every font size is emitted in `rem`, so text reaches
+  twice its size through the browser setting or the zoom. Checked by
+  `generated token files` in `src/tokens/tokens.test.ts`, which fails on a font
+  size in any other unit.
+- **1.4.12 Text Spacing:** running text sits in containers without a fixed
+  height, so a reader's own line height, paragraph, letter and word spacing
+  do not clip it. Controls have fixed heights (`space.control-*`), so their
+  labels are the place to watch. No automated test checks it yet.
+
+## In code
+
+- CSS custom property: `var(--terracore-text-body-font-size)` and its
+  `-line-height`, `-font-weight` and `-letter-spacing` siblings.
+- Tailwind utility: `text-body`, `text-heading`, `text-action-sm`, which set
+  size, line height, weight and tracking together.
+- Atoms: `Heading`, `Text` and `Eyebrow` (`src/atoms/typography.tsx`) apply the
+  roles; use them before a bare utility.
+
+## Do and don't
+
+| Do                                             | Don't                                        |
+| ---------------------------------------------- | -------------------------------------------- |
+| Pick a text role by where the text goes        | Combine size, weight and line height by hand |
+| Set the heading `level` by the outline         | Pick a heading level for how big it looks    |
+| Write in sentence case                         | Type text in capitals                        |
+| Use JetBrains Mono for figures that must align | Use the mono family for running text         |
