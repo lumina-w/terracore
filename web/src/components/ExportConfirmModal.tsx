@@ -1,7 +1,7 @@
 import { FileDown } from 'lucide-react'
 import { ModalFrame } from '@/components/molecules/modal-frame'
-import { CancelButton } from '@terracore/ui/atoms/action-buttons'
-import { Button } from '@terracore/ui/atoms/button'
+import { CancelButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Button } from '@/components/legacy-ui/atoms/button'
 
 const MODULE_LABEL: Record<string, string> = {
   animales: 'Animales',

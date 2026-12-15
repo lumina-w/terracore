@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Popover, PopoverOption } from '@terracore/ui/atoms/popover'
-import { SearchField } from '@terracore/ui/molecules/search-field'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Popover, PopoverOption } from '@/components/legacy-ui/atoms/popover'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
 import { FIELD_MOBILE } from '@/components/shared/form-fields'
 import { cn } from '@/lib/utils'
 

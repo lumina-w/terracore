@@ -1,8 +1,8 @@
 import React from 'react'
 import { ModalOverlay, ModalShell } from '@/components/molecules/modal-shell'
-import { Notice } from '@terracore/ui/molecules/notice'
-import { CancelButton, DeleteButton } from '@terracore/ui/atoms/action-buttons'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
+import { CancelButton, DeleteButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 
 /**
  * The delete confirmation of every module: same header, question, blue guidance notice

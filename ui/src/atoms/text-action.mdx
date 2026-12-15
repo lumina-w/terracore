@@ -1,0 +1,67 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as TextActionStories from './text-action.stories'
+
+<Meta of={TextActionStories} />
+
+# TextAction
+
+**Status:** `experimental`
+
+A low-weight action written as text, in orange: "¿Olvidaste tu contraseña?",
+"Ver todas", "Reenviar código". On a dark panel it is white at 70 percent.
+
+## When to use
+
+- A secondary path inside a form or a card, where a button would compete with the main action.
+- Use `Button` with `tertiary` in a modal footer and `asChild` with a link to navigate with a button look.
+
+## Anatomy
+
+1. **Icon (optional):** before the text, 12 or 14 px.
+2. **Text:** the visible label and the accessible name.
+
+## Variants
+
+<Canvas of={TextActionStories.Accent} />
+<Canvas of={TextActionStories.Inverse} />
+
+### Sizes
+
+<Canvas of={TextActionStories.ExtraSmall} />
+<Canvas of={TextActionStories.Small} />
+<Canvas of={TextActionStories.WithIcon} />
+<Canvas of={TextActionStories.AsLink} />
+
+## States
+
+| State    | Story                                       |
+| -------- | ------------------------------------------- |
+| Default  | <Canvas of={TextActionStories.Accent} />    |
+| Disabled | <Canvas of={TextActionStories.Disabled} />  |
+| Pressed  | <Canvas of={TextActionStories.Activates} /> |
+
+Disabled shows a wait cursor: in the app it is the moment a code is being resent.
+
+## Props
+
+<ArgTypes of={TextActionStories} />
+
+## Accessibility
+
+- **Keyboard:** `Enter` and `Space` activate it; as a link (`asChild`), `Enter`.
+- **Focus:** the same focus ring as every control. The app's version had none; this one adds it.
+- **Screen reader:** the text and "button" or "link".
+- **Pattern:** [WAI-ARIA Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) or [Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/).
+- **Common misuses:** a text action that navigates rendered as a button.
+
+## Content
+
+A short phrase that says where it leads or what it does. A question only for
+recovery paths.
+
+## Do and don't
+
+| Do                                  | Don't                                 |
+| ----------------------------------- | ------------------------------------- |
+| "Ver todas" under a list            | A text action as the only way to save |
+| `asChild` around a link to navigate | A button that calls `navigate()`      |

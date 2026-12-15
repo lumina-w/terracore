@@ -1,77 +1,69 @@
-import type { MouseEvent } from 'react'
+import type { ButtonHTMLAttributes, Ref } from 'react'
+import { Slot, Slottable } from '@radix-ui/react-slot'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
+import { focusRing, focusRingInverse, interactiveMotion } from '#ui/lib/styles'
 
-interface TextActionProps {
-  /** Omitted when `href` is given. */
-  onClick?: (e: MouseEvent<HTMLElement>) => void
-  /** Renders a link instead of a button; one that leaves the app opens in a new tab. */
-  href?: string
-  children: React.ReactNode
-  icon?: React.ReactNode
-  /** `accent` on light surfaces; `inverse` (soft white) over the dark green of the sign-in screens. */
-  tone?: 'accent' | 'inverse'
-  size?: 'xs' | 'sm'
-  className?: string
-  disabled?: boolean
-  id?: string
-  'aria-expanded'?: boolean
-  'aria-controls'?: string
+const textActionVariants = cva(
+  [
+    'inline-flex cursor-pointer items-center rounded-control-sm',
+    'disabled:cursor-wait disabled:text-fg-disabled',
+    interactiveMotion,
+    focusRing,
+  ],
+  {
+    variants: {
+      tone: {
+        accent: 'text-fg-accent not-disabled:hover:text-fg-accent-hover',
+        inverse: ['text-fg-inverse not-disabled:hover:underline', focusRingInverse],
+      },
+      size: { xs: 'gap-1', sm: 'gap-1.5' },
+    },
+    // The accent tone is the action's weight; the inverse tone sits on a dark panel as plain text.
+    compoundVariants: [
+      { tone: 'accent', size: 'xs', className: 'text-action-xs' },
+      { tone: 'accent', size: 'sm', className: 'text-action-sm' },
+      { tone: 'inverse', size: 'xs', className: 'text-caption' },
+      { tone: 'inverse', size: 'sm', className: 'text-label' },
+    ],
+    defaultVariants: { tone: 'accent', size: 'sm' },
+  },
+)
+
+export interface TextActionProps
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof textActionVariants> {
+  /** Icon before the text, imported from lucide-react. */
+  icon?: IconGlyph
+  /** Renders its only child (a link) with the text action's look. */
+  asChild?: boolean
+  ref?: Ref<HTMLButtonElement>
 }
 
-const toneClass = {
-  accent: 'font-semibold text-accent hover:text-accent-hover',
-  inverse: 'text-white/70 hover:text-white',
-}
-
-/** The text link that acts: a button by default, or a link with `href`. */
+/** A low-weight action written as text: "¿Olvidaste tu contraseña?", "Ver todas". */
 export function TextAction({
-  onClick,
-  href,
-  children,
+  tone,
+  size,
   icon,
-  tone = 'accent',
-  size = 'sm',
+  asChild = false,
+  type = 'button',
   className,
-  disabled,
-  id,
-  'aria-expanded': ariaExpanded,
-  'aria-controls': ariaControls,
+  children,
+  ...rest
 }: TextActionProps) {
-  const classes = cn(
-    'inline-flex items-center gap-1.5 cursor-pointer transition-colors',
-    size === 'xs' ? 'text-xs gap-1' : 'text-sm',
-    toneClass[tone],
-    'disabled:cursor-wait disabled:opacity-60',
-    className,
-  )
-  if (href) {
-    const external = /^https?:/.test(href)
+  const classes = cn(textActionVariants({ tone, size }), className)
+  const glyph = icon && <Icon icon={icon} size={size === 'xs' ? 'xs' : 'sm'} />
+  if (asChild) {
     return (
-      <a
-        id={id}
-        href={href}
-        onClick={onClick}
-        aria-expanded={ariaExpanded}
-        aria-controls={ariaControls}
-        className={classes}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {icon}
-        {children}
-      </a>
+      <Slot {...rest} className={classes}>
+        {glyph}
+        <Slottable>{children}</Slottable>
+      </Slot>
     )
   }
   return (
-    <button
-      id={id}
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-expanded={ariaExpanded}
-      aria-controls={ariaControls}
-      className={classes}
-    >
-      {icon}
+    <button type={type} {...rest} className={classes}>
+      {glyph}
       {children}
     </button>
   )

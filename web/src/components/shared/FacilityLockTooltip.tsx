@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 
 type Tip = { text: string; x: number; y: number }
 

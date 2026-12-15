@@ -1,8 +1,8 @@
 import { FileText, LifeBuoy, ShieldCheck } from 'lucide-react'
 import React from 'react'
 
-import { AutoHeight } from '@terracore/ui/atoms/auto-height'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { AutoHeight } from '@/components/legacy-ui/atoms/auto-height'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 import { LoginBackdrop } from '@/features/auth/login-backdrop'
 import { LoginMosaic } from '@/features/auth/login-mosaic'
 

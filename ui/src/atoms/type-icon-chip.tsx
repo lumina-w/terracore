@@ -1,46 +1,60 @@
-import type { LucideIcon } from 'lucide-react'
+import type { HTMLAttributes, Ref } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
 
-export type TypeIconSize = 32 | 36 | 40 | 48
+const typeIconChipVariants = cva('inline-flex shrink-0 items-center justify-center rounded-tile', {
+  variants: {
+    tone: {
+      action: 'bg-action-subtle text-action',
+      accent: 'bg-accent-subtle text-fg-accent',
+      success: 'bg-success-subtle text-fg-success',
+      warning: 'bg-warning-subtle text-fg-warning',
+      danger: 'bg-danger-subtle text-fg-danger',
+      info: 'bg-info-subtle text-fg-info',
+      pending: 'bg-pending-subtle text-fg-pending',
+      idle: 'bg-idle-subtle text-fg-idle',
+    },
+    size: {
+      sm: 'size-control-sm',
+      md: 'size-control-icon',
+      lg: 'size-control-md',
+      xl: 'size-control-lg',
+    },
+  },
+  defaultVariants: { tone: 'action', size: 'md' },
+})
 
-const SIZE_CLASS: Record<TypeIconSize, string> = {
-  32: 'size-8',
-  36: 'size-9',
-  40: 'size-10',
-  48: 'size-12',
+const glyphSizes = { sm: 'md', md: 'lg', lg: 'lg', xl: 'xl' } as const
+
+export interface TypeIconChipProps
+  extends
+    Omit<HTMLAttributes<HTMLSpanElement>, 'aria-label'>,
+    VariantProps<typeof typeIconChipVariants> {
+  /** The type's icon, imported from lucide-react. */
+  icon: IconGlyph
+  /** The type's name ("Bovino", "Cereales"), announced in place of the icon. */
+  label: string
+  ref?: Ref<HTMLSpanElement>
 }
 
-/**
- * The coloured square next to a record's name (animal, crop, supply): the glyph of its
- * type on that type's own soft colour. Each module only supplies its glyph and tone.
- */
+/** The tile that names a type (of animal, crop, supply, tool) with its icon and colour. */
 export function TypeIconChip({
-  glyph: Glyph,
-  tone,
+  icon,
   label,
-  size = 36,
+  tone,
+  size = 'md',
   className,
-}: {
-  glyph: LucideIcon
-  /** `bg-* text-*` classes of the type. */
-  tone: string
-  /** Accessible name: the type label ("Vacuna"). */
-  label: string
-  size?: TypeIconSize
-  className?: string
-}) {
+  ...rest
+}: TypeIconChipProps) {
   return (
     <span
       role="img"
       aria-label={label}
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-lg',
-        tone,
-        SIZE_CLASS[size],
-        className,
-      )}
+      {...rest}
+      className={cn(typeIconChipVariants({ tone, size }), className)}
     >
-      <Glyph size={Math.round(size * 0.55)} strokeWidth={1.75} aria-hidden="true" />
+      <Icon icon={icon} size={glyphSizes[size ?? 'md']} />
     </span>
   )
 }

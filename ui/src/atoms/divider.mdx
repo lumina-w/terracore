@@ -1,0 +1,48 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as DividerStories from './divider.stories'
+
+<Meta of={DividerStories} />
+
+# Divider
+
+**Status:** `experimental`
+
+A horizontal line between two groups of content, plain or with a short label in
+the middle ("o" between two ways to sign in).
+
+## When to use
+
+- Between groups that whitespace alone does not separate enough.
+- Not between every list item: lists use their own borders.
+
+## Anatomy
+
+1. **Line:** 1 px, border colour.
+2. **Label (optional):** 11 px uppercase with wide tracking, between two lines.
+
+## Variants
+
+<Canvas of={DividerStories.Plain} />
+<Canvas of={DividerStories.Labelled} />
+
+## States
+
+It has no state.
+
+## Props
+
+<ArgTypes of={DividerStories} />
+
+## Accessibility
+
+- **Screen reader:** a `separator`; with a label, named by it.
+
+## Content
+
+One short word for the label: "o", or a section name.
+
+## Do and don't
+
+| Do                             | Don't                     |
+| ------------------------------ | ------------------------- |
+| One divider between two groups | A divider under every row |

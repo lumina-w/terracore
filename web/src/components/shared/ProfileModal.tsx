@@ -1,16 +1,16 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
-import { TextAction } from '@terracore/ui/atoms/text-action'
-import { FormGrid, FormGridWide } from '@terracore/ui/molecules/form-grid'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
+import { FormGrid, FormGridWide } from '@/components/legacy-ui/molecules/form-grid'
 import { NotesInput } from '@/components/molecules/form-modal'
 import {
   controlledFieldIsFilled,
   useReportRequiredField,
   withInvalidControl,
-} from '@terracore/ui/molecules/form-validity'
+} from '@/components/legacy-ui/molecules/form-validity'
 import { cn } from '@/lib/utils'
-import { Badge } from '@terracore/ui/atoms/badge'
-import { InfoTip } from '@terracore/ui/atoms/info-tip'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
+import { InfoTip } from '@/components/legacy-ui/atoms/info-tip'
 import {
   PLAN_DISPLAY_NAME,
   PLAN_HIGHLIGHTS,
@@ -18,14 +18,14 @@ import {
   isPlanSellable,
   isPlanWaitlisted,
 } from '@/lib/plan'
-import { CancelButton, SaveButton } from '@terracore/ui/atoms/action-buttons'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Input } from '@terracore/ui/atoms/input'
+import { CancelButton, SaveButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Input } from '@/components/legacy-ui/atoms/input'
 import { PhoneInput } from '@/components/ui/phone-input'
 import { DocumentField } from '@/components/shared/document-field'
 import { documentError, toDocumentType } from '@/lib/document'
 import { filterNit, nitError } from '@/lib/nit'
-import { UserPhoto } from '@terracore/ui/atoms/user-photo'
+import { UserPhoto } from '@/components/legacy-ui/atoms/user-photo'
 import { useMyAvatar } from '@/hooks/useMyAvatar'
 import { useTour } from '@/hooks/useTour'
 import { phoneError } from '@/lib/phone'
@@ -38,8 +38,8 @@ import {
   filterJobTitle,
   filterPersonName,
 } from '@/lib/textRules'
-import { Label } from '@terracore/ui/atoms/label'
-import { Notice } from '@terracore/ui/molecules/notice'
+import { Label } from '@/components/legacy-ui/atoms/label'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
 import { VerificationSection } from '@/components/shared/VerificationSection'
 import { AppSection } from '@/components/shared/AppSection'
 import {
