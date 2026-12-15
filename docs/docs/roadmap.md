@@ -5,6 +5,7 @@ Pending work on this repository. Each item says what is missing and who it depen
 ## Contents
 
 <!-- toc -->
+- [Responsive guide screenshots and callout highlights (in progress)](#responsive-guide-screenshots-and-callout-highlights-in-progress)
 - [Guide assistant (pending)](#guide-assistant-pending)
   - [Models and providers](#models-and-providers)
   - [Implementation](#implementation)
@@ -23,6 +24,21 @@ Pending work on this repository. Each item says what is missing and who it depen
   - [Documentation standard](#documentation-standard)
   - [Security testing](#security-testing)
 <!-- tocstop -->
+
+## Responsive guide screenshots and callout highlights (in progress)
+
+Standardize every `<Shot>` in `docs/src/content/guide/` with dual responsive variants (desktop `1440x900` as `/capturas/<name>.webp` and mobile/tablet `390x844` @2x as `/capturas/<name>-mobile.webp`, auto-detected by `Shot.astro`) and DOM-measured `highlights` / `mobileHighlights` (`zoom: 1`) on secondary tabs and target controls. Depends on: agent / docs maintainer.
+
+Completed in PR #455 (`dev`): `empezar` (`crear-cuenta`, `recorrido`) and `finca` (`animales`, `cultivos`, `produccion`, `salud-animal`, `insumos`, `herramientas`).
+
+Pending sections:
+
+- [ ] `numeros/`: `panel.mdx`, `finanzas.mdx`, `movimientos.mdx`, `notificaciones.mdx`
+- [ ] `equipo/`: `sedes.mdx`, `usuarios.mdx`, `roles-permisos.mdx`, `perfil.mdx`
+- [ ] `suscripcion/`: `estado-cuenta.mdx`, `prueba-gratuita.mdx`, `tarjeta-pagos.mdx`, `cancelar.mdx`
+- [ ] `datos/`: `importar-csv.mdx`, `instalar-app.mdx`, `sin-conexion.mdx`
+- [ ] `flujos/`: `aceptar-invitacion.mdx`, `contrasena-temporal.mdx`, `cuenta-bloqueada.mdx`, `plan-requerido.mdx`, `recuperar-contrasena.mdx`, `restablecer-contrasena.mdx`, `solicitud-exportacion.mdx`, `solo-lectura.mdx`
+- [ ] Audit `planes/` and `referencia/` for any remaining `<Shot>` entries
 
 ## Guide assistant (pending)
 
