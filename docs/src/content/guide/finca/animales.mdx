@@ -20,9 +20,17 @@ Al entrar ves el título **Registro de animales** y la frase "Cada animal de tu 
 
 <Shot
   title="Lista de animales"
-  hint="Pantalla Registro de animales en escritorio: botones Limpiar filtros, Importar CSV o Excel y Agregar animal, las tres tarjetas de resumen, la caja de búsqueda, los chips de estado de salud con contadores y el chip Dados de baja, y la tabla con al menos 5 animales de distintos tipos."
+  hint="Pantalla Registro de animales en escritorio: botones Limpiar filtros, Importar/Exportar y Agregar animal, las tres tarjetas de resumen, la caja de búsqueda, el filtro de estado de salud, el chip Dados de baja y la tabla con animales de distintos tipos."
   src="/capturas/animales-lista.webp"
-  alt="Pantalla Registro de animales con las tres tarjetas de resumen, búsqueda, filtros por estado de salud y tabla con animales de distintos tipos."
+  alt="Pantalla Registro de animales con las tres tarjetas de resumen, búsqueda, filtro por estado de salud y tabla con animales de distintos tipos."
+  highlights={[
+    { x: 85.58, y: 49.44, w: 11.44, h: 5.11 },
+    { x: 81.83, y: 57, w: 12.13, h: 4.22 },
+  ]}
+  mobileHighlights={[
+    { x: 3.33, y: 40.79, w: 93.33, h: 6.4, arrow: 'top' },
+    { x: 40.71, y: 60.94, w: 38.87, h: 6.4, arrow: 'right' },
+  ]}
 />
 
 ### Botones de la cabecera
@@ -192,9 +200,9 @@ Si el código ya está en uso, la app te avisa con este mensaje: "Ya existe un a
 
 <Shot
   title="Formulario Nuevo animal"
-  hint="Ventana Nuevo animal con el ID de solo lectura (BOV-001), Nombre, Tipo, Especie apagada, Raza, Sexo, Finalidad productiva, Peso, Ubicación, Sede bloqueada, Salud, Fecha de nacimiento, Madre, Precio de adquisición, Fecha de adquisición, los campos de baja apagados, Notas y Fecha de creación."
+  hint="Ventana Nuevo animal con el ID de solo lectura (BOV-006), Nombre, Tipo, Raza, Sexo, Finalidad productiva, Peso, Fecha de nacimiento, Sede bloqueada, Ubicación, Precio de adquisición, Fecha de adquisición, Salud, Madre, Notas y Fecha de creación."
   src="/capturas/animales-nuevo.webp"
-  alt="Formulario Nuevo animal con el ID BOV-001, campos obligatorios, sede bloqueada y campos de baja deshabilitados."
+  alt="Formulario Nuevo animal diligenciado con el ID BOV-006, nombre Margarita, campos obligatorios completos y botón Guardar cambios activo."
 />
 
 Si no tienes internet, el animal queda guardado en tu dispositivo y se envía cuando vuelva la conexión (ver [Sin conexión](#sin-conexión)).
@@ -218,9 +226,9 @@ Si no tienes internet, el animal queda guardado en tu dispositivo y se envía cu
 
 <Shot
   src="/capturas/animales-editar.webp"
-  alt="Modal Editar Lola con ID y Tipo bloqueados, datos modificables y botones Dar de baja y Guardar cambios"
+  alt="Modal Editar Estrella con ID bloqueado, datos modificables y botón Guardar cambios"
   title="Editar animal"
-  hint="Ventana Editar animal mostrando el ID y Tipo bloqueados, los campos editables y el botón Dar de baja."
+  hint="Ventana Editar animal mostrando el ID bloqueado y los campos editables."
 />
 
 ### Ficha o detalle del animal
@@ -229,9 +237,11 @@ Al tocar el nombre de un animal se abre su ficha.
 
 <Shot
   title="Detalle del animal"
-  hint="Ficha de una vaca con su estado de salud, Peso, Edad, Nacimiento, Ingreso al hato, Sede, Ubicación, Precio adq., la sección Historial sanitario con una vacuna, la Nota y los botones Cerrar, Eliminar, Editar y Más acciones."
+  hint="Ficha de una vaca con su estado de salud, Peso, Edad, Finalidad, Ubicación y sede, Inversión, Notas, la sección Historial sanitario con una vacuna próxima y los botones Cerrar, Editar, Eliminar y Más acciones."
   src="/capturas/animales-detalle.webp"
-  alt="Ficha de detalle de la vaca Lola con sus datos principales, historial sanitario con vacuna de Fiebre Aftosa, nota y botones de acción."
+  alt="Ficha de detalle de la vaca Estrella con sus datos principales, historial sanitario con vacuna de Fiebre Aftosa, nota y botones de acción."
+  highlights={[{ x: 29.65, y: 58.6, w: 40.69, h: 11.8, zoom: 1 }]}
+  mobileHighlights={[{ x: 7.44, y: 57.7, w: 85.13, h: 13.16, arrow: 'top', zoom: 1 }]}
 />
 
 La ficha muestra:
@@ -330,9 +340,11 @@ Cuando un animal sale de tu hato (lo vendiste, murió, lo beneficiaste o se fue 
 
 <Shot
   title="Ventana Dar de baja"
-  hint="Ventana Dar de baja a Lola con Motivo Venta, Valor de la venta, Fecha de la baja, Notas con contador 0/500 y el recuadro verde Ganancia con las líneas Venta, Compra y Sanidad."
+  hint="Ventana Dar de baja a Estrella con Motivo Venta, Valor de la venta, Fecha de la baja, Notas y el recuadro verde Ganancia con las líneas Venta, Compra y Sanidad."
   src="/capturas/animales-baja.webp"
-  alt="Ventana Dar de baja a Lola con motivo Venta, valor de venta, fecha de baja, notas 0/500 y recuadro verde de Ganancia."
+  alt="Ventana Dar de baja a Estrella con motivo Venta, valor de venta, fecha de baja, notas y recuadro verde de Ganancia."
+  highlights={[{ x: 35.56, y: 59.39, w: 28.89, h: 8.89, zoom: 1 }]}
+  mobileHighlights={[{ x: 7.69, y: 68.19, w: 84.62, h: 11.37, arrow: 'top', zoom: 1 }]}
 />
 
 El animal sale de la lista principal, de los contadores del hato activo y del valor del hato. Para verlo, activa el chip **Dados de baja**. Un animal dado de baja con el motivo **Beneficio** se puede enlazar después con un lote de carne en [Producción](/finca/produccion/).
