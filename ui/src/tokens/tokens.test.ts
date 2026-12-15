@@ -17,6 +17,12 @@ describe('token contrast (WCAG 2.2 AA)', () => {
 })
 
 describe('generated token files', () => {
+  // Text follows the font size the person set in the browser (WCAG 1.4.4).
+  it.each(tokens.filter((t) => t.path.startsWith('font.size.')).map((t) => [t.path, t]))(
+    '%s is emitted in rem',
+    (_, token) => expect(token.value).toMatch(/^\d*\.?\d+rem$/),
+  )
+
   it('match tokens.tokens.json', () => {
     expect(() =>
       execFileSync(process.execPath, [join(root, 'scripts/build-tokens.mjs'), '--check'], {
