@@ -622,7 +622,7 @@ container (`scripts/api-container.sh`, which needs `.env.local`, a copy of `.env
 | Auditoría de dependencias | `pnpm run audit` |
 | Dependencias de Python | edit `api/pyproject.toml`, then `pnpm --filter api run deps:lock` |
 | Web | `pnpm --filter web run dev` (5176) and `lint`, `format:check`, `typecheck`, `test`, `build`; details in `web/CLAUDE.md` |
-| UI | `pnpm run ui:up` (Storybook in Compose at http://ui.terracore.localhost:6019, live reload) and `pnpm --filter @terracore/ui run` `lint`, `format:check`, `typecheck`, `test`, `storybook:build`; a change in `ui/` also runs the web checks |
+| UI | `pnpm run ui:up` (Storybook in Compose at http://ui.terracore.localhost:6019, live reload) and `pnpm --filter @terracore/ui run` `lint`, `format:check`, `typecheck`, `test`, `storybook:build`, plus `test:stories`, `test:a11y` and `test:visual` (in the `dev` image, see ui/README.md); a change in `ui/` also runs the web checks |
 | Page / Docs | `pnpm --filter page run dev` (4323), `pnpm --filter docs run dev` (4404); same scripts plus `test:e2e` (Playwright) |
 | Scripts de deploy | `bash deploy/tests/runner/terracore-deploy.test.sh` |
 
