@@ -72,6 +72,36 @@ describe('component sources', () => {
       if (!name.endsWith('brand-icons.tsx')) expect(source.match(hex) ?? []).toEqual([])
     },
   )
+  // Section 4, rule 6: under forced colours the system drops every box-shadow and
+  // repaints every fill. A shadow that draws an edge or an elevation needs a border
+  // there too, and a focus indicator drawn as a ring (a box-shadow) needs an outline.
+  // The shared fragments live in lib/styles.ts; a component may also inline them.
+  const styles = readFileSync(join(root, 'src', 'lib', 'styles.ts'), 'utf8')
+  // The imports are dropped first: a fragment counts where it is used, not where it is named.
+  const withFragments = (source: string) =>
+    source
+      .replace(/^import[\s\S]*?from '[^']+'$/gm, '')
+      .replace(/\bforcedColorsBorder\b/g, 'forced-colors:border')
+      .replace(/\bforcedColorsFocus\b/g, 'forced-colors:focus-visible:outline-solid')
+      .replace(/\bfocusRing\b/g, 'focus-visible:outline-solid')
+
+  it('lib/styles.ts defines the forced-colours fragments', () => {
+    expect(styles).toMatch(/forcedColorsBorder = 'forced-colors:border'/)
+    expect(styles).toMatch(/forcedColorsFocus =\s+'forced-colors:focus-visible:outline-solid/)
+  })
+
+  it.each(components.map((f) => [f.slice(root.length + 1), f]))(
+    '%s keeps its edges and its focus under forced colours',
+    (_, file) => {
+      const source = withFragments(readFileSync(file, 'utf8'))
+      if (/\bshadow-(?:raised|overlay|modal)\b/.test(source))
+        expect(source, 'a shadow without a border').toMatch(
+          /(?<![\w-])(?:forced-colors:)?border(?![\w-])/,
+        )
+      if (/focus-visible:ring-/.test(source))
+        expect(source, 'a focus ring without an outline').toMatch(/focus-visible:outline-solid/)
+    },
+  )
 })
 
 // Section 6.1: a Foundations page shows values through the token blocks, never a

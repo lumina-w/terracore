@@ -8,6 +8,7 @@ import {
   disabledState,
   focusRing,
   focusRingInverse,
+  forcedColorsBorder,
   interactiveMotion,
 } from '#ui/lib/styles'
 
@@ -17,6 +18,7 @@ const iconButtonVariants = cva(
     interactiveMotion,
     focusRing,
     disabledState,
+    forcedColorsBorder,
   ],
   {
     variants: {

@@ -48,6 +48,25 @@ WCAG exempts inactive controls, and they stay under 3:1 on purpose.
 
 <ContrastPairs />
 
+## Forced colours
+
+Under `forced-colors: active` (Windows contrast themes) the system replaces
+every colour with its own palette and removes every shadow. No role survives
+there, so a component may not depend on one:
+
+- An element whose edge is a fill or a shadow (a filled button, a switch, a
+  dot, a raised card) also draws a border in forced colours
+  (`forcedColorsBorder` in `src/lib/styles.ts`). The border takes the system
+  colour, so it needs no colour role.
+- Focus is an outline, which the system keeps. A control whose focus is a glow
+  adds an outline in forced colours (`forcedColorsFocus`).
+- A state carried by a fill, such as a chip that is on, also changes its shape:
+  a thicker border, a position or an icon.
+
+`src/tokens/tokens.test.ts` fails on a shadow without a border or a focus glow
+without an outline, and `test:visual` compares every component, at rest and
+focused, in forced colours.
+
 ## Palette
 
 The primitive palette the roles point to. Reference only: a component that
