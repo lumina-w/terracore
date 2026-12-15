@@ -2,32 +2,30 @@
 
 ## Current state
 
-- Branch `docs/adopt-contributing-guide`, cut from `dev` at `b1619e3`, draft
-  PR #135 into `dev` for issue #132 (adopt engineering-standards, v1.7.0
-  section).
-- `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+- Merged into `dev` via PR #455 (`5b9d0d08`, 2026-12-15 09:37 COT): responsive desktop and mobile/tablet screenshots and DOM-measured highlights for `empezar` and `finca`.
+- Local dev servers, Docker containers, and the `docs/shot-highlights` worktree/branch were cleaned up after merge.
 
-## What this change did
+## Standard in effect
 
-- `CONTRIBUTING.md`: created from `templates/docs/CONTRIBUTING.md`. The
-  "Branches and commits" section is copied unchanged; setup, making a change
-  (base `dev`), checks and review are filled in for this repo. Table of
-  contents written by hand (`docs_toc.py` could not be run in the agent
-  environment).
-- `.prettierignore`: `CONTRIBUTING.md` added next to the other root Markdown
-  files, so Prettier keeps the template's tables byte-for-byte.
+- **Desktop (`min-width: 1000px`):** `1440x900` saved as `docs/public/capturas/<name>.webp`.
+- **Mobile and tablet (`max-width: 999px`):** `390x844` at `deviceScaleFactor: 2` saved as `docs/public/capturas/<name>-mobile.webp` (auto-detected by `Shot.astro`).
+- **Callout highlights:** measure exact target rects with Playwright `.boundingBox()` before capturing, pass `zoom: 1` inside `highlights` and `mobileHighlights`, and set `arrow: 'top'` or `arrow: 'bottom'` on wide mobile boxes. Highlight active secondary tabs consistently across modules.
+- **Forms:** capture with realistic, completely filled data and an active primary submit button (no red validation borders). Reset modal scroll to top before mobile captures.
+- **Exceptions:** `ingreso.webp` / `ingreso-mobile.webp` intentionally has no highlights.
 
-## Pending (issue #132)
+## Completed (PR #455)
 
-- v1.4.0 and v1.6.0 (recopy `.agents/agent-standard.md`): superseded by the
-  v1.9.0 recopy in #119. Close those sections.
-- v1.9.0 step 1: `renovate.json` done in #119; deleting
-  `.github/dependabot.yml` is open PR #45.
-- v1.9.0 step 2 (docs check): run `python3 scripts/docs_check.py --enforce`
-  from v1.9.0 and fix its findings (likely missing `SECURITY.md`, `LICENSE`,
-  `CHANGELOG.md`, README title and description), then add a `docs` job in
-  `ci.yml` calling `shared-docs-check.yml` with `enforce: true`. Needs code
-  owner review (workflow change). The agent environment could not run the
-  script.
-- The `dev-agent` label does not exist in this repo; PR #135 was opened
-  without it.
+- Components and docs: `Shot.astro` (auto `-mobile.<ext>`, `mobileHighlights`, `zoom: 1`), `Topbar.astro` (route tooltips only on disabled buttons), `docs/docs/site-authoring.md`.
+- `empezar/`: `crear-cuenta.mdx`, `recorrido.mdx`.
+- `finca/`: `animales.mdx`, `cultivos.mdx`, `produccion.mdx`, `salud-animal.mdx`, `insumos.mdx`, `herramientas.mdx`.
+
+## Next up
+
+Start from a fresh worktree cut off `origin/dev` and continue with:
+
+1. `numeros/`: `panel.mdx`, `finanzas.mdx`, `movimientos.mdx`, `notificaciones.mdx`
+2. `equipo/`: `sedes.mdx`, `usuarios.mdx`, `roles-permisos.mdx`, `perfil.mdx`
+3. `suscripcion/`: `estado-cuenta.mdx`, `prueba-gratuita.mdx`, `tarjeta-pagos.mdx`, `cancelar.mdx`
+4. `datos/`: `importar-csv.mdx`, `instalar-app.mdx`, `sin-conexion.mdx`
+5. `flujos/`: `aceptar-invitacion.mdx`, `contrasena-temporal.mdx`, `cuenta-bloqueada.mdx`, `plan-requerido.mdx`, `recuperar-contrasena.mdx`, `restablecer-contrasena.mdx`, `solicitud-exportacion.mdx`, `solo-lectura.mdx`
+6. Audit `planes/` and `referencia/` for any `<Shot>` entries.
