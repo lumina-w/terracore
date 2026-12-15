@@ -12,8 +12,8 @@ import {
   getNotificationText,
 } from '@/features/notifications/notificationTypes'
 
-// Mirrors `Notification.Type` in back/notifications/models.py (terracore-back
-// @ bd20a78, 34 values): every value the backend can put in a notification's
+// Mirrors `Notification.Type` in `api/notifications/models.py`
+// (@ bd20a78, 34 values): every value the backend can put in a notification's
 // `type` field. Where they are emitted:
 //   - notifications/signals.py: animal_*, supply_*, tool_*, batch_*, vaccine_*,
 //     animal_enfermo, stock_low

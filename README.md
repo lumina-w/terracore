@@ -103,8 +103,8 @@ workstation.
 ### 1. Clone and set up
 
 ```bash
-git clone git@github.com:lumina-w/terracore-back.git
-cd terracore-back
+git clone git@github.com:lumina-w/terracore.git
+cd terracore
 cp .env.example .env.local        # see the comments for each variable
 pnpm run setup                    # workspace dependencies, api dev image, git hooks
 ```
@@ -315,7 +315,7 @@ Write access is gated per subscription plan.
 ## Project Structure
 
 ```
-terracore-back/
+terracore/
 ├── api/                    # Django project root
 │   ├── accounts/               # Custom user, JWT auth, OAuth, profile
 │   ├── animals/                # Animal management

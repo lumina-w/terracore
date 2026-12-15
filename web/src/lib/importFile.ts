@@ -15,7 +15,7 @@ import { detectBinaryFileKind, unsupportedFileTypeError } from '@/lib/fileValida
 
 /**
  * Shared spreadsheet limits - exact mirror of `backend/core/spreadsheet.py` in
- * `terracore-back` (`MAX_XLSX_BYTES`, `MAX_XLSX_UNPACKED_BYTES`, `MAX_IMPORT_ROWS`,
+ * `api/` (`MAX_XLSX_BYTES`, `MAX_XLSX_UNPACKED_BYTES`, `MAX_IMPORT_ROWS`,
  * `MAX_IMPORT_COLUMNS`). Keep both files in sync whenever any of these numbers changes.
  */
 /** Largest workbook accepted (compressed, as uploaded). */
