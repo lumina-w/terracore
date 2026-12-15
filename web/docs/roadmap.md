@@ -25,21 +25,21 @@ Pending work on this repository. Each item says what is missing and who it depen
 
 ## Product decisions
 
-Product-wide decisions (pricing, business, owner decisions) are tracked in `terracore-back`, `docs/roadmap.md`, "Product". The documents cited by name (`open-findings`, `product`) live in `lumina-w/luminaw-os-back`, `docs/products/terracore/`. Only the decisions that change this repository are listed here.
+Product-wide decisions (pricing, business, owner decisions) are tracked in `api/docs/roadmap.md`, "Product". The documents cited by name (`open-findings`, `product`) live in `lumina-w/luminaw-os-back`, `docs/products/terracore/`. Only the decisions that change this repository are listed here.
 
-- [ ] **Open decision: vaccines without the Veterinarian position**: let an Administrator register vaccines without the Veterinarian position. Today only the Veterinarian position can, and the guide invites the user to contact the team (`product`, Animal health). Repos: `terracore-front` and `terracore-back`, if decided. Owner's decision, 2026-10-03: stays open.
+- [ ] **Open decision: vaccines without the Veterinarian position**: let an Administrator register vaccines without the Veterinarian position. Today only the Veterinarian position can, and the guide invites the user to contact the team (`product`, Animal health). Components: `web/` and `api/`, if decided. Owner's decision, 2026-10-03: stays open.
 - [ ] **Open decision: export from the lock screen of a cancelled account**: let the admin's lock screen of a cancelled account lead to the export (today only the other roles reach the button). See `open-findings`, "Data retention and export". Depends on: the owner.
 
 ## Pending
 
-- [ ] **WhatsApp option in the notification preferences** (blocked by business verification in Meta). Sending and the delivery webhook are built in `terracore-back`, but production waits for the business and phone number verification in Meta Business (`WHATSAPP_ENABLED=False` by default; owner steps in `terracore-back`, `docs/roadmap.md`). Meanwhile the option stays disabled in `NotificationPreferencesModal` with the tooltip *"Pronto estará disponible"*; enable it when the backend is live.
+- [ ] **WhatsApp option in the notification preferences** (blocked by business verification in Meta). Sending and the delivery webhook are built in `api/`, but production waits for the business and phone number verification in Meta Business (`WHATSAPP_ENABLED=False` by default; owner steps in `api/docs/roadmap.md`). Meanwhile the option stays disabled in `NotificationPreferencesModal` with the tooltip *"Pronto estará disponible"*; enable it when the backend is live.
 - [ ] **"Probar X plan" redirect from the user profile**: blocked until the three subscription plans are fully built. When the user picks "Probar X plan" from their profile, send them to the Subscription module with a URL fragment `#` that lands on the recommended plan's section. Do not implement until the dependency is met.
-- [ ] **Import decimals**: the decimal comma of the animal weight was fixed (#250), but the decimal defects of the other amounts remain (`open-findings`, "CSV import corrupts numbers silently"). Repos: `terracore-front` and `terracore-back`.
+- [ ] **Import decimals**: the decimal comma of the animal weight was fixed (#250), but the decimal defects of the other amounts remain (`open-findings`, "CSV import corrupts numbers silently"). Components: `web/` and `api/`.
 - [ ] **Open [CRITICAL] items of the 2026-10-02 audit** that touch this client (detail in `open-findings`, High priority):
   - The facility access screen did not change after back #281 (removing a scoped user's last facility now leaves them with none).
   - Push order between models and duplicates from a lost response: they need a change in the client or in the `/sync/` protocol (front and back).
-- [ ] **Financial history per facility, open part**: a scoped user on a single-facility account has no selector to reach their history, no backfill of earlier months, rows of a deleted facility. See `open-findings`, "Financial history per facility". Repos: `terracore-front` and `terracore-back`.
-- [ ] **Sessions, open part**: unencrypted tokens in the browser, among the items left after closing sessions on password change. See `open-findings`, "Sessions and roles". Repos: `terracore-front` and `terracore-back`.
+- [ ] **Financial history per facility, open part**: a scoped user on a single-facility account has no selector to reach their history, no backfill of earlier months, rows of a deleted facility. See `open-findings`, "Financial history per facility". Components: `web/` and `api/`.
+- [ ] **Sessions, open part**: unencrypted tokens in the browser, among the items left after closing sessions on password change. See `open-findings`, "Sessions and roles". Components: `web/` and `api/`.
 - [ ] **Module table and icon consistency** (owner's UI review, 2026-11-25). Applies to every module:
   - Tools (Herramientas): the icon and its color adapt to the tool's type or name, as in the other modules.
   - The ID column is as wide as its content. The name column is as wide as its content and wraps to at most two lines, never three.
@@ -53,7 +53,7 @@ Product-wide decisions (pricing, business, owner decisions) are tracked in `terr
 
 ## Later
 
-- [ ] **Cattle reproductive control**: track the age of heifers to know when they are ready for service with the bull, plus the associated reproductive control. Needs the backend model first (`terracore-back`, `docs/roadmap.md`). No committed date.
+- [ ] **Cattle reproductive control**: track the age of heifers to know when they are ready for service with the bull, plus the associated reproductive control. Needs the backend model first (`api/docs/roadmap.md`). No committed date.
 
 ## AI assistant (pending)
 

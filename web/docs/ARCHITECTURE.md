@@ -451,7 +451,7 @@ y una negativa deja todo como estaba. No hay interfaz nueva.
 El modal `NotificationPreferencesModal` (botón Preferencias de `/actividad`, que abre
 `?preferencias=1`; la ruta vieja `/actividad/preferencias` redirige ahí) con `useNotificationPreferences` muestra el
 opt-in de WhatsApp y sus categorías, servidos por `/notifications/preferences/` en
-`terracore-back` (apagado por defecto, el teléfono llega enmascarado). Guardar es una escritura
+`api/` (apagado por defecto, el teléfono llega enmascarado). Guardar es una escritura
 de la cola de acciones diferidas (`RULES` de `pendingActions.ts`, antes de la regla de
 `notifications/<id>/`, que leería "preferences" como un id). El envío lo hace el backend y
 falta la configuración de Meta. El mismo modal activa las notificaciones push del dispositivo (Web Push):

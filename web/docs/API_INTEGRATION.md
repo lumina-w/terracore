@@ -31,7 +31,7 @@ JWT. Tokens siempre en `localStorage` (la sesión es persistente, sin "Recordarm
 ### Cambio de contraseña y sesiones
 
 El backend cierra las sesiones del usuario cuando cambia la contraseña
-(`terracore-back`, `docs/API.md § Cambio de contraseña y sesiones`):
+(`api/`, `docs/API.md § Cambio de contraseña y sesiones`):
 
 - **Restablecerla** con el enlace del correo (`resetPassword()`) cierra todas. La respuesta no
   trae tokens: la persona entra de nuevo con la contraseña nueva.
@@ -52,7 +52,7 @@ El backend cierra las sesiones del usuario cuando cambia la contraseña
 ### Aceptación de los Términos
 
 El backend guarda cuándo aceptó cada cuenta los Términos y la Política de privacidad, y qué
-versión (`terracore-back`, `docs/API.md § Aceptación de los Términos`). La casilla es siempre
+versión (`api/`, `docs/API.md § Aceptación de los Términos`). La casilla es siempre
 `TermsLabel` (`src/features/auth/terms-label.tsx`).
 
 | Dónde                             | Petición                                                     | Sin la aceptación                                                      |
@@ -395,7 +395,7 @@ abre el mismo formulario y la reemplaza. Como `has_payment_method` llega en `fal
 de la app la trata como sin tarjeta (`trialNeedsCard`, `accountBanner`).
 
 Las dos peticiones a Wompi van al host de `VITE_WOMPI_BASE_URL`; el CSP de nginx (repo
-`terracore-back`, `connect-src`) permite `sandbox.wompi.co` y `production.wompi.co`. El service
+`api/`, `connect-src`) permite `sandbox.wompi.co` y `production.wompi.co`. El service
 worker no las guarda.
 
 ## Exportación CSV

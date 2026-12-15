@@ -93,7 +93,7 @@ public/            # Static assets
 scripts/           # Repo scripts
 ```
 
-Backend lives in the sibling `terracore-back` repo; this is a pure SPA client, no server code or DB access here.
+The backend lives in `api/` of this monorepo; this is a pure SPA client, no server code or DB access here.
 
 ### Routing & Auth
 
@@ -366,7 +366,7 @@ no stock, and the edit form does not link it by name. Purchases, losses, animals
 stock on the server. Detail in `docs/ARCHITECTURE.md § Efectos entre módulos`.
 
 **The dose of a vaccination is the server's to discount.** Creating a vaccine record makes
-`terracore-back` take the applied dose from the `Vacuna` supply named like the vaccine, in the same
+`api/` take the applied dose from the `Vacuna` supply named like the vaccine, in the same
 write (REST and `/sync/`), keep it on the record (`dose_supply`, `dose_quantity_used`) and give it
 back when the record is deleted. **No screen calls `adjustSupply` or queues a stock adjustment for a
 vaccination**: the server would count it twice. `useSaludAnimal` mirrors it: offline, the `create`
@@ -409,7 +409,7 @@ a synced model's REST route (its outbox handles it) nor a payment.
 **Notification preferences** (`NotificationPreferencesModal`, opened from Notificaciones with
 `/actividad?preferencias=1`; the old `/actividad/preferencias` redirects there,
 `useNotificationPreferences`): the WhatsApp opt-in and its categories, served by
-`/notifications/preferences/` in `terracore-back` (off by default; the phone is shown masked, the
+`/notifications/preferences/` in `api/` (off by default; the phone is shown masked, the
 backend refuses to enable it without a valid `+<dial> <number>` phone). Saving is a queued write
 (`RULES` in `pendingActions.ts`, declared before the `notifications/<id>/` rule, which would
 otherwise read "preferences" as an id). The same modal turns on Web Push for this device: `lib/webPush.ts`
@@ -499,7 +499,7 @@ which opens the code screen (with resend) for the typed email and returns to the
 
 **Acceptance of the Términos.** The backend stores when each account accepted the Términos and the Política de
 privacidad, and which version. The checkbox is always `TermsLabel` (`features/auth/terms-label.tsx`): do not change
-its wording or its two links without changing `TERMS_ACCEPTANCE_DOCUMENTS` in `terracore-back`. Three places ask:
+its wording or its two links without changing `TERMS_ACCEPTANCE_DOCUMENTS` in `api/`. Three places ask:
 
 - **Email signup**: `registerUser()` sends `accept_terms` with the state of the checkbox; the backend answers 400
   `errors.accept_terms` without it.

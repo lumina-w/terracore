@@ -1,7 +1,7 @@
 /**
  * The password rule the backend enforces on register, change-password and
  * reset-password (`accounts.services.password_policy_errors` in
- * terracore-back): at least 10 characters, one uppercase, one lowercase and
+ * `api/`): at least 10 characters, one uppercase, one lowercase and
  * one character that is neither a letter nor a digit. Every form that asks for
  * a new password reads it from here, so the checklist on screen and the
  * backend never disagree. If the backend rule changes, change this list too.
