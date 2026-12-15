@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { Notice } from '@terracore/ui/molecules/notice'
-import { InputGroup } from '@terracore/ui/molecules/input-group'
-import { ScreenHeader } from '@terracore/ui/molecules/screen-header'
-import { StepLabel } from '@terracore/ui/molecules/step-label'
-import { Button } from '@terracore/ui/atoms/button'
-import { Divider } from '@terracore/ui/atoms/divider'
-import { Input } from '@terracore/ui/atoms/input'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { Notice } from '@/components/legacy-ui/molecules/notice'
+import { InputGroup } from '@/components/legacy-ui/molecules/input-group'
+import { ScreenHeader } from '@/components/legacy-ui/molecules/screen-header'
+import { StepLabel } from '@/components/legacy-ui/molecules/step-label'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Divider } from '@/components/legacy-ui/atoms/divider'
+import { Input } from '@/components/legacy-ui/atoms/input'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 
 describe('shared primitives of the sign-in screens', () => {
   it('Notice brings the icon of its tone when none is given', () => {

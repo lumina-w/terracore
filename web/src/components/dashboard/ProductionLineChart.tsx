@@ -10,13 +10,13 @@ import {
   LabelList,
   Legend,
 } from 'recharts'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
-import { LineChartPlaceholder } from '@terracore/ui/molecules/chart-placeholders'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
+import { LineChartPlaceholder } from '@/components/legacy-ui/molecules/chart-placeholders'
 import { ClearFiltersButton } from '@/components/molecules/module-actions'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
-import { ChartLegend } from '@terracore/ui/molecules/chart-legend'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
+import { ChartLegend } from '@/components/legacy-ui/molecules/chart-legend'
 import { chartColor } from '@/lib/chartColors'
-import { Chip } from '@terracore/ui/atoms/chip'
+import { Chip } from '@/components/legacy-ui/atoms/chip'
 import { ChartChipGroup, ChartFilterBar } from '@/components/molecules/chart-filter-bar'
 import { todayInBogota } from '@/lib/dates'
 import { fmtQty } from '@/lib/quantity'

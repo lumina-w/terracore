@@ -1,4 +1,4 @@
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 
 const TERMS_URL = 'https://terracoreapp.co/terminos/'
 const PRIVACY_URL = 'https://terracoreapp.co/privacidad/'

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 
 describe('EmptyState', () => {
   it('shows the module title and its hint when there are no records', () => {

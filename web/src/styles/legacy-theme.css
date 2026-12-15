@@ -1,0 +1,250 @@
+/* TerraCore design tokens (Tailwind v4 theme). Import after "tailwindcss". */
+@theme {
+  /* ── Brand: forest green ── */
+  --color-primary: #1b4332;
+  --color-primary-hover: #285a44;
+  --color-primary-active: #0f3d2a;
+  --color-primary-foreground: #ffffff;
+  --color-primary-50: #eef5f1;
+  --color-primary-100: #dcebe2;
+  --color-primary-200: #bfd9cb;
+  --color-primary-300: #8fbda3;
+  --color-primary-400: #5c9a78;
+  --color-primary-500: #3a7556;
+  --color-primary-600: #285a44;
+  --color-primary-700: #1b4332;
+  --color-primary-800: #0f3d2a;
+  --color-primary-900: #0d2a1f;
+
+  /* ── Brand: amber ── */
+  --color-accent: #d97706;
+  --color-accent-hover: #b36110;
+  --color-accent-active: #92500b;
+  --color-accent-foreground: #ffffff;
+  --color-accent-50: #fef6e8;
+  --color-accent-100: #fdebd0;
+  --color-accent-500: #ed8b1f;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b36110;
+
+  /* ── Surfaces ── */
+  --color-background: #f9f7f4;
+  --color-foreground: #0f3d2a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f3d2a;
+  --color-muted: #f4f2ee;
+  --color-muted-foreground: #5a615c;
+  --color-border: #e5e7e1;
+  --color-input: #e5e7e1;
+  --color-border-strong: #cfd2cc;
+  --color-placeholder: #8a918c;
+  --color-ring: rgba(27, 67, 50, 0.12);
+  --color-ring-error: rgba(244, 67, 54, 0.12);
+
+  /* ── Sidebar ── */
+  --color-sidebar: #0d2a1f;
+  --color-sidebar-foreground: rgba(255, 255, 255, 0.92);
+  --color-sidebar-muted: rgba(255, 255, 255, 0.62);
+  --color-sidebar-active: rgba(217, 119, 6, 0.16);
+  --color-sidebar-accent: #d97706;
+
+  /* ── Semantic states, the same in every module: success is positive (active,
+     available, up to date), warning is to watch, destructive is negative
+     (inactive, expired, critical), info only informs, pending is waiting to sync
+     or to be approved, idle is a zero or the remainder of a bar. None of them
+     uses the brand green or amber. ── */
+  --color-success: #10b981;
+  --color-success-100: #ecfdf5;
+  --color-success-300: #6ee7b7;
+  --color-success-foreground: #065f46;
+
+  --color-warning: #eab308;
+  --color-warning-100: #fefce8;
+  --color-warning-300: #fde047;
+  --color-warning-foreground: #854d0e;
+  --color-warning-dot: #ca8a04;
+
+  --color-destructive: #ef4444;
+  --color-destructive-100: #fef2f2;
+  --color-destructive-300: #fca5a5;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-900: #991b1b;
+
+  --color-info: #3b82f6;
+  --color-info-100: #eff6ff;
+  --color-info-300: #93c5fd;
+  --color-info-foreground: #1e40af;
+
+  --color-pending: #8b5cf6;
+  --color-pending-100: #f5f3ff;
+  --color-pending-300: #c4b5fd;
+  --color-pending-foreground: #5b21b6;
+
+  --color-idle: #94a3b8;
+  --color-idle-100: #f8fafc;
+  --color-idle-300: #cbd5e1;
+  --color-idle-foreground: #475569;
+
+  /* ── Categorical: parts that are neither good nor bad (roles, types). No green,
+     red or yellow, so a part never reads as a state. ── */
+  --color-cat-1: #6366f1;
+  --color-cat-1-100: #eef2ff;
+  --color-cat-1-foreground: #3730a3;
+  --color-cat-2: #14b8a6;
+  --color-cat-2-100: #f0fdfa;
+  --color-cat-2-foreground: #115e59;
+  --color-cat-3: #06b6d4;
+  --color-cat-3-100: #ecfeff;
+  --color-cat-3-foreground: #155e75;
+  --color-cat-4: #d946ef;
+  --color-cat-4-100: #fdf4ff;
+  --color-cat-4-foreground: #86198f;
+  --color-cat-5: #0ea5e9;
+  --color-cat-5-100: #f0f9ff;
+  --color-cat-5-foreground: #075985;
+  --color-cat-6: #ec4899;
+  --color-cat-6-100: #fdf2f8;
+  --color-cat-6-foreground: #9d174d;
+  --color-cat-7: #64748b;
+  --color-cat-7-100: #f1f5f9;
+  --color-cat-7-foreground: #334155;
+  --color-cat-8: #78716c;
+  --color-cat-8-100: #f5f5f4;
+  --color-cat-8-foreground: #44403c;
+
+  /* ── Animal types: the chip next to an animal's name (soft fill, deep icon) ── */
+  --color-animal-bovino: #f3ebe4;
+  --color-animal-bovino-foreground: #7a4a2a;
+  --color-animal-porcino: #fdecef;
+  --color-animal-porcino-foreground: #a83f63;
+  --color-animal-ovino: #eaf0f7;
+  --color-animal-ovino-foreground: #3f5f86;
+  --color-animal-caprino: #eff3e3;
+  --color-animal-caprino-foreground: #5a6a1f;
+  --color-animal-equino: #fdf0e3;
+  --color-animal-equino-foreground: #9a4f16;
+  --color-animal-avicola: #fdf6d8;
+  --color-animal-avicola-foreground: #7d6000;
+  --color-animal-otro: #e9f4f3;
+  --color-animal-otro-foreground: #2f6a63;
+
+  /* ── Crop categories: the chip next to a crop's name (soft fill, deep icon) ── */
+  --color-crop-cereales: #fdf6d8;
+  --color-crop-cereales-foreground: #7d6000;
+  --color-crop-leguminosas: #f6ebe6;
+  --color-crop-leguminosas-foreground: #83402a;
+  --color-crop-hortalizas: #e8f5e4;
+  --color-crop-hortalizas-foreground: #2f6b1f;
+  --color-crop-frutales: #fdeaea;
+  --color-crop-frutales-foreground: #a3333d;
+  --color-crop-raices: #fdeee3;
+  --color-crop-raices-foreground: #9a4a12;
+  --color-crop-oleaginosas: #f1f3df;
+  --color-crop-oleaginosas-foreground: #5d6417;
+  --color-crop-bebidas: #f1e9e3;
+  --color-crop-bebidas-foreground: #6b3f24;
+  --color-crop-azucareros: #fbe9f3;
+  --color-crop-azucareros-foreground: #a03673;
+  --color-crop-forrajeros: #e6f4ec;
+  --color-crop-forrajeros-foreground: #1f6a45;
+  --color-crop-fibra: #ebeff6;
+  --color-crop-fibra-foreground: #3f5578;
+  --color-crop-aromaticas: #e6f3f1;
+  --color-crop-aromaticas-foreground: #256a62;
+  --color-crop-ornamentales: #f3ebf8;
+  --color-crop-ornamentales-foreground: #7342a0;
+  --color-crop-otro: #e9f4f3;
+  --color-crop-otro-foreground: #2f6a63;
+
+  /* ── Supply types: the chip next to a supply's name (soft fill, deep icon) ── */
+  --color-supply-alimento: #fdf6d8;
+  --color-supply-alimento-foreground: #7d6000;
+  --color-supply-medicamento: #eaf0f7;
+  --color-supply-medicamento-foreground: #3f5f86;
+  --color-supply-vacuna: #e6f3f1;
+  --color-supply-vacuna-foreground: #256a62;
+  --color-supply-fertilizante: #e8f5e4;
+  --color-supply-fertilizante-foreground: #2f6b1f;
+  --color-supply-pesticida: #fdeaea;
+  --color-supply-pesticida-foreground: #a3333d;
+  --color-supply-combustible: #fdeee3;
+  --color-supply-combustible-foreground: #9a4a12;
+  --color-supply-forraje: #e6f4ec;
+  --color-supply-forraje-foreground: #1f6a45;
+  --color-supply-semillas: #f6ebe6;
+  --color-supply-semillas-foreground: #83402a;
+  --color-supply-limpieza: #ebeff6;
+  --color-supply-limpieza-foreground: #3f5578;
+  --color-supply-suplementos: #f3ebf8;
+  --color-supply-suplementos-foreground: #7342a0;
+  --color-supply-otro: #e9f4f3;
+  --color-supply-otro-foreground: #2f6a63;
+
+  /* ── Money figures in tables: one bold, vivid colour per meaning ── */
+  --color-money-income: #087a4b;
+  --color-money-expense: #c2560c;
+  --color-money-positive: #1d6fd8;
+  --color-money-negative: #c81e1e;
+
+  /* ── Tool families: the chip next to a tool's name, picked from its name (soft fill, deep icon) ── */
+  --color-tool-corte: #fdeaea;
+  --color-tool-corte-foreground: #a3333d;
+  --color-tool-suelo: #f6ebe6;
+  --color-tool-suelo-foreground: #83402a;
+  --color-tool-maquinaria: #eaf0f7;
+  --color-tool-maquinaria-foreground: #3f5f86;
+  --color-tool-riego: #e6f3f1;
+  --color-tool-riego-foreground: #256a62;
+  --color-tool-fumigacion: #eff3e3;
+  --color-tool-fumigacion-foreground: #5a6a1f;
+  --color-tool-medicion: #f3ebf8;
+  --color-tool-medicion-foreground: #7342a0;
+  --color-tool-ordeno: #e8f2fb;
+  --color-tool-ordeno-foreground: #2c5f8f;
+  --color-tool-cercado: #fdf0e3;
+  --color-tool-cercado-foreground: #9a4f16;
+  --color-tool-transporte: #fdf6d8;
+  --color-tool-transporte-foreground: #7d6000;
+  --color-tool-limpieza: #ebeff6;
+  --color-tool-limpieza-foreground: #3f5578;
+  --color-tool-avicola: #fbe9f3;
+  --color-tool-avicola-foreground: #a03673;
+  --color-tool-otro: #e9f4f3;
+  --color-tool-otro-foreground: #2f6a63;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom font sizes (overrides v4 defaults) */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
+  /* ── Border radius (overrides v4 defaults) ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-pill: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(13, 42, 31, 0.06), 0 1px 2px rgba(13, 42, 31, 0.04);
+  --shadow-md: 0 4px 12px rgba(13, 42, 31, 0.08), 0 2px 4px rgba(13, 42, 31, 0.04);
+  --shadow-lg: 0 12px 32px rgba(13, 42, 31, 0.1), 0 4px 8px rgba(13, 42, 31, 0.04);
+  --shadow-xl: 0 24px 64px rgba(13, 42, 31, 0.16);
+  --shadow-fab: 0 12px 32px rgba(13, 42, 31, 0.25);
+
+  /* ── Motion ── */
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+}

@@ -1,4 +1,4 @@
-import { UserPhoto } from '@terracore/ui/atoms/user-photo'
+import { UserPhoto } from '@/components/legacy-ui/atoms/user-photo'
 import type { Usuario } from '@/features/usuarios/types'
 
 const SHOWN = 6

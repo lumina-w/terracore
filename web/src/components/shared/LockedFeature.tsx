@@ -1,5 +1,5 @@
 import type React from 'react'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { useRole } from '@/hooks/useRole'
 import { UpgradeAction } from '@/components/shared/UpgradeAction'
 

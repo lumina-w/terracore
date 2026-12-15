@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GoogleOAuthProvider } from '@react-oauth/google'
+import '@terracore/ui/fonts.css'
 import '@/index.css'
 import App from '@/App.tsx'
 import { InitialSkeletonProvider } from '@/components/ui/skeleton'

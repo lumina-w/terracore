@@ -1,5 +1,5 @@
 import React from 'react'
-import { FormValidityProvider } from '@terracore/ui/molecules/form-validity'
+import { FormValidityProvider } from '@/components/legacy-ui/molecules/form-validity'
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 import {

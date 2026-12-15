@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { Badge } from '@terracore/ui/atoms/badge'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
 
 describe('Badge tint', () => {
   it('takes the colour of a type and keeps its dot in that colour', () => {

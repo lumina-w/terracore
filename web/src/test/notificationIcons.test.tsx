@@ -24,7 +24,7 @@ vi.mock('@/services/auth', () => ({ fetchWithAuth }))
 
 import { NotificationBell } from '@/components/shared/NotificationBell'
 import { NotificationsPage } from '@/features/notifications/NotificationsPage'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { TYPE_META, getNotificationIcon } from '@/features/notifications/notificationTypes'
 import { useNotifications } from '@/hooks/useNotifications'
 
