@@ -1,4 +1,4 @@
-# Contributing to terracore-back
+# Contributing to terracore
 
 ## Contents
 

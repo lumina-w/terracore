@@ -78,7 +78,7 @@ Node 24 and pnpm 11. The api must be running (`pnpm run dev:stack` at the root) 
 - **Offline production batches** discount the supplies on the device with a provisional overlay (`local_effects`), shown in Insumos and the Panel and never applied twice when the batch syncs.
 - **Crop types** include Hortalizas (`HOR` code prefix).
 - **Admins cannot modify another admin** (the Usuarios screen hides those actions; the backend refuses them).
-- **WhatsApp notification preferences** open in a modal from Notificaciones (`/actividad?preferencias=1`; the old `/actividad/preferencias` redirects there); sending is done by `terracore-back`. The same modal turns on device (Web Push) notifications: `public/sw-push.js` is imported into the Workbox service worker and `src/lib/webPush.ts` subscribes the browser.
+- **WhatsApp notification preferences** open in a modal from Notificaciones (`/actividad?preferencias=1`; the old `/actividad/preferencias` redirects there); sending is done by `api/`. The same modal turns on device (Web Push) notifications: `public/sw-push.js` is imported into the Workbox service worker and `src/lib/webPush.ts` subscribes the browser.
 
 ## Environment Variables
 

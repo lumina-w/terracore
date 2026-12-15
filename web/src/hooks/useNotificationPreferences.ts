@@ -7,7 +7,7 @@ import { useDataSynced } from '@/hooks/useDataSynced'
 
 export type NotificationCategory = { key: string; label: string }
 
-/** Shape of `GET /api/v1/notifications/preferences/` (terracore-back). */
+/** Shape of `GET /api/v1/notifications/preferences/` (`api/`). */
 export type NotificationPreferences = {
   /** The server has WhatsApp configured; without it the switch is informative only. */
   whatsapp_available: boolean
