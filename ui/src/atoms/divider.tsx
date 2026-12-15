@@ -18,11 +18,11 @@ export function Divider({ label, className, ...rest }: DividerProps) {
       {...rest}
       className={cn('flex items-center gap-3', className)}
     >
-      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span aria-hidden className="flex-1 border-t border-border" />
       <span aria-hidden className="text-divider-label uppercase text-fg-subtle">
         {label}
       </span>
-      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span aria-hidden className="flex-1 border-t border-border" />
     </div>
   )
 }

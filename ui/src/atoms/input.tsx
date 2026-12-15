@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
-import { interactiveMotion } from '#ui/lib/styles'
+import { forcedColorsFocus, interactiveMotion } from '#ui/lib/styles'
 
 const inputVariants = cva(
   [
@@ -12,6 +12,7 @@ const inputVariants = cva(
     'disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-fg-disabled',
     'read-only:bg-surface-muted',
     interactiveMotion,
+    forcedColorsFocus,
   ],
   {
     variants: {

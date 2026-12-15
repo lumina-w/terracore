@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import * as SwitchPrimitive from '@radix-ui/react-switch'
 import { cn } from '#ui/lib/cn'
-import { disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
+import { disabledState, focusRing, forcedColorsBorder, interactiveMotion } from '#ui/lib/styles'
 
 export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root>
 
@@ -21,6 +21,10 @@ export function Switch({ className, ...rest }: SwitchProps) {
         focusRing,
         disabledState,
         'disabled:bg-border-disabled disabled:data-[state=checked]:bg-fg-disabled',
+        // Track and thumb are fills: in forced colours both get an edge, and the padding
+        // gives way to the border so the thumb still fits. On and off read by position.
+        forcedColorsBorder,
+        'forced-colors:p-0',
         className,
       )}
     >
@@ -29,6 +33,7 @@ export function Switch({ className, ...rest }: SwitchProps) {
           'block size-4 rounded-round bg-surface shadow-raised',
           'data-[state=checked]:translate-x-4',
           interactiveMotion,
+          forcedColorsBorder,
         )}
       />
     </SwitchPrimitive.Root>

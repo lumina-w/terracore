@@ -1078,7 +1078,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step 2xs of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "11px"
+    "value": "0.6875rem"
   },
   {
     "path": "font.size.xs",
@@ -1086,7 +1086,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step xs of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "12px"
+    "value": "0.75rem"
   },
   {
     "path": "font.size.sm",
@@ -1094,7 +1094,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step sm of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "13px"
+    "value": "0.8125rem"
   },
   {
     "path": "font.size.md",
@@ -1102,7 +1102,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step md of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "14px"
+    "value": "0.875rem"
   },
   {
     "path": "font.size.base",
@@ -1110,7 +1110,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step base of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "15px"
+    "value": "0.9375rem"
   },
   {
     "path": "font.size.lg",
@@ -1118,7 +1118,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step lg of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "17px"
+    "value": "1.0625rem"
   },
   {
     "path": "font.size.xl",
@@ -1126,7 +1126,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step xl of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "20px"
+    "value": "1.25rem"
   },
   {
     "path": "font.size.2xl",
@@ -1134,7 +1134,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step 2xl of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "24px"
+    "value": "1.5rem"
   },
   {
     "path": "font.size.3xl",
@@ -1142,7 +1142,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step 3xl of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "30px"
+    "value": "1.875rem"
   },
   {
     "path": "font.size.4xl",
@@ -1150,7 +1150,7 @@ export const tokens: readonly TokenRecord[] = [
     "tier": "primitive",
     "type": "dimension",
     "description": "Step 4xl of the font.size scale. Reference only: components use the semantic tokens.",
-    "value": "36px"
+    "value": "2.25rem"
   },
   {
     "path": "font.weight.regular",

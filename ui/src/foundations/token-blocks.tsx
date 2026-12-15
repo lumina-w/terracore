@@ -98,12 +98,16 @@ function Name({ token }: { token: TokenRecord }) {
   )
 }
 
+/** A rem value at the browser's default font size, as designers read it. */
+const remToPx = (rem: string) => `= ${parseFloat(rem) * 16}px by default`
+
 /** The token's value: what it points to and what that resolves to, in each mode. */
 function Values({ token }: { token: TokenRecord }) {
   return (
     <td style={{ ...cell, ...code }}>
       {token.alias ? `{${token.alias}}` : token.value}
       {token.alias && token.value ? <div style={muted}>{token.value}</div> : null}
+      {token.value?.endsWith('rem') ? <div style={muted}>{remToPx(token.value)}</div> : null}
       {token.darkAlias ? (
         <div style={muted}>
           dark: {`{${token.darkAlias}}`}
