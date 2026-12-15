@@ -6,20 +6,15 @@ import { ColorRoles, ContrastPairs, Palette } from './token-blocks'
 # Colors
 
 Colour carries the brand and the meaning of a state. Components use the
-**semantic roles** below, never the palette: a theme or a rebrand repoints a
-role instead of editing a component. Switch light and dark with the theme
-button in the toolbar; the swatches follow because each one is drawn with its
-CSS variable.
+**semantic roles**, never the palette: a theme or a rebrand repoints a role
+instead of editing a component.
 
-## Roles
+## When to use which
 
-Name a colour by what it is for. Text and icons use the `fg` roles, surfaces
-the `bg` and `surface` roles, and each state comes in three parts: the tone for
-icons and dots, a `subtle` fill and the `fg` text that sits on that fill.
-
-<ColorRoles />
-
-## When to use
+Name a colour by what it is for, never by how it looks today. Text and icons
+use the `fg` roles, surfaces the `bg` and `surface` roles, and each state comes
+in three parts: the tone for icons and dots, a `subtle` fill and the `fg` text
+that sits on that fill.
 
 - **Action** (`action`) is the primary call to action and the selected state.
   Use one primary action per view.
@@ -33,24 +28,80 @@ icons and dots, a `subtle` fill and the `fg` text that sits on that fill.
   disabled control looks the same on every background.
 - **Focus** (`focus`) draws the focus ring; a control on the inverse surface
   uses `focus-inverse`.
-- A state never relies on colour alone: pair it with an icon or a word.
 
-## Contrast
+## Tokens
 
-Every text and background pair the roles define meets WCAG 2.2 AA in both
-modes: 4.5:1 for text, 3:1 for icons, outlines and the focus ring. The pairs
-are built from the roles (`src/tokens/contrast.ts`): each text role on each
-surface and tint, each label on its fill, each state on its soft fill and on
-every surface, and the focus ring on every background around a control. The
-ratios below are computed from the tokens and checked by
-`src/tokens/tokens.test.ts`. The disabled pairs are listed for reference only:
-WCAG exempts inactive controls, and they stay under 3:1 on purpose.
+### Roles
+
+Switch light and dark with the theme button in the toolbar; the swatches
+follow because each one is drawn with its CSS variable.
+
+<ColorRoles />
+
+### Contrast pairs
+
+The pairs are built from the roles (`src/tokens/contrast.ts`): each text role
+on each surface and tint, each label on its fill, each state on its soft fill
+and on every surface, and the focus ring on every background around a control.
+The ratios are computed from the tokens. The disabled pairs are listed for
+reference only: WCAG exempts inactive controls, and they stay under 3:1 on
+purpose.
 
 <ContrastPairs />
 
-## Palette
+### Palette
 
 The primitive palette the roles point to. Reference only: a component that
 uses one of these fails the token tests.
 
 <Palette />
+
+## Modes and preferences
+
+- **Dark mode** repoints every role to a dark value; components change nothing.
+- **Reduced motion** does not touch colour.
+- **Forced colours** (`forced-colors: active`, Windows contrast themes): the
+  system replaces every colour with its own palette and removes every shadow.
+  No role survives there, so a component may not depend on one:
+  - An element whose edge is a fill or a shadow (a filled button, a switch, a
+    dot, a raised card) also draws a border in forced colours
+    (`forcedColorsBorder` in `src/lib/styles.ts`). The border takes the system
+    colour, so it needs no colour role.
+  - Focus is an outline, which the system keeps. A control whose focus is a
+    glow adds an outline in forced colours (`forcedColorsFocus`).
+  - A state carried by a fill, such as a chip that is on, also changes its
+    shape: a thicker border, a position or an icon.
+
+## Accessibility
+
+- **1.4.1 Use of Color:** a state never relies on colour alone; it is paired
+  with an icon or a word. The forced-colours rule above keeps that true when
+  the system removes every colour. No test checks it directly: the
+  `forced-colors` baselines (`test:visual`) show every component without its
+  colours, which is where a state carried by colour alone shows up in review.
+- **1.4.3 Contrast (Minimum):** every text pair meets 4.5:1 in both modes.
+  Checked by `token contrast (WCAG 2.2 AA)` in `src/tokens/tokens.test.ts`, and
+  on rendered stories by axe in `test:a11y`.
+- **1.4.11 Non-text Contrast:** control outlines (`border-strong`) and the focus
+  ring meet 3:1 on every surface around a control, in both modes. Checked by
+  the same contrast test. `tokens.test.ts` also fails on a shadow without a
+  border or a focus glow without an outline, so edges survive forced colours.
+
+## In code
+
+- CSS custom property: `var(--terracore-color-action)`.
+- Tailwind utility: the role name after the property, `bg-action`,
+  `text-fg-muted`, `border-border-strong`, `outline-focus`.
+- Atoms: `focusRing`, `forcedColorsBorder` and `forcedColorsFocus` in
+  `src/lib/styles.ts` apply focus and forced-colours edges; `StatusDot`,
+  `Badge` and `Swatch` take a state or role as a prop.
+
+## Do and don't
+
+| Do                                            | Don't                                     |
+| --------------------------------------------- | ----------------------------------------- |
+| Use a role named by purpose (`danger`, `fg`)  | Use a palette colour (`palette.red.600`)  |
+| Pair a state colour with an icon or a word    | Mark a state with colour alone            |
+| Use the disabled roles for a disabled control | Fade a control with opacity               |
+| Add a forced-colours border to a filled edge  | Rely on a fill or shadow as the only edge |
+| Ask for a new role when none fits             | Write a hex value in a component          |
