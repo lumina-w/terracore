@@ -127,6 +127,10 @@ def no_django_setup(monkeypatch):
 @pytest.mark.django_db
 @pytest.mark.usefixtures("no_django_setup")
 class TestEntryPoints:
+    # The WSGI handler fires request_started/request_finished, which close the
+    # connection; inside the per-test atomic block it can be left closed by an
+    # earlier test, so this test needs a real transaction to reconnect.
+    @pytest.mark.django_db(transaction=True)
     def test_wsgi_application_serves_the_health_check(self):
         from config.wsgi import application
 
