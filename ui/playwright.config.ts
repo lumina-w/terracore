@@ -2,7 +2,9 @@ import { defineConfig } from '@playwright/test'
 
 // Runs against the built Storybook (`pnpm run storybook:build` first).
 // `a11y` audits every story with axe (WCAG 2.2 AA) in light and dark;
-// `visual` compares every story with its committed baseline in both modes.
+// `visual` compares every story with its committed baseline in both modes;
+// `forced-colors` compares every component story, at rest and focused, under
+// `forced-colors: active`.
 // Baselines are generated and checked only inside the `dev` image of
 // ui/Dockerfile (React Design System Standard, section 8).
 export default defineConfig({
@@ -20,6 +22,7 @@ export default defineConfig({
   projects: [
     { name: 'a11y', testMatch: 'a11y.spec.ts' },
     { name: 'visual', testMatch: 'visual.spec.ts' },
+    { name: 'forced-colors', testMatch: 'forced-colors.spec.ts' },
   ],
   webServer: {
     command: 'pnpm run storybook:serve',
