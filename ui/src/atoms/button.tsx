@@ -4,7 +4,13 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { Spinner } from '#ui/atoms/spinner'
 import { cn } from '#ui/lib/cn'
-import { disabledFill, disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
+import {
+  disabledFill,
+  disabledState,
+  focusRing,
+  forcedColorsBorder,
+  interactiveMotion,
+} from '#ui/lib/styles'
 
 // The variants with a fill or a surface take the disabled surface; ghost and tertiary
 // stay transparent and only lose their text colour.
@@ -19,6 +25,8 @@ const buttonVariants = cva(
     interactiveMotion,
     focusRing,
     disabledState,
+    // A filled or ghost button is only a fill: its edge would vanish.
+    forcedColorsBorder,
   ],
   {
     variants: {

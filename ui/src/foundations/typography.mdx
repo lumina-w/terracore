@@ -31,6 +31,13 @@ the same everywhere.
 - Write in sentence case. Do not set text in capitals by hand: the components
   that use `overline` and `divider-label` do it.
 
+## Sizes and the reader's font size
+
+The size scale is written in pixels in the token source, as designers read it,
+and reaches CSS in `rem`. Text then grows with the font size the person sets in
+the browser, not only with the zoom (WCAG 1.4.4). Spacing stays in pixels, so
+the layout grid holds while the text grows. The tables show both values.
+
 ## Families
 
 <TokenTable prefix="font.role." />
