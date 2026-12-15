@@ -1,4 +1,4 @@
-import { Badge, type BadgeProps } from '@terracore/ui/atoms/badge'
+import { Badge, type BadgeProps } from '@/components/legacy-ui/atoms/badge'
 import type { Animal } from '@/features/animales/types'
 
 const HEALTH_TONE: Record<Animal['salud'], NonNullable<BadgeProps['tone']>> = {

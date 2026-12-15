@@ -1,10 +1,13 @@
 import React from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
-import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
-import { DeleteButton } from '@terracore/ui/atoms/action-buttons'
-import { Button } from '@terracore/ui/atoms/button'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { MoreActionsMenu, type MoreAction } from '@terracore/ui/molecules/more-actions-menu'
+import { ModalCloseButton } from '@/components/legacy-ui/molecules/modal-close'
+import { DeleteButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import {
+  MoreActionsMenu,
+  type MoreAction,
+} from '@/components/legacy-ui/molecules/more-actions-menu'
 import { useEscapeToClose } from '@/hooks/useEscapeToClose'
 import { cn } from '@/lib/utils'
 

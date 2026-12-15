@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { installMotion, kindOf } from '@/lib/motion'
-import { CancelButton, DeleteButton, SaveButton } from '@terracore/ui/atoms/action-buttons'
+import { CancelButton, DeleteButton, SaveButton } from '@/components/legacy-ui/atoms/action-buttons'
 import { ListSkeleton, PageSkeleton } from '@/components/ui/skeleton'
 
 const el = (cls: string, style = '') => {

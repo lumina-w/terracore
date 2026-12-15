@@ -1,13 +1,13 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
 import {
   KpiCard,
   KpiCardSkeleton,
   KpiDistribution,
   KpiEmpty,
 } from '@/components/molecules/kpi-card'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/lib/db'
 import { ANIMAL_TYPES, ANIMAL_TYPE_LABEL, animalTypeItem } from '@/components/molecules/type-items'

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronDown, ChevronUp, NotebookPen } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 
 interface ExpandableNoteProps {
   note: string | null

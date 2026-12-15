@@ -1,8 +1,8 @@
 import React from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { cn } from '@/lib/utils'
-import { toneChip, type Tone } from '@terracore/ui/lib/tones'
+import { toneChip, type Tone } from '@/components/legacy-ui/lib/tones'
 import { useEscapeToClose } from '@/hooks/useEscapeToClose'
 
 const MODAL_MAX_W = { sm: 'md:max-w-[460px]', md: 'md:max-w-[640px]', xl: 'md:max-w-5xl' }

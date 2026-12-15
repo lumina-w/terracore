@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { DialogCard } from '@/components/molecules/dialog-card'
-import { SearchField } from '@terracore/ui/molecules/search-field'
-import { CancelButton } from '@terracore/ui/atoms/action-buttons'
-import { Button } from '@terracore/ui/atoms/button'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
-import { Tooltip } from '@terracore/ui/atoms/info-tip'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
+import { CancelButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
+import { Tooltip } from '@/components/legacy-ui/atoms/info-tip'
 import {
   pickableFacilities,
   useActiveFacility,

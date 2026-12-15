@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TextRoles, TokenTable } from './token-blocks'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+TerraCore sets every interface text in **Inter** and codes or figures that
+must align in **JetBrains Mono**. Text is set with a **text role**, a composite
+of family, size, weight, line height and letter spacing, so a heading looks
+the same everywhere.
+
+## Text roles
+
+<TextRoles sample="Registra la vacuna del lote norte" />
+
+## When to use
+
+- `display` for the page title, `heading` for dialog and screen titles,
+  `title` for cards and sections inside them.
+- `body` for running text, `body-sm` for form values and dense tables.
+- `action-xs`, `action-sm`, `action-md` and `action-lg` for buttons and text
+  actions; `action-xs` also for status badges.
+- `field-label` and `field-label-sm` for form labels. They point to
+  `action-sm` and `action-xs`: a label and a button of the same size read
+  with the same weight, and the name says where the style goes.
+- `label` for small text labels, `caption` for help text, dates and errors,
+  `count` for counters.
+- `overline` for the eyebrow above a page title and short group labels,
+  `divider-label` for the label in the middle of a divider.
+- Write in sentence case. Do not set text in capitals by hand: the components
+  that use `overline` and `divider-label` do it.
+
+## Families
+
+<TokenTable prefix="font.role." />
+
+## Scales
+
+The primitive scales the roles are built from. Reference only.
+
+<TokenTable prefix="font.family." />
+<TokenTable prefix="font.size." />
+<TokenTable prefix="font.weight." />
+<TokenTable prefix="font.line-height." />
+<TokenTable prefix="font.tracking." />

@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
 import { createPortal } from 'react-dom'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { useActiveFacility } from '@/context/facility-context'
 import { readSnapshot } from '@/lib/localMetrics'
 import { cn } from '@/lib/utils'
 import { FIGURE_LABEL, fetchFigureDetail, localFigureDetail } from '@/features/finance/figureDetail'
 import { fmtDate, fmtMoney, fmtPeriod } from '@/features/finance/format'
 import type { DetailFigure, DetailResponse, DetailRow } from '@/features/finance/moneyTypes'
-import { ModalCloseButton } from '@terracore/ui/molecules/modal-close'
+import { ModalCloseButton } from '@/components/legacy-ui/molecules/modal-close'
 
 /** A record a row of the detail leads to: a money record of Finanzas, or another module. */
 export type OpenTarget =

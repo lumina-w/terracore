@@ -1,49 +1,36 @@
-import React from 'react'
+import type { ComponentProps } from 'react'
+import * as SwitchPrimitive from '@radix-ui/react-switch'
 import { cn } from '#ui/lib/cn'
+import { disabledState, focusRing, interactiveMotion } from '#ui/lib/styles'
 
-export type SwitchProps = {
-  checked: boolean
-  onCheckedChange: (v: boolean) => void
-  disabled?: boolean
-  label?: React.ReactNode
-  id?: string
-  className?: string
-}
+export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root>
 
-export function Switch({ checked, onCheckedChange, disabled, label, id, className }: SwitchProps) {
-  const uid = React.useId()
-  const switchId = id ?? uid
-
+/**
+ * Turns a setting on or off at once, with no save button. Controlled with `checked`
+ * and `onCheckedChange`, or uncontrolled with `defaultChecked`. Its name comes from a
+ * `Label` (`htmlFor`) or `aria-label`.
+ */
+export function Switch({ className, ...rest }: SwitchProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <button
-        id={switchId}
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        disabled={disabled}
-        onClick={() => onCheckedChange(!checked)}
-        className={cn(
-          'relative h-5 w-9 shrink-0 cursor-pointer rounded-pill',
-          'transition-colors duration-[120ms] ease-standard',
-          'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
-          'disabled:opacity-45 disabled:cursor-not-allowed',
-          checked ? 'bg-primary' : 'bg-border-strong',
-        )}
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute top-0.5 size-4 rounded-pill bg-white transition-[left] duration-[120ms] ease-standard',
-            checked ? 'left-[18px]' : 'left-0.5',
-          )}
-        />
-      </button>
-      {label && (
-        <label htmlFor={switchId} className="cursor-pointer text-md text-foreground">
-          {label}
-        </label>
+    <SwitchPrimitive.Root
+      {...rest}
+      className={cn(
+        'inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-round p-0.5',
+        'bg-border-strong data-[state=checked]:bg-action',
+        interactiveMotion,
+        focusRing,
+        disabledState,
+        'disabled:bg-border-disabled disabled:data-[state=checked]:bg-fg-disabled',
+        className,
       )}
-    </span>
+    >
+      <SwitchPrimitive.Thumb
+        className={cn(
+          'block size-4 rounded-round bg-surface shadow-raised',
+          'data-[state=checked]:translate-x-4',
+          interactiveMotion,
+        )}
+      />
+    </SwitchPrimitive.Root>
   )
 }
