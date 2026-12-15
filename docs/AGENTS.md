@@ -118,7 +118,7 @@ database or external service is needed.
 - Never add scripts or forms that call other origins without updating the CSP
   in `vercel.json` (it holds the security headers).
 - Internal and commercial product documentation does not go here: it lives in
-  `lumina-w/luminaw-os-back` (`docs/products/terracore/`). This repository is public.
+  `lumina-w/luminaw` (`api/docs/products/terracore/`). This repository is public.
 
 ## Related repositories
 
@@ -127,4 +127,4 @@ database or external service is needed.
 | `terracore-front` | The app the guide documents; module names and behavior must match it |
 | `terracore` (`api/`) | Product behavior the guide describes (plans, limits, roles) |
 | `terracore-page` | The landing, which links to this guide |
-| `luminaw-os-back` | Internal and commercial TerraCore product documentation |
+| `luminaw` (`api/`) | Internal and commercial TerraCore product documentation |

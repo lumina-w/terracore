@@ -3602,8 +3602,8 @@ raise, and `/lw-console/` shows it read-only. Deleting a notification does not t
 ## Internal commercial API
 
 `/internal/commercial/v1/` serves Lúmina OS, and only Lúmina OS, the commercial facts of
-TerraCore under contract v1 of LW-STD-IPI (the contract is vendored in luminaw-os-back,
-`contract/internal-commercial/v1`). It is off unless `INTERNAL_COMMERCIAL_API_ENABLED`, has no
+TerraCore under contract v1 of LW-STD-IPI (the contract is vendored in luminaw,
+`api/contract/internal-commercial/v1`). It is off unless `INTERNAL_COMMERCIAL_API_ENABLED`, has no
 public schema and answers every error as an RFC 9457 problem.
 
 - **Authentication**: a network check (`INTERNAL_COMMERCIAL_EDGE`: `private-network` needs
