@@ -181,13 +181,21 @@ y regla, con ejemplos de la vida de la finca.
 `tone`: `brand` (dato útil), `info`, `success` (confirmación), `warning` (cuidado), `error` (riesgo, pérdida de
 datos). Contenido: una o dos frases (admite listas cortas y enlaces). Máximo 2 o 3 por página.
 
-### `<Shot>`: marcador de captura de pantalla (la dueña las agregará después)
+### `<Shot>`: captura de pantalla (con variante móvil y resaltados opcionales)
 
 ```mdx
-<Shot title="Lista de animales" hint="Pantalla Animales con tres tarjetas de resumen, filtros por estado de salud y la tabla con al menos 5 animales." />
+<Shot
+  src="/capturas/animales-lista.webp"
+  alt="Pantalla Animales con tres tarjetas de resumen y tabla"
+  title="Lista de animales"
+  hint="Pantalla Animales con tres tarjetas de resumen, filtros por estado de salud y la tabla con al menos 5 animales."
+/>
 ```
+
 Pon uno por cada pantalla importante (lista, formulario, detalle, ventana, aviso). `title` = nombre de la pantalla;
-`hint` = qué debe mostrar exactamente la captura. No pongas imágenes reales ni rutas de imagen.
+`hint` = qué debe mostrar exactamente la captura. Cuando `src` apunta a `/capturas/<nombre>.webp`, el componente
+detecta automáticamente la variante móvil/tablet `/capturas/<nombre>-mobile.webp` (vista `max-width: 999px`).
+También admite `highlights` y `mobileHighlights` para señalar controles o pestañas específicas sobre la imagen.
 
 ### `<Cards>` y `<Card>`: tarjetas de resumen o de enlace
 

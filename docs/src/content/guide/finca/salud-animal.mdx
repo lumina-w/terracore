@@ -259,6 +259,14 @@ Es la vista a la que llegas primero. Sirve para saber qué dosis debes atender h
   alt="Pestaña Alertas con vacunas vencidas, próximas vacunaciones a 30 días, insignias de tiempo, botones Ver animal y Marcar como aplicada y el calendario debajo"
   title="Pestaña Alertas"
   hint="Pestaña Alertas con la sección Vacunas vencidas (N) y la sección Próximas vacunaciones: 30 días (N), filas con insignias de tiempo y botones Ver animal y Marcar como aplicada, y debajo el calendario."
+  highlights={[
+    { x: 22.3, y: 25.4, w: 8.3, h: 3.6, zoom: 1, arrow: 'bottom' },
+    { x: 81.6, y: 45.5, w: 12.9, h: 3.6, zoom: 1, arrow: 'left' },
+  ]}
+  mobileHighlights={[
+    { x: 4.9, y: 21.5, w: 30.5, h: 3.8, zoom: 1, arrow: 'top' },
+    { x: 44.0, y: 48.4, w: 47.6, h: 5.7, zoom: 1, arrow: 'top' },
+  ]}
 />
 
 La pestaña tiene dos listas:
@@ -282,6 +290,14 @@ Sirve para revisar animal por animal cómo va su salud, y para registrar un even
   alt="Pestaña Por animal con los botones Limpiar filtros, Importar CSV o Excel y Agregar vacuna, buscador y tabla de animales con sus vacunas y próxima dosis"
   title="Pestaña Por animal"
   hint="Pestaña Por animal con los botones Limpiar filtros, Importar CSV o Excel y Agregar vacuna arriba, la caja Buscar nombre, código o especie y una fila por animal con vacunas aplicadas, vencidas, próxima vacuna, próxima dosis (en rojo o ámbar) y el icono Agregar vacuna."
+  highlights={[
+    { x: 30.7, y: 49.0, w: 7.7, h: 3.6, zoom: 1, arrow: 'bottom' },
+    { x: 84.9, y: 48.4, w: 11.4, h: 4.4, zoom: 1, arrow: 'left' },
+  ]}
+  mobileHighlights={[
+    { x: 35.9, y: 50.7, w: 29.4, h: 3.8, zoom: 1, arrow: 'bottom' },
+    { x: 4.1, y: 43.2, w: 91.8, h: 5.7, zoom: 1, arrow: 'top' },
+  ]}
 />
 
 Lista los animales que no están en estado Fallecido, con las columnas **Animal**, **Tipo / ID**, **Raza**, **Estado**, **Vacunas aplicadas** (todos los eventos del animal), **Vacunas vencidas**, **Próxima vacuna**, **Próxima dosis** (en rojo si hay una vencida, en ámbar si hay una por vencer), **Responsable**, **Notas** (la última nota) y **Acciones**. Tiene una caja de búsqueda ("Buscar nombre, código o especie…"), filtros por columna y columnas que se ordenan. En el celular cada tarjeta muestra el animal, su estado, sus contadores, **Próxima** y el botón **Registrar vacuna**; al tocar el nombre del animal (en escritorio o celular) se abre su ficha. Ejemplo: en la fila de Lola (`BOV-001`) tocas el icono **Agregar vacuna** y el formulario se abre con Lola ya elegida.
@@ -297,6 +313,8 @@ Es el archivo de todos los eventos registrados. Úsalo para buscar un evento pun
   alt="Pestaña Historial con buscador, Limpiar filtros, contador de registros y tabla completa de eventos sanitarios"
   title="Pestaña Historial"
   hint="Pestaña Historial con la caja Buscar animal o vacuna, el botón Limpiar filtros, el contador N registros en total y la tabla con ID, Nombre / ID, Tipo, Detalle de vacuna, Fecha, Sede, Ubicación, Próxima dosis y las demás columnas."
+  highlights={[{ x: 38.5, y: 49.0, w: 6.7, h: 3.6, zoom: 1, arrow: 'right' }]}
+  mobileHighlights={[{ x: 65.8, y: 44.1, w: 29.4, h: 3.8, zoom: 1, arrow: 'bottom' }]}
 />
 
 Los registros van del más reciente al más antiguo según su fecha. Busca en "Buscar animal o vacuna…". Las columnas son **ID** (por ejemplo `VAC-001`), **Nombre / ID**, **Tipo**, **Detalle de vacuna** (la vacuna o el medicamento, los hallazgos o el estado nuevo), **Fecha**, **Sede**, **Ubicación**, **Próxima dosis**, **Dosis**, **Insumo descontado** (el insumo y la cantidad en su unidad), **Lote**, **Resultado**, **Estado próxima dosis**, **Veterinario**, **Horas**, **Aplicada por**, **Costo extra**, **Costo total** (el producto consumido más el costo extra), **Fecha creación**, **Notas** y **Acciones**.
@@ -311,9 +329,11 @@ El **Calendario de Vacunaciones** está en la pestaña **Alertas**, debajo de la
 
 <Shot
   src="/capturas/salud-calendario.webp"
-  alt="Calendario de Vacunaciones en vista Mensual para noviembre de 2026 con etiquetas Vencida, Hoy, Próxima y Futura"
+  alt="Calendario de Vacunaciones en vista Mensual para diciembre de 2026 con etiquetas Vencida, Hoy, Próxima y Futura"
   title="Calendario de vacunaciones, vista mensual"
   hint="Calendario de Vacunaciones en vista Mensual, con los días del mes, tarjetas de próximas dosis con las etiquetas Vencida, Hoy, Próxima y Futura, los botones Semanal y Mensual, las flechas y Mes actual."
+  highlights={[{ x: 88.9, y: 19.3, w: 5.4, h: 3.6, zoom: 1, arrow: 'left' }]}
+  mobileHighlights={[{ x: 50.3, y: 41.0, w: 40.5, h: 3.8, zoom: 1, arrow: 'top' }]}
 />
 
 ### Qué muestra
