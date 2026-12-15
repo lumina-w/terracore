@@ -2,7 +2,7 @@ export type StockLevel = 'Suficiente' | 'Bajo' | 'Crítico'
 
 /**
  * "Below minimum", with exactly the backend's rule: `Supply.is_low_stock` in
- * terracore-back `backend/inventory/models.py` is `quantity < min_quantity`,
+ * `api/inventory/models.py` is `quantity < min_quantity`,
  * the same comparison the dashboard's low-stock count uses
  * (`backend/dashboard/services.py`). A supply at its minimum is not low.
  *

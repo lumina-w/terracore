@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { isStrongPassword, passwordChecks, PASSWORD_MIN_LENGTH } from '@/lib/password'
 
-// Same cases as terracore-back `tests/test_password_policy.py`, so the
+// Same cases as `api/tests/test_password_policy.py`, so the
 // checklist on screen and the backend rule cannot drift apart unnoticed.
 describe('password rule shared with the backend', () => {
   it('is 10+ characters with upper, lower and a symbol', () => {

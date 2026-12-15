@@ -66,7 +66,7 @@ Assistant with RAG for the public guide (`https://docs.terracoreapp.co`), from t
 - **Widget**: an Astro component with vanilla JS, using the design system tokens and components as the repository's `CLAUDE.md` says.
 - **Publication for the backend**:
   - On every build, publish a static JSON with the fragments (title, URL, anchor, text, hash). It is public content.
-  - On every merge to `main`, notify `terracore-back` with `repository_dispatch` (the backend indexes the fragments for the app assistant).
+  - On every merge to `main`, notify `terracore` with `repository_dispatch` (the backend indexes the fragments for the app assistant).
 - **Security**:
   - Rate limiting per IP with a counter in the shared Supabase.
   - Validate the input length.
