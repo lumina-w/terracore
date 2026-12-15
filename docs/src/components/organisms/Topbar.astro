@@ -98,28 +98,32 @@ const onReferencia = group === 'Referencia';
         data-tour-target="tour-help-desktop"
       />
     </Tooltip>
-    <Tooltip tip="Ya estás en Referencia" side="bottom" always={onReferencia} hoverOnly>
-      <Button
-        href={onReferencia ? undefined : '/referencia/'}
-        variant="outline"
-        icon="book-open"
-        size="md"
-        disabled={onReferencia}
-      >
-        Referencia
-      </Button>
-    </Tooltip>
-    <Tooltip tip="Ya estás en Empezar" side="bottom" always={onEmpezar} hoverOnly>
-      <Button
-        href={onEmpezar ? undefined : '/empezar/'}
-        variant="secondary"
-        icon="rocket"
-        size="md"
-        disabled={onEmpezar}
-      >
-        Empezar
-      </Button>
-    </Tooltip>
+    {
+      onReferencia ? (
+        <Tooltip tip="Ya estás en Referencia" side="bottom" always hoverOnly>
+          <Button variant="outline" icon="book-open" size="md" disabled>
+            Referencia
+          </Button>
+        </Tooltip>
+      ) : (
+        <Button href="/referencia/" variant="outline" icon="book-open" size="md">
+          Referencia
+        </Button>
+      )
+    }
+    {
+      onEmpezar ? (
+        <Tooltip tip="Ya estás en Empezar" side="bottom" always hoverOnly>
+          <Button variant="secondary" icon="rocket" size="md" disabled>
+            Empezar
+          </Button>
+        </Tooltip>
+      ) : (
+        <Button href="/empezar/" variant="secondary" icon="rocket" size="md">
+          Empezar
+        </Button>
+      )
+    }
     <Button href={APP_URL} icon="log-in" size="md">Abrir TerraCore</Button>
   </div>
 </header>
