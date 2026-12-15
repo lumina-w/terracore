@@ -30,7 +30,7 @@ Status as of 2026-10-01 (the application items of § 4, § 6 and § 8 were updat
 - **Production** runs, as of the 2026-09-30 audit, as the legacy compose project
   `backend` with containers built on the host and the volumes
   `backend_postgres_data` and `backend_media_data`. It has not been moved.
-- **`main` is behind `stg`.** On `terracore-back`, `main` has no digest support in
+- **`main` is behind `stg`.** On `terracore`, `main` has no digest support in
   `deploy.sh`, no `image` job in `cd-production.yml` and no `name:` in
   `docker-compose.prod.yml`. On `terracore-front`, `main` differs from `stg` in
   about 100 files. Both promotions (`stg -> main`) are made by hand by the founder.
@@ -131,7 +131,7 @@ Status as of 2026-10-01 (the application items of § 4, § 6 and § 8 were updat
 
 - [ ] `TERRACORE_REPO_PATH` is `/opt/terracore/production`. It is a repository
   variable; if the `production` Environment also defines it, that value wins.
-- [ ] The `production` Environment of `terracore-back` does not reject the `deploy`
+- [ ] The `production` Environment of `terracore` does not reject the `deploy`
   job (both `cd-production.yml` and `deploy-on-dispatch.yml` pin it). The
   `production` Environment of `terracore-front` is known to reject jobs outright, which is why
   its publish job does not pin it (see that repo's `CLAUDE.md`). Check the
@@ -229,7 +229,7 @@ Status as of 2026-10-01 (the application items of § 4, § 6 and § 8 were updat
 - [x] `deploy` is logged in to GHCR (2026-09-30) and can pull the private packages.
   `gh-runner` keeps no login: `deploy-on-dispatch.yml` logs in per job with its
   `GITHUB_TOKEN` (`packages: read`), which needs the `terracore-front` package to
-  grant `terracore-back`'s Actions Read access.
+  grant `terracore`'s Actions Read access.
 - [x] `gh-runner` permissions match DEPLOYMENT.md § Runner permissions (verified
   2026-09-30). The first front dispatch to production without the old extra ACL
   entries is still untested.
@@ -316,7 +316,7 @@ Details and file references: `open-findings-2026-09-30.md` in `terracore-docs`.
 2. Fresh backup (`deploy/ops/backup-all.sh`) and the tenant and user counts. The data is not
    carried over (§ 2), so this dump and these counts are the record of what stays in
    the old volumes.
-3. Merge `stg -> main` in `terracore-back` by hand. Wait for `CD Production`: `test`
+3. Merge `stg -> main` in `terracore` by hand. Wait for `CD Production`: `test`
    and `image` green, `deploy` stopped at the project guard.
 4. Merge `stg -> main` in `terracore-front` by hand. Its `CD Production` publishes
    `main-<sha>` and dispatches the digest.
