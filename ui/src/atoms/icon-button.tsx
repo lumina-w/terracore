@@ -1,54 +1,90 @@
+import type { ButtonHTMLAttributes, Ref } from 'react'
+import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
-import React from 'react'
+import { Icon, type IconGlyph } from '#ui/atoms/icon'
 import { cn } from '#ui/lib/cn'
+import {
+  disabledFill,
+  disabledState,
+  focusRing,
+  focusRingInverse,
+  interactiveMotion,
+} from '#ui/lib/styles'
 
-// eslint-disable-next-line react-refresh/only-export-components
-export const iconButtonVariants = cva(
+const iconButtonVariants = cva(
   [
-    'inline-flex shrink-0 items-center justify-center cursor-pointer',
-    'transition-colors duration-[120ms] ease-standard',
-    'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
-    'disabled:opacity-45 disabled:cursor-not-allowed',
-  ].join(' '),
+    'relative inline-flex shrink-0 cursor-pointer items-center justify-center not-disabled:active:scale-97',
+    interactiveMotion,
+    focusRing,
+    disabledState,
+  ],
   {
     variants: {
       variant: {
-        subtle: 'bg-muted text-foreground enabled:hover:bg-primary-100',
         ghost:
-          'bg-transparent text-muted-foreground enabled:hover:bg-muted enabled:hover:text-foreground',
-        // Same box as `Button variant="outline"`, for an icon alone among bordered buttons.
-        outline: 'bg-white text-foreground border border-border enabled:hover:bg-muted',
-        // An icon over the dark green of the sidebar.
-        inverse:
-          'bg-transparent text-white/60 enabled:hover:bg-white/[.06] enabled:hover:text-white',
+          'bg-transparent text-fg-muted not-disabled:hover:bg-surface-muted not-disabled:hover:text-fg',
+        subtle: ['bg-surface-muted text-fg not-disabled:hover:bg-action-subtle', disabledFill],
+        outline: [
+          'border border-border bg-surface text-fg not-disabled:hover:bg-surface-muted',
+          disabledFill,
+        ],
+        inverse: [
+          'bg-transparent text-fg-inverse not-disabled:hover:bg-fg-inverse/10',
+          focusRingInverse,
+        ],
+        accent:
+          'bg-transparent text-fg-accent not-disabled:hover:bg-accent-subtle not-disabled:hover:text-fg-accent-hover',
+        danger: 'bg-transparent text-fg-danger not-disabled:hover:bg-danger-subtle',
       },
       size: {
-        sm: 'size-8 rounded-md',
-        md: 'size-9 rounded-[9px]',
-        lg: 'size-[38px] rounded-lg',
+        sm: 'size-control-sm rounded-control-sm',
+        md: 'size-control-icon rounded-control',
+        lg: 'size-control-md rounded-control',
       },
     },
-    defaultVariants: { variant: 'subtle', size: 'md' },
+    defaultVariants: { variant: 'ghost', size: 'md' },
   },
 )
 
-export type IconButtonProps = {
-  'aria-label': string
-} & VariantProps<typeof iconButtonVariants> &
-  React.ButtonHTMLAttributes<HTMLButtonElement>
+export interface IconButtonProps
+  extends
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'>,
+    VariantProps<typeof iconButtonVariants> {
+  /** The icon, imported from lucide-react. */
+  icon: IconGlyph
+  /** Accessible name: what the button does ("Notificaciones", "Eliminar"). Required, the icon has no text. */
+  label: string
+  /** Renders its only child (a link) with the icon button's look. */
+  asChild?: boolean
+  ref?: Ref<HTMLButtonElement>
+}
 
+/** An action shown as an icon alone, with its name for screen readers. */
 export function IconButton({
+  icon,
+  label,
   variant,
   size,
-  className,
+  asChild = false,
   type = 'button',
-  ...props
+  className,
+  children,
+  ...rest
 }: IconButtonProps) {
+  const classes = cn(iconButtonVariants({ variant, size }), className)
+  const glyph = <Icon icon={icon} size={size === 'lg' ? 'lg' : size === 'sm' ? 'sm' : 'md'} />
+  if (asChild) {
+    return (
+      <Slot aria-label={label} {...rest} className={classes}>
+        {glyph}
+        <Slottable>{children}</Slottable>
+      </Slot>
+    )
+  }
   return (
-    <button
-      type={type}
-      className={cn(iconButtonVariants({ variant, size }), className)}
-      {...props}
-    />
+    <button type={type} aria-label={label} {...rest} className={classes}>
+      {glyph}
+      {children}
+    </button>
   )
 }

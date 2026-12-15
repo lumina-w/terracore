@@ -9,13 +9,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { ChartLegend } from '@terracore/ui/molecules/chart-legend'
+import { ChartLegend } from '@/components/legacy-ui/molecules/chart-legend'
 import {
   BarChartPlaceholder,
   LineChartPlaceholder,
-} from '@terracore/ui/molecules/chart-placeholders'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+} from '@/components/legacy-ui/molecules/chart-placeholders'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { ChartSkeleton, useInitialSkeleton } from '@/components/ui/skeleton'
 
 export interface ChartSeries {

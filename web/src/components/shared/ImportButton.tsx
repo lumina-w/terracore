@@ -1,5 +1,5 @@
-import { Button, type ButtonProps } from '@terracore/ui/atoms/button'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Button, type ButtonProps } from '@/components/legacy-ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 
 /**
  * Shared "Importar CSV o Excel" button. The label is always visible (mobile

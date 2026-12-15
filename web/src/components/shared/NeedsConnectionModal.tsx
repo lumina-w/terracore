@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
-import { Button } from '@terracore/ui/atoms/button'
-import { Icon } from '@terracore/ui/atoms/icon'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
 import { DialogCard } from '@/components/molecules/dialog-card'
 
 export const NEEDS_CONNECTION_TITLE = 'Necesitas conexión para pagar'

@@ -1,5 +1,5 @@
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Button } from '@terracore/ui/atoms/button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Button } from '@/components/legacy-ui/atoms/button'
 import { SectionCard } from '@/components/molecules/section-card'
 import { InfoCard } from '@/components/molecules/info-card'
 import { useRole } from '@/hooks/useRole'

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
-import { DonutPlaceholder } from '@terracore/ui/molecules/chart-placeholders'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
+import { DonutPlaceholder } from '@/components/legacy-ui/molecules/chart-placeholders'
 import { DonutChart } from '@/components/molecules/donut-chart'
 import { ChartChipGroup, ChartFilterBar } from '@/components/molecules/chart-filter-bar'
-import { Chip } from '@terracore/ui/atoms/chip'
+import { Chip } from '@/components/legacy-ui/atoms/chip'
 import { fmtHa } from '@/features/cultivos/types'
 import {
   CROP_GROUPINGS,

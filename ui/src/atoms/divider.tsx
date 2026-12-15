@@ -1,15 +1,28 @@
+import type { HTMLAttributes, Ref } from 'react'
 import { cn } from '#ui/lib/cn'
 
-/** A horizontal rule, optionally with a short label in the middle ("o continúa con"). */
-export function Divider({ label, className }: { label?: string; className?: string }) {
-  if (!label) return <hr className={cn('my-5 border-0 border-t border-border', className)} />
+export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
+  /** Text in the middle of the line ("o", "Datos de pago"). Without it the divider is a plain rule. */
+  label?: string
+  ref?: Ref<HTMLDivElement>
+}
+
+/** A horizontal line that separates two groups of content. */
+export function Divider({ label, className, ...rest }: DividerProps) {
+  if (!label)
+    return <div role="separator" {...rest} className={cn('border-t border-border', className)} />
   return (
-    <div role="separator" className={cn('my-5 flex items-center gap-3.5', className)}>
-      <span className="h-px flex-1 bg-border" />
-      <span className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+    <div
+      role="separator"
+      aria-label={label}
+      {...rest}
+      className={cn('flex items-center gap-3', className)}
+    >
+      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span aria-hidden className="text-divider-label uppercase text-fg-subtle">
         {label}
       </span>
-      <span className="h-px flex-1 bg-border" />
+      <span aria-hidden className="h-px flex-1 bg-border" />
     </div>
   )
 }

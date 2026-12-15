@@ -1,63 +1,59 @@
-import { useState } from 'react'
+import { useState, type HTMLAttributes, type Ref } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
+import { initialsOf } from '#ui/lib/initials'
 
-function initialsFrom(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean)
-  if (!parts.length) return '??'
-  const a = parts[0][0] ?? ''
-  const b = parts.length > 1 ? (parts[parts.length - 1][0] ?? '') : ''
-  return (a + b).toUpperCase()
-}
+const userPhotoVariants = cva(
+  'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-round',
+  {
+    variants: {
+      size: {
+        xs: 'size-6 text-count',
+        sm: 'size-8 text-caption',
+        md: 'size-10 text-label',
+        lg: 'size-14 text-title',
+        xl: 'size-22 text-display',
+      },
+      tone: {
+        brand: 'bg-action text-fg-on-action',
+        light: 'bg-action-subtle text-action',
+      },
+    },
+    defaultVariants: { size: 'md', tone: 'brand' },
+  },
+)
 
-/**
- * Only a same-origin path from the backend (`/media/avatars/...`) or an object url of
- * this page (the photo kept on the device, `useMyAvatar`) is drawn as an image.
- */
-function safeSrc(src: string | null | undefined): string | null {
-  if (!src) return null
-  if (src.startsWith(`blob:${window.location.origin}/`)) return src
-  return /^\/media\/[\w./-]+$/.test(src) && !src.includes('..') ? src : null
-}
-
-/**
- * A user's profile photo, round, with their initials when there is no photo or it cannot
- * load.
- */
-export function UserPhoto({
-  src,
-  name,
-  size = 40,
-  tone = 'light',
-  className,
-}: {
-  src?: string | null
+export interface UserPhotoProps
+  extends
+    Omit<HTMLAttributes<HTMLSpanElement>, 'children'>,
+    VariantProps<typeof userPhotoVariants> {
+  /** The person's full name: the accessible name, and the source of the initials. */
   name: string
-  /** Side in pixels. */
-  size?: number
-  tone?: 'light' | 'brand'
-  className?: string
-}) {
+  /** Photo url. Without one, or when it fails to load, the initials show. */
+  src?: string | null
+  ref?: Ref<HTMLSpanElement>
+}
+
+/** A person's photo, or their initials when there is none. */
+export function UserPhoto({ name, src, size, tone, className, ...rest }: UserPhotoProps) {
   const [failed, setFailed] = useState<string | null>(null)
-  const url = safeSrc(src)
-  const showImg = url !== null && failed !== url
+  const showPhoto = Boolean(src) && failed !== src
   return (
     <span
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill font-bold select-none',
-        !showImg && (tone === 'brand' ? 'bg-primary-600 text-white' : 'bg-primary-50 text-primary'),
-        className,
-      )}
-      style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)) }}
+      role="img"
+      aria-label={name}
+      {...rest}
+      className={cn(userPhotoVariants({ size, tone }), className)}
     >
-      {showImg ? (
+      {showPhoto ? (
         <img
-          src={url}
-          alt={`Foto de ${name}`}
+          src={src ?? undefined}
+          alt=""
           className="size-full object-cover"
-          onError={() => setFailed(url)}
+          onError={() => setFailed(src ?? null)}
         />
       ) : (
-        <span aria-hidden="true">{initialsFrom(name)}</span>
+        <span aria-hidden>{initialsOf(name)}</span>
       )}
     </span>
   )

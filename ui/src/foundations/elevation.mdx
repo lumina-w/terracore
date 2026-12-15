@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ShadowScale, TokenTable } from './token-blocks'
+
+<Meta title="Foundations/Elevation" />
+
+# Elevation
+
+Elevation separates layers. A shadow says how far an element floats above the
+page; the z-index layers say which one covers which.
+
+## Shadows
+
+Components use the roles `raised`, `overlay` and `modal`. A shadow barely shows
+on a dark page, so in dark mode each role points to a denser shadow with a thin
+ring around the element (`sm-dark`, `lg-dark`, `xl-dark`); the cards below show
+both modes. Under `forced-colors: active` shadows disappear, so an elevated
+element also keeps a border.
+
+<ShadowScale />
+
+<TokenTable prefix="shadow." tier="semantic" />
+
+## Layers
+
+<TokenTable prefix="z." />
+
+- Use a layer through its utility (`z-dropdown`, `z-modal`, `z-toast`), never a
+  raw `z-index`.
+- A toast sits above a dialog and a tooltip above everything.

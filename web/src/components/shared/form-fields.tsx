@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Popover, PopoverOption } from '@terracore/ui/atoms/popover'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
-import { Tooltip } from '@terracore/ui/atoms/info-tip'
-import { SearchField } from '@terracore/ui/molecules/search-field'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Popover, PopoverOption } from '@/components/legacy-ui/atoms/popover'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
+import { Tooltip } from '@/components/legacy-ui/atoms/info-tip'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
 import { cn } from '@/lib/utils'
 
 /** Mobile: inputs are 48px high with a 12px radius. */

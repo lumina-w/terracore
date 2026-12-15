@@ -1,0 +1,55 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as StatusDotStories from './status-dot.stories'
+
+<Meta of={StatusDotStories} />
+
+# StatusDot
+
+**Status:** `experimental`
+
+A small dot next to a record's name that marks a state of the record on this
+device: purple for "pending to sync", orange for "unsaved changes".
+
+## When to use
+
+- Next to a row or card name, for a state that does not need words on every row.
+- Use `Badge` when the state must be read, not only noticed.
+
+## Anatomy
+
+1. **Dot:** 6 or 8 px, in the tone.
+
+## Variants
+
+<Canvas of={StatusDotStories.Pending} />
+<Canvas of={StatusDotStories.Unsaved} />
+<Canvas of={StatusDotStories.Success} />
+<Canvas of={StatusDotStories.Danger} />
+
+### Sizes
+
+<Canvas of={StatusDotStories.Small} />
+<Canvas of={StatusDotStories.Medium} />
+
+## States
+
+It has no interactive state.
+
+## Props
+
+<ArgTypes of={StatusDotStories} />
+
+## Accessibility
+
+- **Screen reader:** with `label` it is an image with that name (and a tooltip through `title`); without it, hidden.
+- **Contrast:** every state tone passes 3:1 on every surface.
+
+## Content
+
+The label says the state in words: "Pendiente de sincronizar".
+
+## Do and don't
+
+| Do                                     | Don't                                 |
+| -------------------------------------- | ------------------------------------- |
+| A `label` when the dot carries meaning | A dot whose meaning only colour tells |

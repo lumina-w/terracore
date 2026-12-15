@@ -1,9 +1,9 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { ModalLayer } from '@/components/molecules/modal-layer'
 import { HistoryNotice } from '@/components/shared/HistoryNotice'
-import { SearchField } from '@terracore/ui/molecules/search-field'
+import { SearchField } from '@/components/legacy-ui/molecules/search-field'
 import { ListPanel, ListPanelHeader } from '@/components/shared/ListPanel'
-import { EmptyState } from '@terracore/ui/molecules/empty-state'
+import { EmptyState } from '@/components/legacy-ui/molecules/empty-state'
 import { DeleteConfirmCard } from '@/components/molecules/delete-confirm-modal'
 import {
   ActionsCell,
@@ -33,7 +33,7 @@ import { ProduccionImportModal } from '@/features/produccion/produccionImport'
 import { PeriodBar } from '@/components/shared/PeriodBar'
 import { PRODUCTION_PERIODS, productionPeriodFromParam } from '@/components/shared/periods'
 import { QTY_DECIMALS } from '@/lib/quantity'
-import { TextAction } from '@terracore/ui/atoms/text-action'
+import { TextAction } from '@/components/legacy-ui/atoms/text-action'
 import { createPortal } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
 import type { BatchStatus, LoteProd, SupplyItem, CategoryGroup } from '@/features/produccion/types'
@@ -50,13 +50,16 @@ import { importLotes, productTypeFromLabel } from '@/features/produccion/producc
 import { productionTypeItem } from '@/components/molecules/type-items'
 import type { ColFilterVal } from '@/components/shared/SortableTh'
 import { productionTypeColor } from '@/components/ui/production-icons'
-import { ChartTooltip } from '@terracore/ui/molecules/chart-tooltip'
+import { ChartTooltip } from '@/components/legacy-ui/molecules/chart-tooltip'
 import { SectionCard } from '@/components/molecules/section-card'
 import { SeriesChart, type SeriesChartPoint } from '@/components/molecules/series-chart'
 import { DonutChart } from '@/components/molecules/donut-chart'
 import { ChartChipGroup, ChartFilterBar } from '@/components/molecules/chart-filter-bar'
-import { BarChartPlaceholder, DonutPlaceholder } from '@terracore/ui/molecules/chart-placeholders'
-import { Badge } from '@terracore/ui/atoms/badge'
+import {
+  BarChartPlaceholder,
+  DonutPlaceholder,
+} from '@/components/legacy-ui/molecules/chart-placeholders'
+import { Badge } from '@/components/legacy-ui/atoms/badge'
 import {
   MonthComparisonTable,
   type MonthComparisonRow,
@@ -106,13 +109,13 @@ import {
 import type { StockLine } from '@/features/produccion/BatchDetailModal'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/lib/db'
-import { Button } from '@terracore/ui/atoms/button'
-import { DeleteButton } from '@terracore/ui/atoms/action-buttons'
-import { Checkbox } from '@terracore/ui/atoms/checkbox'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Chip, ChipGroup } from '@terracore/ui/atoms/chip'
+import { Button } from '@/components/legacy-ui/atoms/button'
+import { DeleteButton } from '@/components/legacy-ui/atoms/action-buttons'
+import { Checkbox } from '@/components/legacy-ui/atoms/checkbox'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Chip, ChipGroup } from '@/components/legacy-ui/atoms/chip'
 import { ProductionTypeIcon } from '@/components/ui/production-type-icon'
-import { PageHeader } from '@terracore/ui/molecules/page-header'
+import { PageHeader } from '@/components/legacy-ui/molecules/page-header'
 import { ModuleActions } from '@/components/molecules/module-actions'
 import { MobileListFilters } from '@/components/molecules/mobile-list-filters'
 import {
@@ -121,8 +124,8 @@ import {
   KpiEmpty,
   type KpiDistributionItem,
 } from '@/components/molecules/kpi-card'
-import { SummaryCards } from '@terracore/ui/molecules/summary-cards'
-import { Segmented, Segment } from '@terracore/ui/molecules/segmented'
+import { SummaryCards } from '@/components/legacy-ui/molecules/summary-cards'
+import { Segmented, Segment } from '@/components/legacy-ui/molecules/segmented'
 import { cn } from '@/lib/utils'
 import { todayInBogota } from '@/lib/dates'
 import { ApiError } from '@/lib/apiError'

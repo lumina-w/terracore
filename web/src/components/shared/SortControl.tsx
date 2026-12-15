@@ -1,6 +1,6 @@
 import { CustomSelect } from '@/components/shared/form-fields'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { IconButton } from '@terracore/ui/atoms/icon-button'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { IconButton } from '@/components/legacy-ui/atoms/icon-button'
 
 /**
  * The "Ordenar" control of a card grid (Usuarios, Sedes), which has no sortable

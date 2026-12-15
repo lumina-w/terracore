@@ -1,17 +1,17 @@
 import React from 'react'
-import { Icon } from '@terracore/ui/atoms/icon'
-import { Tooltip } from '@terracore/ui/atoms/info-tip'
-import { Input } from '@terracore/ui/atoms/input'
-import { Label } from '@terracore/ui/atoms/label'
+import { Icon } from '@/components/legacy-ui/atoms/icon'
+import { Tooltip } from '@/components/legacy-ui/atoms/info-tip'
+import { Input } from '@/components/legacy-ui/atoms/input'
+import { Label } from '@/components/legacy-ui/atoms/label'
 import { cn } from '@/lib/utils'
 import { CustomSelect } from '@/components/shared/form-fields'
 import { type FacilityOption, type facilityFieldState } from '@/lib/facilityField'
-import { FormGrid } from '@terracore/ui/molecules/form-grid'
+import { FormGrid } from '@/components/legacy-ui/molecules/form-grid'
 import {
   controlledFieldIsFilled,
   useReportRequiredField,
   withInvalidControl,
-} from '@terracore/ui/molecules/form-validity'
+} from '@/components/legacy-ui/molecules/form-validity'
 import { ModalShell } from '@/components/molecules/modal-shell'
 import { useActiveFacility } from '@/context/facility-context'
 

@@ -1,0 +1,71 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as IconStories from './icon.stories'
+
+<Meta of={IconStories} />
+
+# Icon
+
+**Status:** `experimental`
+
+Draws an outline icon from [lucide-react](https://lucide.dev) at a size of the
+icon scale and with the stroke token (1.75). The app passed icons by kebab-case
+name and loaded the whole set; here the icon is imported by itself
+(`import { Sprout } from 'lucide-react'`), so a bundle only carries the icons it
+uses.
+
+## When to use
+
+- Inside your own layout, next to text that already says the same thing.
+- Buttons, badges and fields take an icon prop: use that instead of placing an `Icon` by hand.
+- Use `TypeIconChip` when the icon names a type with its colour.
+
+## Anatomy
+
+1. **Glyph:** the lucide icon, in the current text colour.
+
+## Variants
+
+### Sizes
+
+| Size | px  | Use                                  |
+| ---- | --- | ------------------------------------ |
+| `xs` | 12  | Captions, compact text actions       |
+| `sm` | 14  | Small buttons, badges, table actions |
+| `md` | 16  | Default: buttons, fields, menus      |
+| `lg` | 20  | Header and navigation                |
+| `xl` | 24  | Empty states, floating actions       |
+
+<Canvas of={IconStories.ExtraSmall} />
+<Canvas of={IconStories.Small} />
+<Canvas of={IconStories.Medium} />
+<Canvas of={IconStories.Large} />
+<Canvas of={IconStories.ExtraLarge} />
+
+## States
+
+| State       | Story                                   |
+| ----------- | --------------------------------------- |
+| Decorative  | <Canvas of={IconStories.Medium} />      |
+| Informative | <Canvas of={IconStories.Informative} /> |
+
+## Props
+
+<ArgTypes of={IconStories} />
+
+## Accessibility
+
+- **Keyboard:** not focusable.
+- **Screen reader:** hidden by default (`aria-hidden`). With `label` it is an image with that name: use it only when no text nearby says the same.
+- **Forced colours:** the stroke is `currentColor`, so it follows the system text colour.
+- **Common misuses:** an icon as the only content of a control (use `IconButton`).
+
+## Content
+
+A label names the meaning, not the shape: "Cultivo", not "Planta".
+
+## Do and don't
+
+| Do                         | Don't                            |
+| -------------------------- | -------------------------------- |
+| Import each icon by name   | Import the whole icon set        |
+| Pick a size from the scale | Set `width` and `height` by hand |

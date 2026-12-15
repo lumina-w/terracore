@@ -72,5 +72,21 @@ services:
       - api
       - redis
 
+  # Storybook of @terracore/ui at http://ui.terracore.localhost:6019, from the
+  # `dev` stage of ui/Dockerfile (React Design System Standard, section 12).
+  # ui/ is bind-mounted, so an edit shows in the browser at once; the anonymous
+  # volume keeps the image's node_modules instead of the workstation's.
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+      target: dev
+    image: terracore-ui:dev
+    volumes:
+      - ./ui:/app/ui
+      - /app/ui/node_modules
+    ports:
+      - "127.0.0.1:6019:6019"
+
 volumes:
   postgres_data:
