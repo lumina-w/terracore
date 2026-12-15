@@ -60,7 +60,7 @@ From the repository root, after `pnpm install`:
 | Storybook | `pnpm run ui:up`: Compose, `dev` stage of `ui/Dockerfile`, at http://ui.terracore.localhost:6019 with live reload (`pnpm run ui:logs`). `pnpm --filter @terracore/ui run dev` runs it on the workstation instead |
 | Lint, format, types | `pnpm --filter @terracore/ui run lint`, `format:check`, `typecheck` |
 | Tests | `pnpm --filter @terracore/ui run test` |
-| Story, accessibility and visual tests | `test:stories` (every story rendered in Vitest), then, after `storybook:build`, `test:a11y` (axe, WCAG 2.2 AA, both themes) and `test:visual` (baselines in `e2e/__screenshots__`; `test:visual:update` rewrites them). Run them in the `dev` image of `ui/Dockerfile`, which carries Chromium, so the baselines match |
+| Story, accessibility and visual tests | `test:stories` (every story rendered in Vitest), then, after `storybook:build`, `test:a11y` (axe, WCAG 2.2 AA, both themes) and `test:visual` (baselines in `e2e/__screenshots__`, light, dark and, for the components at rest and focused, `forced-colors: active`; `test:visual:update` rewrites them). Run them in the `dev` image of `ui/Dockerfile`, which carries Chromium, so the baselines match |
 | Package contents | `pnpm --filter @terracore/ui run pack:check` |
 | Static Storybook | `pnpm --filter @terracore/ui run storybook:build` |
 | Tokens | `pnpm --filter @terracore/ui run tokens:build` after editing `tokens.tokens.json`; `tokens:check` fails when a generated file is stale (the tests run it too) |

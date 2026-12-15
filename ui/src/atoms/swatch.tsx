@@ -1,8 +1,9 @@
 import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
+import { forcedColorsBorder } from '#ui/lib/styles'
 
-const swatchVariants = cva('inline-block shrink-0', {
+const swatchVariants = cva(['inline-block shrink-0', forcedColorsBorder], {
   variants: {
     shape: { square: 'size-2.5 rounded-mark', dot: 'size-2 rounded-round' },
     tone: {

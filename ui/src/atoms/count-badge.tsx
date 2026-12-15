@@ -1,9 +1,13 @@
 import type { HTMLAttributes, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '#ui/lib/cn'
+import { forcedColorsBorder } from '#ui/lib/styles'
 
 const countBadgeVariants = cva(
-  'inline-flex items-center justify-center rounded-round tabular-nums ring-2 ring-bg',
+  [
+    'inline-flex items-center justify-center rounded-round tabular-nums ring-2 ring-bg',
+    forcedColorsBorder,
+  ],
   {
     variants: {
       tone: {

@@ -67,6 +67,24 @@ function resolve(value, seen = []) {
 
 const dimension = (d) => `${d.value}${d.unit}`
 
+/** The path of the token an alias chain ends at, so its value is written like that token's. */
+function resolvedPath(path, value) {
+  return isAlias(value) ? resolvedPath(aliasPath(value), target(aliasPath(value)).value) : path
+}
+
+// Font sizes are written in px in the source, as designers read them, and reach CSS in
+// rem: text then follows the font size the person set in the browser, not only the zoom
+// (WCAG 1.4.4). Spacing stays in px, so the layout grid does not grow with the text.
+const ROOT_FONT_SIZE = 16
+const REM_GROUPS = ['font.size.']
+const inRem = (path) => path !== undefined && REM_GROUPS.some((g) => path.startsWith(g))
+
+function dimensionCss(d, path) {
+  if (!inRem(path)) return dimension(d)
+  if (d.unit !== 'px') throw new Error(`${path} must be written in px; it is emitted in rem`)
+  return `${d.value / ROOT_FONT_SIZE}rem`
+}
+
 function colorCss(c) {
   if (c.alpha === undefined || c.alpha === 1) return c.hex
   const [r, g, b] = c.components.map((x) => Math.round(x * 255))
@@ -83,11 +101,12 @@ function shadowCss(s, asVar) {
   return Array.isArray(s) ? s.map(one).join(', ') : one(s)
 }
 
-function literal(type, value, asVar = true) {
+function literal(type, value, asVar = true, path = undefined) {
   switch (type) {
     case 'color':
       return colorCss(value)
     case 'dimension':
+      return dimensionCss(value, path)
     case 'duration':
       return dimension(value)
     case 'cubicBezier':
@@ -107,8 +126,8 @@ function literal(type, value, asVar = true) {
 }
 
 // An alias stays a var() reference, so a mode only repoints the semantic tier.
-const cssValue = (type, value) =>
-  isAlias(value) ? `var(${cssVar(aliasPath(value))})` : literal(type, value)
+const cssValue = (type, value, path) =>
+  isAlias(value) ? `var(${cssVar(aliasPath(value))})` : literal(type, value, true, path)
 
 const TYPOGRAPHY_PARTS = {
   fontFamily: 'font-family',
@@ -132,7 +151,7 @@ function declarations(token, mode) {
         `  ${cssVar(token.path)}-${part}: ${cssValue(target(aliasPath(value[key])).type, value[key])};`,
     )
   }
-  return [`  ${cssVar(token.path)}: ${cssValue(token.type, value)};`]
+  return [`  ${cssVar(token.path)}: ${cssValue(token.type, value, token.path)};`]
 }
 
 const all = [...tokens.values()]
@@ -189,7 +208,7 @@ function resolvedCss(token, mode) {
   const value = mode === 'dark' ? token.dark : token.value
   if (value === undefined) return undefined
   if (token.type === 'typography') return undefined
-  return literal(token.type, resolve(value), false)
+  return literal(token.type, resolve(value), false, resolvedPath(token.path, value))
 }
 
 const records = all.map((t) => {
