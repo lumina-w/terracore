@@ -31,7 +31,7 @@ Pending work on this repository. Each item says what is missing and who it depen
 
 ## Product
 
-Product-wide items with no single repository: business decisions, pricing and owner decisions. Internal roadmap: nothing listed here is announced publicly as available (the customer offer is in `commercial`, "Offer"). The documents cited by name (`open-findings`, `commercial`, `product`, `data-model`) live in `lumina-w/luminaw-os-back`, `docs/products/terracore/`.
+Product-wide items with no single repository: business decisions, pricing and owner decisions. Internal roadmap: nothing listed here is announced publicly as available (the customer offer is in `commercial`, "Offer"). The documents cited by name (`open-findings`, `commercial`, `product`, `data-model`) live in `lumina-w/luminaw`, `api/docs/products/terracore/`.
 
 - [ ] **14-day free trial**: document and decide when the temporary 14-day free trial is retired. Commercial decision, no date (owner's decision, 2026-10-03; see `commercial`, "Offer"). Depends on: the owner.
 - [ ] **Open business decisions of the audit**: see "Product decisions" in `open-findings`. Depends on: the owner.
