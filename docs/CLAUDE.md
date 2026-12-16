@@ -5,7 +5,7 @@
 ### Critical
 
 - This repository and its site are public: internal or commercial product
-  documentation goes to `lumina-w/luminaw-os-back`, never here
+  documentation goes to `lumina-w/luminaw`, never here
   ([AGENTS.md, Constraints](AGENTS.md#constraints)).
 - A script or form that calls another origin breaks under the CSP in
   `vercel.json` unless the CSP is updated in the same change.
