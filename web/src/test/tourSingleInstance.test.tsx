@@ -91,7 +91,7 @@ describe('tour look', () => {
     // The welcome shows the TerraCore logo by its greeting.
     expect(
       tooltip.querySelector('.introjs-tooltip-title .tc-tour-icon img')?.getAttribute('src'),
-    ).toBe('/logo.png')
+    ).toBe('/logo-128.webp')
     // Cerrar is ModalCloseButton (tertiary), Siguiente the primary Button, each with its icon.
     const buttons = tooltip.querySelectorAll('.tc-tour-footer button')
     expect(buttons[0].className).toContain('text-accent')

@@ -67,7 +67,7 @@ search.
 | `src/scripts/` | Vanilla JS: search, sidebar state in `localStorage`, table of contents, tour, PWA |
 | `src/styles/` | `tokens.css` (verbatim copy of the design system tokens) and fonts |
 | `src/integrations/` | Astro integrations (offline PWA) |
-| `public/` | Static assets |
+| `public/` | Static assets; the brand icons are copied from `@terracore/ui` by `scripts/copy-brand.mjs` before `dev` and `build` (not in git) |
 | `scripts/` | Maintenance utilities (app tour video recorder) |
 | `e2e/` | Playwright specs |
 | `docs/` | Technical docs of this repository |
