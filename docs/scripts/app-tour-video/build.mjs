@@ -101,7 +101,7 @@ const CARD_CSS = `
 `;
 
 const card = (title, subtitle) => `
-  <div><div class="tile"><img src="/logo.png" alt=""></div>
+  <div><div class="tile"><img src="/logo-128.webp" alt=""></div>
   <div class="brand">TerraCore</div><div class="tag">CAMPO INTELIGENTE</div>
   <h1>${title}</h1><p>${subtitle}</p><div class="bar"></div></div>`;
 

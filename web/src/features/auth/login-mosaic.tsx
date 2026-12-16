@@ -110,7 +110,7 @@ export function LoginMosaic() {
       <div className="absolute top-[30px] left-[30px] z-[4] flex flex-col items-start gap-3">
         <div className="inline-flex items-center gap-3 bg-black/55 border border-white/10 pl-1.5 pr-4 py-1.5 rounded-2xl backdrop-blur-sm text-background">
           <div className="flex size-10 items-center justify-center rounded-xl bg-white">
-            <img src="/logo.png" alt="TerraCore" className="size-[30px]" />
+            <img src="/logo-128.webp" alt="TerraCore" className="size-[30px]" />
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-md font-bold tracking-[-0.01em]">TerraCore</span>

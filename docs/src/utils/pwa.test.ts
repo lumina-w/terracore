@@ -24,6 +24,9 @@ describe('classifyAssetUrl', () => {
     expect(classifyAssetUrl('/search-index.json')).toBe('core');
     expect(classifyAssetUrl('/site.webmanifest')).toBe('core');
     expect(classifyAssetUrl('/icon-512.png')).toBe('core');
+    expect(classifyAssetUrl('/favicon.ico')).toBe('core');
+    expect(classifyAssetUrl('/icon-maskable-512.png')).toBe('core');
+    expect(classifyAssetUrl('/logo-128.webp')).toBe('core');
   });
 
   it('classifies screenshots, videos and documents as media', () => {

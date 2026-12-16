@@ -39,7 +39,7 @@ function ensureIcon(el: Element, className: string, name: string, size: number, 
   span.setAttribute('aria-hidden', 'true')
   if (name === TERRACORE_ICON) {
     span.classList.add('tc-tour-icon--logo')
-    span.innerHTML = '<img src="/logo.png" alt="" />'
+    span.innerHTML = '<img src="/logo-128.webp" alt="" />'
   } else {
     span.innerHTML = iconMarkup(name, size)
   }
