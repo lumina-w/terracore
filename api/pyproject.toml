@@ -2,7 +2,7 @@
 name = "terracore-api"
 version = "0.1.0"
 description = "TerraCore API (Django REST Framework)."
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.15,<3.16"
 # Runtime dependencies, installed in the `deps` stage of Dockerfile. uv.lock
 # pins every direct and transitive version with hashes; the image installs
 # from it with `uv sync --frozen`. Change a dependency here, run
