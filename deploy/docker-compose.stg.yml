@@ -19,7 +19,7 @@ x-back-image: &back-image "ghcr.io/lumina-w/terracore-api@${BACK_IMAGE_TAG_STG:?
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: terracore-stg-db
     env_file: .env.stg
     environment:

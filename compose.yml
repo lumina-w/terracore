@@ -31,7 +31,7 @@ x-dev: &dev
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     env_file: .env.local
     environment:
       POSTGRES_DB: ${DB_NAME}
