@@ -36,6 +36,13 @@ A component composes semantic tokens and nothing else: no primitive token, no ar
 fails on any of them. Layout geometry uses Tailwind's numeric spacing, which is a multiple of the
 grid unit token. A missing value is added to the foundations first.
 
+The brand icons and logo files (favicons, PWA, maskable and Apple icons, `logo-*.webp`,
+`og-image.png`) are generated from one master, `src/brands/terracore/source/logo.png`, into
+`src/brands/terracore/generated/`, exported as `@terracore/ui/brands/terracore/<file>`. web, page
+and docs do not keep their own copies: their `scripts/copy-brand.mjs` calls `copyBrand` from
+`@terracore/ui/brands/copy` before `dev` and `build`, which copies the set into their `public/`
+(gitignored there), so the URLs stay `/favicon.ico`, `/icon-192.png` and so on.
+
 The consumer compiles the sources: there is no build output. Inside the package, files import each
 other through the `#ui/*` subpath imports of `package.json` (ESLint rejects relative imports).
 
@@ -49,6 +56,7 @@ other through the `#ui/*` subpath imports of `package.json` (ESLint rejects rela
 | `src/styles/tokens.css`, `src/styles/theme.css`, `src/tokens/tokens.ts`, `src/tokens/theme-names.ts` | Generated from the source by `pnpm run tokens:build`; never edited by hand |
 | `src/tokens/contrast.ts` | The WCAG contrast pairs the tests check, built from the semantic roles |
 | `src/styles/fonts.css` | The font faces (`@fontsource`), exported as `./fonts.css` |
+| `src/brands/terracore/` | `source/logo.png`, the master logo, and `generated/`, the files `pnpm run brand:build` makes from it (sizes and backgrounds in `scripts/build-brand.mjs`); never edited by hand |
 | `src/foundations/` | The Foundations pages of the Storybook (Colors, Typography, Spacing, Shape, Elevation, Motion, Iconography, Brand) |
 
 ## Commands
@@ -64,3 +72,4 @@ From the repository root, after `pnpm install`:
 | Package contents | `pnpm --filter @terracore/ui run pack:check` |
 | Static Storybook | `pnpm --filter @terracore/ui run storybook:build` |
 | Tokens | `pnpm --filter @terracore/ui run tokens:build` after editing `tokens.tokens.json`; `tokens:check` fails when a generated file is stale (the tests run it too) |
+| Brand assets | `pnpm --filter @terracore/ui run brand:build` after changing the master logo or the `color.bg` token; `brand:check` fails when a generated file is stale (the tests run it too) |

@@ -10,7 +10,7 @@ export function BlockedScreen() {
   return (
     <ModalLayer className="z-[400] overflow-y-auto bg-background/95 backdrop-blur-sm md:p-4">
       <div className="w-full max-w-[420px] bg-white p-6 text-center max-md:min-h-full max-md:max-w-none max-md:px-6 max-md:pt-16 md:rounded-[20px] md:border md:border-border md:p-8 md:shadow-[0_12px_32px_rgba(13,42,31,0.08)]">
-        <img src="/logo.png" alt="TerraCore" className="mx-auto mb-3.5 size-11" />
+        <img src="/logo-128.webp" alt="TerraCore" className="mx-auto mb-3.5 size-11" />
         <Badge tone="error" dot={false} className="mb-3.5">
           <Icon name="credit-card" size={14} />
           Pago pendiente

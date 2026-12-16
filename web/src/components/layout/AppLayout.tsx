@@ -280,7 +280,7 @@ function AppLayoutShell({ children, activeNav, fullHeight = false }: AppLayoutPr
           </div>
           {/* Below `lg` there is no sidebar to carry the brand, so the header shows its logo. */}
           <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-sidebar lg:hidden">
-            <img src="/logo.png" alt="TerraCore" className="size-[26px] object-contain" />
+            <img src="/logo-128.webp" alt="TerraCore" className="size-[26px] object-contain" />
           </span>
           <div className="flex items-center gap-1">
             <HeaderCompanyName name={me?.farm_name} className="mr-2" />

@@ -14,7 +14,7 @@ minimumReleaseAge: 1440
 allowBuilds:
   lefthook: false
   # esbuild's postinstall verifies its platform binary; sharp's installs the
-  # native binary web/scripts/generate-icons.mjs uses.
+  # native binary ui/scripts/build-brand.mjs uses.
   esbuild: true
   sharp: true
   '@parcel/watcher': true

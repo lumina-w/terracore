@@ -58,7 +58,7 @@ export function SidebarNav({
         {/* Brand */}
         <div className="h-16 flex items-center gap-3 px-[18px] shrink-0">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-white">
-            <img src="/logo.png" alt="TerraCore" className="size-[30px] object-contain" />
+            <img src="/logo-128.webp" alt="TerraCore" className="size-[30px] object-contain" />
           </div>
           <div className={cn('min-w-0 flex flex-col gap-[3px]', !expanded && 'hidden')}>
             <p className="text-[15px] font-bold tracking-[-0.01em] text-white leading-none">
