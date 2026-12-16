@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SpaceScale, TokenTable } from './token-blocks'
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Space follows a grid whose step is `space.unit`. Components use the
+**semantic** spacing, named by where it goes, so the density of the whole
+interface changes in one place.
+
+## When to use which
+
+- `inset-control` inside buttons and fields, `inset-card` inside cards and
+  dialogs.
+- `gap-inline` between an icon and its label or between chips, `gap-stack`
+  between stacked fields, `gap-section` between page sections.
+- `control-sm`, `control-md`, `control-lg` and `control-xl` are the heights of
+  controls; `control-icon` is the side of a default icon button.
+- `unit` is the grid step: Tailwind's numeric spacing (`p-3`, `gap-2`) is a
+  multiple of it, so layout geometry stays on the grid.
+- Do not add space with an empty element: use a gap.
+
+## Tokens
+
+### Roles
+
+<SpaceScale tier="semantic" omit="space.icon-" />
+
+The icon sizes (`space.icon-*`) are on the Iconography page.
+
+### Scale
+
+The scale the roles point to. Reference only. Most steps are whole multiples
+of the unit; three exist for one role each and are named after their multiple:
+`3-5` for the small icon, `9` for the icon button and `13` for the floating
+action button.
+
+<SpaceScale tier="primitive" />
+
+### Breakpoints
+
+Layouts change at these widths, mobile first: a style without a prefix is for
+phones, and `md:`, `lg:` or `xl:` add to it from that width up.
+
+<TokenTable prefix="breakpoint." />
+
+## Modes and preferences
+
+Spacing is the same in light and dark mode, under reduced motion and under
+forced colours. It stays in pixels when the reader raises the browser font
+size, so the grid holds while text grows (see Typography).
+
+## Accessibility
+
+- **2.5.8 Target Size (Minimum):** every control is at least `control-sm`
+  tall and an icon button is `control-icon` square, both above the minimum
+  target. Checked by axe's `target-size` rule on every story in `test:a11y`.
+- **1.4.10 Reflow:** layouts are mobile first, so the narrowest layout is the
+  one without a breakpoint prefix and content reflows without horizontal
+  scrolling. No automated test checks it in the library yet; the screens that
+  compose these components live in `web/`.
+
+## In code
+
+- CSS custom property: `var(--terracore-space-gap-stack)`.
+- Tailwind utility: the role after the property, `gap-gap-stack`,
+  `p-inset-card`, `h-control-md`, `size-control-icon`.
+- Atoms: `Button`, `IconButton` and `Input` take their height from the
+  `control-*` roles through their `size` prop.
+
+## Do and don't
+
+| Do                                          | Don't                                       |
+| ------------------------------------------- | ------------------------------------------- |
+| Space siblings with a `gap-*` role          | Add an empty element to make space          |
+| Size controls with the `control-*` roles    | Give a control a height of its own          |
+| Use a numeric step only for layout geometry | Use a value of the scale inside a component |
+| Ask for a new role when one is missing      | Write a length by hand in one component     |

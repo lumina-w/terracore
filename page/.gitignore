@@ -1,0 +1,50 @@
+# Build output
+dist/
+.output/
+.vercel/
+
+# Generated types
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Lighthouse CI / reports
+.lighthouseci/
+*.report.html
+*.report.json
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Brand icons, copied from @terracore/ui by scripts/copy-brand.mjs before dev and build.
+/public/apple-touch-icon.png
+/public/favicon*
+/public/icon-*.png
+/public/logo-*
+/public/og-image.png

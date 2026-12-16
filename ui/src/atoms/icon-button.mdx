@@ -1,0 +1,74 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as IconButtonStories from './icon-button.stories'
+
+<Meta of={IconButtonStories} />
+
+# IconButton
+
+**Status:** `experimental`
+
+An action shown as an icon alone: the bell of notifications, the pencil of a
+row, the menu of more actions. Its name for screen readers is the required
+`label`, so an icon-only control can never ship without one.
+
+## When to use
+
+- Repeated row and card actions where text would crowd the layout.
+- Header actions with a universally read icon (notifications, menu).
+- Use `Button` when the action is the main one of the view or the icon is not obvious.
+- Do not use it to close a modal: modals close with "Cerrar" in the footer.
+
+## Anatomy
+
+1. **Container:** square, 32, 36 or 40 px.
+2. **Icon:** 14, 16 or 20 px, decorative.
+3. **Counter (optional):** a `CountBadge` passed as a child, in a corner.
+
+## Variants
+
+<Canvas of={IconButtonStories.Ghost} />
+<Canvas of={IconButtonStories.Subtle} />
+<Canvas of={IconButtonStories.Outline} />
+<Canvas of={IconButtonStories.Accent} />
+<Canvas of={IconButtonStories.Danger} />
+<Canvas of={IconButtonStories.Inverse} />
+
+### Sizes
+
+<Canvas of={IconButtonStories.Small} />
+<Canvas of={IconButtonStories.Medium} />
+<Canvas of={IconButtonStories.Large} />
+<Canvas of={IconButtonStories.WithCount} />
+
+## States
+
+| State    | Story                                       |
+| -------- | ------------------------------------------- |
+| Default  | <Canvas of={IconButtonStories.Ghost} />     |
+| Disabled | <Canvas of={IconButtonStories.Disabled} />  |
+| Pressed  | <Canvas of={IconButtonStories.Activates} /> |
+
+## Props
+
+<ArgTypes of={IconButtonStories} />
+
+## Accessibility
+
+- **Keyboard:** `Enter` and `Space` activate it.
+- **Focus:** the focus ring draws outside the square.
+- **Screen reader:** announces `label` and "button". With a counter, put the number in the label ("Notificaciones, 3 sin leer"): the badge itself is hidden.
+- **Pattern:** [WAI-ARIA Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+- **Common misuses:** a vague label ("Icono"), or a label that repeats the icon's shape ("Lápiz") instead of the action ("Editar").
+
+## Content
+
+The label is the action, a verb in sentence case: "Editar", "Eliminar",
+"Más acciones".
+
+## Do and don't
+
+| Do                         | Don't                            |
+| -------------------------- | -------------------------------- |
+| `label="Editar"`           | `label="Lápiz"`                  |
+| Put the count in the label | Rely on the badge to announce it |
+| `danger` for a row delete  | Red by `className`               |

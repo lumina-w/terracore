@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { MotionScale } from './token-blocks'
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion confirms an action or shows where something came from; it never
+decorates.
+
+## When to use which
+
+- `fast` for hover and press feedback, `base` for a popover or an expanding
+  row, `slow` for dialogs and sheets.
+- `enter` for elements appearing, `exit` for elements leaving, `standard` for
+  the rest.
+- Two animations are loops, not transitions, and use Tailwind's own keyframes
+  instead of the duration tokens: the `Spinner` turns with `animate-spin` and
+  the `Skeleton` pulses with `motion-safe:animate-pulse`.
+
+## Tokens
+
+Hover or focus the track to play each token.
+
+<MotionScale />
+
+## Modes and preferences
+
+- **Dark mode** and **forced colours** do not change motion.
+- **Reduced motion** (`prefers-reduced-motion: reduce`): the `fast`, `base`
+  and `slow` durations become zero, so non-essential movement is removed, not
+  slowed. A component that animates reads these tokens and needs nothing else.
+  The `Skeleton` stays still. The `Spinner` keeps turning: it is the only sign
+  that work is in progress, and it rotates in place without moving across the
+  screen.
+
+## Accessibility
+
+- **2.2.2 Pause, Stop, Hide:** nothing moves on its own except the two loops,
+  and both only last while content is loading: they stop when it arrives. No
+  automated test checks it.
+- **2.3.1 Three Flashes or Below Threshold:** no token or atom flashes; the
+  `Skeleton` pulses slowly in opacity and never flashes. No automated test
+  checks it.
+- **2.3.3 Animation from Interactions:** every transition triggered by an
+  interaction reads the duration tokens, which are zero under reduced motion.
+  The reduced-motion block is generated from the token source
+  (`scripts/build-tokens.mjs`), so `tokens:check` fails if it drifts; no test
+  yet renders a component with reduced motion emulated.
+
+## In code
+
+- CSS custom property: `var(--terracore-motion-duration-fast)`,
+  `var(--terracore-motion-easing-standard)`.
+- Tailwind utility: `duration-fast` (or `base`, `slow`) and `ease-standard`
+  (or `enter`, `exit`). A bare `transition` already uses `fast` and
+  `standard`: the theme sets them as Tailwind's defaults.
+- Atoms: `interactiveMotion` in `src/lib/styles.ts` is the transition every
+  interactive atom shares; `Spinner` and `Skeleton` carry the two loops.
+
+## Do and don't
+
+| Do                                            | Don't                                       |
+| --------------------------------------------- | ------------------------------------------- |
+| Animate to confirm an action or show a source | Animate to decorate                         |
+| Use the duration and easing tokens            | Write a duration or a curve by hand         |
+| Let reduced motion remove the movement        | Slow a movement down instead of removing it |
+| Stop a loop when the content arrives          | Leave a loop running after the work is done |

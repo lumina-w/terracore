@@ -1,12 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>lumina-w/engineering-standards//configs/renovate/default.json#v1.15.8"],
-  "pip-compile": {
-    "managerFilePatterns": ["/(^|/)backend/requirements/(base|dev)\\.txt$/"]
-  },
+  "extends": ["github>lumina-w/engineering-standards//configs/renovate/default.json#v3.1.5"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Python base image digest. Its tag comes from the PYTHON_VERSION build argument (api/.python-version), which Renovate cannot read here, so the tag below must follow api/.python-version; the image build fails when they differ",
+      "managerFilePatterns": ["/^api/Dockerfile$/"],
+      "matchStrings": ["FROM python:\\$\\{PYTHON_VERSION\\}-slim@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "depNameTemplate": "python",
+      "currentValueTemplate": "3.14-slim",
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
-      "description": "django-celery-beat 2.9.0 requires Django<6.1, so a 6.1 bump makes requirements/base.txt unresolvable and breaks every CD run. Drop once a django-celery-beat release supports Django 6.1",
+      "description": "django-celery-beat 2.9.0 requires Django<6.1, so a 6.1 bump makes api/uv.lock unresolvable and breaks every CD run. Drop once a django-celery-beat release supports Django 6.1",
       "matchDatasources": ["pypi"],
       "matchPackageNames": ["django", "Django"],
       "allowedVersions": "<6.1"

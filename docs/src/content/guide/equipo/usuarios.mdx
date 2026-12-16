@@ -1,0 +1,249 @@
+---
+title: 'Usuarios e invitaciones'
+summary: 'Invita a tu equipo, cambia roles, desactiva o elimina usuarios y conoce el límite de personas de tu plan.'
+icon: 'user-round-plus'
+---
+
+La pantalla **Usuarios** es donde armas tu equipo de trabajo: el dueño, el administrador de la finca, el mayordomo, la persona que ordeña o la que lleva el inventario. Cada persona entra con su propio correo y su propia contraseña, y lo que puede hacer depende de su rol. Solo el rol **Administrador** puede abrir esta pantalla. Si un Operario o un Colaborador intenta entrar, la app lo devuelve al **Panel Central** con el aviso "Esta sección es solo para administradores."
+
+Tener un usuario por persona te da algo valioso: cuando alguien registra un lote o una vacuna, queda guardado quién fue. Por eso no recomendamos compartir una misma cuenta entre varias personas.
+
+## Qué ves en la pantalla
+
+En el menú, grupo **Gestión**, toca **Usuarios** (en el celular, abre **Más**). La pantalla se titula **Equipo y accesos**, con la frase "Invita a las personas que trabajan contigo, asigna su rol y cargo, y activa o desactiva su acceso. El rol define qué módulos puede ver y modificar cada una." Arriba a la derecha están **Limpiar filtros**, **Mi perfil** e **Invitar usuario** (en el celular, **Invitar** es un botón flotante abajo a la derecha).
+
+<Shot
+  title="Pantalla Usuarios"
+  src="/capturas/usuarios-lista.webp"
+  hint="Pantalla Equipo y accesos del administrador con las tarjetas Equipo, Acceso a la app y Cupo del plan, los botones Mi perfil e Invitar usuario, el buscador, los chips de rol, los filtros y al menos 3 tarjetas de usuario."
+/>
+
+Debajo encuentras:
+
+- **Tarjetas de resumen:** **Equipo** (total de miembros, o `N de M` cuando tu plan tiene tope, cuántos están activos e inactivos, y cuántos hay por rol y cupos disponibles al desplegar), **Acceso a la app** (cuántos están **Activos** y cuántos **Inactivos**; si tienes cambios hechos sin conexión, una nota al pie indica cuántos están sin enviar al servidor) y **Cupo del plan** (cuando tu cuenta tiene límite de usuarios, muestra cuántos cupos quedan disponibles del tope de tu plan y cuántos están usados, o "cupo lleno"). En el celular se resumen en tres recuadros: **Usuarios**, **Activos** y **Cupos libres** (o **Inactivos** cuando tu plan no tiene tope).
+- **Roles del equipo:** un bloque que resume qué puede hacer cada rol habilitado en tu plan (**Administrador**, **Operario** y, desde Profesional, **Colaborador**).
+- **Buscador** "Buscar por nombre, correo, rol…": busca por ID, nombre, rol, correo y teléfono. Si en el selector del encabezado tienes elegida una sede específica, la lista muestra a los administradores, a quienes tienen acceso a todas las sedes y a quienes tienen permiso en esa sede.
+- **Chips** **Todos**, **Administrador**, **Operario** y **Colaborador** (según los roles habilitados en tu cuenta), con su número.
+- **Filtros** por ID, Nombre, Cargo, Correo, Teléfono, Rol, Estado, Fecha de ingreso y Último acceso, y **Ordenar** por cualquiera de esos datos, en orden ascendente o descendente.
+- **Una tarjeta por persona**, con su foto o iniciales, su nombre (la tuya dice **Tú**, y si tiene cambios sin conexión muestra el indicador de pendiente), su cargo (o "Sin cargo"), las etiquetas de rol y estado (**Activo** o **Inactivo**), el correo, el teléfono, el ID, **Ingreso** y el último acceso. Los administradores se destacan con otro color y las personas inactivas se ven atenuadas. En Operarios y Colaboradores aparece el menú **Acciones** (tres puntos); en tu tarjeta ves el lápiz **Editar mi perfil** y en la de otro administrador ves la llave **Restablecer contraseña**.
+- Al final, "N usuarios en total" o "Mostrando N de M usuarios" si filtraste.
+
+El **Último acceso** te dice cuándo entró la persona por última vez, con la fecha y la hora y, entre paréntesis, hace cuánto fue (por ejemplo, "hace 5 min" o "hace 3 d"). Se actualiza cada vez que la persona inicia sesión y, mientras usa la app, a lo sumo cada 15 minutos. Mientras alguien no haya aceptado su invitación y creado su contraseña, verás **Sin accesos**. La persona invitada aparece como **Activo** desde el primer momento, así que **Sin accesos** es tu señal de que aún no ha entrado.
+
+## Cuántos usuarios puedes tener
+
+Tu suscripción define el número máximo de usuarios en total. Para saber si te queda cupo, mira la tarjeta **Cupo del plan** (cuando tu cuenta tiene límite). Esto es lo que cuenta:
+
+| Situación                                       | ¿Ocupa un cupo?                                                 |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| Tú, como administrador de la cuenta             | <Badge tone="success">Sí</Badge>                                |
+| Un usuario activo                               | <Badge tone="success">Sí</Badge>                                |
+| Un usuario desactivado                          | <Badge tone="success">Sí</Badge>                                |
+| Una invitación que la persona todavía no aceptó | <Badge tone="success">Sí</Badge>                                |
+| Un usuario eliminado                            | <Badge tone="neutral" dot={false}>No, se libera el cupo</Badge> |
+
+No hay un tope por rol: puedes repartir el cupo entre administradores, operarios y colaboradores como quieras, siempre que el total no pase el tope de usuarios de tu plan. Si necesitas liberar un cupo, la forma de hacerlo es eliminar a un usuario (desactivarlo no libera el cupo).
+
+### Qué pasa cuando llegas al límite
+
+El botón **Invitar usuario** no se apaga cuando completas tu cupo. Si llegas al tope de usuarios permitido, al tocarlo la app abre, en lugar del formulario, la ventana **Límite de usuarios alcanzado**, con tu uso actual y qué plan sigue. Mientras **Profesional** está en preventa, te invita a unirte a la lista de espera con los botones **Cerrar** y **Unirme a la lista de espera** (o **Ver planes** cuando hay un plan disponible para contratar).
+
+<Shot
+  title="Aviso de límite de usuarios"
+  src="/capturas/usuarios-limite.webp"
+  hint="Ventana 'Límite de usuarios alcanzado' con su mensaje, la tarjeta del plan siguiente y los botones Ver planes y Cerrar."
+/>
+
+## Invitar a una persona
+
+Invitar es el único camino para sumar gente: nadie crea su cuenta por su cuenta dentro de tu finca. Tú escribes sus datos, TerraCore le manda un correo y la persona crea su propia contraseña. Tú nunca ves ni defines la contraseña de otro.
+
+<Steps title="Invitar a un usuario" subtitle="Toma 2 minutos">
+<Step title="Abre Usuarios">
+
+En el menú, dentro del grupo **Gestión**, toca **Usuarios**. En el celular, abre **Más** y elige **Usuarios**.
+
+</Step>
+<Step title="Toca Invitar usuario">
+
+Se abre el formulario **Invitar nuevo usuario**. Si ya llegaste al tope de usuarios de tu plan, verás en su lugar el aviso de límite.
+
+</Step>
+<Step title="Completa los datos">
+
+Llena el nombre, el cargo, el correo, el teléfono y el documento de identidad, elige el rol y el estado y, si quieres, agrega notas. El subtítulo del formulario te recuerda qué va a pasar: "Recibirá un enlace para crear su contraseña."
+
+</Step>
+<Step title="Toca Enviar invitación">
+
+El botón se activa solo cuando el formulario está completo y correcto. Al enviarlo se abre la ventana "Invitación enviada a" con el correo: "Enviamos a (correo) un enlace para crear su contraseña." y la nota "El enlace vence en 7 días." Ciérrala con **Entendido**. También ves el aviso "Invitación enviada a" con el nombre de la persona.
+
+</Step>
+</Steps>
+
+<Fields title="Formulario de invitación" subtitle="Lo que pide la ventana Invitar nuevo usuario">
+  <Field name="Nombre completo" tag="Obligatorio">
+    El nombre de la persona como quieres verlo en las listas y en las notificaciones. Ejemplo:
+    Carlos Mejía. Mínimo 2 caracteres. Admite letras (con tildes y eñes), espacios, apóstrofes,
+    guiones y puntos; los números y símbolos no se pueden escribir.
+  </Field>
+  <Field name="Cargo en la finca" tag="Obligatorio">
+    El oficio de la persona. Ejemplo: Veterinario, Mayordomo, Ordeñador.
+  </Field>
+  <Field name="Correo electrónico" tag="Obligatorio">
+    La dirección donde la persona recibirá el enlace y con la que entrará siempre. Ejemplo:
+    carlos.mejia@correo.com. Si está mal escrito ves "Correo inválido." Cada correo solo puede estar
+    en una cuenta de TerraCore: si ya existe, la app responde "Ya existe un usuario con este
+    correo."
+  </Field>
+  <Field name="Teléfono" tag="Obligatorio">
+    Elige el país y escribe el número con su indicativo. Ejemplo: +57 3001234567. En Colombia lleva
+    entre 8 y 10 dígitos.
+  </Field>
+  <Field name="Documento de identidad" tag="Obligatorio">
+    Eliges el tipo (**Cédula de ciudadanía**, **Cédula de extranjería**, **Pasaporte**, **Permiso
+    por Protección Temporal (PPT)**, **Permiso Especial de Permanencia (PEP)** o **Documento de
+    identificación extranjero**) y escribes el número al lado.
+  </Field>
+  <Field name="Rol" tag="Obligatorio">
+    Define qué puede hacer. Opciones: **Administrador** ("Acceso total a la plataforma y gestión de
+    usuarios."), **Operario** ("Registra animales, producción, salud e insumos en campo.") y
+    **Colaborador** ("Solo puede consultar información, sin modificar datos."), según los roles
+    disponibles en tu cuenta. Viene marcado **Operario**. Revisa [Roles y
+    permisos](/equipo/roles-permisos/) antes de elegir.
+  </Field>
+  <Field name="Estado" tag="Obligatorio">
+    **Activo** o **Inactivo** (viene **Activo**). Si eliges **Inactivo**, la cuenta se crea pero la
+    persona no podrá iniciar sesión hasta que un Administrador la active.
+  </Field>
+  <Field name="ID" tag="Automático">
+    Un código tipo USR-002 que TerraCore asigna solo. En el formulario se muestra como referencia y
+    no se puede cambiar.
+  </Field>
+  <Field name="Fecha de ingreso" tag="Automático">
+    Muestra la fecha de hoy en formato largo como referencia y no se puede cambiar. Ejemplo: 3 de
+    octubre de 2026.
+  </Field>
+  <Field name="Último acceso" tag="Automático">
+    Aparece como "-" hasta que la persona acepte su invitación e ingrese por primera vez.
+  </Field>
+  <Field name="Notas (opcional)" tag="Opcional">
+    Notas internas del usuario, de hasta 500 caracteres.
+  </Field>
+</Fields>
+
+Algunos consejos para llenar el formulario:
+
+- Escribe el correo con cuidado. Si te equivocas, la invitación llega a otra persona o no llega a nadie.
+- El **Cargo** es el nombre del oficio en tu finca (Mayordomo, Veterinario, Ordeñador). Aparece en la tabla y en los selectores donde eliges un responsable. Para aparecer como responsable de una vacuna, el cargo debe ser exactamente Veterinario (ver [Salud Animal](/finca/salud-animal/#si-como-administrador-quieres-poder-registrar-vacunas-cuéntanos)).
+
+<Shot
+  title="Formulario Invitar usuario"
+  src="/capturas/usuarios-invitar.webp"
+  hint="Ventana Invitar nuevo usuario con los campos Nombre completo, Cargo en la finca, Correo electrónico, Teléfono, Fecha de ingreso, Rol, ID y Último acceso, y el botón Enviar invitación."
+/>
+
+### Qué pasa con la invitación
+
+La persona recibe un correo con el asunto **Te invitaron a TerraCore** y un enlace, válido por 7 días, para crear su contraseña. Cómo lo usa paso a paso, qué ve después de entrar y qué hacer si el enlace falla está en [Aceptar una invitación](/flujos/aceptar-invitacion/).
+
+### Si el correo no sale
+
+La invitación se crea y se envía como una sola acción. Si el correo no alcanza a salir, no se crea el usuario y no se gasta ningún cupo. El formulario **Invitar nuevo usuario** se queda abierto, con tus datos, y muestra el mensaje "No pudimos enviar el correo de invitación, así que no creamos el usuario. Revisa que el correo sea correcto e inténtalo de nuevo." Revisa que el correo esté bien escrito y toca **Enviar invitación** otra vez. Si el mensaje se repite aunque el correo sea correcto, escríbenos por WhatsApp para que lo revisemos.
+
+## Reenviar una invitación o restablecer una contraseña
+
+En el menú **Acciones** (los tres puntos) de la tarjeta de cada usuario está **Restablecer contraseña**. En la tarjeta de otro administrador aparece directamente como un ícono de llave. Sirve para dos casos:
+
+- La persona nunca recibió o perdió el correo de invitación, o su enlace venció.
+- Alguien olvidó su contraseña y quieres ayudarle.
+
+Al tocarlo, TerraCore envía a esa persona el mismo correo ("Te invitaron a TerraCore") con un enlace nuevo, válido por 7 días, y te muestra el aviso "Enlace enviado a" con el correo. Esto no cambia la contraseña actual de la persona ni la saca de su sesión: solo le da la opción de crear una contraseña nueva cuando use el enlace. Cuando lo use y guarde su contraseña nueva, su sesión se cierra en todos sus dispositivos y entra de nuevo con ella. Si el correo no sale, la app te avisa "No pudimos enviar el correo a" seguido de la dirección, y puedes intentarlo de nuevo. Con tu propia cuenta no se puede: para cambiar tu contraseña usa tu [perfil](/equipo/perfil/).
+
+## Editar a un usuario
+
+En el menú **Acciones** de la tarjeta tienes **Editar usuario**, **Cambiar rol**, **Restablecer contraseña**, **Accesos por sede**, **Desactivar** (o **Activar**) y **Eliminar usuario**. En el celular, ese menú se abre como una hoja desde abajo.
+
+Usa **Editar usuario** cuando cambió un dato: el cargo, el teléfono, el correo, el documento o las notas. La ventana "Editar (nombre)" dice "Modifica los datos del usuario." y muestra arriba un resumen con su foto o iniciales, nombre, rol, cargo y correo. Puedes modificar nombre, cargo en la finca, correo, teléfono, documento de identidad (tipo y número), rol, estado (**Activo** o **Inactivo**) y **Notas** (opcional, hasta 500 caracteres). El nombre, el correo, el rol y el estado son obligatorios; el cargo, el teléfono y el documento de identidad solo quedan obligatorios si ya tenían valor o si empiezas a editarlos. Los campos **ID**, **Fecha de ingreso** y **Último acceso** solo se leen. El botón **Guardar cambios** se activa cuando cambias algo y todo está correcto. Al guardar verás "Usuario (nombre) actualizado".
+
+Si cambias el correo de alguien, la persona seguirá entrando con el correo nuevo. TerraCore no le envía un mensaje de aviso, así que conviene que se lo comentes tú.
+
+## Cambiar el rol de alguien
+
+Úsalo cuando una persona asume más o menos responsabilidad. Se hace con **Cambiar rol** en el menú **Acciones**: se abre la ventana "Cambiar rol de (nombre)" con el rol actual, la lista **Nuevo rol** y el botón **Asignar nuevo rol**. Al confirmar verás un aviso como "Rol de Carlos cambiado a Administrador".
+
+- Si la persona tenía la app abierta, pídele que cierre sesión y vuelva a entrar para que el menú y los botones se ajusten al rol nuevo.
+- Piensa bien antes de dar el rol Administrador: desde la pantalla Usuarios no podrás editar, degradar, desactivar ni eliminar a otro administrador. Sobre otro administrador solo puedes usar **Restablecer contraseña** ("No puedes modificar ni eliminar a otro administrador.").
+
+## Desactivar y reactivar
+
+Desactivar sirve cuando alguien se va de la finca o sale por un tiempo y quieres que deje de entrar sin perder nada de lo que registró.
+
+1. En el menú **Acciones**, elige **Desactivar**.
+2. Se abre la ventana **Desactivar usuario**: "¿Seguro que quieres desactivar a (nombre)?" y, bajo "¿Qué significa desactivar un usuario?": "No podrá iniciar sesión ni acceder a TerraCore.", "Sus datos e historial se conservan en el sistema." y "Puedes reactivarlo en cualquier momento."
+3. Confirma con **Desactivar**. Verás "Usuario (nombre) desactivado", la tarjeta queda atenuada y el estado cambia a **Inactivo**.
+
+Para volver a darle acceso, toca **Activar** en el mismo menú. No pide confirmación y muestra "Usuario (nombre) reactivado". Recuerda que un usuario desactivado sigue ocupando un cupo de tu plan.
+
+## Eliminar a un usuario
+
+Eliminar es definitivo. Úsalo solo cuando estés seguro, por ejemplo si cargaste un correo equivocado o necesitas liberar un cupo.
+
+1. En el menú **Acciones**, elige **Eliminar usuario**.
+2. Se abre **Eliminar usuario** con el texto "Esta acción no se puede deshacer.", la pregunta "¿Seguro que quieres eliminar a (nombre) (correo) del sistema? Perderá acceso inmediatamente." y el consejo "Úsalo solo si lo invitaste por error o ya no trabaja contigo. Si solo quieres quitarle el acceso, desactívalo: así no pierdes nada."
+3. Confirma con **Eliminar**. Verás "Usuario (nombre) eliminado" y el cupo se libera.
+
+### Qué pasa con lo que esa persona había registrado
+
+La ventana lo explica en "Qué se elimina y qué se conserva": se eliminan su cuenta y sus relaciones con los módulos: accesos a sedes, notificaciones y solicitudes de exportación. Los registros donde figura (vacunas, lotes, compras, pérdidas y movimientos de insumos) **no se borran**, pero quedan sin responsable. Si lo que quieres es conservar el nombre en el historial, desactiva en lugar de eliminar.
+
+Si más adelante quieres volver a invitar a esa misma persona con el mismo correo, puedes hacerlo, porque el correo queda libre.
+
+## Protecciones para que no te quedes sin acceso
+
+- No puedes cambiar tu propio rol ni tu propio estado ("No puedes modificar tu propio rol ni estado."). En tu tarjeta solo aparece un lápiz, **Editar mi perfil**, que abre tu perfil.
+- No puedes eliminarte a ti mismo ("No puedes eliminar tu propia cuenta.").
+- Para tu propia contraseña, usa tu perfil, no **Restablecer contraseña**.
+
+Gracias a esto, no puedes quedarte sin acceso por error.
+
+## Cómo se relacionan usuarios y sedes
+
+Cada usuario se relaciona con tus sedes a través de los **Accesos por sede**, y cada registro (animales, cultivos, lotes, insumos) pertenece a una sede. En el primer ingreso, la app te pide crear tu sede y, de forma opcional, agregar a tu equipo; sin sede no se pueden crear registros (mira [Tu primer ingreso](/empezar/crear-cuenta/#tu-primer-ingreso) y [Sedes](/equipo/sedes/#tu-sede-es-obligatoria)).
+
+- **Administrador:** siempre ve todas las sedes, aunque le asignes accesos, y también las que crees después.
+- **Operario o Colaborador al que nunca le asignaste accesos:** ve todo lo de la finca.
+- **Operario o Colaborador con accesos asignados:** ve solo los registros de las sedes a las que tiene acceso.
+- **Operario o Colaborador al que le quitaste todos sus accesos:** no ve registros hasta que le des acceso a una sede.
+
+Ejemplo: invitas a Carlos como Operario y quieres que trabaje solo en **Finca Santa Rosa**. Primero lo invitas desde esta pantalla. Después, en el menú **Acciones** de Carlos, usas **Accesos por sede**: se abre la ventana "Accesos de Carlos Mejía" ("Elige su rol y a qué sedes entra."), con su **Rol** y un interruptor por cada sede. Enciende **Finca Santa Rosa** y toca **Guardar cambios** ("Accesos de Carlos Mejía actualizados"). Si eliges el rol Administrador, la ventana te recuerda "Un administrador entra a todas las sedes, también a las nuevas." Carlos sigue siendo Operario, pero solo ve lo de Finca Santa Rosa.
+
+El detalle completo, con el paso a paso, la regla de qué pasa al quitar el último acceso y un ejemplo, está en [Sedes](/equipo/sedes/#cómo-se-relacionan-usuarios-y-sedes). Si eliminas a un usuario, sus accesos por sede desaparecen con él.
+
+## Quién puede hacer qué
+
+| Acción                                                           | Administrador                    | Operario                                     | Colaborador                                  |
+| ---------------------------------------------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| Abrir la pantalla Usuarios                                       | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Invitar, editar, cambiar rol, desactivar, activar, eliminar      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Restablecer la contraseña de otra persona                        | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Ver el nombre y cargo de sus compañeros al elegir un responsable | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="neutral" dot={false}>No</Badge> |
+
+El Operario ve una lista reducida de compañeros (nombre, cargo y rol) solo para poder elegirlos como responsables en otros módulos. El Colaborador no registra nada, así que no elige responsables.
+
+## Sin conexión
+
+Puedes invitar, editar, eliminar y reenviar accesos aunque no tengas internet. TerraCore guarda la acción y la envía cuando vuelva la señal:
+
+- Al invitar sin conexión aparece la ventana "Invitación guardada para" con el correo y la nota "Aparece como pendiente en la lista hasta que se sincronice." La tarjeta queda marcada como pendiente y una nota en **Acceso a la app** indica cuántos cambios están sin enviar al servidor. El correo sale cuando vuelve la conexión.
+- El tope de usuarios de tu plan se revisa con lo que la app tiene guardado. Si al sincronizar el servidor encuentra que ya no hay cupo o que el correo ya existe, rechaza la invitación y la deja en el panel **Cambios rechazados** (ver [Trabajar sin conexión](/datos/sin-conexion/)).
+
+## Si tu cuenta está en solo lectura
+
+Cuando la prueba gratuita terminó sin tarjeta, o un cobro falló, tu cuenta pasa a solo lectura. Puedes ver la lista de usuarios, pero al tocar **Invitar usuario**, **Editar usuario**, **Cambiar rol**, **Accesos por sede**, **Desactivar** o **Eliminar usuario** aparece una ventana (**Plan requerido** o **Acceso de solo lectura**) en lugar del formulario. Revisa [Estado de tu cuenta](/suscripcion/estado-cuenta/) para saber cómo reactivarla.
+
+<Notice tone="info">
+  Cada vez que invitas, editas o eliminas a un usuario, los **Administradores** y **Operarios**
+  activos reciben una nota en la **Actividad**, con el nombre y el correo de la persona. Tenlo en
+  cuenta si cargas correos personales.
+</Notice>

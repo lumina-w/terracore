@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+
+/** Astro port of TerraCore App's icon-only button. */
+interface Props {
+  icon: string;
+  label: string;
+  variant?: 'subtle' | 'ghost' | 'outline' | 'inverse';
+  size?: 'sm' | 'md' | 'lg';
+  iconSize?: number;
+  href?: string;
+  disabled?: boolean;
+  class?: string;
+}
+const {
+  icon,
+  label,
+  variant = 'subtle',
+  size = 'md',
+  iconSize,
+  href,
+  disabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+const iconSizes = { sm: 14, md: 16, lg: 16 };
+const external = href && /^https?:/.test(href);
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  disabled={href ? undefined : disabled}
+  aria-disabled={href && disabled ? 'true' : undefined}
+  aria-label={label}
+  title={label}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['icon-btn', `v-${variant}`, `s-${size}`, { disabled }, className]}
+  {...rest}
+>
+  <Icon name={icon} size={iconSize ?? iconSizes[size]} />
+</Tag>
+
+<style>
+  .icon-btn {
+    display: inline-flex;
+    width: var(--size);
+    height: var(--size);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: var(--border, 0);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 120ms var(--ease-standard),
+      color 120ms var(--ease-standard);
+  }
+  .icon-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+  .icon-btn:not(.disabled):hover {
+    background: var(--hover-bg);
+    color: var(--hover-fg, var(--fg));
+  }
+  .icon-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .s-sm {
+    --size: 32px;
+    --radius: var(--radius-md);
+  }
+  .s-md {
+    --size: 36px;
+    --radius: 9px;
+  }
+  .s-lg {
+    --size: 38px;
+    --radius: var(--radius-lg);
+  }
+  .v-subtle {
+    --bg: var(--color-muted);
+    --hover-bg: var(--color-primary-100);
+    --fg: var(--color-foreground);
+  }
+  .v-ghost {
+    --bg: transparent;
+    --hover-bg: var(--color-muted);
+    --fg: var(--color-muted-foreground);
+    --hover-fg: var(--color-foreground);
+  }
+  .v-outline {
+    --bg: #fff;
+    --hover-bg: var(--color-muted);
+    --fg: var(--color-foreground);
+    --border: 1px solid var(--color-border);
+  }
+  .v-inverse {
+    --bg: transparent;
+    --hover-bg: rgba(255, 255, 255, 0.06);
+    --fg: rgba(255, 255, 255, 0.6);
+    --hover-fg: #fff;
+  }
+</style>

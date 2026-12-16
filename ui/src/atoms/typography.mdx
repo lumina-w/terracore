@@ -1,0 +1,61 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as TypographyStories from './typography.stories'
+
+<Meta of={TypographyStories} />
+
+# Typography
+
+**Status:** `experimental`
+
+Three text atoms on the type scale of the foundations: `Heading` for titles,
+`Text` for running text, captions and error messages, and `Eyebrow` for the
+short uppercase line above a page title. The app drew modal titles at five
+sizes and error text five ways; each is now one style.
+
+## When to use
+
+- `Heading`: page titles (`display`), dialog and screen titles (`heading`), card and section titles (`title`).
+- `Text`: paragraphs (`body`), table and list text (`body-sm`), small labels (`label`), captions and errors (`caption`).
+- `Eyebrow`: the module name above a page title.
+
+## Anatomy
+
+1. **Text** in one of the text styles of the type scale.
+
+## Variants
+
+<Canvas of={TypographyStories.Display} />
+<Canvas of={TypographyStories.HeadingStyle} />
+<Canvas of={TypographyStories.Title} />
+<Canvas of={TypographyStories.Body} />
+<Canvas of={TypographyStories.BodySmall} />
+<Canvas of={TypographyStories.Caption} />
+<Canvas of={TypographyStories.EyebrowLine} />
+
+## States
+
+| State | Story                                          |
+| ----- | ---------------------------------------------- |
+| Error | <Canvas of={TypographyStories.ErrorMessage} /> |
+
+## Props
+
+<ArgTypes of={TypographyStories} />
+
+## Accessibility
+
+- **Outline:** `level` sets the heading level, `variant` only the look. Keep the levels in order on a page; never skip one to get a smaller title.
+- **Errors:** tie an error `Text` to its field with `aria-describedby`.
+- **Contrast:** `muted` and `subtle` pass 4.5:1 on every surface.
+
+## Content
+
+Titles in sentence case, no final period. An error says how to fix it, in the
+second person: "Escribe un correo válido."
+
+## Do and don't
+
+| Do                           | Don't                        |
+| ---------------------------- | ---------------------------- |
+| `level={2} variant="title"`  | An `h4` chosen for its size  |
+| `tone="danger"` for an error | Red text through `className` |

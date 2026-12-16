@@ -1,0 +1,86 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+interface Props {
+  tone?: 'brand' | 'info' | 'success' | 'warning' | 'error';
+  icon?: string;
+}
+const { tone = 'brand', icon } = Astro.props;
+const DEFAULT_ICON = {
+  brand: 'info',
+  info: 'info',
+  success: 'circle-check',
+  warning: 'triangle-alert',
+  error: 'triangle-alert',
+};
+---
+
+<div class={`notice tone-${tone}`} role={tone === 'error' ? 'alert' : 'note'}>
+  <span class="ic"><Icon name={icon ?? DEFAULT_ICON[tone]} size={16} /></span>
+  <div class="body"><slot /></div>
+</div>
+
+<style>
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin: 16px 0;
+  }
+  .ic {
+    display: flex;
+    margin-top: 2px;
+  }
+  .body {
+    flex: 1;
+    min-width: 0;
+  }
+  .body :global(p) {
+    margin: 0;
+  }
+  .body :global(p + p),
+  .body :global(p + ul),
+  .body :global(ul + p) {
+    margin-top: 8px;
+  }
+  .body :global(ul) {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .body :global(a) {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .tone-brand {
+    --bg: var(--color-primary-50);
+    --bd: var(--color-primary-100);
+    --fg: var(--color-primary);
+  }
+  .tone-info {
+    --bg: var(--color-info-100);
+    --bd: var(--color-info-300);
+    --fg: var(--color-info-foreground);
+  }
+  .tone-success {
+    --bg: var(--color-success-100);
+    --bd: var(--color-success-300);
+    --fg: var(--color-success-foreground);
+  }
+  .tone-warning {
+    --bg: var(--color-warning-100);
+    --bd: var(--color-warning-300);
+    --fg: var(--color-warning-foreground);
+  }
+  .tone-error {
+    --bg: var(--color-destructive-100);
+    --bd: var(--color-destructive-300);
+    --fg: var(--color-destructive-900);
+  }
+</style>

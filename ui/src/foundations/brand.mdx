@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { BrandColors } from './token-blocks'
+import logo from '../brands/terracore/generated/logo-256.webp'
+
+<Meta title="Foundations/Brand" />
+
+# Brand
+
+<img src={logo} alt="TerraCore logo" width="120" height="120" />
+
+TerraCore is the farm management app of Lúmina W. Its identity rests on two
+colours, a forest green and an amber, set in Inter.
+
+## When to use which
+
+- The brand colours are for identity and the primary action, never for a
+  state: success, warning and danger have their own roles (see Colors).
+- Use the logo on `color.bg` or `color.surface`, with clear space of at least
+  a quarter of its width around it.
+- Inter for every interface text, JetBrains Mono for codes and figures that
+  must align (see Typography).
+
+## Tokens
+
+The brand colours are carried by two roles, shown here in both modes.
+
+<BrandColors />
+
+## Modes and preferences
+
+- **Dark mode:** the brand roles have dark values (above). Only a raster logo
+  exists; a vector logo and a version for dark backgrounds are pending from
+  the brand owner, so until then the logo is not placed on a dark surface.
+- **Reduced motion** does not touch the brand.
+- **Forced colours** repaint the brand roles like any other; the logo is an
+  image and keeps its colours.
+
+## Accessibility
+
+- **1.1.1 Non-text Content:** the logo carries the product name as its text
+  alternative (`alt="TerraCore logo"`); a logo next to the written name is
+  decorative and takes an empty `alt`. No story shows the logo yet, so no
+  automated test checks it.
+- **1.4.11 Non-text Contrast:** a control filled with a brand colour keeps its
+  label legible on the fill and, under forced colours, draws a border where
+  the fill disappears. Checked by the label-on-fill pairs of the contrast test
+  in `src/tokens/tokens.test.ts` and by `test:visual` in forced colours.
+
+## In code
+
+- CSS custom property: the brand roles, `var(--terracore-color-action)` and
+  `var(--terracore-color-accent)`.
+- Tailwind utility: `bg-action`, `text-accent`.
+- Atoms: `Button` carries the brand colours in its `primary` (`action`) and
+  `secondary` (`accent`) variants; no atom draws the logo yet.
+
+## Do and don't
+
+| Do                                  | Don't                                        |
+| ----------------------------------- | -------------------------------------------- |
+| Place the logo on `bg` or `surface` | Place the logo on a dark surface             |
+| Keep clear space around the logo    | Recolour, stretch or add effects to the logo |
+| Use the brand colours for identity  | Use a brand colour to mark a state           |

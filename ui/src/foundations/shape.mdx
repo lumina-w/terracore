@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { RadiusScale } from './token-blocks'
+
+<Meta title="Foundations/Shape" />
+
+# Shape
+
+Corner radius tells what an element is: controls are slightly rounded, cards
+more, chips and badges fully. Components use the roles; the size scale is
+reference only.
+
+## When to use which
+
+- `control` for buttons, fields and selects; `control-sm` for small buttons
+  and icon buttons; `tile` for icon tiles; `mark` for checkbox boxes and colour
+  swatches.
+- `card` for cards, panels, dialogs and the floating action button; `overlay`
+  for tooltips and floating bubbles.
+- `round` for anything fully rounded: badges, chips, switches, dots and photos.
+- Nested elements use a smaller radius than their container.
+
+## Tokens
+
+The roles and the size scale they point to; the value column shows what each
+role resolves to.
+
+<RadiusScale />
+
+## Modes and preferences
+
+Radius is the same in light and dark mode and under reduced motion. Under
+forced colours the shape stays, and an element whose edge was a fill or a
+shadow draws a border that follows the same radius (see Colors).
+
+## Accessibility
+
+- **2.4.7 Focus Visible:** focus is an offset outline (`focusRing` in
+  `src/lib/styles.ts`), which follows the element's radius and survives forced
+  colours. Checked by `tokens.test.ts`, which fails on a focus ring without an
+  outline, and by the focused baselines of `test:visual`.
+- **1.4.11 Non-text Contrast:** a shape is only recognised by its edge, so a
+  control's outline (`border-strong`) meets 3:1 on every surface around it.
+  Checked by the contrast test in `src/tokens/tokens.test.ts`.
+
+## In code
+
+- CSS custom property: `var(--terracore-radius-control)`.
+- Tailwind utility: `rounded-control`, `rounded-card`, `rounded-round`.
+- Atoms: every atom applies its own role; `Button`, `Chip`, `Badge`,
+  `Checkbox`, `Switch` and `UserPhoto` need no radius class.
+
+## Do and don't
+
+| Do                                     | Don't                                    |
+| -------------------------------------- | ---------------------------------------- |
+| Pick the role by what the element is   | Pick a radius by how round it looks      |
+| Give a nested element a smaller radius | Give a child the radius of its container |
+| Use `round` for pills and circles      | Use a size step from the scale           |

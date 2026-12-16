@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { IconScale } from './token-blocks'
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+TerraCore uses the [Lucide](https://lucide.dev) icon set (`lucide-react`),
+outlined. Icons take their colour from the text around them (`currentColor`),
+so they follow the colour roles and the theme.
+
+## When to use which
+
+- Size an icon with a `space.icon-*` step; the `Icon` atom defaults to `md`.
+- An icon next to a label repeats the label; an icon alone needs a name.
+- Icons for animals, crops, supplies and tools encode product categories and
+  live in `web/`, not in the library.
+- Brand marks are `GoogleIcon` and `WhatsAppIcon`, which keep their owners'
+  colours.
+
+## Tokens
+
+The sizes are the `space.icon-*` tokens. The set and the stroke width live in
+the `co.luminaw.icons` extension of the token file and reach code as `iconSet`
+and `iconStroke`. Every icon below is drawn with the `Icon` atom.
+
+<IconScale />
+
+## Modes and preferences
+
+Icons follow the text colour, so dark mode and forced colours repaint them
+with the text around them. Reduced motion does not touch icons, apart from the
+`Spinner` (see Motion).
+
+## Accessibility
+
+- **1.1.1 Non-text Content:** a decorative icon next to a label is hidden from
+  assistive technology (`aria-hidden="true"`); an icon-only control needs an
+  accessible name (`label` on `Icon` and `IconButton`). Checked by the `Icon`
+  and `IconButton` unit tests and by axe on every story in `test:a11y`.
+- **1.4.11 Non-text Contrast:** an icon that carries meaning uses an `fg` role
+  or a state tone, which meet 3:1 on every surface. Checked by the contrast
+  test in `src/tokens/tokens.test.ts`.
+- **2.5.3 Label in Name:** an icon-only control's accessible name is the word a
+  person would say for it, and a control with a visible label keeps that label
+  at the start of its name. No automated test checks it yet.
+- An icon never carries a state alone: pair it with a word.
+
+## In code
+
+- CSS custom property: `var(--terracore-space-icon-md)`.
+- Tailwind utility: `size-icon-md` (or `xs`, `sm`, `lg`, `xl`).
+- Atoms: `Icon` applies the size and the stroke; `IconButton` wraps it in a
+  control with an accessible name.
+
+## Do and don't
+
+| Do                                         | Don't                                      |
+| ------------------------------------------ | ------------------------------------------ |
+| Draw every icon with `Icon`                | Import a Lucide icon and size it by hand   |
+| Hide a decorative icon from assistive tech | Give a decorative icon a name              |
+| Name an icon-only control                  | Ship an icon button without a label        |
+| Keep category icons in `web/`              | Add a product category icon to the library |

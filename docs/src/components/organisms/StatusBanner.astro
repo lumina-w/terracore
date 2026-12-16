@@ -1,0 +1,134 @@
+---
+import Icon from '@atoms/Icon.astro';
+import IconButton from '@atoms/IconButton.astro';
+import WhatsappIcon from '@atoms/WhatsappIcon.astro';
+
+type Tone = 'brand' | 'warning' | 'danger';
+type Action = {
+  label: string;
+  icon?: string;
+  to?: string;
+  href?: string;
+};
+
+interface Props {
+  tone: Tone;
+  icon: string;
+  actions?: Action[];
+  dismissible?: boolean;
+}
+
+const { tone, icon, actions = [], dismissible = false } = Astro.props;
+const bannerTone = {
+  brand: 'tone-brand',
+  warning: 'tone-warning',
+  danger: 'tone-danger',
+}[tone];
+---
+
+<div class:list={['status-banner', bannerTone]} role="status" data-status-banner>
+  <div class="message">
+    {icon === 'whatsapp' ? <WhatsappIcon size={16} /> : <Icon name={icon} size={15} />}
+    <span><slot /></span>
+  </div>
+  {
+    (actions.length > 0 || dismissible) && (
+      <div class="actions">
+        {actions.map((action) => {
+          const href = action.to ?? action.href;
+          const external = action.href && /^https?:/.test(action.href);
+          return href ? (
+            <a
+              class="action"
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              {action.icon === 'whatsapp' ? (
+                <WhatsappIcon size={14} />
+              ) : (
+                action.icon && <Icon name={action.icon} size={14} />
+              )}
+              {action.label}
+            </a>
+          ) : null;
+        })}
+        {dismissible && (
+          <IconButton
+            variant="ghost"
+            size="sm"
+            icon="x"
+            iconSize={14}
+            label="Cerrar"
+            class="dismiss"
+            data-banner-dismiss
+          />
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .status-banner {
+    display: flex;
+    width: 100%;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--banner-border);
+    padding: 10px 16px;
+    background: var(--banner-background);
+    color: var(--banner-foreground);
+    font-size: var(--text-sm);
+  }
+  .tone-brand {
+    --banner-border: var(--color-primary-100);
+    --banner-background: var(--color-primary-50);
+    --banner-foreground: var(--color-primary);
+  }
+  .tone-warning {
+    --banner-border: var(--color-warning-300);
+    --banner-background: var(--color-warning-100);
+    --banner-foreground: var(--color-warning-foreground);
+  }
+  .tone-danger {
+    --banner-border: var(--color-destructive-300);
+    --banner-background: var(--color-destructive-100);
+    --banner-foreground: var(--color-destructive-900);
+  }
+  .message {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .message :global(svg) {
+    flex-shrink: 0;
+  }
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 16px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    text-underline-offset: 2px;
+  }
+  .action:hover {
+    text-decoration: underline;
+  }
+  .actions :global(.dismiss) {
+    --fg: currentColor;
+    --hover-fg: currentColor;
+  }
+</style>

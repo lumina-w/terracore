@@ -1,0 +1,92 @@
+# Local development only (container dependencies and environment standards,
+# engineering-standards). The root scripts start it: `pnpm run infra:up`,
+# `pnpm dev`, `pnpm run dev:stack`. They pass PYTHON_VERSION from
+# api/.python-version and read `.env.local` (copy `.env.example`).
+#
+# api and worker run the `dev` stage of api/Dockerfile, which already holds
+# every dependency and tool, installed when the image was built. The whole
+# repository is bind-mounted at /workspace for live reload and because the api
+# tests read deploy/ and the root files; the virtualenv lives in /opt/venv,
+# outside the mount. After a pyproject.toml or uv.lock change:
+# `pnpm run setup`.
+# Ports: rules/environments.json of engineering-standards (TerraCore).
+name: terracore-api
+
+x-dev: &dev
+  build:
+    context: .
+    dockerfile: api/Dockerfile
+    target: dev
+    args:
+      PYTHON_VERSION: ${PYTHON_VERSION:?set PYTHON_VERSION from api/.python-version (the root scripts do it)}
+  image: terracore-api:dev
+  working_dir: /workspace/api
+  volumes:
+    - .:/workspace
+  env_file: .env.local
+  environment:
+    DB_HOST: db
+    DB_PORT: 5432
+    DJANGO_SETTINGS_MODULE: config.settings.local
+
+services:
+  db:
+    image: postgres:16-alpine
+    env_file: .env.local
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:55430:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    <<: *dev
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "127.0.0.1:8003:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Named redis, like the VPS stacks, so CELERY_BROKER_URL=redis://redis:6379/0
+  # is the same value in every environment.
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:55431:6379"
+
+  worker:
+    <<: *dev
+    # `celery` is CELERY_TASK_DEFAULT_QUEUE: beat and every .delay publish there
+    # (deploy/DEPLOYMENT.md § Celery queues).
+    command: celery -A config worker -l info -Q celery
+    depends_on:
+      - api
+      - redis
+
+  # Storybook of @terracore/ui at http://ui.terracore.localhost:6019, from the
+  # `dev` stage of ui/Dockerfile (React Design System Standard, section 12).
+  # ui/ is bind-mounted, so an edit shows in the browser at once; the anonymous
+  # volume keeps the image's node_modules instead of the workstation's.
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+      target: dev
+    image: terracore-ui:dev
+    volumes:
+      - ./ui:/app/ui
+      - /app/ui/node_modules
+    ports:
+      - "127.0.0.1:6019:6019"
+
+volumes:
+  postgres_data:

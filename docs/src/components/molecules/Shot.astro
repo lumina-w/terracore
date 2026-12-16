@@ -1,0 +1,526 @@
+---
+import { existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import EmptyState from './EmptyState.astro';
+import Badge from '@atoms/Badge.astro';
+
+export interface ShotHighlight {
+  /** Left offset as a percentage of the image width (0-100). */
+  x: number;
+  /** Top offset as a percentage of the image height (0-100). */
+  y: number;
+  /** Width as a percentage of the image width (0-100). */
+  w: number;
+  /** Height as a percentage of the image height (0-100). */
+  h: number;
+  /** Side from which the pointer arrow approaches the box (auto-selected when omitted). */
+  arrow?: 'top' | 'bottom' | 'left' | 'right';
+  /** Optional zoom factor for single-highlight shots (defaults to auto-calculated from box size). */
+  zoom?: number;
+}
+
+// Empty marker for a screenshot that will be added later. Shows what the capture
+// must contain so whoever adds it knows exactly what to take.
+interface Props {
+  /** Screen name, e.g. "Lista de animales". */
+  title: string;
+  /** What the capture must show. */
+  hint?: string;
+  src?: string;
+  /** Optional mobile/tablet screenshot variant. Auto-detected from `<name>-mobile.<ext>` when present. */
+  mobileSrc?: string;
+  alt?: string;
+  /** Optional CSS aspect-ratio (e.g. "3 / 1") to frame the image in a smaller container without resizing it. */
+  aspectRatio?: string;
+  /** Optional CSS object-position when aspectRatio is set (defaults to "top center"). */
+  position?: string;
+  /** Optional MP4 shown with player controls; `src` becomes its poster image. */
+  video?: string;
+  /** Optional visual callout boxes positioned in percentages over the desktop screenshot. */
+  highlights?: ShotHighlight[];
+  /** Optional visual callout boxes positioned in percentages over the mobile/tablet screenshot. */
+  mobileHighlights?: ShotHighlight[];
+}
+const {
+  title,
+  hint,
+  src,
+  mobileSrc,
+  alt = title,
+  aspectRatio,
+  position = 'top center',
+  video,
+  highlights = [],
+  mobileHighlights = [],
+} = Astro.props;
+
+const publicDir = new URL('../../../public/', import.meta.url);
+const DESKTOP_FRAME_RATIO = 16 / 10;
+
+function deriveMobileSrc(desktopSrc?: string): string | undefined {
+  if (!desktopSrc || !desktopSrc.startsWith('/')) return undefined;
+  const dot = desktopSrc.lastIndexOf('.');
+  if (dot <= 0) return undefined;
+  const candidate = `${desktopSrc.slice(0, dot)}-mobile${desktopSrc.slice(dot)}`;
+  try {
+    const filePath = fileURLToPath(new URL(candidate.slice(1), publicDir));
+    return existsSync(filePath) ? candidate : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const resolvedMobileSrc = !video ? (mobileSrc ?? deriveMobileSrc(src)) : undefined;
+
+function pickArrow(hl: ShotHighlight): 'top' | 'bottom' | 'left' | 'right' {
+  if (hl.arrow) return hl.arrow;
+  if (hl.y < 15) return 'bottom';
+  if (hl.y + hl.h > 85) return 'top';
+  if (hl.x > 70) return 'left';
+  return 'right';
+}
+
+function computeCamera(hl: ShotHighlight): { zoom: number; tx: number; ty: number } {
+  // Reserve room around the box so neither the highlight ring nor its arrow gets clipped.
+  const maxZoomX = 100 / Math.min(100, hl.w + 10);
+  const maxZoomY = 100 / Math.min(100, hl.h + 18);
+  const targetZoom = hl.zoom ?? (hl.w > 60 || hl.h > 60 ? 1.2 : hl.w > 25 || hl.h > 25 ? 1.7 : 2.1);
+  const zoom = Math.max(1, Math.min(targetZoom, maxZoomX, maxZoomY));
+
+  const cx = hl.x + hl.w / 2;
+  const cy = hl.y + hl.h / 2;
+  const minT = 100 - 100 * zoom;
+  // Center the target in the viewport, clamped so the image never pulls away from any frame edge.
+  const tx = Math.min(0, Math.max(minT, 50 - zoom * cx));
+  const ty = Math.min(0, Math.max(minT, 50 - zoom * cy));
+  return { zoom, tx, ty };
+}
+
+interface FrameData {
+  src: string;
+  natW?: number;
+  natH?: number;
+  variant: 'desktop' | 'portrait' | 'banner' | 'default';
+  fitMode: string;
+  highlights: ShotHighlight[];
+  hasZoom: boolean;
+  stageStyle?: string;
+  visibilityClass?: 'only-desktop' | 'only-mobile';
+}
+
+async function buildFrame(
+  assetSrc: string,
+  frameHighlights: ShotHighlight[],
+  visibilityClass?: 'only-desktop' | 'only-mobile',
+): Promise<FrameData> {
+  let natW: number | undefined;
+  let natH: number | undefined;
+  let resolvedSrc = assetSrc;
+  if (assetSrc.startsWith('/')) {
+    try {
+      const filePath = fileURLToPath(new URL(assetSrc.slice(1), publicDir));
+      const meta = await sharp(filePath).metadata();
+      if (meta.width && meta.height) {
+        natW = meta.width;
+        natH = meta.height;
+      }
+      if (import.meta.env.DEV) {
+        resolvedSrc = `${assetSrc}?v=${Math.trunc(statSync(filePath).mtimeMs)}`;
+      }
+    } catch {
+      // Fallback to natural browser sizing when the asset cannot be inspected at build time.
+    }
+  }
+
+  const natRatio = natW && natH ? natW / natH : undefined;
+  const variant: FrameData['variant'] =
+    aspectRatio || !natRatio
+      ? 'default'
+      : natRatio < 0.9
+        ? 'portrait'
+        : natRatio > 2.2
+          ? 'banner'
+          : 'desktop';
+  const fitMode =
+    variant === 'desktop' && natRatio ? (natRatio >= DESKTOP_FRAME_RATIO ? 'fit-w' : 'fit-h') : '';
+
+  const singleHl = frameHighlights.length === 1 ? frameHighlights[0] : null;
+  const camera = singleHl ? computeCamera(singleHl) : null;
+  const hasZoom = Boolean(camera && camera.zoom > 1.01);
+  const stageStyleParts: string[] = [];
+  if (fitMode === 'fit-h' && natW && natH) {
+    stageStyleParts.push(`aspect-ratio:${natW}/${natH}`);
+  }
+  if (camera && hasZoom) {
+    stageStyleParts.push(
+      `--hl-tx:${camera.tx.toFixed(2)}%`,
+      `--hl-ty:${camera.ty.toFixed(2)}%`,
+      `--hl-zoom:${camera.zoom.toFixed(3)}`,
+    );
+  }
+  const stageStyle = stageStyleParts.length > 0 ? stageStyleParts.join(';') : undefined;
+
+  return {
+    src: resolvedSrc,
+    natW,
+    natH,
+    variant,
+    fitMode,
+    highlights: frameHighlights,
+    hasZoom,
+    stageStyle,
+    visibilityClass,
+  };
+}
+
+const frames: FrameData[] = [];
+if (!video && src) {
+  if (resolvedMobileSrc) {
+    frames.push(await buildFrame(src, highlights, 'only-desktop'));
+    frames.push(await buildFrame(resolvedMobileSrc, mobileHighlights, 'only-mobile'));
+  } else {
+    frames.push(await buildFrame(src, highlights));
+  }
+}
+---
+
+<figure
+  class:list={['shot', { cropped: Boolean(aspectRatio) }]}
+  data-shot={title}
+  style={aspectRatio ? `--shot-ratio: ${aspectRatio}; --shot-pos: ${position};` : undefined}
+>
+  {
+    video ? (
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={src}
+        aria-label={alt}
+        width="1920"
+        height="1080"
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+    ) : frames.length > 0 ? (
+      frames.map((frame) => (
+        <div class:list={['shot-frame', `is-${frame.variant}`, frame.visibilityClass]}>
+          <div
+            class:list={['shot-stage', frame.fitMode, { 'has-zoom': frame.hasZoom }]}
+            style={frame.stageStyle}
+          >
+            <img
+              src={frame.src}
+              alt={alt}
+              width={frame.natW}
+              height={frame.natH}
+              loading="lazy"
+              decoding="async"
+            />
+            {frame.highlights.length > 0 && (
+              <div class="shot-overlay" aria-hidden="true">
+                {frame.highlights.map((hl) => {
+                  const arrow = pickArrow(hl);
+                  return (
+                    <span
+                      class="shot-hl"
+                      style={`left:${hl.x}%;top:${hl.y}%;width:${hl.w}%;height:${hl.h}%;`}
+                    >
+                      <svg
+                        class:list={['shot-arrow', `from-${arrow}`]}
+                        viewBox="0 0 36 36"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M18 32V6M18 6L8 16M18 6L28 16"
+                          stroke="#ffffff"
+                          stroke-width="7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M18 32V6M18 6L8 16M18 6L28 16"
+                          stroke="currentColor"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    ) : (
+      <EmptyState icon="image" framed>
+        <Badge tone="neutral" size="sm" dot={false}>
+          Captura pendiente
+        </Badge>
+        <p class="name">{title}</p>
+        {hint && <p class="hint">{hint}</p>}
+      </EmptyState>
+    )
+  }
+</figure>
+
+<style>
+  .shot {
+    /* Non-brand electric blue so annotations stand out from green, amber and alert states. */
+    --shot-hl-color: #2563eb;
+    --shot-hl-glow: rgba(37, 99, 235, 0.28);
+    --shot-hl-tint: rgba(37, 99, 235, 0.1);
+    min-width: 0;
+    margin: 16px 0;
+  }
+  .shot-frame {
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .shot-frame.is-desktop {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-muted);
+  }
+  .shot-frame.is-portrait {
+    aspect-ratio: 390 / 844;
+    width: 340px;
+    max-width: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-muted);
+  }
+  .shot-frame.is-portrait .shot-arrow {
+    width: 22px;
+    height: 22px;
+  }
+  @media (max-width: 999px) {
+    .shot-frame.only-desktop {
+      display: none;
+    }
+  }
+  @media (min-width: 1000px) {
+    .shot-frame.only-mobile {
+      display: none;
+    }
+  }
+  .shot-frame.is-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--color-muted);
+  }
+  .shot-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .shot-stage.fit-w {
+    width: 100%;
+    height: auto;
+  }
+  .shot-stage.fit-h {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+  .shot-stage.fit-h img {
+    width: 100%;
+    height: 100%;
+  }
+  .shot-frame.is-banner .shot-stage {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+  }
+  .shot-frame.is-banner img {
+    width: auto;
+    max-width: 100%;
+    max-height: 220px;
+    height: auto;
+  }
+  .shot-stage.has-zoom {
+    transform-origin: 0 0;
+    animation: shot-focus-zoom 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform;
+  }
+  .shot-frame:hover .shot-stage.has-zoom {
+    animation-play-state: paused;
+  }
+  .shot img,
+  .shot video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  .shot video {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 16 / 9;
+    background: var(--color-muted);
+  }
+  .shot-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .shot-hl {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2.5px solid var(--shot-hl-color);
+    border-radius: var(--radius-md);
+    background: var(--shot-hl-tint);
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 5px var(--shot-hl-glow),
+      0 4px 14px rgba(15, 23, 42, 0.2);
+  }
+  .shot-arrow {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    color: var(--shot-hl-color);
+    filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28));
+  }
+  .shot-arrow.from-bottom {
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    animation: shot-nudge-up 1.4s ease-in-out infinite;
+  }
+  .shot-arrow.from-top {
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    animation: shot-nudge-down 1.4s ease-in-out infinite;
+  }
+  .shot-arrow.from-left {
+    right: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    animation: shot-nudge-right 1.4s ease-in-out infinite;
+  }
+  .shot-arrow.from-right {
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    animation: shot-nudge-left 1.4s ease-in-out infinite;
+  }
+  @keyframes shot-focus-zoom {
+    0%,
+    18% {
+      transform: translate(0%, 0%) scale(1);
+    }
+    34%,
+    74% {
+      transform: translate(var(--hl-tx, 0%), var(--hl-ty, 0%)) scale(var(--hl-zoom, 1.6));
+    }
+    90%,
+    100% {
+      transform: translate(0%, 0%) scale(1);
+    }
+  }
+  @keyframes shot-nudge-up {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) translateY(5px);
+    }
+  }
+  @keyframes shot-nudge-down {
+    0%,
+    100% {
+      transform: translateX(-50%) rotate(180deg) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) rotate(180deg) translateY(5px);
+    }
+  }
+  @keyframes shot-nudge-right {
+    0%,
+    100% {
+      transform: translateY(-50%) rotate(90deg) translateY(0);
+    }
+    50% {
+      transform: translateY(-50%) rotate(90deg) translateY(5px);
+    }
+  }
+  @keyframes shot-nudge-left {
+    0%,
+    100% {
+      transform: translateY(-50%) rotate(-90deg) translateY(0);
+    }
+    50% {
+      transform: translateY(-50%) rotate(-90deg) translateY(5px);
+    }
+  }
+  .shot.cropped {
+    aspect-ratio: var(--shot-ratio);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .shot.cropped .shot-frame {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .shot.cropped img {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--shot-pos, top center);
+  }
+  .shot :global(.empty) {
+    min-height: 200px;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+  .name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-foreground);
+  }
+  .hint {
+    font-size: var(--text-xs);
+    max-width: 52ch;
+  }
+  @media (max-width: 640px) {
+    .shot-frame.is-portrait {
+      width: min(320px, 100%);
+    }
+    .shot-frame.is-banner img {
+      max-height: 160px;
+    }
+    .shot-hl {
+      border-width: 2px;
+      box-shadow:
+        0 0 0 1.5px #ffffff,
+        0 0 0 3.5px var(--shot-hl-glow);
+    }
+    .shot-arrow {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot-stage.has-zoom,
+    .shot-arrow {
+      animation: none;
+    }
+  }
+</style>

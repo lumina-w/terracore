@@ -40,10 +40,11 @@ Thumbs.db
 htmlcov/
 .coverage
 
-# Generated
-openapi.yaml
-# Vendored contracts are source, not generated output.
-!contract/**/openapi.yaml
+# Workspace
+.turbo/
+.backups/
+.agents/worktrees/
+api/.openapi.check.yaml
 
 # IDE
 .vscode/
@@ -91,8 +92,5 @@ CHANGES-*.md
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 
-# Symlinks into node_modules that @lumina-w/dev-standards setup.sh creates on
-# each machine, same as the ones it puts in .git/hooks.
-.claude/hooks/guard_protected_commit.sh
-.claude/hooks/guard_branch_scoped_git.sh
-.claude/hooks/guard_merge_confirmation.sh
+# Vendored by @lumina-w/dev-standards setup.sh: commit types and scopes, no secrets.
+!.claude/standards/rules/commit-format.env

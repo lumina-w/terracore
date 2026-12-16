@@ -1,0 +1,15 @@
+---
+// Design system eyebrow: 11/600, 0.08em tracking, uppercase.
+---
+
+<span class="eyebrow"><slot /></span>
+
+<style>
+  .eyebrow {
+    font-size: var(--type-eyebrow-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+</style>

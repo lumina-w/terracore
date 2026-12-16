@@ -1,0 +1,1138 @@
+---
+import CustomSelect from '@molecules/CustomSelect.astro';
+import SectionHead from '@molecules/SectionHead.astro';
+import { Icon } from 'astro-icon/components';
+import { getImage, Image } from 'astro:assets';
+import avatarPhoto from '../../assets/images/avatar.webp';
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/screens/app/*.webp',
+  {
+    eager: true,
+  },
+);
+
+const mobileScreenshots = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/screens/app-mobile/*.webp',
+  {
+    eager: true,
+  },
+);
+
+function screenshot(name: string): ImageMetadata {
+  return screenshots[`../../assets/screens/app/${name}.webp`]!.default;
+}
+
+function mobileScreenshot(name: string): ImageMetadata {
+  return (
+    mobileScreenshots[`../../assets/screens/app-mobile/${name}.webp`]?.default ?? screenshot(name)
+  );
+}
+
+// Same order, grouping, icons and labels as the app's sidebar, two captures per module.
+const RAW_TABS = [
+  {
+    id: 'panel',
+    label: 'Panel Central',
+    group: 'General',
+    icon: 'lucide:layout-dashboard',
+    images: ['panel-1', 'panel-2', 'panel-3', 'panel-4', 'panel-5'],
+  },
+  {
+    id: 'animales',
+    label: 'Animales',
+    group: 'Operación',
+    icon: 'lucide:beef',
+    images: ['animales-1', 'animales-2', 'animales-3', 'animales-4'],
+  },
+  {
+    id: 'cultivos',
+    label: 'Cultivos',
+    group: 'Operación',
+    icon: 'lucide:sprout',
+    images: ['cultivos-1', 'cultivos-2', 'cultivos-3', 'cultivos-4'],
+  },
+  {
+    id: 'produccion',
+    label: 'Producción',
+    group: 'Operación',
+    icon: 'lucide:trending-up',
+    images: ['produccion-1', 'produccion-2', 'produccion-3', 'produccion-4'],
+  },
+  {
+    id: 'salud-animal',
+    label: 'Salud Animal',
+    group: 'Operación',
+    icon: 'lucide:stethoscope',
+    images: ['salud-animal-1', 'salud-animal-2', 'salud-animal-3', 'salud-animal-4'],
+  },
+  {
+    id: 'insumos',
+    label: 'Insumos',
+    group: 'Recursos',
+    icon: 'lucide:package',
+    images: ['insumos-1', 'insumos-2', 'insumos-3', 'insumos-4'],
+  },
+  {
+    id: 'herramientas',
+    label: 'Herramientas',
+    group: 'Recursos',
+    icon: 'lucide:wrench',
+    images: ['herramientas-1', 'herramientas-2', 'herramientas-3', 'herramientas-4'],
+  },
+  {
+    id: 'finanzas',
+    label: 'Finanzas',
+    group: 'Gestión',
+    icon: 'lucide:dollar-sign',
+    images: ['finanzas-1', 'finanzas-2', 'finanzas-3', 'finanzas-4'],
+  },
+  {
+    id: 'sedes',
+    label: 'Sedes',
+    group: 'Gestión',
+    icon: 'lucide:map-pin',
+    images: ['sedes-1', 'sedes-2', 'sedes-3', 'sedes-4'],
+  },
+  {
+    id: 'usuarios',
+    label: 'Usuarios',
+    group: 'Gestión',
+    icon: 'lucide:users',
+    images: ['usuarios-1', 'usuarios-2', 'usuarios-3', 'usuarios-4'],
+  },
+  {
+    id: 'suscripcion',
+    label: 'Suscripción',
+    group: null,
+    icon: 'lucide:credit-card',
+    images: ['suscripcion-1'],
+  },
+];
+
+// Pre-optimize every screenshot at build time (responsive widths, re-encoded
+// webp) instead of serving the full-size /public originals to every viewport.
+const tabData = await Promise.all(
+  RAW_TABS.map(async (t) => ({
+    ...t,
+    images: await Promise.all(
+      t.images.map(async (name) => {
+        const [img, mobileImg] = await Promise.all([
+          getImage({
+            src: screenshot(name),
+            widths: [960, 1440, 2426],
+            quality: 95,
+            format: 'webp',
+          }),
+          getImage({
+            src: mobileScreenshot(name),
+            widths: [390, 780],
+            quality: 95,
+            format: 'webp',
+          }),
+        ]);
+        return {
+          src: img.src,
+          srcset: img.srcSet.attribute,
+          mobileSrc: mobileImg.src,
+          mobileSrcset: mobileImg.srcSet.attribute,
+        };
+      }),
+    ),
+  })),
+);
+
+const GROUPS = ['General', 'Operación', 'Recursos', 'Gestión'] as const;
+const groupedTabs = GROUPS.map((group) => ({
+  group,
+  items: tabData.filter((t) => t.group === group),
+}));
+const mobileSelectOptions = tabData.map((t) => ({
+  value: t.id,
+  label: t.label,
+  icon: t.icon,
+  sub: t.group ?? undefined,
+}));
+---
+
+<section class="showcase reveal" id="producto">
+  <div class="showcase__bg" aria-hidden="true"></div>
+  <div class="container" style="position:relative">
+    <SectionHead eyebrow="El producto" num="02" onDark class="showcase__head">
+      Tan fácil de usar como un cuaderno. <span class="accent-text">Mucho más poderoso.</span>
+      <Fragment slot="lead">
+        Pensado para usarse con guantes, con mala luz y con afán. Desde el celular en el corral
+        hasta el computador del administrador: la misma información, siempre disponible.
+      </Fragment>
+    </SectionHead>
+
+    <div class="showcase-shell">
+      <div class="showcase-window">
+        <!-- Exact replica of the real app's dark-green sidebar -->
+        <aside class="showcase-sidebar" aria-label="Módulos del producto">
+          <div class="showcase-sidebar__brand" aria-hidden="true">
+            <div class="showcase-sidebar__logo-box">
+              <img
+                src="/logo-128.webp"
+                alt="TerraCore"
+                width="30"
+                height="30"
+                class="showcase-sidebar__logo-img"
+                loading="eager"
+                decoding="sync"
+              />
+            </div>
+            <div class="showcase-sidebar__brand-text">
+              <p class="showcase-sidebar__brand-name">TerraCore</p>
+              <p class="showcase-sidebar__brand-caption">Campo Inteligente</p>
+            </div>
+          </div>
+
+          <nav class="showcase-nav" aria-label="Capturas del producto">
+            <div role="tablist" aria-label="Módulos del producto" class="showcase-nav__tablist">
+              {
+                groupedTabs.map((section) => (
+                  <div class="showcase-nav__group">
+                    <p class="showcase-nav__heading">{section.group}</p>
+                    <div class="showcase-nav__items">
+                      {section.items.map((t) => {
+                        const isFirst = t.id === 'panel';
+                        return (
+                          <button
+                            class:list={['showcase-tab', isFirst && 'active']}
+                            role="tab"
+                            id={`tab-${t.id}`}
+                            aria-selected={isFirst ? 'true' : 'false'}
+                            aria-controls="showcase-panel"
+                            tabindex={isFirst ? '0' : '-1'}
+                            data-tab={t.id}
+                          >
+                            <Icon name={t.icon} size={18} class="showcase-tab__icon" />
+                            <span>{t.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <a
+              id="tab-suscripcion"
+              href="#precios"
+              class="showcase-tab showcase-tab--link"
+              data-tab="suscripcion"
+            >
+              <Icon name="lucide:credit-card" size={18} class="showcase-tab__icon" />
+              <span>Suscripción</span>
+            </a>
+          </nav>
+
+          <div class="showcase-mobile-picker">
+            <CustomSelect
+              id="showcase-mobile-select"
+              ariaLabel="Módulos del producto"
+              value="panel"
+              size="sm"
+              options={mobileSelectOptions}
+            />
+          </div>
+
+          <div class="showcase-sidebar__user" aria-hidden="true">
+            <div class="showcase-sidebar__user-row">
+              <div class="showcase-sidebar__user-profile">
+                <div class="showcase-sidebar__avatar">
+                  <Image
+                    src={avatarPhoto}
+                    alt="Valentina Ramírez"
+                    width={72}
+                    height={72}
+                    class="showcase-sidebar__avatar-img"
+                  />
+                </div>
+                <div class="showcase-sidebar__user-meta">
+                  <span class="showcase-sidebar__user-name">Valentina Ramírez</span>
+                  <span class="showcase-sidebar__user-role">Administrador</span>
+                </div>
+              </div>
+              <span class="showcase-sidebar__logout">
+                <Icon name="lucide:log-out" size={18} />
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Stage: screenshot frame (vertical scroll slider) -->
+        <div
+          class="showcase-frame"
+          id="showcase-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="tab-panel"
+        >
+          <div class="showcase-track" id="showcase-track">
+            {
+              tabData[0]!.images.map((img, idx) => (
+                <div class="showcase-slide">
+                  <picture>
+                    <source media="(max-width: 720px)" srcset={img.mobileSrcset} sizes="100vw" />
+                    <img
+                      src={img.src}
+                      srcset={img.srcset}
+                      sizes="(min-width: 1024px) 1200px, 100vw"
+                      alt={
+                        idx === 0
+                          ? `TerraCore | ${tabData[0]!.label}`
+                          : `TerraCore | ${tabData[0]!.label} (${idx + 1})`
+                      }
+                      width="2426"
+                      height="1536"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+              ))
+            }
+          </div>
+          <!-- Phones and tablets: the capture is a desktop screen, too small to
+               read at this width, so a tap opens it at a readable size -->
+          <button type="button" class="showcase-zoom" id="showcase-zoom-open">
+            <Icon name="lucide:maximize-2" size={14} aria-hidden="true" />
+            Toca para ampliar
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical scroll dots outside the app window -->
+      <div class="showcase-controls" aria-label="Indicador de desplazamiento">
+        <div class="showcase-dots" id="showcase-dots"></div>
+      </div>
+    </div>
+
+    <dialog class="showcase-viewer" id="showcase-viewer" aria-labelledby="showcase-viewer-title">
+      <div class="showcase-viewer__bar">
+        <p class="showcase-viewer__title" id="showcase-viewer-title"></p>
+        <button type="button" class="showcase-viewer__close" aria-label="Cerrar captura ampliada">
+          <Icon name="lucide:x" size={22} aria-hidden="true" />
+        </button>
+      </div>
+      <div class="showcase-viewer__scroll">
+        <img class="showcase-viewer__img" id="showcase-viewer-img" alt="" sizes="1280px" />
+      </div>
+      <p class="showcase-viewer__hint">
+        <Icon name="lucide:move-horizontal" size={16} aria-hidden="true" />
+        Desliza para recorrer la pantalla
+      </p>
+    </dialog>
+
+    <!-- Callouts -->
+    <div class="showcase-callouts">
+      <div class="showcase-callout">
+        <div class="showcase-callout__num">01</div>
+        <h3 class="showcase-callout__title">Todo donde lo necesitas</h3>
+        <p class="showcase-callout__desc">
+          La información que usas todos los días a un toque. Sin menús confusos, sin pasos de más.
+        </p>
+      </div>
+      <div class="showcase-callout">
+        <div class="showcase-callout__num">02</div>
+        <h3 class="showcase-callout__title">Legible en cualquier condición</h3>
+        <p class="showcase-callout__desc">
+          Texto grande, colores con significado, respuesta rápida. Funciona igual bajo el sol que en
+          la oficina.
+        </p>
+      </div>
+      <div class="showcase-callout">
+        <div class="showcase-callout__num">03</div>
+        <h3 class="showcase-callout__title">Solo te avisamos cuando importa</h3>
+        <p class="showcase-callout__desc">
+          Próximas dosis de vacunas, stock bajo y animales enfermos. Cada alerta es una pérdida que
+          se puede evitar.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="showcase-data" is:inline set:html={JSON.stringify(tabData)} />
+
+<script>
+  interface ShowcaseImage {
+    src: string;
+    srcset: string;
+    mobileSrc: string;
+    mobileSrcset: string;
+  }
+  interface ShowcaseTab {
+    id: string;
+    label: string;
+    images: ShowcaseImage[];
+  }
+
+  const data: ShowcaseTab[] = JSON.parse(document.getElementById('showcase-data')!.textContent!);
+  const TABS: Record<string, ShowcaseImage[]> = Object.fromEntries(
+    data.map((t) => [t.id, t.images]),
+  );
+
+  const INTERVAL = 2000;
+
+  const tabBtns = [
+    ...document.querySelectorAll<HTMLButtonElement>('button.showcase-tab[data-tab]'),
+  ];
+  const subLink = document.querySelector<HTMLAnchorElement>(
+    'a.showcase-tab--link[data-tab="suscripcion"]',
+  );
+  const mobileSelect = document.querySelector<HTMLElement>(
+    '.showcase-mobile-picker [data-tc-select]',
+  );
+  const frame = document.getElementById('showcase-panel')!;
+  const track = document.getElementById('showcase-track')!;
+  const dotsEl = document.getElementById('showcase-dots')!;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let activeTab = 'panel';
+  let slideIdx = 0;
+  let timerId: ReturnType<typeof setInterval> | null = null;
+  const paused = prefersReduced;
+
+  function getLabel(tabId: string): string {
+    return (
+      [...tabBtns, ...(subLink ? [subLink] : [])]
+        .find((b) => b.dataset.tab === tabId)
+        ?.textContent?.trim() ?? ''
+    );
+  }
+
+  function isSlider(tabId: string): boolean {
+    return (TABS[tabId]?.length ?? 0) > 1;
+  }
+
+  function applyTrackOffset(instant = false) {
+    if (instant) track.classList.add('is-instant');
+    track.style.transform = `translateY(-${slideIdx * 100}%)`;
+    if (instant) {
+      void track.offsetHeight;
+      track.classList.remove('is-instant');
+    }
+  }
+
+  function renderSlides(tabId: string) {
+    const images = TABS[tabId] ?? [];
+    const label = getLabel(tabId);
+    track.innerHTML = '';
+    images.forEach((image, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'showcase-slide';
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.media = '(max-width: 720px)';
+      source.srcset = image.mobileSrcset;
+      source.sizes = '100vw';
+      const img = document.createElement('img');
+      img.src = image.src;
+      img.srcset = image.srcset;
+      img.sizes = '(min-width: 1024px) 1200px, 100vw';
+      img.alt = idx === 0 ? `TerraCore | ${label}` : `TerraCore | ${label} (${idx + 1})`;
+      img.width = 2426;
+      img.height = 1536;
+      img.decoding = 'async';
+      picture.appendChild(source);
+      picture.appendChild(img);
+      slide.appendChild(picture);
+      track.appendChild(slide);
+    });
+    applyTrackOffset(true);
+  }
+
+  function renderDots(tabId: string) {
+    dotsEl.innerHTML = '';
+    const images = TABS[tabId] ?? [];
+    if (images.length <= 1) return;
+    images.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'showcase-dot' + (i === slideIdx ? ' active' : '');
+      dot.setAttribute('aria-label', `Ver captura ${i + 1} de ${images.length}`);
+      dot.addEventListener('click', () => goToSlide(i, true));
+      dotsEl.appendChild(dot);
+    });
+  }
+
+  function updateDots() {
+    dotsEl.querySelectorAll('.showcase-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === slideIdx);
+    });
+  }
+
+  function stopAutoplay() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAutoplay() {
+    if (paused || !isSlider(activeTab)) return;
+    stopAutoplay();
+    timerId = setInterval(() => goToSlide(slideIdx + 1), INTERVAL);
+  }
+
+  function goToSlide(index: number, resetTimer = false) {
+    const images = TABS[activeTab] ?? [];
+    if (!images.length) return;
+    slideIdx = ((index % images.length) + images.length) % images.length;
+    applyTrackOffset(false);
+    updateDots();
+    if (resetTimer) {
+      stopAutoplay();
+      startAutoplay();
+    }
+  }
+
+  function activateTab(tabId: string) {
+    stopAutoplay();
+    activeTab = tabId;
+    slideIdx = 0;
+    renderSlides(tabId);
+    frame.setAttribute('aria-labelledby', `tab-${tabId}`);
+    renderDots(tabId);
+    startAutoplay();
+  }
+
+  function syncMobileSelect(tabId: string) {
+    mobileSelect?.dispatchEvent(new CustomEvent('tc:set-value', { detail: { value: tabId } }));
+  }
+
+  function selectTab(btn: HTMLButtonElement) {
+    tabBtns.forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+      b.tabIndex = -1;
+    });
+    subLink?.classList.remove('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    btn.tabIndex = 0;
+    const tabId = btn.dataset.tab!;
+    syncMobileSelect(tabId);
+    activateTab(tabId);
+  }
+
+  function showSuscripcion() {
+    if (!subLink) return;
+    tabBtns.forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+      b.tabIndex = -1;
+    });
+    subLink.classList.add('active');
+    syncMobileSelect('suscripcion');
+    if (activeTab !== 'suscripcion') activateTab('suscripcion');
+  }
+
+  mobileSelect?.addEventListener('tc:change', (e: Event) => {
+    const nextTab = (e as CustomEvent<{ value: string }>).detail?.value;
+    if (!nextTab) return;
+    if (nextTab === 'suscripcion') {
+      showSuscripcion();
+      return;
+    }
+    const btn = tabBtns.find((b) => b.dataset.tab === nextTab);
+    if (btn) selectTab(btn);
+  });
+
+  if (subLink) {
+    subLink.addEventListener('mouseenter', showSuscripcion);
+    subLink.addEventListener('focus', showSuscripcion);
+    subLink.addEventListener('click', showSuscripcion);
+  }
+
+  tabBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => selectTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      let target: HTMLButtonElement | undefined;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown')
+        target = tabBtns[(i + 1) % tabBtns.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp')
+        target = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+      else if (e.key === 'Home') target = tabBtns[0];
+      else if (e.key === 'End') target = tabBtns[tabBtns.length - 1];
+      else return;
+      e.preventDefault();
+      if (target) {
+        selectTab(target);
+        target.focus();
+      }
+    });
+  });
+
+  // Pause on hover/focus, resume when leaving (unless user explicitly paused)
+  frame.addEventListener('mouseenter', stopAutoplay);
+  frame.addEventListener('mouseleave', () => {
+    if (!paused) startAutoplay();
+  });
+  frame.addEventListener('focusin', stopAutoplay);
+  frame.addEventListener('focusout', () => {
+    if (!paused) startAutoplay();
+  });
+
+  // Tap to zoom: the current capture opens full screen at a readable width
+  const viewer = document.getElementById('showcase-viewer') as HTMLDialogElement;
+  const viewerImg = document.getElementById('showcase-viewer-img') as HTMLImageElement;
+  const viewerTitle = document.getElementById('showcase-viewer-title')!;
+  function openViewer() {
+    const image = (TABS[activeTab] ?? [])[slideIdx];
+    if (!image || typeof viewer.showModal !== 'function') return;
+    stopAutoplay();
+    viewerImg.srcset = image.srcset;
+    viewerImg.src = image.src;
+    viewerImg.alt = track.querySelectorAll('img')[slideIdx]?.alt ?? '';
+    viewerTitle.textContent = getLabel(activeTab);
+    viewer.showModal();
+    viewer.querySelector<HTMLElement>('.showcase-viewer__scroll')!.scrollLeft = 0;
+  }
+  document.getElementById('showcase-zoom-open')!.addEventListener('click', openViewer);
+  viewer.querySelector('.showcase-viewer__close')!.addEventListener('click', () => viewer.close());
+  // A tap on the dark backdrop around the capture closes it too
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (!paused) startAutoplay();
+  });
+
+  // Init
+  renderDots('panel');
+
+  // Only autoplay (and lazy-fetch slide images) while the showcase is in view.
+  // Saves bandwidth on a long page where this section sits well below the fold.
+  const viewObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) startAutoplay();
+      else stopAutoplay();
+    },
+    { threshold: 0.25 },
+  );
+  viewObserver.observe(frame);
+</script>
+
+<style>
+  .showcase {
+    background: var(--color-primary-active);
+    color: #fff;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 48px;
+  }
+  .showcase__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(800px 600px at 90% 20%, rgba(217, 119, 6, 0.18), transparent 60%),
+      radial-gradient(600px 400px at 0% 100%, rgba(60, 117, 86, 0.4), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Shell: unified app window + external vertical scroll control rail */
+  .showcase-shell {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .showcase-window {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #f5f3ee;
+    border: 2px solid rgba(237, 139, 31, 0.65);
+    box-shadow:
+      var(--shadow-xl),
+      0 0 0 4px rgba(237, 139, 31, 0.14);
+  }
+
+  .showcase-sidebar {
+    background: var(--color-sidebar);
+    color: #fff;
+    border-radius: 14px;
+    margin: 0;
+    height: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .showcase-sidebar__brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    flex-shrink: 0;
+  }
+  .showcase-sidebar__logo-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .showcase-sidebar__logo-img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+  }
+  .showcase-sidebar__brand-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .showcase-sidebar__brand-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    line-height: 1;
+  }
+  .showcase-sidebar__brand-caption {
+    margin: 0;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--tc-amber-500);
+    line-height: 1;
+  }
+
+  /* Nav groups & tabs */
+  .showcase-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 4px 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .showcase-nav__tablist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .showcase-nav__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .showcase-nav__heading {
+    margin: 0;
+    padding: 0 12px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.42);
+  }
+  .showcase-nav__items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .showcase-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 35px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.68);
+    background: transparent;
+    border: none;
+    transition:
+      background-color 120ms var(--ease-standard),
+      color 120ms var(--ease-standard);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .showcase-tab--static {
+    cursor: default;
+  }
+  .showcase-tab__icon {
+    color: currentColor;
+    flex-shrink: 0;
+  }
+  .showcase-tab:hover:not(.showcase-tab--static) {
+    color: #fff;
+  }
+  .showcase-tab.active {
+    background: rgba(217, 119, 6, 0.16);
+    color: var(--tc-amber-500);
+    font-weight: 600;
+  }
+
+  .showcase-sidebar__user {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px;
+  }
+  .showcase-sidebar__user-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .showcase-sidebar__user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    padding-left: 8px;
+  }
+  .showcase-sidebar__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--tc-green-600);
+  }
+  .showcase-sidebar__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .showcase-sidebar__user-meta {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .showcase-sidebar__user-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .showcase-sidebar__user-role {
+    font-size: 12px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 400;
+    display: block;
+  }
+  .showcase-sidebar__logout {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.68);
+    flex-shrink: 0;
+  }
+
+  /* Frame */
+  .showcase-frame {
+    position: relative;
+    background: #f5f3ee;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 2426 / 1536;
+    border-radius: 14px;
+    clip-path: inset(0 round 14px);
+    isolation: isolate;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(13, 46, 30, 0.06);
+  }
+  .showcase-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    transform: translateY(0%);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .showcase-track.is-instant {
+    transition: none;
+  }
+  :global(.showcase-slide) {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  :global(.showcase-slide picture) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  :global(.showcase-slide img) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: top center;
+    background: #f5f3ee;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-track {
+      transition: none;
+    }
+  }
+
+  /* External vertical scroll dots (no container, no pause button) */
+  .showcase-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Vertical scroll dots */
+  .showcase-dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  :global(.showcase-dot) {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    border: none;
+    cursor: pointer;
+    transition:
+      background var(--dur-base) var(--ease-standard),
+      height var(--dur-base) var(--ease-standard),
+      width var(--dur-base) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard);
+    padding: 0;
+  }
+  :global(.showcase-dot.active) {
+    background: var(--tc-amber-500, #ed8b1f);
+    height: 22px;
+    box-shadow: 0 0 10px rgba(237, 139, 31, 0.45);
+  }
+  :global(.showcase-dot:hover) {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Callouts */
+  .showcase-callouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .showcase-callout {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 16px;
+  }
+  .showcase-callout__num {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--color-accent-on-dark);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+  }
+  .showcase-callout__title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .showcase-callout__desc {
+    font-size: 13px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+  }
+
+  .showcase-mobile-picker {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .showcase-window {
+      width: 100%;
+      grid-template-columns: 1fr;
+      background: var(--color-sidebar);
+      overflow: visible;
+    }
+    .showcase-sidebar {
+      position: relative;
+      z-index: 5;
+      height: auto;
+      min-height: 0;
+      border-radius: 14px;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+      overflow: visible;
+    }
+    .showcase-sidebar__brand,
+    .showcase-sidebar__user,
+    .showcase-nav {
+      display: none;
+    }
+    .showcase-mobile-picker {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .showcase-frame {
+      aspect-ratio: 390 / 844;
+    }
+    .showcase-callouts {
+      grid-template-columns: 1fr;
+    }
+    .showcase {
+      padding: 72px 0;
+      border-radius: 28px;
+    }
+  }
+  .showcase :global(.showcase__head) {
+    margin-bottom: 24px;
+  }
+  /* Tap-to-zoom chip over the capture (tablets only: 721px–960px) */
+  .showcase-zoom {
+    display: none;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(13, 42, 31, 0.82);
+    box-shadow: 0 4px 12px rgba(13, 42, 31, 0.25);
+    cursor: pointer;
+  }
+
+  @media (min-width: 721px) and (max-width: 960px) {
+    .showcase-zoom {
+      display: inline-flex;
+    }
+  }
+
+  /* Full-screen viewer: the capture at a readable width, panned sideways */
+  .showcase-viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0d2a1f;
+    color: #fff;
+  }
+  .showcase-viewer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .showcase-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  :global(html:has(.showcase-viewer[open])) {
+    overflow: hidden;
+  }
+  .showcase-viewer__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 12px 12px 20px;
+  }
+  .showcase-viewer__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .showcase-viewer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+  }
+  .showcase-viewer__scroll {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .showcase-viewer__img {
+    display: block;
+    width: 1280px;
+    max-width: none;
+    height: auto;
+    flex: 0 0 auto;
+  }
+  .showcase-viewer__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 20px 20px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+</style>

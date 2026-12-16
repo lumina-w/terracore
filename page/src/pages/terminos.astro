@@ -1,0 +1,670 @@
+---
+import SectionHead from '@molecules/SectionHead.astro';
+import LegalLayout from '@layouts/LegalLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { waLink } from '@utils/constants';
+
+const email = 'contact@luminaw.co';
+const whatsapp = waLink();
+---
+
+<LegalLayout
+  title="Términos y Condiciones de uso del servicio · TerraCore"
+  description="Términos y condiciones de uso de TerraCore, plataforma SaaS de gestión agroindustrial operada por Lúmina W en Colombia: planes, cancelación y responsabilidades."
+>
+  <!-- ── Hero ── -->
+  <section class="terms-hero reveal">
+    <div class="container">
+      <SectionHead eyebrow="Documento legal" level={1} onDark class="terms-hero__head">
+        Términos y <span class="accent-text">Condiciones</span> de uso.
+        <Fragment slot="lead">
+          Estas son las reglas que rigen la relación entre tu empresa y TerraCore, una plataforma
+          SaaS operada por Lúmina W desde Colombia. Léelas con calma; arriba dejamos un resumen
+          amable antes del clausulado completo.
+        </Fragment>
+      </SectionHead>
+      <div class="terms-meta">
+        <div class="item">
+          <div class="l">Última actualización</div>
+          <div class="v">17 de noviembre de 2026</div>
+        </div>
+
+        <div class="item">
+          <div class="l">Jurisdicción</div>
+          <div class="v">Colombia · Ley 1581 / 1480</div>
+        </div>
+        <div class="item">
+          <div class="l">Operado por</div>
+          <div class="v">Lúmina W</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TL;DR ── -->
+  <section class="tldr-band reveal">
+    <div class="container">
+      <SectionHead eyebrow="Resumen" class="tldr-head">
+        En corto, antes del clausulado.
+        <Fragment slot="lead">
+          Este resumen es una ayuda de lectura. En caso de duda o conflicto, prevalece el texto
+          completo de las cláusulas que siguen más abajo.
+        </Fragment>
+      </SectionHead>
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:leaf" width={18} height={18} /></div>
+          <h3>Usas la plataforma, no la compras</h3>
+          <p>
+            TerraCore es un servicio en la nube. Te damos una licencia mientras tengas suscripción
+            activa, sobre los módulos que contrates.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:shield-check" width={18} height={18} /></div>
+          <h3>Tus datos siguen siendo tuyos</h3>
+          <p>
+            No vendemos tu información, no entrenamos modelos con ella. Cancelar no borra tus datos:
+            la cuenta queda en solo lectura. La exportación CSV dentro de la plataforma está
+            disponible en el plan Profesional.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:lock" width={18} height={18} /></div>
+          <h3>Privacidad bajo Ley 1581</h3>
+          <p>
+            Tratamos datos personales como Responsable bajo la Ley de Habeas Data. Tienes derecho a
+            conocer, actualizar y rectificar lo que tenemos.
+          </p>
+        </div>
+        <div class="tldr-card warn">
+          <div class="card-icon"><Icon name="lucide:dollar-sign" width={18} height={18} /></div>
+          <h3>Suscripción y cancelación</h3>
+          <p>
+            Cobramos por adelantado cada 30 días. Puedes cancelar cuando quieras; no devolvemos el
+            periodo en curso salvo lo previsto en la ley.
+          </p>
+        </div>
+        <div class="tldr-card warn">
+          <div class="card-icon"><Icon name="lucide:alert-triangle" width={18} height={18} /></div>
+          <h3>Uso aceptable</h3>
+          <p>
+            No hackees, no revendas, no subas datos de terceros sin autorización. Si la operación es
+            ilícita o pone en riesgo el servicio, podemos suspenderla.
+          </p>
+        </div>
+        <div class="tldr-card">
+          <div class="card-icon"><Icon name="lucide:clock" width={18} height={18} /></div>
+          <h3>Disponibilidad y SLA</h3>
+          <p>
+            Apuntamos a alta disponibilidad en todos los planes. SLA formal con créditos se activará
+            en una versión futura.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Clausulado ── -->
+  <section class="terms-body reveal">
+    <div class="container">
+      <div class="terms-layout">
+        <!-- TOC -->
+        <nav class="toc" aria-label="Índice del documento">
+          <div class="toc-label">Contenido</div>
+          <ol>
+            <li><a href="#s1">Definiciones</a></li>
+            <li><a href="#s2">Objeto y alcance del servicio</a></li>
+            <li><a href="#s3">Registro y cuentas</a></li>
+            <li><a href="#s4">Planes, precios y facturación</a></li>
+            <li><a href="#s5">Suscripción, renovación y cancelación</a></li>
+            <li><a href="#s6">Uso aceptable</a></li>
+            <li><a href="#s7">Propiedad intelectual</a></li>
+            <li><a href="#s8">Datos del cliente y confidencialidad</a></li>
+            <li><a href="#s9">Tratamiento de datos personales</a></li>
+            <li><a href="#s10">SLA y disponibilidad</a></li>
+            <li><a href="#s11">Garantías y limitación de responsabilidad</a></li>
+            <li><a href="#s12">Terminación</a></li>
+            <li><a href="#s13">Ley aplicable y resolución de disputas</a></li>
+            <li><a href="#s14">Contacto</a></li>
+          </ol>
+        </nav>
+
+        <!-- Document -->
+        <article class="doc">
+          <section id="s1" class="doc-section">
+            <SectionHead eyebrow="Definiciones" num="01" size="md" class="doc-head">
+              Definiciones
+              <Fragment slot="lead"
+                >Para efectos del presente documento, los siguientes términos tendrán el significado
+                que se les atribuye a continuación, sin perjuicio del sentido que les corresponda
+                según el contexto:</Fragment
+              >
+            </SectionHead>
+            <div class="def-block">
+              <dl>
+                <div>
+                  <dt>TerraCore <span class="doc-tag">producto</span></dt>
+                  <dd>
+                    Plataforma de software como servicio (SaaS) para la gestión agropecuaria,
+                    accesible vía web, incluyendo una aplicación web progresiva (PWA) instalable con
+                    funcionamiento offline, operada por Lúmina W
+                  </dd>
+                </div>
+                <div>
+                  <dt>Lúmina W <span class="doc-tag">prestador</span></dt>
+                  <dd>
+                    Lúmina W, sociedad colombiana domiciliada en Medellín, Colombia, en adelante
+                    también "el Prestador" o "nosotros".
+                  </dd>
+                </div>
+                <div>
+                  <dt>Cliente</dt>
+                  <dd>
+                    Persona natural o jurídica que contrata, paga y administra una cuenta TerraCore
+                    para uso propio o de su organización.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Usuario</dt>
+                  <dd>
+                    Persona autorizada por el Cliente para acceder a la plataforma con un perfil
+                    determinado (Administrador, Operario o, en el plan Profesional, Colaborador de
+                    solo consulta).
+                  </dd>
+                </div>
+                <div>
+                  <dt>Datos del Cliente</dt>
+                  <dd>
+                    Información cargada, generada o procesada en TerraCore por cuenta del Cliente,
+                    incluyendo inventarios, registros sanitarios, datos de producción y datos
+                    personales de sus Usuarios.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Suscripción</dt>
+                  <dd>
+                    Acuerdo oneroso por el cual el Cliente accede a uno o varios módulos de
+                    TerraCore durante un periodo determinado, a cambio de la tarifa pactada.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="s2" class="doc-section">
+            <SectionHead eyebrow="Objeto" num="02" size="md" class="doc-head">
+              Objeto y alcance del servicio
+              <Fragment slot="lead"
+                >Lúmina W pone a disposición del Cliente la plataforma TerraCore para registrar,
+                organizar y consultar información operativa de su finca o grupo de fincas, conforme
+                al plan contratado.</Fragment
+              >
+            </SectionHead>
+            <p>
+              El servicio se presta bajo el modelo SaaS: el software se ejecuta en la
+              infraestructura del Prestador y se accede vía internet. No se transfiere copia del
+              software al Cliente y no existe instalación local más allá de la aplicación web
+              progresiva (PWA) instalable para uso personal de los Usuarios.
+            </p>
+            <h3>2.1. Módulos incluidos</h3>
+            <ul>
+              <li>Panel Central con indicadores y gráficas de la operación.</li>
+              <li>Animales, cultivos e insumos.</li>
+              <li>Producción por lotes, con sus salidas y existencias.</li>
+              <li>Salud animal: vacunaciones, tratamientos, revisiones y cambios de estado.</li>
+              <li>Finanzas: ventas, gastos, personal, cobros y pagos.</li>
+              <li>Sedes, usuarios y roles.</li>
+              <li>
+                En el plan Profesional, además: herramientas, exportación de datos, rentabilidad por
+                lote, animal y cultivo, registro de pérdidas, proveedores y compras.
+              </li>
+              <li>Aplicación web progresiva (PWA) instalable, con funcionamiento offline.</li>
+            </ul>
+            <h3>2.2. Mejoras y nuevas funcionalidades</h3>
+            <p>
+              El Prestador podrá actualizar, mejorar o sustituir características de la plataforma
+              sin previo aviso, siempre que dichas modificaciones no degraden materialmente las
+              funciones esenciales del plan contratado.
+            </p>
+            <h3>2.3. Plazos de implementación</h3>
+            <p>El tiempo estimado de puesta en marcha depende del plan contratado:</p>
+            <div class="impl-table-wrap">
+              <table class="impl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Plan</th>
+                    <th scope="col">Plazo</th>
+                    <th scope="col">Alcance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Semilla</th>
+                    <td>24 horas</td>
+                    <td>Setup básico e invitación de usuarios.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Profesional</th>
+                    <td>3 a 5 días</td>
+                    <td>
+                      Módulos adicionales y validación de flujos. Hoy en preventa con lista de
+                      espera.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="s3" class="doc-section">
+            <SectionHead eyebrow="Cuentas" num="03" size="md" class="doc-head">
+              Registro y cuentas
+            </SectionHead>
+            <p>
+              Para utilizar TerraCore, el Cliente debe crear una cuenta proporcionando información
+              veraz, exacta y actualizada, incluyendo razón social, NIT, datos de contacto y método
+              de pago.
+            </p>
+            <h3>3.1. Credenciales</h3>
+            <p>
+              El Cliente y sus Usuarios son responsables de la confidencialidad de sus credenciales
+              y de toda actividad realizada con ellas. Cualquier uso no autorizado deberá
+              notificarse de inmediato a <a class="tc-link" href={`mailto:${email}`}>{email}</a>.
+            </p>
+            <h3>3.2. Roles y permisos</h3>
+            <p>
+              El administrador de la cuenta podrá crear, editar y eliminar Usuarios, así como
+              asignarles uno de los perfiles disponibles: <strong>Administrador</strong> y <strong
+                >Operario</strong
+              >
+              en todos los planes, y <strong>Colaborador</strong> (solo consulta) en el plan Profesional.
+              La organización del Cliente es responsable de aplicar el principio de mínimo privilegio
+              dentro de su equipo.
+            </p>
+          </section>
+
+          <section id="s4" class="doc-section">
+            <SectionHead eyebrow="Precios" num="04" size="md" class="doc-head">
+              Planes, precios y facturación
+              <Fragment slot="lead"
+                >Las tarifas vigentes están publicadas en la <a class="tc-link" href="/#precios"
+                  >página de precios</a
+                > y se confirman por escrito al momento de la contratación. Los precios se expresan en
+                pesos colombianos (COP) y no incluyen IVA.</Fragment
+              >
+            </SectionHead>
+            <ol class="sub">
+              <li>
+                El cobro se realiza por anticipado cada 30 días, con la tarjeta registrada, a través
+                de Wompi.
+              </li>
+              <li>
+                El Prestador podrá revisar las tarifas una vez al año, notificando al Cliente con al
+                menos sesenta (60) días calendario de anticipación.
+              </li>
+              <li>
+                Las facturas se emiten electrónicamente conforme al Decreto 358 de 2020 y normas
+                aplicables de la DIAN.
+              </li>
+              <li>
+                Si un cobro es rechazado, la cuenta pasa a solo lectura hasta que el cobro se
+                complete con un medio de pago válido.
+              </li>
+            </ol>
+          </section>
+
+          <section id="s5" class="doc-section">
+            <SectionHead eyebrow="Suscripción" num="05" size="md" class="doc-head">
+              Suscripción, renovación y cancelación
+            </SectionHead>
+            <p>
+              La Suscripción se renueva de forma automática al final de cada periodo, salvo que
+              cualquiera de las partes notifique su voluntad de no renovar con al menos treinta (30)
+              días de anticipación al vencimiento.
+            </p>
+            <h3>5.1. Cancelación por el Cliente</h3>
+            <p>
+              Puedes cancelar tu suscripción en cualquier momento. La cancelación toma efecto
+              después de 30 días de aviso, permitiendo una transición ordenada de tus datos. Puedes
+              solicitarla desde la propia plataforma o escribiendo a <a
+                class="tc-link"
+                href={`mailto:${email}`}>{email}</a
+              >. Mientras corre el aviso conservas el acceso completo y puedes revertir la
+              cancelación. Cuando toma efecto, la cuenta queda en solo lectura.
+            </p>
+            <p>Esta política de cancelación aplica por igual a todos los planes.</p>
+            <h3>5.2. Reembolsos</h3>
+            <p>
+              Como regla general no se otorgan reembolsos por periodos ya iniciados, salvo en los
+              casos previstos en la Ley 1480 de 2011 (Estatuto del Consumidor) o cuando exista un
+              incumplimiento grave del Prestador debidamente acreditado.
+            </p>
+            <h3>5.3. Derecho de retracto</h3>
+            <p>
+              Cuando aplique conforme al artículo 47 del Estatuto del Consumidor, el Cliente persona
+              natural podrá ejercer el derecho de retracto dentro de los cinco (5) días hábiles
+              siguientes a la contratación, siempre que no haya hecho uso intensivo del servicio.
+            </p>
+          </section>
+
+          <section id="s6" class="doc-section">
+            <SectionHead eyebrow="Uso aceptable" num="06" size="md" class="doc-head">
+              Uso aceptable
+              <Fragment slot="lead"
+                >El Cliente se obliga a utilizar TerraCore de buena fe, conforme a la ley y al
+                presente documento. En particular, queda prohibido:</Fragment
+              >
+            </SectionHead>
+            <ul>
+              <li>
+                Acceder o intentar acceder a sistemas, datos o cuentas distintos a los autorizados.
+              </li>
+              <li>Realizar ingeniería inversa, descompilar o intentar derivar el código fuente.</li>
+              <li>
+                Sublicenciar, revender o explotar comercialmente el servicio sin autorización
+                escrita.
+              </li>
+              <li>
+                Cargar contenido ilícito, malware, datos personales sin base legal o información de
+                terceros sin su consentimiento.
+              </li>
+              <li>Realizar pruebas de carga o seguridad sin acuerdo previo por escrito.</li>
+              <li>
+                Utilizar el servicio para fines distintos a la gestión agropecuaria propia del
+                Cliente.
+              </li>
+            </ul>
+            <p>
+              El incumplimiento de estas reglas habilita al Prestador para suspender el servicio y,
+              en casos graves, terminar la relación contractual sin perjuicio de las acciones
+              legales pertinentes.
+            </p>
+          </section>
+
+          <section id="s7" class="doc-section">
+            <SectionHead eyebrow="Propiedad intelectual" num="07" size="md" class="doc-head">
+              Propiedad intelectual
+            </SectionHead>
+            <p>
+              Todos los derechos sobre la plataforma TerraCore, incluyendo código fuente, diseño,
+              interfaces, marca, logotipos, documentación y contenido editorial, son propiedad
+              exclusiva de Lúmina W o de sus licenciantes.
+            </p>
+            <h3>7.1. Licencia de uso</h3>
+            <p>
+              Durante la vigencia de la Suscripción, el Prestador concede al Cliente una licencia
+              limitada, no exclusiva, intransferible y revocable para usar la plataforma
+              exclusivamente para sus operaciones internas.
+            </p>
+            <h3>7.2. Retroalimentación</h3>
+            <p>
+              Si el Cliente envía sugerencias, comentarios o ideas sobre la plataforma, autoriza al
+              Prestador a utilizarlos sin contraprestación, sin que ello implique transferencia de
+              propiedad sobre los datos que originaron dicha retroalimentación.
+            </p>
+          </section>
+
+          <section id="s8" class="doc-section">
+            <SectionHead eyebrow="Datos del Cliente" num="08" size="md" class="doc-head">
+              Datos del cliente y confidencialidad
+              <Fragment slot="lead"
+                >Los Datos del Cliente son y seguirán siendo de su propiedad. El Prestador actúa
+                como custodio técnico y los procesa únicamente para prestar el servicio contratado.</Fragment
+              >
+            </SectionHead>
+            <ol class="sub">
+              <li>
+                El Prestador no comercializará, cederá ni utilizará los Datos del Cliente para
+                entrenar modelos de inteligencia artificial dirigidos a terceros.
+              </li>
+              <li>
+                Cada parte se obliga a guardar reserva sobre la información confidencial de la otra
+                durante la relación y por dos (2) años posteriores a su terminación.
+              </li>
+              <li>
+                Cancelar la Suscripción no elimina los Datos del Cliente: al terminar la relación,
+                la cuenta queda en solo lectura y los datos se conservan. El Cliente puede solicitar
+                en cualquier momento su supresión conforme a la Política de Habeas Data, salvo los
+                que deban conservarse por obligación legal.
+              </li>
+              <li>
+                Desde el plan Profesional se incluye la función de exportación a CSV desde la propia
+                plataforma (directa para el Administrador y mediante solicitud aprobada por un
+                administrador para otros roles), sin costo adicional. El plan Semilla no incluye
+                esta función.
+              </li>
+            </ol>
+          </section>
+
+          <section id="s9" class="doc-section">
+            <SectionHead eyebrow="Privacidad" num="09" size="md" class="doc-head">
+              Tratamiento de datos personales
+            </SectionHead>
+            <p>
+              El tratamiento de datos personales se realiza conforme a la Ley 1581 de 2012 (Habeas
+              Data), el Decreto 1377 de 2013 y la <a class="tc-link" href="/privacidad/"
+                >Política de Privacidad</a
+              > de Lúmina W.
+            </p>
+            <h3>9.1. Roles</h3>
+            <p>
+              Respecto de los datos personales que el Cliente carga en la plataforma sobre sus
+              Usuarios, empleados u otros titulares, el Cliente actúa como Responsable y el
+              Prestador como Encargado.
+            </p>
+            <h3>9.2. Derechos del titular</h3>
+            <p>
+              Los titulares pueden ejercer sus derechos a conocer, actualizar, rectificar, suprimir
+              y revocar la autorización escribiendo a <a class="tc-link" href={`mailto:${email}`}
+                >{email}</a
+              >. En caso de no obtener respuesta satisfactoria, podrán presentar reclamación ante la
+              Superintendencia de Industria y Comercio (SIC).
+            </p>
+            <div class="doc-callout">
+              <div class="callout-icon">
+                <Icon name="lucide:alert-triangle" width={18} height={18} />
+              </div>
+              <div>
+                <div class="callout-label">Habeas Data</div>
+                <p>
+                  Tu información personal y la de tu equipo se almacena en servidores de Hostinger
+                  VPS bajo estándares de seguridad de la industria. Consulta nuestra <a
+                    class="tc-link"
+                    href="/habeas-data/">Política de Habeas Data</a
+                  >.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="s10" class="doc-section">
+            <SectionHead eyebrow="SLA" num="10" size="md" class="doc-head">
+              SLA y disponibilidad
+              <Fragment slot="lead"
+                >El Prestador se esfuerza por mantener la plataforma operativa 24 horas al día, 7
+                días a la semana, con los siguientes objetivos de disponibilidad mensual:</Fragment
+              >
+            </SectionHead>
+            <ul>
+              <li>Plan Semilla: mejor esfuerzo, sin compromiso formal de SLA.</li>
+              <li>Plan Profesional: mejor esfuerzo, sin compromiso formal de SLA.</li>
+            </ul>
+            <h3>10.1. Exclusiones</h3>
+            <p>
+              No se computan como indisponibilidad: las ventanas de mantenimiento programado
+              notificadas con 48 horas de anticipación, las fallas atribuibles al Cliente o a su
+              conectividad, ni los eventos de fuerza mayor o caso fortuito.
+            </p>
+          </section>
+
+          <section id="s11" class="doc-section">
+            <SectionHead eyebrow="Garantías" num="11" size="md" class="doc-head">
+              Garantías y limitación de responsabilidad
+            </SectionHead>
+            <p>
+              El Prestador garantiza que la plataforma funcionará sustancialmente conforme a la
+              documentación publicada. Más allá de esta garantía expresa, el servicio se presta "tal
+              cual" y "según disponibilidad".
+            </p>
+            <h3>11.1. Limitación</h3>
+            <p>
+              En la máxima medida permitida por la ley colombiana, la responsabilidad total
+              acumulada del Prestador frente al Cliente, por cualquier causa relacionada con el
+              servicio, no excederá el valor pagado por el Cliente durante los doce (12) meses
+              inmediatamente anteriores al hecho generador.
+            </p>
+            <h3>11.2. Daños excluidos</h3>
+            <p>
+              Salvo dolo o culpa grave, ninguna de las partes responderá por daños indirectos, lucro
+              cesante, pérdida de oportunidad de negocio o pérdida de datos no atribuible al
+              Prestador.
+            </p>
+          </section>
+
+          <section id="s12" class="doc-section">
+            <SectionHead eyebrow="Terminación" num="12" size="md" class="doc-head">
+              Terminación
+            </SectionHead>
+            <p>
+              Cualquiera de las partes podrá dar por terminada la relación, sin penalidad, al final
+              de cada periodo contratado, mediante notificación con treinta (30) días de
+              anticipación.
+            </p>
+            <h3>12.1. Terminación por incumplimiento</h3>
+            <p>
+              Cualquiera de las partes podrá terminar la relación inmediatamente si la otra incumple
+              gravemente sus obligaciones y no remedia la situación dentro de los quince (15) días
+              hábiles siguientes a la notificación escrita del incumplimiento.
+            </p>
+            <h3>12.2. Efectos</h3>
+            <p>
+              A la terminación, al final del periodo facturado, la cuenta del Cliente y de sus
+              Usuarios queda en solo lectura. Los Datos del Cliente se conservan según lo previsto
+              en la sección 8.
+            </p>
+          </section>
+
+          <section id="s13" class="doc-section">
+            <SectionHead eyebrow="Ley aplicable" num="13" size="md" class="doc-head">
+              Ley aplicable y resolución de disputas
+            </SectionHead>
+            <p>
+              El presente documento se rige por las leyes de la República de Colombia, en particular
+              el Código Civil, el Código de Comercio, la Ley 1480 de 2011 (Estatuto del Consumidor),
+              la Ley 1581 de 2012 y demás normas concordantes.
+            </p>
+            <h3>13.1. Etapa de buena fe</h3>
+            <p>
+              Las partes intentarán resolver de buena fe cualquier controversia mediante diálogo
+              directo durante un plazo de treinta (30) días.
+            </p>
+            <h3>13.2. Foro competente</h3>
+            <p>
+              Si la controversia persiste, será sometida a los jueces de la ciudad de Medellín,
+              Colombia, sin perjuicio de los derechos del Cliente consumidor de acudir a la
+              Superintendencia de Industria y Comercio en lo de su competencia.
+            </p>
+          </section>
+
+          <section id="s14" class="doc-section">
+            <SectionHead eyebrow="Contacto" num="14" size="md" class="doc-head">
+              Contacto
+              <Fragment slot="lead"
+                >Para cualquier asunto relacionado con estos Términos y Condiciones, escríbenos.
+                Respondemos en horario hábil:</Fragment
+              >
+            </SectionHead>
+            <dl>
+              <div>
+                <dt>Asuntos legales, contractuales y facturación</dt>
+                <dd><a class="tc-link" href={`mailto:${email}`}>{email}</a></dd>
+              </div>
+              <div>
+                <dt>Privacidad y Habeas Data</dt>
+                <dd>
+                  <a class="tc-link" href={`mailto:${email}`}>{email}</a> · <a
+                    class="tc-link"
+                    href="/privacidad/">Política de Privacidad</a
+                  > · <a class="tc-link" href="/habeas-data/">Habeas Data</a>
+                </dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a class="tc-link" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                    >+57 310 828 3088</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Domicilio del Prestador</dt>
+                <dd>Lúmina W · Medellín, Antioquia, Colombia.</dd>
+              </div>
+            </dl>
+
+            <div class="doc-foot">
+              <div>
+                <div class="l">Documento vigente</div>
+                <div class="v">publicado el 18 de julio de 2026</div>
+              </div>
+              <div class="links">
+                <a href="/privacidad/"
+                  ><Icon name="lucide:lock" width={14} height={14} /> Privacidad</a
+                >
+                <a href="/habeas-data/"
+                  ><Icon name="lucide:shield-check" width={14} height={14} /> Habeas Data</a
+                >
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+</LegalLayout>
+
+<style>
+  .impl-table-wrap {
+    margin: 8px 0 16px;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+  .impl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 21px;
+    background: var(--color-surface);
+  }
+  .impl-table th,
+  .impl-table td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  .impl-table thead th {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-sunken);
+  }
+  .impl-table tbody th[scope='row'] {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .impl-table tbody td {
+    color: var(--color-text-secondary);
+  }
+  .impl-table tbody tr:last-child th,
+  .impl-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+</style>
