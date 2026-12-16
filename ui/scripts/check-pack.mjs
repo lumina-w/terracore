@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process'
 
 const allowed =
-  /^(LICENSE|package\.json|README\.md|CHANGELOG\.md|src\/(atoms|lib|styles|tokens)\/[^/]+)$/
+  /^(LICENSE|package\.json|README\.md|CHANGELOG\.md|src\/(atoms|lib|styles|tokens)\/[^/]+|src\/brands\/terracore\/generated\/[^/]+|scripts\/copy-brand\.d?\.?m[jt]s)$/
 const banned = /\.(test|stories)\.[jt]sx?$|\.mdx$/
 
 const pack = [

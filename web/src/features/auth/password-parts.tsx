@@ -60,7 +60,7 @@ export function AuthShell({
         )}
       >
         <div className="flex flex-col items-center gap-3.5 text-center">
-          <img src="/logo.png" alt="TerraCore" className="size-11" />
+          <img src="/logo-128.webp" alt="TerraCore" className="size-11" />
           {badge}
           <div className="flex flex-col gap-1.5">
             <h1 className="text-[22px] font-bold tracking-[-0.02em] text-foreground">{title}</h1>
