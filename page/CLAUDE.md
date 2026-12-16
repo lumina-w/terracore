@@ -80,9 +80,9 @@ Vercel Web Analytics and Speed Insights render as the `<Analytics />` and `<Spee
 
 **Public assets:**
 
-- `/logo.ico` — brand logo
 - `/terracore.jpg` — default OG image (1200×630)
-- `/apple-touch-icon.png`, `/favicon-16x16.png`, `/favicon-32x32.png`, `/icon-192.png`, `/icon-512.png`, `/site.webmanifest`: icons and web manifest
+- `/site.webmanifest`: web manifest
+- Brand icons (`/favicon.ico`, `/favicon-*.png`, `/apple-touch-icon.png`, `/icon-*.png`, `/logo-*.webp`...): not in git. `scripts/copy-brand.mjs` copies them from `@terracore/ui` (`ui/src/brands/terracore/generated/`) before `dev` and `build`; change them in `ui`, never here.
 - `/videos/recorrido-app.mp4` — product demo video, H.264/AAC, faststart (referenced in Hero lightbox)
 - `/robots.txt` — points crawlers at `sitemap-index.xml`
 - `/llms.txt` — plain-text product/site summary for LLM crawlers

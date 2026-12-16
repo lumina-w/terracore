@@ -30,7 +30,7 @@ export function AuthLayout({
       <section className="relative mx-2.5 mt-2.5 flex flex-col justify-between gap-12 overflow-hidden rounded-2xl bg-[radial-gradient(140%_70%_at_10%_60%,var(--color-primary)_0%,var(--color-sidebar)_70%)] px-6 pt-8 pb-7 text-white lg:hidden">
         <header className="relative flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-[11px] bg-white">
-            <img src="/logo.png" alt="TerraCore" className="size-[30px]" />
+            <img src="/logo-128.webp" alt="TerraCore" className="size-[30px]" />
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-lg font-bold tracking-[-0.01em]">TerraCore</span>

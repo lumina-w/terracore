@@ -7,6 +7,11 @@
   "description": "TerraCore design system: design tokens and, phase by phase, React components; consumed inside the monorepo",
   "exports": {
     "./atoms/*": "./src/atoms/*.tsx",
+    "./brands/copy": {
+      "types": "./scripts/copy-brand.d.mts",
+      "default": "./scripts/copy-brand.mjs"
+    },
+    "./brands/terracore/*": "./src/brands/terracore/generated/*",
     "./lib/*": "./src/lib/*.ts",
     "./fonts.css": "./src/styles/fonts.css",
     "./tokens.css": "./src/styles/tokens.css",
@@ -21,6 +26,9 @@
   },
   "files": [
     "src/atoms",
+    "src/brands/terracore/generated",
+    "scripts/copy-brand.d.mts",
+    "scripts/copy-brand.mjs",
     "src/lib",
     "src/styles",
     "src/tokens",
@@ -35,6 +43,8 @@
     "dev": "storybook dev --port 6019 --no-open",
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
+    "brand:build": "node scripts/build-brand.mjs",
+    "brand:check": "node scripts/build-brand.mjs --check",
     "build": "tsc --noEmit -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
@@ -101,6 +111,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.6",
     "storybook": "10.6.10",
     "tailwindcss": "^4.2.4",
     "typescript": "~6.0.2",
