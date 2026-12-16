@@ -14,17 +14,24 @@
 FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS deps
 WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@11.29.1 --activate
+# Chromium and its system libraries and fonts go in before the manifests are
+# copied, so a dependency change does not reinstall them: that layer is the
+# slowest of the build. Keep the version equal to @playwright/test in
+# pnpm-lock.yaml; if they drift, the dev stage downloads the matching browser.
+ARG PLAYWRIGHT_VERSION=1.66.0
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN npx --yes playwright@${PLAYWRIGHT_VERSION} install --with-deps chromium \
+    && npm cache clean --force
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY ui/package.json ui/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter "@terracore/ui..." --store-dir /pnpm/store
 
 FROM deps AS dev
-ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 WORKDIR /app/ui
-# Chromium for the story, accessibility and visual tests, with its system
-# libraries and fonts.
-RUN pnpm exec playwright install --with-deps chromium
+# Chromium for the story, accessibility and visual tests. A no-op when the
+# locked Playwright matches PLAYWRIGHT_VERSION in the deps stage.
+RUN pnpm exec playwright install chromium
 COPY ui/ ./
 EXPOSE 6019
 # Listens on every interface inside the container; Compose publishes it on
