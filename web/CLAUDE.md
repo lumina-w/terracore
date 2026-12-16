@@ -89,7 +89,7 @@ src/
 ├── pages/         # Top-level pages not tied to a feature module
 └── test/          # Test setup/utilities
 docs/              # API_INTEGRATION, ARCHITECTURE, CONTRIBUTING, DEPLOYMENT, DESIGN, roadmap, SETUP, TESTING
-public/            # Static assets
+public/            # Static assets; the brand icons are copied from @terracore/ui by scripts/copy-brand.mjs (not in git)
 scripts/           # Repo scripts
 ```
 

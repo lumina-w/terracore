@@ -30,10 +30,12 @@ const CORE_ROOT_FILES = new Set([
   '/favicon-16x16.png',
   '/favicon-32x32.png',
   '/apple-touch-icon.png',
+  '/favicon.ico',
   '/icon-192.png',
   '/icon-512.png',
-  '/logo.ico',
-  '/logo.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
+  '/logo-128.webp',
 ]);
 
 const IGNORED_FILES = new Set(['/sw.js', '/offline-manifest.json', '/robots.txt']);
