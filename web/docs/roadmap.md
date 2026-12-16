@@ -25,7 +25,7 @@ Pending work on this repository. Each item says what is missing and who it depen
 
 ## Product decisions
 
-Product-wide decisions (pricing, business, owner decisions) are tracked in `api/docs/roadmap.md`, "Product". The documents cited by name (`open-findings`, `product`) live in `lumina-w/luminaw-os-back`, `docs/products/terracore/`. Only the decisions that change this repository are listed here.
+Product-wide decisions (pricing, business, owner decisions) are tracked in `api/docs/roadmap.md`, "Product". The documents cited by name (`open-findings`, `product`) live in `lumina-w/luminaw`, `api/docs/products/terracore/`. Only the decisions that change this repository are listed here.
 
 - [ ] **Open decision: vaccines without the Veterinarian position**: let an Administrator register vaccines without the Veterinarian position. Today only the Veterinarian position can, and the guide invites the user to contact the team (`product`, Animal health). Components: `web/` and `api/`, if decided. Owner's decision, 2026-10-03: stays open.
 - [ ] **Open decision: export from the lock screen of a cancelled account**: let the admin's lock screen of a cancelled account lead to the export (today only the other roles reach the button). See `open-findings`, "Data retention and export". Depends on: the owner.
